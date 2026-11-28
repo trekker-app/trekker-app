@@ -6,8 +6,9 @@ android {
         applicationId 'app.gotrekker.trekker'
         minSdk 23
         targetSdk 34
-        versionCode (System.getenv('BUILD_NUMBER') ?: '1') as int
-        versionName '0.1.' + (System.getenv('BUILD_NUMBER') ?: '1')
+        def bn = System.getenv('BUILD_NUMBER') ?: '1'
+        versionCode Integer.parseInt(bn)
+        versionName "0.1.${bn}"
     }
     signingConfigs {
         // Test-only key for installing outside the stores. The store release will use a private key.
