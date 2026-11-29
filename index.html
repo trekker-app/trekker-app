@@ -1755,6 +1755,7 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')ret
 });
 const _open=A.open.bind(A);A.open=function(id){_open(id);_post({t:'view',id})};
 const _sr=A.sendRate.bind(A);A.sendRate=function(id){const s=S._s,tx=($('#cm')||{}).value||'';_sr(id);if(S.rated[id])_post({t:'rate',id,name:pl(id).n,s,txt:tx.trim(),user:S.user&&S.user.name})};
+window.tkAll=()=>P.map(p=>{const o={};for(const k in p){if(/^(img|gal|logo|_)/.test(k))continue;const v=p[k];if(v==null||typeof v==='function')continue;o[k]=v}o.catN=(typeof CN!=='undefined'&&CN[p.cat])||p.cat;o.ccN=(C[p.cc]||{}).n||p.cc;o.photos=(p.gal||[]).length||(p.img&&!/^(ph|lg)_/.test(String(p.img))?1:0);o.hasLogo=p.logo?1:0;return o});
 window.tkGet=id=>{const p=pl(id);if(!p)return null;return {n:p.n,desc:p.desc||'',gal:p.gal&&p.gal.length?p.gal.slice():(p.img&&!/^(ph|lg)_/.test(String(p.img))&&IMG[p.img]?[IMG[p.img]]:[]),hours:p.hours||null,ll:p.ll||null,logo:p.logo||'',br:p.br||[]}};
 const _ED=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],_t12=v=>{const [h,m]=v.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')};
 function _applyEdit(id,e){const p=pl(id);if(!p)return;if(!p._o)p._o={n:p.n,desc:p.desc,img:String(p.img||'').startsWith('lg_')?p._lgi:p.img,gal:p.gal,hours:p.hours,hrs:p.hrs,ll:p.ll,q:p.q,logo:p.logo,br:p.br,multi:p.multi};
