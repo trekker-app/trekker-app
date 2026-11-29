@@ -8,6 +8,9 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.database.Cursor;
+import android.provider.ContactsContract;
+import org.json.JSONObject;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -24,7 +27,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/index.html";
-    private static final int REQ_LOC = 1, REQ_FILE = 2;
+    private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_CONTACT = 3;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
@@ -42,6 +45,11 @@ public class MainActivity extends Activity {
         // lets the in-app «leave Trekker?» dialog close the app
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public void exit() { runOnUiThread(() -> finish()); }
+            /* system contact picker: the user picks one number; no READ_CONTACTS permission needed */
+            @JavascriptInterface public void pickContact() { runOnUiThread(() -> {
+                try { startActivityForResult(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI), REQ_CONTACT); }
+                catch (ActivityNotFoundException ignored) { }
+            }); }
         }, "TkAndroid");
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
@@ -150,6 +158,19 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
+        if (code == REQ_CONTACT) {
+            if (result != RESULT_OK || data == null || data.getData() == null) return;
+            try (Cursor c = getContentResolver().query(data.getData(), new String[]{
+                    ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null)) {
+                if (c != null && c.moveToFirst()) {
+                    JSONObject o = new JSONObject();
+                    o.put("name", c.getString(0) == null ? "" : c.getString(0));
+                    o.put("tel", c.getString(1) == null ? "" : c.getString(1));
+                    web.evaluateJavascript("window.tkContact&&window.tkContact(" + o.toString() + ")", null);
+                }
+            } catch (Exception ignored) { }
+            return;
+        }
         if (code != REQ_FILE || fileCb == null) return;
         Uri[] out = null;
         if (result == RESULT_OK && data != null) {
