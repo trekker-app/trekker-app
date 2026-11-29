@@ -654,6 +654,7 @@ const PHC={KW:'+965',SA:'+966',QA:'+974',BH:'+973',AE:'+971',OM:'+968'};
 const CAP={KW:[29.3759,47.9774],SA:[24.7136,46.6753],QA:[25.2854,51.531],BH:[26.2235,50.5876],AE:[24.4539,54.3773],OM:[23.588,58.3829]};
 const $=s=>document.querySelector(s);
 const pl=id=>P.find(p=>p.id===id);
+const REAL=(()=>{try{return window.top===window}catch(e){return false}})();
 const dark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const colorCountry=()=>C[S.cur].gulf?S.cur:S.home;
 function applyColor(){
@@ -813,7 +814,7 @@ function trip(){
   <button class="whenb ${S.tripAt?'':'empty'}" onclick="pickWhen()">${ic('calendar',20)}<span><b>${S.tripAt?whenLabel():'حدد موعد الطلعة'}</b><small>${S.tripAt?'اضغط عشان تغيّر اليوم أو الوقت':'اختار اليوم والوقت من التقويم'}</small></span>${ic('chevron-left',16)}</button>
   <div style="margin-top:8px">${t.map((p,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${p.n}</b><small>${CN[p.cat]} · ${p.city}</small></span><button class="x" onclick="A.up(${i})" aria-label="قدّم">${ic('chevron-right',18,'style="transform:rotate(-90deg)"')}</button><button class="x" onclick="A.rm('${p.id}')" aria-label="شيل">${ic('trash-2',18)}</button></div>`).join('')}</div></div>
   <div class="tcard"><div class="hd"><b>الربع</b><button style="color:var(--acc);font-weight:700;font-size:14px;display:flex;gap:4px;align-items:center" onclick="A.invite()">${ic('plus',16)} ادع</button></div>
-  <div style="margin-top:6px">${S.invited.length?S.invited.map(i=>{const f=FRIENDS[i[0]];return `<div class="fr"><i style="background:${f[1]}">${f[0][0]}</i><span class="t"><b>${f[0]}</b><small>${f[3]?'وصله تنبيه بالتطبيق':'وصلته دعوة بالواتساب'}</small></span><span class="st ${i[1]}">${{w:'بانتظار الرد',y:'جاي',n:'معتذر',x:'ما رد'}[i[1]]}</span></div>`}).join('')+(S.invited.some(i=>i[1]==='w')&&S.tripAt?`<div class="rsvp">${ic('clock',14)} اللي ما يرد قبل ${tFmt(new Date(S.tripAt-RSVP_H*36e5))} ${new Date(S.tripAt-RSVP_H*36e5).toDateString()===new Date(S.tripAt).toDateString()?'':dFmt(new Date(S.tripAt-RSVP_H*36e5))} تنتهي دعوته وتنشال. <button class="lnk" onclick="S.nowOff=S.tripAt-RSVP_H*36e5-Date.now();expireInvites();render(1)">للتجربة: قدّم الوقت</button></div>`:'')+(S.invited.some(i=>i[1]==='x')?`<div class="rsvp">${ic('x',14)} الدعوات اللي ما انرد عليها انتهت. تقدر تدعيهم مرة ثانية.</div>`:''):`<div style="color:var(--mute);font-size:13.5px;line-height:1.8;padding:6px 0">ادع ربعك برقم تلفونهم. اللي عنده التطبيق يوصله تنبيه، والباقي توصله دعوة بالواتساب.</div>`}</div></div>
+  <div style="margin-top:6px">${S.invited.length?S.invited.map(i=>{const f=FRIENDS[i[0]];return `<div class="fr"><i style="background:${f[1]}">${f[0][0]}</i><span class="t"><b>${f[0]}</b><small>${f[3]?'وصله تنبيه بالتطبيق':'وصلته دعوة بالواتساب'}</small></span><span class="st ${i[1]}">${{w:'بانتظار الرد',y:'جاي',n:'معتذر',x:'ما رد'}[i[1]]}</span></div>`}).join('')+(S.invited.some(i=>i[1]==='w')&&S.tripAt?`<div class="rsvp">${ic('clock',14)} اللي ما يرد قبل ${tFmt(new Date(S.tripAt-RSVP_H*36e5))} ${new Date(S.tripAt-RSVP_H*36e5).toDateString()===new Date(S.tripAt).toDateString()?'':dFmt(new Date(S.tripAt-RSVP_H*36e5))} تنتهي دعوته وتنشال. ${REAL?'':`<button class="lnk" onclick="S.nowOff=S.tripAt-RSVP_H*36e5-Date.now();expireInvites();render(1)">للتجربة: قدّم الوقت</button>`}</div>`:'')+(S.invited.some(i=>i[1]==='x')?`<div class="rsvp">${ic('x',14)} الدعوات اللي ما انرد عليها انتهت. تقدر تدعيهم مرة ثانية.</div>`:''):`<div style="color:var(--mute);font-size:13.5px;line-height:1.8;padding:6px 0">ادع ربعك برقم تلفونهم. اللي عنده التطبيق يوصله تنبيه، والباقي توصله دعوة بالواتساب.</div>`}</div></div>
   `}</div>`;
 }
 function me(){
@@ -830,15 +831,15 @@ function me(){
    ${S.signed?`<button onclick="A.myCountry()">${ic('map-pin')}<span>دولتي</span><span class="v">${h.f} ${h.n} ${ic('chevron-left',16)}</span></button>`:''}
    <button onclick="A.lang()">${ic('globe')}<span>اللغة</span><span class="v" data-noi18n>${I18N.NAMES[I18N.lang]} ${ic('chevron-left',16)}</span></button>
   </div>
-  <div class="demo"><h3>${ic('plane',18)} جرّب السفر <span>للتجربة بس</span></h3>
+  ${REAL?'':`  <div class="demo"><h3>${ic('plane',18)} جرّب السفر <span>للتجربة بس</span></h3>
    <p>بالتطبيق الحقيقي هذا يصير تلقائي من موقعك. اختر دولة وشوف شلون يتغير اللون واللهجة.</p>
    <div class="travel">${['KW','SA','QA','BH','AE','OM','GB','FR','TR'].map(k=>`<button class="${S.cur===k?'on':''}" onclick="A.travel('${k}')">${C[k].f} ${C[k].n}</button>`).join('')}</div>
-  </div>
-  <div class="demo"><h3>${ic(dark()?'moon':'sun',18)} الوضع الليلي <span>للتجربة بس</span></h3>
-   <p>التطبيق يمشي مع إعداد جوالك تلقائيًا. هني تقدر تجرب الشكلين.</p>
+  </div>`}
+  <div class="demo"><h3>${ic(dark()?'moon':'sun',18)} الوضع الليلي</h3>
+   <p>تلقائي يمشي مع إعداد جهازك، أو اختر الشكل اللي يريحك.</p>
    <div class="travel"><button class="${!S.theme?'on':''}" onclick="A.theme(null)">تلقائي</button><button class="${S.theme==='light'?'on':''}" onclick="A.theme('light')">${ic('sun',16)} فاتح</button><button class="${S.theme==='dark'?'on':''}" onclick="A.theme('dark')">${ic('moon',16)} ليلي</button></div>
   </div>
-  <div class="list" style="margin-bottom:10px">${S.signed?`<button onclick="A.logout()" style="color:#dc2626">${ic('arrow-right',20,'style="color:#dc2626"')}<span>تسجيل خروج</span></button>`:''}<button onclick="A.reset()">${ic('sparkles')}<span>ابدأ التجربة من أول</span></button></div>
+  <div class="list" style="margin-bottom:10px">${S.signed?`<button onclick="A.logout()" style="color:#dc2626">${ic('arrow-right',20,'style="color:#dc2626"')}<span>تسجيل خروج</span></button>`:''}${REAL?'':`<button onclick="A.reset()">${ic('sparkles')}<span>ابدأ التجربة من أول</span></button>`}</div>
   <div style="text-align:center;color:var(--mute2);font-size:12px;margin:18px 0 6px;font-family:var(--f-latin)">Trekker</div></div>`;
 }
 /* Google Maps link: coordinates when known, else English name + city (Google matches it better) */
@@ -895,6 +896,17 @@ function initMap(){
   const el=document.getElementById('lmap');if(!el||!window.L)return;
   const st=MSTYLE();el.style.background=st.water;el.style.setProperty('--mtx',st.txt);el.style.setProperty('--mhalo',st.halo);
   const here=S.locOK?myLL():CAP[S.home]||CAP.KW;const v=S.mv||{c:S.locOK&&S.home==='KW'?[29.345,48.0]:here,z:S.locOK?12:11};
+  if(REAL){const c=S.mv||(S.locOK&&S.gll?{c:S.gll,z:13}:{c:here,z:11});
+   LM=L.map(el,{zoomControl:false,attributionControl:true,minZoom:2,maxZoom:19,zoomSnap:.5,tap:true,worldCopyJump:true}).setView(c.c,c.z);
+   LM.attributionControl.setPrefix(false);
+   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/'+(dark()?'dark_all':'voyager')+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(LM);
+   el.style.background=dark()?'#1b1b1d':'#e8eef2';
+   LM.on('moveend',()=>{const c=LM.getCenter();S.mv={c:[+c.lat.toFixed(4),+c.lng.toFixed(4)],z:LM.getZoom()}});
+   LM.on('click',()=>{if(S.sel)A.pin(null)});
+   if(S.locOK)L.marker(myLL(),{interactive:false,icon:L.divIcon({className:'',html:'<div class="me lf"></div>',iconSize:[0,0]})}).addTo(LM);
+   mapPins().forEach(p=>{const m=L.marker(p.ll,{zIndexOffset:S.sel===p.id?1000:0,title:p.n,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pinb lf ${S.sel===p.id?'on':''}"><span class="bub" style="background-image:url(${IMG[p.img||p.id]})"></span></div>`})}).addTo(LM);
+    m.on('click',e=>{L.DomEvent.stop(e);S.mv={c:[p.ll[0],p.ll[1]],z:Math.max(LM.getZoom(),13)};A.pin(p.id)})});
+   setTimeout(()=>LM&&LM.invalidateSize(),60);return}
   LM=L.map(el,{zoomControl:false,attributionControl:true,preferCanvas:true,minZoom:5,maxZoom:17,maxBounds:[[11,33],[33,63]],maxBoundsViscosity:.8,zoomSnap:.5,tap:true}).setView(v.c,v.z);
   LM.attributionControl.setPrefix(false).addAttribution('Natural Earth');
   const R=L.canvas({padding:.5});
@@ -922,7 +934,8 @@ function initMap(){
   setTimeout(()=>LM&&LM.invalidateSize(),60);
 }
 const ME=[29.3605,47.982];
-const myLL=()=>S.home==='KW'?ME:(CAP[S.home]||ME);
+const myLL=()=>REAL&&S.gll?S.gll:(S.home==='KW'?ME:(CAP[S.home]||ME));
+function getGeo(quiet){if(!REAL||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];if(first)S.mv=null;render(1)},()=>{if(!quiet)toast('ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز','map-pin')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 const mapPins=()=>P.filter(p=>p.ll&&(S.mcat==null||S.mcat==='all'||p.cat===S.mcat));
 const mapZoom=d=>LM&&LM.setZoom(LM.getZoom()+d);
 const mapMe=()=>{if(!S.locOK)return A.askLoc();LM&&LM.flyTo(myLL(),14,{duration:.6})};
@@ -1049,7 +1062,7 @@ function bizForm(){const r=S.bizReq||{},c=cur(),isK=c[0]==='KWD';let sp=r.plan||
  ${f('bzp2','رقم التواصل',r.phone||'','tel')}
  <h3 class="bpl">المستندات المطلوبة</h3>
  ${DOCS.map(d=>docBox(d[0],d[1])).join('')}
- <button type="button" class="lnk" style="display:block;margin:-2px auto 6px;font-size:13px;color:var(--acc);text-decoration:underline;background:none" onclick="docDemo()">للتجربة: أرفق ملفات نموذجية</button>
+ ${REAL?'':`<button type="button" class="lnk" style="display:block;margin:-2px auto 6px;font-size:13px;color:var(--acc);text-decoration:underline;background:none" onclick="docDemo()">للتجربة: أرفق ملفات نموذجية</button>`}
  <h3 class="bpl">الباقة</h3>
  <div id="bzpo" ${r.type==='home'?'':'hidden'}>${opt('o','نشر فقط',1,'<small>دفعة واحدة للمشاريع المنزلية. لوحة الأداء والتسويق متاحة لاحقاً بالاشتراك.</small>')}</div>${opt('m','شهري',3.9,'<small>يمكنك الإلغاء في أي وقت</small>')}${opt('y','سنوي',29.9,`<small class="save">${yr}</small>`,'الأكثر طلباً')}
  <p class="bpnote" style="text-align:center">${isK?'':'الأسعار بعملة دولتك ('+C[S.home].n+'). '}الدفع يكون بعد الموافقة على طلبك.</p>
@@ -1129,7 +1142,7 @@ function bdPage(){const p=bzP(),on=P.some(x=>x.biz);
  <h3 class="bpl">صور المكان <span class="bdcnt" dir="ltr">${p.photos.length}/8</span></h3>
  <div class="bdph">${p.photos.map((u,i)=>`<div class="bdpi" style="background-image:url(${u})">${i===0?'<span class="bdcov">الغلاف</span>':''}<button type="button" class="dx" onclick="bdDelPh(${i})" aria-label="حذف الصورة">${ic('x',14)}</button></div>`).join('')}
  ${p.photos.length<8?`<label class="bdpa"><input type="file" accept="image/*" multiple class="dfile" onchange="bdAddPh(this)" aria-label="أضف صورة">${ic('plus',22)}<small>أضف صورة</small></label>`:''}</div>
- <p class="bdhint">حتى 8 صور. الصورة الأولى تظهر غلافاً لمكانك. ${p.photos.length<8?`<button type="button" class="lnk" onclick="bdDemoPh()">للتجربة: أضف صوراً نموذجية</button>`:''}</p>
+ <p class="bdhint">حتى 8 صور. الصورة الأولى تظهر غلافاً لمكانك. ${p.photos.length<8&&!REAL?`<button type="button" class="lnk" onclick="bdDemoPh()">للتجربة: أضف صوراً نموذجية</button>`:''}</p>
  <h3 class="bpl">وصف المكان</h3>
  <textarea class="cmta" id="bdd" rows="5" maxlength="500" placeholder="عرّف الزوار بمكانك: ما الذي يميزه، وأبرز ما تقدمه.">${esc(p.desc)}</textarea>
  <div class="bdhint" style="text-align:end" dir="ltr" id="bddc">${p.desc.length}/500</div>
@@ -1414,9 +1427,9 @@ const A={
  limitMsg(id){const l=(S.cm||{})[id]||[];let last=null,lt=-1;if(S.rated[id]){last='r';lt=S.rated[id].ts||0}l.forEach((c,k)=>{if((c.ts||0)>=lt){lt=c.ts||0;last=k}});
   const d=sheet(`<div style="text-align:center"><div style="width:60px;height:60px;border-radius:20px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin:0 auto 12px">${ic('clock',28)}</div><h2>لك تعليق واحد باليوم على كل مكان. تبي تعدّله؟</h2></div>
    <div class="stack" style="margin-top:16px"><button class="btn pri full" style="flex:none" id="led">${ic('pencil',18)} عدّل تعليقي</button><button class="btn ghost full" onclick="closeTop()">مو الحين</button></div>
-   <button style="display:block;margin:14px auto 0;font-size:12px;color:var(--mute2);text-decoration:underline" id="lsim">للتجربة: خلّه كأن مرّ يوم</button>`);
+   ${REAL?'':`<button style="display:block;margin:14px auto 0;font-size:12px;color:var(--mute2);text-decoration:underline" id="lsim">للتجربة: خلّه كأن مرّ يوم</button>`}`);
   d.querySelector('#led').onclick=()=>{closeTop();last==='r'?A.rate(id):A.cmEdit(id,last)};
-  d.querySelector('#lsim').onclick=()=>{const back=Date.now()-25*36e5;if(S.rated[id])S.rated[id].ts=back;l.forEach(c=>c.ts=back);closeTop();toast('تمام، تقدر تضيف تعليق جديد الحين','clock')}},
+  if(d.querySelector('#lsim'))d.querySelector('#lsim').onclick=()=>{const back=Date.now()-25*36e5;if(S.rated[id])S.rated[id].ts=back;l.forEach(c=>c.ts=back);closeTop();toast('تمام، تقدر تضيف تعليق جديد الحين','clock')}},
  report(id,name){this.need('سجّل عشان ترسل بلاغ',()=>{const RS=[['bad','مسيء أو غير لائق'],['spam','إعلان أو سبام'],['wrong','معلومات غلط'],['other','شي ثاني']];
   const d=sheet(`<h2 style="text-align:center">شنو المشكلة بهالتعليق؟</h2><p style="text-align:center">فريق Trekker بيراجعه، وما راح نقول لصاحبه منو أرسل البلاغ.</p><div class="stack">${RS.map(r=>`<button class="btn ghost full" style="justify-content:flex-start;background:var(--card)" data-r="${r[1]}">${r[1]}</button>`).join('')}</div>`);
   d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const rv=(REV.find(x=>x[0]===name)||bzRevs().map(o=>[o.u,o.c,o.w,o.s,o.t]).find(x=>x[0]===name)),pp=pl(id);S.reps=S.reps||[];S.reps.push(id+'|'+name);save();closeTop();render(1);if(id.startsWith('biz_')&&document.querySelector('.bdcm'))bizDash();toast('شكرًا، وصلنا بلاغك وبنراجعه','check');
@@ -1454,7 +1467,7 @@ const A={
   d.querySelectorAll('.cpick button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,c=C[k];const wasHome=S.cur===S.home||C[S.cur]?.gulf;
    S.home=k;S.dialect=c.gulf?k:'KW';if(wasHome)S.cur=k;S.view=null;S.mv=null;closeTop();render(1);toast(`${(c.gulf?c:C.KW).hi}! صارت دولتك ${c.n} ${c.f}`,'map-pin')})},
  askLoc(){const d=sheet(`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:22px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin:0 auto 12px">${ic('map-pin',30)}</div><h2>نعرف وين أنت؟</h2><p>عشان نطلع لك الأماكن القريبة منك. موقعك ما ينحفظ ولا يشوفه أحد.</p></div><div class="stack"><button class="btn pri full" style="flex:none" onclick="A.locAns(true)">اسمح بالموقع</button><button class="btn ghost full" onclick="A.locAns(false)">مو الحين</button></div>`,false)},
- locAns(ok){S.locOK=ok;S.mv=null;closeTop();render(1);toast(ok?'تمام! نطلع لك القريب منك':'ولا يهمك، اخترنا لك '+C[S.home].city+'. تقدر تغير المدينة من فوق','map-pin')},
+ locAns(ok){S.locOK=ok;S.mv=null;if(ok)getGeo();closeTop();render(1);toast(ok?'تمام! نطلع لك القريب منك':'ولا يهمك، اخترنا لك '+C[S.home].city+'. تقدر تغير المدينة من فوق','map-pin')},
  locStep(cc,reg){closeTop();const back=t=>`<button class="rbtn" style="width:36px;height:36px" onclick="${t}" aria-label="رجوع">${ic('chevron-right',18)}</button>`;
   const item=(t,sub,on,click)=>`<button class="fr" style="width:100%;text-align:start" onclick="${click}"><span class="t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${on?ic('check',20,'style="color:var(--acc)"'):ic('chevron-left',18,'style="color:var(--mute2)"')}</button>`;
   const cnt=f=>{const n=P.filter(f).length;return n?n+' مكان':''};
@@ -1485,7 +1498,10 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')ret
 window.A=A;window.closeTop=closeTop;window.$=$;window.toast=toast;
 
 /* ---------- start ---------- */
+[['تلقائي يمشي مع إعداد جهازك، أو اختر الشكل اللي يريحك.',{en:'Auto follows your device setting, or pick the look you prefer.',fr:"Auto suit le réglage de votre appareil, ou choisissez l'apparence que vous préférez.",es:'Automático sigue el ajuste de tu dispositivo, o elige el aspecto que prefieras.',ru:'«Авто» следует настройкам устройства, или выберите удобный вид.',zh:'自动跟随设备设置，或选择你喜欢的外观。'}],
+['ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز',{en:"We couldn't get your location. Make sure location is on in your device settings",fr:"Impossible d'obtenir votre position. Vérifiez que la localisation est activée sur votre appareil",es:'No pudimos obtener tu ubicación. Asegúrate de que la ubicación esté activada en tu dispositivo',ru:'Не удалось определить ваше местоположение. Убедитесь, что геолокация включена на устройстве',zh:'无法获取你的位置。请确认设备已开启定位'}]].forEach(x=>I18N.word(x[0],x[1]));
 I18N.start();
+if(REAL&&S.locOK)setTimeout(()=>getGeo(true),800);
 S.rot=(S.rot||0)+1;try{save()}catch(e){}
 try{bizSync()}catch(e){console.warn(e)}
 function intro(){
@@ -1499,7 +1515,7 @@ function intro(){
 }
 render();
 const sp=document.createElement('div');sp.className='splash';sp.innerHTML=LOGO+'<div class="nm">Trekker</div><div class="tg">دليلك لأحلى الأماكن حول العالم</div>';$('#app').appendChild(sp);
-setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>{sp.remove();if(!S.introDone)intro()},400)},2000);
+setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>{sp.remove();if(!S.introDone)intro()},400)},5000);
 </script>
 
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
