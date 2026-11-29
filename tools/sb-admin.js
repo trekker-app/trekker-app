@@ -8,8 +8,11 @@
   const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
   window.TK_SBC = sb;
   let authed; const authReady = new Promise(r => authed = r);
-  sb.auth.getSession().then(({data}) => { if (data && data.session) authed(data.session) });
-  sb.auth.onAuthStateChange((ev, s) => { if (s) authed(s) });
+  /* data is opened only once the session has every check it needs (password, and the authenticator code when set up) */
+  async function full(s) { if (!s) return; try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if (data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') return } catch (e) {} authed(s) }
+  window.TK_AAL_OK = async () => { try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return !(data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') } catch (e) { return true } };
+  sb.auth.getSession().then(({data}) => { if (data && data.session) full(data.session) });
+  sb.auth.onAuthStateChange((ev, s) => { if (s) setTimeout(() => full(s), 0) });
   window.TK_AUTH = authReady;
 
   const parent = p => p.split('/').slice(0, -1).join('/');

@@ -19,8 +19,11 @@
   const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
   window.TK_SBC = sb;
   let authed; const authReady = new Promise(r => authed = r);
-  sb.auth.getSession().then(({data}) => { if (data && data.session) authed(data.session) });
-  sb.auth.onAuthStateChange((ev, s) => { if (s) authed(s) });
+  /* data is opened only once the session has every check it needs (password, and the authenticator code when set up) */
+  async function full(s) { if (!s) return; try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if (data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') return } catch (e) {} authed(s) }
+  window.TK_AAL_OK = async () => { try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return !(data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') } catch (e) { return true } };
+  sb.auth.getSession().then(({data}) => { if (data && data.session) full(data.session) });
+  sb.auth.onAuthStateChange((ev, s) => { if (s) setTimeout(() => full(s), 0) });
   window.TK_AUTH = authReady;
 
   const parent = p => p.split('/').slice(0, -1).join('/');
@@ -614,7 +617,7 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{letter-spacing:-.01em}
     <div class="side-foot">
       <button class="theme-btn" onclick="toggleTheme()">◐ الوضع الليلي / النهاري</button>
       <button class="theme-btn" data-noi18n onclick="I18N.set(I18N.lang==='en'?'ar':'en')"><span class="lat">🌐 English / العربية</span></button>
-      <div>مسجّل الدخول: <b style="color:#fff">أحمد</b> · مدير</div><button class="logout" onclick="TK_CHPW()">تغيير كلمة المرور</button><button class="logout" onclick="gateOut()">تسجيل الخروج</button>
+      <div>مسجّل الدخول: <b style="color:#fff">أحمد</b> · مدير</div><button class="logout" onclick="TK_CHPW()">تغيير كلمة المرور</button><button class="logout" onclick="TK_2FA()">التحقق بخطوتين</button><button class="logout" onclick="gateOut()">تسجيل الخروج</button>
       <div class="lat" style="text-align:right">admin.gotrekker.app</div>
     </div>
   </aside>
@@ -1712,10 +1715,25 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
    const {error}=await sb.auth.signInWithPassword({email:em,password:pw.value});b.disabled=false;
    if(error){er.textContent=gT('البريد أو كلمة المرور غلط');return}
+   if(!(await TK_AAL_OK())){mfaDraw();return}
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
   setTimeout(()=>c.querySelector(GATE.email?'#gpw':'#gem').focus(),50)};
+ /* second step: the 6-digit code from the authenticator app */
+ function mfaDraw(){const g=document.getElementById('gate');g.hidden=false;const c=document.getElementById('gcard');c.innerHTML=gateHead(gT('التحقق بخطوتين'))+`
+  <form id="gf2" novalidate><p style="text-align:center;font-size:14.5px">${gT('اكتب الرمز من تطبيق المصادقة بتلفونك')}</p>
+   <div class="gotp"><input id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="max-width:220px;letter-spacing:8px" placeholder="000000"></div>
+   <div class="gerr" id="ger"></div><button class="gbtn" type="submit">${gT('تأكيد')}</button></form>
+  <p style="text-align:center;margin:12px 0 0"><a href="#" id="gback" style="color:inherit;opacity:.8;font-size:13.5px">${gT('رجوع')}</a></p>`;
+  const i=c.querySelector('#gcode');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);if(i.value.length===6)c.querySelector('#gf2').requestSubmit()};
+  c.querySelector('#gback').onclick=e=>{e.preventDefault();sb.auth.signOut().then(()=>location.reload())};
+  c.querySelector('#gf2').onsubmit=async e=>{e.preventDefault();const er=c.querySelector('#ger'),b=c.querySelector('.gbtn');if(i.value.length!==6)return;b.disabled=true;
+   try{const {data:fl}=await sb.auth.mfa.listFactors();const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 0;
+    const {error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value});if(error)throw error;
+    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
+  setTimeout(()=>i.focus(),50)}
+ window.TK_MFA_GATE=mfaDraw;
  gateOut=function(){sb.auth.signOut().then(()=>location.reload())};
- sb.auth.getSession().then(({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300)});
+ sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();
 </script>
 
@@ -1749,25 +1767,51 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
  [['تغيير كلمة المرور','Change password'],['كلمة المرور الحالية','Current password'],['كلمة المرور الجديدة','New password'],['أعد كتابة كلمة المرور الجديدة','Repeat the new password'],['حفظ','Save'],['إلغاء','Cancel'],
   ['كلمة المرور الحالية غلط','Current password is wrong'],['كلمة المرور لازم تكون 8 أحرف أو أكثر','Password must be 8 characters or more'],['كلمتا المرور مو متطابقتين','The passwords don\'t match'],
   ['تم تغيير كلمة المرور','Password changed'],['ما قدرنا نغيّرها: ','Could not change it: '],['نسيت كلمة المرور؟','Forgot password?'],['اكتب بريدك الإلكتروني أولاً','Type your email first'],
-  ['أرسلنا رابط تغيير كلمة المرور لبريدك','We sent a password reset link to your email'],['ما قدرنا نرسل الرابط، حاول بعد شوي','Could not send the link, try again shortly'],['اختر كلمة مرور جديدة','Choose a new password']
+  ['أرسلنا رابط تغيير كلمة المرور لبريدك','We sent a password reset link to your email'],['الرمز من تطبيق المصادقة','Code from the authenticator app'],['التحقق بخطوتين','Two-step verification'],['اكتب الرمز من تطبيق المصادقة بتلفونك','Enter the code from the authenticator app on your phone'],['تأكيد','Confirm'],['رجوع','Back'],['الرمز غلط، حاول مرة ثانية','Wrong code, try again'],
+  ['التحقق بخطوتين مفعّل','Two-step verification is on'],['إيقاف التحقق بخطوتين','Turn off two-step verification'],['إغلاق','Close'],['تفعيل','Turn on'],
+  ['1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على تلفونك.','1. Install Google Authenticator or Microsoft Authenticator on your phone.'],['2. افتحه واضغط + وصوّر هذا الرمز.','2. Open it, tap + and scan this code.'],['أو اكتب هذا المفتاح يدوياً:','Or type this key manually:'],['3. اكتب الرمز اللي يطلع لك (6 أرقام).','3. Enter the 6-digit code it shows.'],
+  ['تم تفعيل التحقق بخطوتين','Two-step verification turned on'],['تم إيقاف التحقق بخطوتين','Two-step verification turned off'],['من الحين، كل دخول للأدمن يطلب كلمة المرور والرمز من التطبيق.','From now on every admin sign-in asks for your password and the code from the app.'],['ما قدرنا: ','Could not: '],['ما قدرنا نرسل الرابط، حاول بعد شوي','Could not send the link, try again shortly'],['اختر كلمة مرور جديدة','Choose a new password']
  ].forEach(w=>{try{I18N.word(w[0],w[1])}catch(e){}});
  window.TK_CHPW=function(rec){document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
   d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;font:15px/1.6 inherit';
   const inp=(id,ph,ac)=>'<label style="display:block;font-size:13.5px;margin:10px 0 4px;color:#475569">'+T(ph)+'</label><input type="password" id="'+id+'" dir="ltr" autocomplete="'+ac+'" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:15px system-ui">';
   d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)"><b style="font-size:18px">'+T(rec?'اختر كلمة مرور جديدة':'تغيير كلمة المرور')+'</b>'+
    (rec?'':inp('pw0','كلمة المرور الحالية','current-password'))+inp('pw1','كلمة المرور الجديدة','new-password')+inp('pw2','أعد كتابة كلمة المرور الجديدة','new-password')+
+   '<div class="mf" hidden>'+inp('pwc','الرمز من تطبيق المصادقة','one-time-code')+'</div>'+
    '<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px"><button type="submit" style="flex:1;background:#1E3A5F;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T('حفظ')+'</button><button type="button" class="cx" style="background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T('إلغاء')+'</button></div></form>';
   document.body.appendChild(d);const f=d.querySelector('form'),er=d.querySelector('.er'),v=id=>(d.querySelector('#'+id)||{}).value||'';
   d.querySelector('.cx').onclick=()=>d.remove();setTimeout(()=>f.querySelector('input').focus(),50);
+  let fac=null;sb.auth.mfa.listFactors().then(({data})=>{fac=data&&data.totp&&data.totp[0];if(fac){const m=d.querySelector('.mf');m.hidden=false;const x=m.querySelector('input');x.type='text';x.inputMode='numeric';x.maxLength=6}}).catch(()=>{});
   f.onsubmit=async e=>{e.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');
    if(v('pw1').length<8){er.textContent=T('كلمة المرور لازم تكون 8 أحرف أو أكثر');return}
    if(v('pw1')!==v('pw2')){er.textContent=T('كلمتا المرور مو متطابقتين');return}
    b.disabled=true;try{
     if(!rec){const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;
      const r=await sb.auth.signInWithPassword({email:em,password:v('pw0')});if(r.error){er.textContent=T('كلمة المرور الحالية غلط');return}}
+    if(fac){const r=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('pwc').trim()});if(r.error){er.textContent=T('الرمز غلط، حاول مرة ثانية');return}}
     const {error}=await sb.auth.updateUser({password:v('pw1')});if(error){er.textContent=T('ما قدرنا نغيّرها: ')+error.message;return}
     d.remove();try{toast(T('تم تغيير كلمة المرور'))}catch(e){}if(rec){try{history.replaceState(null,'',location.pathname)}catch(e){}document.getElementById('gate').hidden=true}
    }finally{b.disabled=false}}};
+ /* two-step verification with an authenticator app (TOTP) */
+ const box=html=>{document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
+  d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;overflow:auto';
+  d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.3);font:15px/1.7 system-ui,sans-serif">'+html+'</form>';document.body.appendChild(d);return d};
+ const btns=(ok)=>'<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px">'+(ok?'<button type="submit" style="flex:1;background:#1E3A5F;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T(ok)+'</button>':'')+'<button type="button" class="cx" style="'+(ok?'':'flex:1;')+'background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T(ok?'إلغاء':'إغلاق')+'</button></div>';
+ window.TK_2FA=async function(){const {data}=await sb.auth.mfa.listFactors();const all=(data&&data.all)||[],on=(data&&data.totp)||[];
+  if(on.length){const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين مفعّل')+' ✅</b><p style="color:#475569;margin:8px 0 0">'+T('من الحين، كل دخول للأدمن يطلب كلمة المرور والرمز من التطبيق.')+'</p>'+btns('إيقاف التحقق بخطوتين'));
+   d.querySelector('.cx').onclick=()=>d.remove();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.mfa.unenroll({factorId:on[0].id});
+    if(error){d.querySelector('.er').textContent=T('ما قدرنا: ')+error.message;return}await sb.auth.refreshSession().catch(()=>{});d.remove();try{toast(T('تم إيقاف التحقق بخطوتين'))}catch(e){}};return}
+  for(const f of all)if(f.factor_type==='totp'&&f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id}).catch(()=>{});
+  const {data:en,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Trekker admin '+Date.now().toString(36)});
+  if(error){const d=box('<b>'+T('التحقق بخطوتين')+'</b><p>'+T('ما قدرنا: ')+String(error.message).replace(/</g,'&lt;')+'</p>'+btns());d.querySelector('.cx').onclick=()=>d.remove();return}
+  const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين')+'</b><p style="margin:8px 0 0">'+T('1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على تلفونك.')+'</p><p style="margin:4px 0 0">'+T('2. افتحه واضغط + وصوّر هذا الرمز.')+'</p>'+
+   '<div style="display:grid;place-items:center;margin:10px 0"><img alt="QR" style="width:190px;height:190px;background:#fff" src="'+en.totp.qr_code+'"></div>'+
+   '<p style="margin:0;font-size:13px;color:#475569">'+T('أو اكتب هذا المفتاح يدوياً:')+'</p><div dir="ltr" style="font:600 14px ui-monospace,monospace;word-break:break-all;background:#f1f5f9;border-radius:8px;padding:8px 10px;user-select:all">'+en.totp.secret+'</div>'+
+   '<p style="margin:10px 0 4px">'+T('3. اكتب الرمز اللي يطلع لك (6 أرقام).')+'</p><input id="mfc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="000000" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:20px ui-monospace,monospace;letter-spacing:6px;text-align:center">'+btns('تفعيل'));
+  d.querySelector('.cx').onclick=()=>{sb.auth.mfa.unenroll({factorId:en.id}).catch(()=>{});d.remove()};
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const code=d.querySelector('#mfc').value.replace(/\D/g,'');
+   const {error}=await sb.auth.mfa.challengeAndVerify({factorId:en.id,code});if(error){d.querySelector('.er').textContent=T('الرمز غلط، حاول مرة ثانية');return}
+   d.remove();try{toast(T('تم تفعيل التحقق بخطوتين'))}catch(e){}}};
 })();
 </script>
 </body>
