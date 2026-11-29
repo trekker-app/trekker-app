@@ -45,3 +45,9 @@ create policy "admin updates files" on storage.objects
 drop policy if exists "admin deletes files" on storage.objects;
 create policy "admin deletes files" on storage.objects
   for delete using (bucket_id = 'assets' and public.tk_is_admin());
+
+-- 5) New Supabase projects don't grant table access by default.
+grant usage on schema public to anon, authenticated;
+grant select on public.docs to anon, authenticated;
+grant insert, update, delete on public.docs to authenticated;
+grant execute on function public.tk_is_admin() to anon, authenticated;

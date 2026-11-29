@@ -547,9 +547,9 @@ let DX=D;if(DL[lang]){const ix=new Map([...new Set(Object.values(D))].map((v,i)=
 const AR=/[؀-ۿ]/;
 const keys=Object.keys(D).filter(k=>k.length>1||k==='و').sort((a,b)=>b.length-a.length);
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const RX=new RegExp('(?<![\\u0621-\\u064A])('+keys.map(esc).join('|')+')(?![\\u0621-\\u064A])','g');
+const mkRX=()=>new RegExp('(?<![\\u0621-\\u064A])('+keys.map(esc).join('|')+')(?![\\u0621-\\u064A])','g');let RX=mkRX(),RXd=false;
 const P={'،':',','؟':'?','؛':';','«':'“','»':'”','٫':'.'};
-function tr(s){if(!s||!AR.test(s))return s;const t=s.trim();let o=DX[t]!==undefined?s.replace(t,DX[t]):s.replace(RX,m=>DX[m]);
+function tr(s){if(!s||!AR.test(s))return s;if(RXd){keys.sort((a,b)=>b.length-a.length);RX=mkRX();RXd=false}const t=s.trim();let o=DX[t]!==undefined?s.replace(t,DX[t]):s.replace(RX,m=>DX[m]);
  return o.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[،؟؛«»٫]/g,c=>P[c])}
 const skip=n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest('[data-noi18n]')};
 const ATTR=['placeholder','aria-label','title','alt'];
@@ -561,7 +561,7 @@ function walk(root){if(root.nodeType===3)return txt(root);if(root.nodeType!==1)r
 function apply(){const h=document.documentElement;h.lang=lang;h.dir='ltr';const a=document.getElementById('app');if(a){a.dir='ltr';a.lang=lang}}
 window.I18N={lang,tr,ltr:lang!=='ar',loc:LOC,NAMES,LANGS,
  t(ar,en){return lang==='ar'?ar:lang==='en'?en:(DX[ar]!==undefined?DX[ar]:en)},
- word(a,m){if(m&&m[lang]!=null)DX[a]=m[lang]},
+ word(a,m){if(m&&m[lang]!=null){if(DX[a]===undefined&&a.length>1){keys.push(a);RXd=true}DX[a]=m[lang]}},
  wd:[0,1,2,3,4,5,6].map(i=>new Date(2024,0,7+i).toLocaleDateString(LOC,{weekday:'narrow'})),
  set(l){try{localStorage.setItem('tk-lang',l)}catch(e){}location.reload()},
  start(){if(lang==='ar')return;apply();walk(document.body);
@@ -1500,7 +1500,13 @@ window.A=A;window.closeTop=closeTop;window.$=$;window.toast=toast;
 
 /* ---------- start ---------- */
 [['تلقائي يمشي مع إعداد جهازك، أو اختر الشكل اللي يريحك.',{en:'Auto follows your device setting, or pick the look you prefer.',fr:"Auto suit le réglage de votre appareil, ou choisissez l'apparence que vous préférez.",es:'Automático sigue el ajuste de tu dispositivo, o elige el aspecto que prefieras.',ru:'«Авто» следует настройкам устройства, или выберите удобный вид.',zh:'自动跟随设备设置，或选择你喜欢的外观。'}],
-['ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز',{en:"We couldn't get your location. Make sure location is on in your device settings",fr:"Impossible d'obtenir votre position. Vérifiez que la localisation est activée sur votre appareil",es:'No pudimos obtener tu ubicación. Asegúrate de que la ubicación esté activada en tu dispositivo',ru:'Не удалось определить ваше местоположение. Убедитесь, что геолокация включена на устройстве',zh:'无法获取你的位置。请确认设备已开启定位'}]].forEach(x=>I18N.word(x[0],x[1]));
+['ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز',{en:"We couldn't get your location. Make sure location is on in your device settings",fr:"Impossible d'obtenir votre position. Vérifiez que la localisation est activée sur votre appareil",es:'No pudimos obtener tu ubicación. Asegúrate de que la ubicación esté activada en tu dispositivo',ru:'Не удалось определить ваше местоположение. Убедитесь, что геолокация включена на устройстве',zh:'无法获取你的位置。请确认设备已开启定位'}],
+['ما في أماكن بالترند هني للحين.',{en:'No trending places here yet.',fr:'Pas encore de lieux tendance ici.',es:'Aún no hay lugares en tendencia aquí.',ru:'Здесь пока нет популярных мест.',zh:'这里还没有热门地点。'}],
+['قريب نختار لك أكثر الأماكن اللي الناس تتكلم عنها هالشهر.',{en:"Soon we'll pick the places everyone is talking about this month.",fr:'Bientôt, nous sélectionnerons les lieux dont tout le monde parle ce mois-ci.',es:'Pronto elegiremos los lugares de los que todos hablan este mes.',ru:'Скоро мы подберём места, о которых все говорят в этом месяце.',zh:'我们很快会为你挑选本月大家都在谈论的地点。'}],
+['الري',{en:'Al Rai',fr:'Al Rai',es:'Al Rai',ru:'Эр-Рай',zh:'莱'}],
+['فيلكا',{en:'Failaka',fr:'Failaka',es:'Failaka',ru:'Файлака',zh:'费莱卡'}],
+['القادسية',{en:'Qadsiya',fr:'Qadsiya',es:'Qadsiya',ru:'Кадисия',zh:'卡迪西亚'}],
+['الزهراء',{en:'Al Zahra',fr:'Al Zahra',es:'Al Zahra',ru:'Эз-Захра',zh:'扎赫拉'}]].forEach(x=>I18N.word(x[0],x[1]));
 I18N.start();
 if(REAL&&S.locOK)setTimeout(()=>getGeo(true),800);
 S.rot=(S.rot||0)+1;try{save()}catch(e){}
