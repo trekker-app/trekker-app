@@ -1650,7 +1650,7 @@ function adSave(){adKeep();const A=AD,n=A.n.trim();if(!n){toast(L('اكتب اس
  closeM();render(true);toast(DB||ok1?L('انضاف «'+n+'» وانشر بالتطبيق، ويطلع على كل أجهزتك','«'+n+'» added and published in the app, on all your devices'):L('انشر بالتطبيق بس ما انحفظ على هالجهاز','Published in the app but not saved on this device'))}
 
 /* ===== sync all admin decisions online (Ahmed 2026-11-28): same state on phone, iPad, laptop, web ===== */
-const SYNCK=['tk-rev','tk-del','tk-pcat','tk-fresh','tk-newoff','tk-edits','tk-cats'];
+const SYNCK=['tk-rev','tk-del','tk-pcat','tk-fresh','tk-newoff','tk-edits','tk-cats','tk-imp','tk-man','tk-users'];
 let _stApplying=false,_stT={},_stRl=null,_stPend=false,_stReady={};
 const stSts=()=>{try{return JSON.parse(localStorage.getItem('tk-sts')||'{}')||{}}catch(e){return {}}};
 const stStsSet=(k,ts)=>{const o=stSts();o[k]=ts;try{Storage.prototype.setItem.call(localStorage,'tk-sts',JSON.stringify(o))}catch(e){}};
