@@ -20,14 +20,15 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')ret
 });
 const _open=A.open.bind(A);A.open=function(id){_open(id);_post({t:'view',id})};
 const _sr=A.sendRate.bind(A);A.sendRate=function(id){const s=S._s,tx=($('#cm')||{}).value||'';_sr(id);if(S.rated[id])_post({t:'rate',id,name:pl(id).n,s,txt:tx.trim(),user:S.user&&S.user.name})};
-window.tkGet=id=>{const p=pl(id);if(!p)return null;return {n:p.n,desc:p.desc||'',gal:p.gal&&p.gal.length?p.gal.slice():(p.img&&!String(p.img).startsWith('ph_')&&IMG[p.img]?[IMG[p.img]]:[]),hours:p.hours||null,ll:p.ll||null}};
+window.tkGet=id=>{const p=pl(id);if(!p)return null;return {n:p.n,desc:p.desc||'',gal:p.gal&&p.gal.length?p.gal.slice():(p.img&&!/^(ph|lg)_/.test(String(p.img))&&IMG[p.img]?[IMG[p.img]]:[]),hours:p.hours||null,ll:p.ll||null,logo:p.logo||''}};
 const _ED=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],_t12=v=>{const [h,m]=v.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')};
-function _applyEdit(id,e){const p=pl(id);if(!p)return;if(!p._o)p._o={n:p.n,desc:p.desc,img:p.img,gal:p.gal,hours:p.hours,hrs:p.hrs,ll:p.ll,q:p.q};
- if(!e){Object.assign(p,p._o);return}
+function _applyEdit(id,e){const p=pl(id);if(!p)return;if(!p._o)p._o={n:p.n,desc:p.desc,img:String(p.img||'').startsWith('lg_')?p._lgi:p.img,gal:p.gal,hours:p.hours,hrs:p.hrs,ll:p.ll,q:p.q,logo:p.logo};
+ if(!e){Object.assign(p,p._o);if(typeof tkLogo==='function')tkLogo(p);return}
  p.n=e.n||p._o.n;p.desc=e.desc!=null?e.desc:p._o.desc;
  if(e.gal&&e.gal.length){IMG['e_'+id]=e.gal[0];p.img='e_'+id;p.gal=e.gal}else{p.gal=null;p.img=String(p._o.img).startsWith('ph_')?p._o.img:('ph_'+(p.cat in {food:1,cafe:1,sight:1,souq:1}?p.cat:'sight'))}
  p.hours=e.hours||null;p.hrs=e.hours?e.hours.map((h,i)=>_ED[i]+': '+(h.open?_t12(h.from)+' – '+_t12(h.to):'مغلق')).join('<br>'):'';
- if(e.ll){p.ll=e.ll;p.q=null}else{p.ll=p._o.ll;p.q=p._o.q}}
+ if(e.ll){p.ll=e.ll;p.q=null}else{p.ll=p._o.ll;p.q=p._o.q}
+ p.logo=e.logo!=null?e.logo:p._o.logo;if(typeof tkLogo==='function')tkLogo(p)}
 addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')return;
  if(m.t==='edit'){_applyEdit(m.id,m.e);render(1)}
  if(m.t==='edits'){Object.entries(m.e||{}).forEach(([id,x])=>_applyEdit(id,x));render(1)}});
