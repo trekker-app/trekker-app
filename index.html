@@ -900,7 +900,7 @@ function initMap(){
   const el=document.getElementById('lmap');if(!el||!window.L)return;
   const st=MSTYLE();el.style.background=st.water;el.style.setProperty('--mtx',st.txt);el.style.setProperty('--mhalo',st.halo);
   const here=S.locOK?myLL():CAP[S.home]||CAP.KW;const v=S.mv||{c:S.locOK&&S.home==='KW'?[29.345,48.0]:here,z:S.locOK?12:11};
-  if(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL)return initGMap(el,here);
+  if(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&S.promoCfg&&S.promoCfg.gmap)return initGMap(el,here);
   if(REAL){const c=S.mv||(S.locOK&&S.gll?{c:S.gll,z:13}:{c:here,z:11});
    LM=L.map(el,{zoomControl:false,attributionControl:true,minZoom:2,maxZoom:19,zoomSnap:.5,tap:true,worldCopyJump:true}).setView(c.c,c.z);
    LM.attributionControl.setPrefix(false);
