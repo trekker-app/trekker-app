@@ -673,7 +673,7 @@ function applyPromo(){applyCats();P.forEach(p=>{if(!ALLP.some(x=>x.id===p.id))AL
  P.length=0;P.push(...top,...vis.filter(p=>!top.includes(p)))}
 
 const S={tab:'home',scope:'near',cat:'all',q:'',signed:false,user:null,home:'KW',cur:'KW',dialect:'KW',view:null,saved:new Set(),trip:[],when:'الجمعة',invited:[],sel:null,theme:null,pending:null,rated:{}};
-try{const s=JSON.parse(localStorage.getItem('trekker')||'null');if(s){Object.assign(S,s,{saved:new Set(s.saved||[]),tab:'home',sel:null,pending:null});}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('trekker')||'null');if(s){Object.assign(S,s,{saved:new Set(s.saved||[]),tab:'home',sel:null,pending:null});}if(S.view&&S.view.cc==='KW'&&S.view.city){const r=REG.KW.find(x=>x[1].includes(S.view.city));S.view=r?{cc:'KW',reg:r[0]}:{cc:'KW'}}}catch(e){}
 const save=()=>{try{localStorage.setItem('trekker',JSON.stringify({...S,saved:[...S.saved]}))}catch(e){}};
 /* country before any permission: device region / language, then time zone, else Kuwait */
 const TZC={'Asia/Kuwait':'KW','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Dubai':'AE','Asia/Muscat':'OM'};
@@ -1416,6 +1416,8 @@ const ov=$('#ov');
 function layer(html,cls='',close=true){const d=document.createElement('div');d.className='scrim '+cls;d.innerHTML=html;if(close)d.onclick=e=>{if(e.target===d)d.remove()};ov.appendChild(d);return d;}
 function sheet(html,close=true){return layer(`<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`,'',close);}
 function closeTop(){const l=ov.querySelectorAll('.scrim');l[l.length-1]?.remove();}
+/* Android back button / gesture (Ahmed 2026-11-29): close the top sheet, then the open place page, then return to the home tab; only then leave the app */
+window.TK_BACK=function(){try{if(ov.querySelectorAll('.scrim').length){closeTop();return true}if(S.page||$('#pg')){A.closePage();render(1);return true}if(S.tab&&S.tab!=='home'){A.tab('home');return true}}catch(e){}return false};
 let tt;function toast(msg,icon='check'){ov.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=ic(icon,20)+'<span>'+msg+'</span>';ov.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800);}
 function banner(title,body){ov.querySelector('.banner')?.remove();const d=document.createElement('div');d.className='banner';d.innerHTML=`<span class="wi">${ic('message-circle',22)}</span><div><b>${title}</b><br>${body}</div>`;ov.appendChild(d);setTimeout(()=>d.remove(),4200);}
 
@@ -1550,8 +1552,8 @@ const A={
    h=`<h2>وين تبي تتصفح؟</h2><button class="btn pri full" style="margin:14px 0 10px" onclick="A.setView(null)">${ic('navigation',18)} استخدم موقعي</button>
    <div style="color:var(--mute);font-size:12px;font-weight:700;margin:12px 0 2px">دول الخليج</div>${ks.filter(k=>C[k].gulf).map(k=>item(C[k].f+' '+C[k].n,cnt(p=>p.cc===k),0,`A.locStep('${k}')`)).join('')}
    <div style="color:var(--mute);font-size:12px;font-weight:700;margin:14px 0 2px">دول العالم</div>${ks.filter(k=>!C[k].gulf).map(k=>item(C[k].f+' '+C[k].n,cnt(p=>p.cc===k),0,`A.locStep('${k}')`)).join('')}`}
-  else if(!reg&&REG[cc]){h=`<div style="display:flex;gap:10px;align-items:center">${back('A.locStep(null)')}<h2>${C[cc].f} ${C[cc].n}</h2></div><div style="margin-top:10px">${item('كل '+C[cc].n,cnt(p=>p.cc===cc),0,`A.setView({cc:'${cc}'})`)}${REG[cc].map(r=>item(r[0],cnt(p=>p.cc===cc&&regOf(p)===r[0])||r[1].join('، '),0,`A.locStep('${cc}','${r[0]}')`)).join('')}</div>`}
-  else{const cities=reg?REG[cc].find(r=>r[0]===reg)[1]:(CITIES[cc]||[C[cc].city,...P.filter(p=>p.cc===cc).map(p=>p.city)].filter((c,i,a)=>c&&a.indexOf(c)===i));
+  /* Kuwait stops at the governorate; other countries list their cities directly, no sub-areas (Ahmed 2026-11-29) */else if(!reg&&REG[cc]&&cc==='KW'){h=`<div style="display:flex;gap:10px;align-items:center">${back('A.locStep(null)')}<h2>${C[cc].f} ${C[cc].n}</h2></div><div style="margin-top:10px">${item('كل '+C[cc].n,cnt(p=>p.cc===cc),0,`A.setView({cc:'${cc}'})`)}${REG[cc].map(r=>item(r[0],cnt(p=>p.cc===cc&&regOf(p)===r[0]),0,`A.setView({cc:'${cc}',reg:'${r[0]}'})`)).join('')}</div>`}
+  else{const cities=reg?REG[cc].find(r=>r[0]===reg)[1]:[...(CITIES[cc]||(REG[cc]?REG[cc].flatMap(r=>r[1]):[C[cc].city])),...P.filter(p=>p.cc===cc).map(cityOf)].filter((c,i,a)=>c&&a.indexOf(c)===i);
    if(cities.length===1){A.setView(reg?{cc,reg,city:cities[0]}:{cc,city:cities[0]});return}
    h=`<div style="display:flex;gap:10px;align-items:center">${back(reg&&REG[cc]?`A.locStep('${cc}')`:'A.locStep(null)')}<h2>${reg||C[cc].f+' '+C[cc].n}</h2></div><div style="margin-top:10px">${item(reg?'كل '+reg:'كل '+C[cc].n,'',0,reg?`A.setView({cc:'${cc}',reg:'${reg}'})`:`A.setView({cc:'${cc}'})`)}${cities.map(c=>item(c,cnt(p=>p.cc===cc&&p.city===c),0,`A.setView({cc:'${cc}'${reg?`,reg:'${reg}'`:''},city:'${c}'})`)).join('')}</div>`}
   sheet(h)},

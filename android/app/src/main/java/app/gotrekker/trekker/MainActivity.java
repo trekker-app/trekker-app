@@ -160,8 +160,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // Let the app close its sheet / place page / tab first; leave the app only when it has nothing left to close.
+        web.evaluateJavascript("(window.TK_BACK&&window.TK_BACK())?'1':'0'", v -> {
+            if ("\"1\"".equals(v)) return;
+            if (web.canGoBack()) web.goBack();
+            else finish();
+        });
     }
 
     @Override
