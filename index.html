@@ -268,7 +268,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 .st.y{background:rgba(22,163,74,.14);color:#16a34a}
 .st.n{background:rgba(239,68,68,.12);color:#dc2626}
 .wanote{display:flex;gap:8px;align-items:flex-start;background:#e9f9ef;color:#128C4B;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;margin:8px 0 4px}.wanote svg{flex:none;margin-top:1px}
-.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
 .ck.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 
 /* profile */
@@ -698,7 +698,7 @@ function pickContacts(cb){if(!S.ctOK){const d=sheet(`<div style="text-align:cent
  ctSheet([['سارة','+96550000021'],['فهد','+96560000088'],['نورة','+96590000040'],['خالد','+966500000017']].map(x=>({name:x[0],tel:x[1]})),cb,true)}
 /* multi-select contacts list with search (Ahmed 2026-11-29: pick more than one) */
 function ctSheet(L,cb,demo){const sel=new Set(),seen=new Set();L=L.filter(c=>{const n=ctNum(c.tel);if(!n||seen.has(n))return false;seen.add(n);return true}).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
- const mask=t=>{const n=ctNum(t);return '+'+n.slice(0,3)+' '+n[3]+'•••• '+n.slice(-2)};
+ const mask=t=>{if(/^\+/.test(String(t).trim()))return String(t).trim();const n=ctNum(t),r=n.slice(3);return '+'+n.slice(0,3)+' '+(r.match(/.{1,4}/g)||[]).join(' ')};
  const d=sheet(`<h2>${ic('user-plus',20)} جهات الاتصال</h2>${demo?'<p style="font-size:13px">بالمتصفح ما نقدر نفتح جهات تلفونك، فهذي أسماء تجريبية بس. بتطبيق Trekker على التلفون تنفتح جهاتك أنت.</p>':''}<label class="fld">${ic('search',20)}<input id="ctq" placeholder="دوّر بالاسم أو الرقم"></label><div id="dcl" style="max-height:52vh;overflow:auto"></div><button class="btn pri full" style="margin-top:12px" id="dok"></button>`);
  const box=d.querySelector('#dcl'),ok=d.querySelector('#dok'),q=d.querySelector('#ctq');
  const upd=()=>{ok.innerHTML=`${ic('check',18)} ${sel.size?'اختيار ('+sel.size+')':'اختيار'}`};
