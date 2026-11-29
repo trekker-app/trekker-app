@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = lambda *p: os.path.join(ROOT, *p)
 app_src, admin_src = sys.argv[1], sys.argv[2]
 cfg = json.load(open(T('tools', 'sb-config.json')))
-CFG = '<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key']}) + ';</script>\n'
+CFG = '<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key']}) + ';' + ('window.TK_GM_KEY=' + json.dumps(cfg['gmaps']) + ';' if cfg.get('gmaps') else '') + '</script>\n'
 
 app = open(app_src, encoding='utf8').read()
 admin = open(admin_src, encoding='utf8').read()

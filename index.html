@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Trekker">
 <meta name="mobile-web-app-capable" content="yes">
 <style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>
-<script>window.TK_SB={"url": "https://qszydmpznwiccvvvqgrn.supabase.co", "key": "sb_publishable_MuF2lTbey3rujvgbzUVhwQ_e9luMkGj"};</script>
+<script>window.TK_SB={"url": "https://qszydmpznwiccvvvqgrn.supabase.co", "key": "sb_publishable_MuF2lTbey3rujvgbzUVhwQ_e9luMkGj"};window.TK_GM_KEY="AIzaSyBtK2pipUdcctzLyE67A4kq2g5HMqGNL_U";</script>
 </head>
 <body>
 <title>Trekker</title>
@@ -900,6 +900,7 @@ function initMap(){
   const el=document.getElementById('lmap');if(!el||!window.L)return;
   const st=MSTYLE();el.style.background=st.water;el.style.setProperty('--mtx',st.txt);el.style.setProperty('--mhalo',st.halo);
   const here=S.locOK?myLL():CAP[S.home]||CAP.KW;const v=S.mv||{c:S.locOK&&S.home==='KW'?[29.345,48.0]:here,z:S.locOK?12:11};
+  if(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL)return initGMap(el,here);
   if(REAL){const c=S.mv||(S.locOK&&S.gll?{c:S.gll,z:13}:{c:here,z:11});
    LM=L.map(el,{zoomControl:false,attributionControl:true,minZoom:2,maxZoom:19,zoomSnap:.5,tap:true,worldCopyJump:true}).setView(c.c,c.z);
    LM.attributionControl.setPrefix(false);
@@ -937,6 +938,37 @@ function initMap(){
     m.on('click',e=>{L.DomEvent.stop(e);S.mv={c:[p.ll[0],p.ll[1]],z:Math.max(LM.getZoom(),13)};A.pin(p.id)})});
   setTimeout(()=>LM&&LM.invalidateSize(),60);
 }
+/* ---------- Google Maps (real app, when a key is set). One map is kept for the whole session and moved between renders, so each app open counts as one map load. ---------- */
+let GM=null,GMdiv=null,GMov=[],GMload=null;
+const GM_DARK=[{elementType:'geometry',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.stroke',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.fill',stylers:[{color:'#a59a8c'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#38414e'}]},{featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#212a37'}]},{featureType:'road.highway',elementType:'geometry',stylers:[{color:'#746855'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#17263c'}]},{featureType:'poi.park',elementType:'geometry',stylers:[{color:'#263c3f'}]},{featureType:'transit',elementType:'geometry',stylers:[{color:'#2f3948'}]}];
+window.gm_authFailure=function(){window.TK_GM_FAIL=1;try{if(GMdiv)GMdiv.remove()}catch(e){}GM=null;if(S.tab==='map')render(1)};
+function gmLoad(){if(window.google&&google.maps&&google.maps.Map)return Promise.resolve();if(GMload)return GMload;
+ GMload=new Promise((res,rej)=>{window.__tkgm=()=>res();const sc=document.createElement('script');
+  sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(TK_GM_KEY)+'&callback=__tkgm&loading=async&v=weekly&language='+((window.I18N&&I18N.lang)||'ar');
+  sc.async=true;sc.onerror=()=>{GMload=null;rej()};document.head.appendChild(sc)});return GMload}
+function gmMark(ll,html,z,onclick){const O=class extends google.maps.OverlayView{
+  onAdd(){const d=this.d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;z-index:'+z;d.innerHTML=html;
+   if(onclick){d.style.cursor='pointer';d.addEventListener('click',e=>{e.stopPropagation();onclick()});google.maps.OverlayView.preventMapHitsAndGesturesFrom(d)}
+   this.getPanes()[onclick?'overlayMouseTarget':'overlayLayer'].appendChild(d)}
+  draw(){const p=this.getProjection().fromLatLngToDivPixel(new google.maps.LatLng(ll[0],ll[1]));if(p&&this.d){this.d.style.left=p.x+'px';this.d.style.top=p.y+'px'}}
+  onRemove(){this.d&&this.d.remove();this.d=null}};const o=new O();o.setMap(GM);GMov.push(o)}
+function initGMap(el,here){const v=S.mv||(S.locOK&&S.gll?{c:S.gll,z:13}:{c:here,z:11});el.style.background=dark()?'#242f3e':'#e8eef2';
+ const me={c:v.c,z:v.z,alive:true};
+ LM={remove(){me.alive=false;GMov.forEach(o=>o.setMap(null));GMov=[];if(GMdiv&&GMdiv.parentNode)GMdiv.parentNode.removeChild(GMdiv)},
+  getZoom:()=>GM?GM.getZoom():me.z,setZoom:z=>GM&&GM.setZoom(z),invalidateSize(){},
+  getCenter:()=>{const c=GM&&GM.getCenter();return c?{lat:c.lat(),lng:c.lng()}:{lat:me.c[0],lng:me.c[1]}},
+  flyTo:(ll,z)=>{if(!GM)return;GM.panTo({lat:ll[0],lng:ll[1]});GM.setZoom(z)}};
+ gmLoad().then(()=>{if(!me.alive||!el.isConnected)return;
+  const opt={center:{lat:v.c[0],lng:v.c[1]},zoom:v.z,styles:dark()?GM_DARK:null,backgroundColor:dark()?'#242f3e':'#e8eef2'};
+  if(!GM){GMdiv=document.createElement('div');GMdiv.style.cssText='position:absolute;inset:0';el.appendChild(GMdiv);
+   GM=new google.maps.Map(GMdiv,Object.assign({disableDefaultUI:true,clickableIcons:false,gestureHandling:'greedy',minZoom:2,isFractionalZoomEnabled:true},opt));
+   GM.addListener('idle',()=>{const c=GM.getCenter();if(c)S.mv={c:[+c.lat().toFixed(4),+c.lng().toFixed(4)],z:GM.getZoom()}});
+   GM.addListener('click',()=>{if(S.sel)A.pin(null)})}
+  else{el.appendChild(GMdiv);GM.setOptions(opt)}
+  if(S.locOK)gmMark(myLL(),'<div class="me lf"></div>',2,null);
+  mapPins().forEach(p=>gmMark(p.ll,`<div class="pinb lf ${S.sel===p.id?'on':''}"><span class="bub" style="background-image:url(${IMG[p.img||p.id]})"></span></div>`,S.sel===p.id?1000:3,
+   ()=>{S.mv={c:[p.ll[0],p.ll[1]],z:Math.max(GM.getZoom(),13)};A.pin(p.id)}));
+ }).catch(()=>{window.TK_GM_FAIL=1;if(me.alive&&S.tab==='map')render(1)})}
 const ME=[29.3605,47.982];
 const myLL=()=>REAL&&S.gll?S.gll:(S.home==='KW'?ME:(CAP[S.home]||ME));
 function getGeo(quiet){if(!REAL||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];if(first)S.mv=null;render(1)},()=>{if(!quiet)toast('ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز','map-pin')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
