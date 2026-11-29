@@ -1471,6 +1471,21 @@ function tkAddPh(id){if(!S.signed){A.signin('سجّل دخولك عشان تضي
  i.onchange=async()=>{const fs=[...(i.files||[])].slice(0,4);if(!fs.length)return;toast('جاري تجهيز الصور…','camera');const imgs=[];for(const f of fs){try{imgs.push(await tkShrink(f))}catch(e){}}if(!imgs.length){toast('ما قدرنا نقرا الصورة');return}
   const rid='uph'+Date.now();try{if(parent!==window)parent.postMessage({src:'trekker-app',t:'uph',id:rid,pid:id,name:p.n,user:S.user&&S.user.name||'',uid:S.uid||'',nick:S.nick||'',imgs},'*')}catch(e){}
   S.uphMine=S.uphMine||{};S.uphMine[id]=(S.uphMine[id]||0)+imgs.length;save();render(1);toast(imgs.length>1?'وصلتنا '+imgs.length+' صور، بتطلع بعد المراجعة. شكرًا لك!':'وصلتنا صورتك، بتطلع بعد المراجعة. شكرًا لك!','check')};i.click()}
+/* Google place photos, shown live and never stored (Ahmed 2026-11-29). Admin links the Google place id + picks photos (S.promoCfg.gph);
+   photos are fetched each session from Places API with the photographer's name. Only in the real app, only when the admin switch «صور قوقل» is on. */
+const GPC={};
+const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};return (x.displayName||'')+'|'+(ph.widthPx||0)+'x'+(ph.heightPx||0)};
+async function gphFetch(id){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{})[id];if(!p||!c.gphoto||!m||!m.g||!REAL||!window.TK_GM_KEY||window.TK_GM_FAIL||GPC[id])return;GPC[id]='busy';
+ try{await gmLoad();const {Place}=await google.maps.importLibrary('places');const g=new Place({id:m.g});await g.fetchFields({fields:['photos']});
+  let L=(g.photos||[]).map(x=>({fp:gfp(x),u:x.getURI({maxWidth:1200}),by:(((x.authorAttributions||[])[0]||{}).displayName||'')}));
+  if(m.pick&&m.pick.length)L=m.pick.map(fp=>L.find(x=>x.fp===fp)).filter(Boolean);
+  if(m.cover){const i=L.findIndex(x=>x.fp===m.cover);if(i>0)L.unshift(L.splice(i,1)[0])}
+  GPC[id]=L;if(!L.length)return;
+  if(!p._gb){p._gb=(p.gal&&p.gal.length?p.gal:[p.img||p.id]).slice();p._gc=(p.cr||[]).slice();p._gi=p.img}
+  const ph=!p._gi||/^ph_/.test(p._gi);const base=ph?[]:p._gb,bc=ph?[]:p._gc;
+  L.forEach((x,k)=>{IMG['gg_'+id+'_'+k]=x.u});const bb=base.slice(),cc=bb.map((_,i)=>bc[i]||'');p.gal=[...L.map((x,k)=>'gg_'+id+'_'+k),...bb];p.cr=[...L.map(x=>(x.by||'Google')+' · Google'),...cc];
+  p.img='gg_'+id+'_0';
+  if(S.page===id){const s=$('#pg')?.scrollTop||0;A.open(id);const pg=$('#pg');if(pg)pg.scrollTop=s}else render(1)}catch(e){GPC[id]=[]}}
 function tkView(id,k){const p=pl(id);if(!p)return;const L=(p.gal&&p.gal.length?p.gal:[p.img||id]).map(u=>IMG[u]||u).filter(Boolean);if(!L.length)return;
  const d=layer(`<div class="pv"><button class="pvx" onclick="closeTop()" aria-label="إغلاق">${ic('x',22)}</button><span class="pvn">${k+1} / ${L.length}</span><div class="pvs">${L.map((u,i)=>`<figure><img src="${u}" alt="">${p.cr&&p.cr[i]?`<figcaption>© ${p.cr[i]}</figcaption>`:''}</figure>`).join('')}</div></div>`,'',false);
  const sc=d.querySelector('.pvs'),n=d.querySelector('.pvn');requestAnimationFrame(()=>{sc.scrollLeft=k*sc.clientWidth});sc.addEventListener('scroll',()=>{n.textContent=(Math.round(sc.scrollLeft/sc.clientWidth)+1)+' / '+L.length},{passive:true})}
@@ -1485,7 +1500,7 @@ const A={
  mcat(c){S.mcat=c;S.sel=null;render()},
  pin(id){S.sel=id;render()},
  onMap(id){const p=pl(id);if(!p||!p.ll)return;this.closePage();S.tab='map';S.mcat=null;S.sel=id;S.mv={c:[p.ll[0],p.ll[1]],z:15};render()},
- open(id){document.querySelectorAll('#pg').forEach(x=>x.remove());S.page=id;const d=document.createElement('div');d.innerHTML=place(id);$('#app').insertBefore(d.firstChild,ov);},
+ open(id){document.querySelectorAll('#pg').forEach(x=>x.remove());S.page=id;const d=document.createElement('div');d.innerHTML=place(id);$('#app').insertBefore(d.firstChild,ov);try{gphFetch(id)}catch(e){}},
  closePage(){$('#pg')?.remove();S.page=null},
  close(){this.closePage()},
  save(id,inPage){S.saved.has(id)?S.saved.delete(id):(S.saved.add(id),toast('انحفظ بالمحفوظات','heart'));render(1)},
