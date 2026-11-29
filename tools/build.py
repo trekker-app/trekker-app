@@ -72,7 +72,12 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    <div class="gerr" id="ger"></div>
    <button class="gbtn" type="submit">دخول</button>
   </form>
+  <p style="text-align:center;margin:12px 0 0"><a href="#" id="gfg" style="color:inherit;opacity:.8;font-size:13.5px">نسيت كلمة المرور؟</a></p>
   <p class="gnote">هذه الصفحة خاصة بإدارة Trekker فقط.</p>`;
+  c.querySelector('#gfg').onclick=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger');
+   if(!em){er.textContent=gT('اكتب بريدك الإلكتروني أولاً');return}
+   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+   er.style.color=error?'':'#16a34a';er.textContent=gT(error?'ما قدرنا نرسل الرابط، حاول بعد شوي':'أرسلنا رابط تغيير كلمة المرور لبريدك')};
   const pw=c.querySelector('#gpw');c.querySelector('#gsh').onclick=e=>{const sh=pw.type==='password';pw.type=sh?'text':'password';e.target.textContent=gT(sh?'إخفاء':'إظهار')};
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
    const {error}=await sb.auth.signInWithPassword({email:em,password:pw.value});b.disabled=false;
@@ -80,9 +85,13 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
   setTimeout(()=>c.querySelector(GATE.email?'#gpw':'#gem').focus(),50)};
  gateOut=function(){sb.auth.signOut().then(()=>location.reload())};
- sb.auth.getSession().then(({data})=>{if(!data||!data.session)gateShow()});
+ sb.auth.getSession().then(({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300)});
 })();"""
 admin = admin.replace(GATE_OLD, GATE_NEW)
+LOGOUT = '<button class="logout" onclick="gateOut()">تسجيل الخروج</button>'
+assert admin.count(LOGOUT) == 1
+admin = admin.replace(LOGOUT, '<button class="logout" onclick="TK_CHPW()">تغيير كلمة المرور</button>' + LOGOUT)
+
 
 PUB = r"""
 <script>
@@ -108,6 +117,35 @@ PUB = r"""
 })();
 </script>
 """
+CHPW = r"""
+<script>
+/* Change password (signed in), or set a new one after the email reset link (recovery=true). */
+(function(){const sb=window.TK_SBC;if(!sb)return;const T=x=>{try{return gT(x)}catch(e){return x}};
+ [['تغيير كلمة المرور','Change password'],['كلمة المرور الحالية','Current password'],['كلمة المرور الجديدة','New password'],['أعد كتابة كلمة المرور الجديدة','Repeat the new password'],['حفظ','Save'],['إلغاء','Cancel'],
+  ['كلمة المرور الحالية غلط','Current password is wrong'],['كلمة المرور لازم تكون 8 أحرف أو أكثر','Password must be 8 characters or more'],['كلمتا المرور مو متطابقتين','The passwords don\'t match'],
+  ['تم تغيير كلمة المرور','Password changed'],['ما قدرنا نغيّرها: ','Could not change it: '],['نسيت كلمة المرور؟','Forgot password?'],['اكتب بريدك الإلكتروني أولاً','Type your email first'],
+  ['أرسلنا رابط تغيير كلمة المرور لبريدك','We sent a password reset link to your email'],['ما قدرنا نرسل الرابط، حاول بعد شوي','Could not send the link, try again shortly'],['اختر كلمة مرور جديدة','Choose a new password']
+ ].forEach(w=>{try{I18N.word(w[0],w[1])}catch(e){}});
+ window.TK_CHPW=function(rec){document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
+  d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;font:15px/1.6 inherit';
+  const inp=(id,ph,ac)=>'<label style="display:block;font-size:13.5px;margin:10px 0 4px;color:#475569">'+T(ph)+'</label><input type="password" id="'+id+'" dir="ltr" autocomplete="'+ac+'" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:15px system-ui">';
+  d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)"><b style="font-size:18px">'+T(rec?'اختر كلمة مرور جديدة':'تغيير كلمة المرور')+'</b>'+
+   (rec?'':inp('pw0','كلمة المرور الحالية','current-password'))+inp('pw1','كلمة المرور الجديدة','new-password')+inp('pw2','أعد كتابة كلمة المرور الجديدة','new-password')+
+   '<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px"><button type="submit" style="flex:1;background:#1E3A5F;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T('حفظ')+'</button><button type="button" class="cx" style="background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T('إلغاء')+'</button></div></form>';
+  document.body.appendChild(d);const f=d.querySelector('form'),er=d.querySelector('.er'),v=id=>(d.querySelector('#'+id)||{}).value||'';
+  d.querySelector('.cx').onclick=()=>d.remove();setTimeout(()=>f.querySelector('input').focus(),50);
+  f.onsubmit=async e=>{e.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');
+   if(v('pw1').length<8){er.textContent=T('كلمة المرور لازم تكون 8 أحرف أو أكثر');return}
+   if(v('pw1')!==v('pw2')){er.textContent=T('كلمتا المرور مو متطابقتين');return}
+   b.disabled=true;try{
+    if(!rec){const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;
+     const r=await sb.auth.signInWithPassword({email:em,password:v('pw0')});if(r.error){er.textContent=T('كلمة المرور الحالية غلط');return}}
+    const {error}=await sb.auth.updateUser({password:v('pw1')});if(error){er.textContent=T('ما قدرنا نغيّرها: ')+error.message;return}
+    d.remove();try{toast(T('تم تغيير كلمة المرور'))}catch(e){}if(rec){try{history.replaceState(null,'',location.pathname)}catch(e){}document.getElementById('gate').hidden=true}
+   }finally{b.disabled=false}}};
+})();
+</script>
+"""
 SB = ('<script src="../vendor/supabase-2.45.4.js"></script>\n' + CFG +
       '<script>\n' + open(T('tools', 'sb-admin.js'), encoding='utf8').read() + '\n</script>\n')
 admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
@@ -115,7 +153,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
-         + SB + '</head>\n<body>\n' + admin + PUB + '</body>\n</html>\n')
+         + SB + '</head>\n<body>\n' + admin + PUB + CHPW + '</body>\n</html>\n')
 os.makedirs(T('admin'), exist_ok=True)
 open(T('admin', 'index.html'), 'w', encoding='utf8').write(admin)
 print('index.html', os.path.getsize(T('index.html')), 'admin/index.html', os.path.getsize(T('admin', 'index.html')))

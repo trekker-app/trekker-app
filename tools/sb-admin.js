@@ -3,6 +3,7 @@
    Nothing secret is in this file: access is enforced by Supabase row-level security and the admin login. */
 (function(){
   if (window.claude) return;
+  window.TK_RECOVERY = /type=recovery/.test(location.hash);
   const CFG = window.TK_SB || {};
   const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
   window.TK_SBC = sb;
