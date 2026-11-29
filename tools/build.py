@@ -28,6 +28,18 @@ APP_LOADER = r"""
  async function load(){try{const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});if(!r.ok)return;
   const j=await r.json();const d=j&&j[0]&&j[0].data;if(!d||d.ts===last)return;last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d))}catch(e){}apply(d.msgs)}catch(e){}}
  load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},120000);
+ /* pull down at the top of a screen to refresh */
+ const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';
+ ind.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--acc,#1E3A5F)" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+ document.body.appendChild(ind);const st=document.createElement('style');st.textContent='@keyframes tkspin{to{rotate:360deg}}';document.head.appendChild(st);
+ let y0=null,dy=0,busy=false;const top=e=>{const s=e.target.closest&&e.target.closest('#scr,.page,#pg');return !s||s.scrollTop<=0};
+ addEventListener('touchstart',e=>{if(busy||e.touches.length!==1||document.querySelector('.scrim,.sheet,#lmap:hover'))return;if(e.target.closest&&e.target.closest('#lmap,.leaflet-container'))return;y0=top(e)?e.touches[0].clientY:null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){ind.style.transform='translateY(-50px)';return}const d=Math.min(dy*.5,80);ind.style.transition='none';ind.style.transform='translateY('+(d-10)+'px) rotate('+d*4+'deg)'},{passive:true});
+ addEventListener('touchend',async()=>{if(y0==null)return;y0=null;ind.style.transition='transform .2s';
+  if(dy*.5<60){ind.style.transform='translateY(-50px)';return}
+  busy=true;ind.style.transform='translateY(50px)';ind.firstChild.style.animation='tkspin .8s linear infinite';last=-1;
+  await Promise.all([load(),new Promise(r=>setTimeout(r,700))]);
+  ind.firstChild.style.animation='';ind.style.transform='translateY(-50px)';busy=false;try{toast(I18N.lang==='ar'?'تحدّث':'Updated','check')}catch(e){}});
 })();
 </script>
 """
