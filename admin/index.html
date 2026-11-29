@@ -544,7 +544,7 @@ body.m-app .phone-col{border:0;background:var(--bg)}
   .nav a{padding:7px 11px;font-size:.88rem}
   .nav a svg{display:none}
   .side-foot{display:none}
-  .mob-theme{display:inline-flex!important}
+  .mob-theme{display:inline-flex!important}.mob-tb{display:flex;gap:8px;margin-inline-start:auto}.mob-tb .mob-theme{width:44px;height:44px;padding:0;font-size:20px;line-height:1}
   .main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 96px}
   .g3,.g2{grid-template-columns:1fr}
   .rv{grid-template-columns:1fr}
@@ -637,7 +637,7 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{letter-spacing:-.01em}
         <div class="logo" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M18 30h84" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M60 30v44" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M18 30h84" stroke="#C9B48A" stroke-width="3" stroke-dasharray="8 8"/><path d="M60 86l15 22-15-6-15 6z" fill="#C9B48A" stroke="#C9B48A" stroke-width="3" stroke-linejoin="round" transform="rotate(180 60 97)"/></svg></div>
         <div><b>Trekker</b><small>لوحة الإدارة</small></div>
       </div>
-      <button class="theme-btn mob-theme" style="display:none" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">◐</button><button class="theme-btn mob-theme" style="display:none" data-noi18n onclick="I18N.set(I18N.lang==='en'?'ar':'en')" aria-label="Language">🌐</button>
+      <div class="mob-tb"><button class="theme-btn mob-theme" style="display:none" data-noi18n onclick="I18N.set(I18N.lang==='en'?'ar':'en')" aria-label="Language">🌐</button><button class="theme-btn mob-theme" style="display:none" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
