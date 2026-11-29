@@ -315,7 +315,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
   .sheet{max-width:560px;border-radius:28px}
   .scrim:not(.center) .sheet{border-radius:28px 28px 0 0}
   .ph{height:min(460px,62vh)}
-  .pbody{padding-left:max(0px,calc((100% - 760px)/2));padding-right:max(0px,calc((100% - 760px)/2))}
+  .pbody{padding-left:max(24px,calc((100% - 760px)/2));padding-right:max(24px,calc((100% - 760px)/2))}
   .pbody .pad{padding-left:32px;padding-right:32px}
   .cta{padding-left:max(32px,calc((100% - 700px)/2));padding-right:max(32px,calc((100% - 700px)/2))}
   .tcard,.list,.demo,.prof{max-width:760px;margin-left:auto;margin-right:auto}
@@ -874,7 +874,7 @@ function place(id){
     <div class="bars">${[5,4,3,2,1].map((n,i)=>`<div>${n}<span><i style="width:${pc[i]}%"></i></span></div>`).join('')}</div></div>`})()}
    <div style="margin-top:14px">${S.signed?myRevs(id):''}${(id.startsWith('biz_')?bzRevs().map(o=>[o.u,o.c,o.w,o.s,esc(o.t)]):REV).filter(r=>!(S.hid||[]).includes(id+'|'+r[0])&&!(S.blk||[]).includes(r[0])).map(r=>{const rk=id+'|'+r[0],done=(S.reps||[]).includes(rk);return `<div class="rev"><div class="who"><i style="background:${r[1]}">${r[0][0]}</i><div style="flex:1"><b>${r[0]}</b><small>${r[2]} · ${'★'.repeat(r[3])}</small></div><button class="repb ${done?'on':''}" ${done?'disabled':''} onclick="A.report('${id}','${r[0]}')" aria-label="${done?'وصلنا بلاغك':'بلاغ عن التعليق'}" title="${done?'وصلنا بلاغك':'بلاغ عن التعليق'}"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>${r[4]}${id.startsWith('biz_')&&bzRep(r[0])?`<div class="ownrp"><b>${ic('store',14)} رد صاحب المكان</b>${esc(bzRep(r[0]))}</div>`:''}</div>`}).join('')}</div>
   </div>
-  <div class="cta"><button class="btn ${inTrip?'done':'pri'}" onclick="A.addTrip('${id}')">${ic(inTrip?'check':'plus',20)} ${inTrip?'مضاف لطلعتي':'أضف لطلعتي'}</button><a class="btn ghost" href="${maps}" target="_blank" rel="noopener" style="text-decoration:none" onclick="return A.gmaps('${id}')">${ic('navigation',18)} Google Maps</a></div></div>`;
+  <div class="cta"><a class="btn pri" href="${maps}" target="_blank" rel="noopener" style="text-decoration:none" onclick="return A.gmaps('${id}')">${ic('navigation',20)} ذهاب للموقع</a><button class="btn ghost" style="flex:none" onclick="A.addTrip('${id}')">${ic(inTrip?'calendar-check':'calendar-plus',18)} ${inTrip?'بطلعتي':'لطلعتي'}</button></div></div>`;
 }
 const cnt3=el=>{if(!el)return;const n=document.getElementById(el.id+'n');if(n){n.textContent=el.value.length+'/300';n.classList.toggle('max',el.value.length>=300)}};
 const inDay=id=>{const l=(S.cm||{})[id]||[];const lt=Math.max(S.rated[id]?.ts||0,...l.map(c=>c.ts||0));return lt>0&&Date.now()-lt<864e5};
@@ -1553,7 +1553,10 @@ window.A=A;window.closeTop=closeTop;window.$=$;window.toast=toast;
 ['احذف الصورة',{en:'Remove photo',fr:'Supprimer la photo',es:'Quitar foto',ru:'Удалить фото',zh:'删除照片'}],
 ['تم تحديث صورتك',{en:'Your photo was updated',fr:'Photo mise à jour',es:'Foto actualizada',ru:'Фото обновлено',zh:'照片已更新'}],
 ['حذفنا صورتك',{en:'Photo removed',fr:'Photo supprimée',es:'Foto eliminada',ru:'Фото удалено',zh:'照片已删除'}],
-['ما قدرنا نفتح الصورة، جرّب صورة ثانية',{en:'Could not open the image, try another one',fr:'Impossible d’ouvrir l’image, essayez-en une autre',es:'No se pudo abrir la imagen, prueba otra',ru:'Не удалось открыть изображение, попробуйте другое',zh:'无法打开图片，请换一张'}]].forEach(x=>I18N.word(x[0],x[1]));
+['ما قدرنا نفتح الصورة، جرّب صورة ثانية',{en:'Could not open the image, try another one',fr:'Impossible d’ouvrir l’image, essayez-en une autre',es:'No se pudo abrir la imagen, prueba otra',ru:'Не удалось открыть изображение, попробуйте другое',zh:'无法打开图片，请换一张'}],
+['ذهاب للموقع',{en:'Directions',fr:'Itinéraire',es:'Cómo llegar',ru:'Маршрут',zh:'导航'}],
+['لطلعتي',{en:'Outing',fr:'Sortie',es:'Salida',ru:'В план',zh:'加入出行'}],
+['بطلعتي',{en:'In outing',fr:'Dans la sortie',es:'En la salida',ru:'В плане',zh:'已加入'}]].forEach(x=>I18N.word(x[0],x[1]));
 I18N.start();
 if(REAL&&S.locOK)setTimeout(()=>getGeo(true),800);
 S.rot=(S.rot||0)+1;try{save()}catch(e){}
