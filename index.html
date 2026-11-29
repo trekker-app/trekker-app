@@ -638,7 +638,7 @@ const KUWAIT=[{"id":"kw_towers","n":"أبراج الكويت","cat":"sight","cc"
 P.push(...VIENNA,...ISTANBUL.filter(p=>!HELD.includes(p.id)));P.push(...KUWAIT);
 const ALLP=P.slice();
 function isFeat(p){const f=(S.promo||{})[p.id];if(f&&f.fu&&(f.fu<0||f.fu>Date.now()))return true;return !!(p.biz&&S.bizFeat&&S.bizFeat.until>Date.now())}
-function applyPromo(){applyCats();P.forEach(p=>{if(!ALLP.includes(p))ALLP.unshift(p)});
+function applyPromo(){applyCats();P.forEach(p=>{if(!ALLP.some(x=>x.id===p.id))ALLP.unshift(p)});/* one entry per place id: hidden places are not in P, so a re-sent place must not be added twice */
  const pr=S.promo||{},N=(S.promoCfg&&S.promoCfg.n)||10,vis=ALLP.filter(p=>!(pr[p.id]&&pr[p.id].hid));vis.forEach(p=>p.feat=isFeat(p));
  const fe=vis.filter(p=>p.feat),k=fe.length?(S.rot||0)%fe.length:0,top=fe.slice(k).concat(fe.slice(0,k)).slice(0,N);
  P.length=0;P.push(...top,...vis.filter(p=>!top.includes(p)))}
@@ -1585,9 +1585,9 @@ setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>{sp.remove();if(!S.introDone)i
 const _post=m=>{try{if(parent!==window)parent.postMessage(Object.assign({src:'trekker-app'},m),'*')}catch(e){}};
 const _tkW=p=>{if(p&&p.en&&window.I18N&&I18N.lang!=='ar'){const x={};I18N.LANGS.forEach(l=>x[l]=p.en);I18N.word(p.n,x)}};
 addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')return;if(m.p)_tkW(m.p);(m.ps||[]).forEach(_tkW);
- if(m.t==='add'){if(!pl(m.p.id))P.unshift(m.p);A.closePage();ov.querySelectorAll('.scrim').forEach(x=>x.remove());S.view=null;S.cur=S.home;S.q='';S.cat='all';S.scope=m.p.cc===S.home?'near':'world';S.tab='home';render();$('#scr').scrollTop=0;banner('Trekker',m.msg);clearTimeout(window._addT);window._addT=setTimeout(()=>A.open(m.p.id),900)}
- if(m.t==='addMany'){m.ps.forEach(p=>{if(p.imgData){IMG[p.id]=p.imgData;delete p.imgData}if(!pl(p.id))P.unshift(p)});A.closePage();ov.querySelectorAll('.scrim').forEach(x=>x.remove());S.view=null;S.cur=S.home;S.q='';S.cat='all';S.scope=m.ps[0]&&m.ps[0].cc===S.home?'near':'world';S.tab='home';applyPromo();render();$('#scr').scrollTop=0;banner('Trekker',m.msg)}
- if(m.t==='addq'){m.ps.forEach(p=>{if(!pl(p.id))P.push(p)});applyPromo();render(1)}
+ if(m.t==='add'){if(!pl(m.p.id)&&!(typeof ALLP!=='undefined'&&ALLP.some(x=>x.id===m.p.id)))P.unshift(m.p);A.closePage();ov.querySelectorAll('.scrim').forEach(x=>x.remove());S.view=null;S.cur=S.home;S.q='';S.cat='all';S.scope=m.p.cc===S.home?'near':'world';S.tab='home';render();$('#scr').scrollTop=0;banner('Trekker',m.msg);clearTimeout(window._addT);window._addT=setTimeout(()=>A.open(m.p.id),900)}
+ if(m.t==='addMany'){m.ps.forEach(p=>{if(p.imgData){IMG[p.id]=p.imgData;delete p.imgData}if(!pl(p.id)&&!(typeof ALLP!=='undefined'&&ALLP.some(x=>x.id===p.id)))P.unshift(p)});A.closePage();ov.querySelectorAll('.scrim').forEach(x=>x.remove());S.view=null;S.cur=S.home;S.q='';S.cat='all';S.scope=m.ps[0]&&m.ps[0].cc===S.home?'near':'world';S.tab='home';applyPromo();render();$('#scr').scrollTop=0;banner('Trekker',m.msg)}
+ if(m.t==='addq'){m.ps.forEach(p=>{if(!pl(p.id)&&!(typeof ALLP!=='undefined'&&ALLP.some(x=>x.id===p.id)))P.push(p)});applyPromo();render(1)}
  if(m.t==='newst'){const on=new Set(m.on||[]),off=new Set(m.off||[]);[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(off.has(p.id)&&p.r==='جديد'){p._r0=p.r;p._v0=p.v;p.r='0';if(p.v==='جديد على Trekker')p.v=''}else if(on.has(p.id)&&p._r0){p.r=p._r0;p.v=p._v0;delete p._r0}}));render(1)}
  if(m.t==='recat'){[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(m.ids.includes(p.id))p.cat=m.cat}));render(1)}
  if(m.t==='del'){const i=P.findIndex(p=>p.id===m.id);if(i>=0)P.splice(i,1);if(typeof ALLP!=='undefined'){const j=ALLP.findIndex(p=>p.id===m.id);if(j>=0)ALLP.splice(j,1)}if(S.page===m.id)A.closePage();S.trip=S.trip.filter(x=>x!==m.id);S.saved.delete(m.id);delete S.rated[m.id];render(1);m.q||toast('انحذف مكان من التطبيق','trash-2')}
