@@ -259,9 +259,6 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 /* profile */
 .prof{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:24px}
 .prof .av{width:84px;height:84px;font-size:32px}
-.avw{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
-.avcam{position:absolute;bottom:0;inset-inline-end:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;border:3px solid var(--bg)}
-.av.big{width:140px;height:140px;font-size:52px}
 .prof h1{font-size:22px;margin-top:12px}
 .prof small{color:var(--mute);font-size:13px;margin-top:4px}
 .list{background:var(--card);border-radius:20px;margin-top:18px;overflow:hidden}
@@ -821,19 +818,10 @@ function trip(){
   <div style="margin-top:6px">${S.invited.length?S.invited.map(i=>{const f=FRIENDS[i[0]];return `<div class="fr"><i style="background:${f[1]}">${f[0][0]}</i><span class="t"><b>${f[0]}</b><small>${f[3]?'وصله تنبيه بالتطبيق':'وصلته دعوة بالواتساب'}</small></span><span class="st ${i[1]}">${{w:'بانتظار الرد',y:'جاي',n:'معتذر',x:'ما رد'}[i[1]]}</span></div>`}).join('')+(S.invited.some(i=>i[1]==='w')&&S.tripAt?`<div class="rsvp">${ic('clock',14)} اللي ما يرد قبل ${tFmt(new Date(S.tripAt-RSVP_H*36e5))} ${new Date(S.tripAt-RSVP_H*36e5).toDateString()===new Date(S.tripAt).toDateString()?'':dFmt(new Date(S.tripAt-RSVP_H*36e5))} تنتهي دعوته وتنشال. ${REAL?'':`<button class="lnk" onclick="S.nowOff=S.tripAt-RSVP_H*36e5-Date.now();expireInvites();render(1)">للتجربة: قدّم الوقت</button>`}</div>`:'')+(S.invited.some(i=>i[1]==='x')?`<div class="rsvp">${ic('x',14)} الدعوات اللي ما انرد عليها انتهت. تقدر تدعيهم مرة ثانية.</div>`:''):`<div style="color:var(--mute);font-size:13.5px;line-height:1.8;padding:6px 0">ادع ربعك برقم تلفونهم. اللي عنده التطبيق يوصله تنبيه، والباقي توصله دعوة بالواتساب.</div>`}</div></div>
   `}</div>`;
 }
-/* profile photo: picked from the device, cropped square and shrunk to 320px, saved with the account */
-function avHtml(u,cls){return u&&u.photo?`<span class="${cls}" style="background:center/cover url(${u.photo});color:transparent">${esc(u.name[0])}</span>`:`<span class="${cls}">${esc((u&&u.name||'؟')[0])}</span>`}
-function tkPhoto(){const has=!!(S.user&&S.user.photo);
- const pick=()=>{closeTop();const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;
-   const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const n=Math.min(img.width,img.height),cv=document.createElement('canvas');cv.width=cv.height=320;
-    cv.getContext('2d').drawImage(img,(img.width-n)/2,(img.height-n)/2,n,n,0,0,320,320);URL.revokeObjectURL(url);S.user.photo=cv.toDataURL('image/jpeg',.82);save();render(1);toast('تم تحديث صورتك','check')};
-   img.onerror=()=>toast('ما قدرنا نفتح الصورة، جرّب صورة ثانية');img.src=url};i.click()};
- if(!has)return pick();
- const d=sheet(`<h2>صورتي</h2><div style="display:grid;place-items:center;margin:14px 0">${avHtml(S.user,'av big')}</div><button class="btn pri full" id="ph1">${ic('camera',18)} غيّر الصورة</button><button class="btn full" id="ph2" style="margin-top:10px;color:#dc2626">${ic('trash-2',18)} احذف الصورة</button>`);
- d.querySelector('#ph1').onclick=pick;d.querySelector('#ph2').onclick=()=>{delete S.user.photo;save();closeTop();render(1);toast('حذفنا صورتك')}}
 function me(){
+  if(S.user&&S.user.photo){delete S.user.photo;try{save()}catch(e){}}/* no profile photos (Ahmed 2026-11-29): initial letter only */
   const h=C[S.home];
-  return `<div class="pad">${S.signed?`<div class="prof"><button class="avw" onclick="tkPhoto()" aria-label="صورتي">${avHtml(S.user,'av')}<span class="avcam">${ic('camera',16)}</span></button><h1>${S.user.name}</h1><small>${h.f} ${h.n} · ${S.user.via}</small></div>`:
+  return `<div class="pad">${S.signed?`<div class="prof"><span class="av">${esc(S.user.name[0])}</span><h1>${S.user.name}</h1><small>${h.f} ${h.n} · ${S.user.via}</small></div>`:
   `<div class="prof"><span class="av" style="background:var(--card);color:var(--mute)">${ic('user',36)}</span><h1>أهلًا فيك</h1><small>تقدر تتصفح بدون تسجيل. سجّل عشان تقيّم وتخطط طلعات.</small><button class="btn pri" style="margin-top:18px;width:100%;flex:none;height:56px;font-size:17px;border-radius:16px" onclick="A.signin('سجّل دخولك')">${ic('log-in',20)} تسجيل الدخول</button></div>`}
   <div class="list">
    <button onclick="A.savedList()">${ic('heart')}<span>المحفوظات</span><span class="v">${S.saved.size} ${ic('chevron-left',16)}</span></button>
@@ -893,7 +881,7 @@ const inDay=id=>{const l=(S.cm||{})[id]||[];const lt=Math.max(S.rated[id]?.ts||0
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function myRevs(id){const my=S.rated[id],cs=(S.cm||{})[id]||[],u=S.user;if(!u)return '';
   const tools=(e,d)=>`<span class="rtools"><button onclick="event.stopPropagation();${e}" aria-label="عدّل" title="عدّل">${ic('pencil',18)}</button><button class="del" onclick="event.stopPropagation();${d}" aria-label="احذف" title="احذف">${ic('trash-2',18)}</button></span>`;
-  const head=(sm)=>`<div class="who"><i style="background:var(--acc)${u.photo?';background-image:url('+u.photo+');background-size:cover;background-position:center;color:transparent':''}">${esc(u.name[0])}</i><div><b>${esc(u.name)} (أنت)</b><small>${sm}</small></div></div>`;
+  const head=(sm)=>`<div class="who"><i style="background:var(--acc)">${esc(u.name[0])}</i><div><b>${esc(u.name)} (أنت)</b><small>${sm}</small></div></div>`;
   let h='';
   if(my)h+=`<div class="rev mine" role="button" tabindex="0" onclick="this.classList.toggle('open')">${head((my.w||'الحين')+' · '+'★'.repeat(my.s))}${my.t?esc(my.t):'<span style="color:var(--mute)">قيّمت بدون تعليق.</span>'}${tools(`A.rate('${id}')`,`A.delRate('${id}')`)}</div>`;
   cs.forEach((c,i)=>{h+=`<div class="rev mine" role="button" tabindex="0" onclick="this.classList.toggle('open')">${head(c.w||'الحين')}${esc(c.t)}${tools(`A.cmEdit('${id}',${i})`,`A.cmDel('${id}',${i})`)}</div>`});
