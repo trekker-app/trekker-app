@@ -858,11 +858,11 @@ function place(id){
    <div class="meta">${rt(p)}${p.d?`<span>${ic('navigation',14)} ${p.d}</span>`:''}${p.hrs?`<span class="open">مفتوح الحين</span>`:''}</div>
    <div class="desc">${pDesc(p)}</div>${p.gal&&p.gal.length>1?`<div class="gal">${p.gal.map((u,k)=>`<figure><img src="${IMG[u]||u}" alt="" loading="lazy">${p.cr&&p.cr[k]?`<figcaption title="© ${p.cr[k]}">© ${p.cr[k]}</figcaption>`:''}</figure>`).join('')}</div>`:''}
    ${p.multi?`<div class="brs"><div class="brh">${ic('map-pin',18)}<b>له أكثر من فرع</b></div>${(p.br||[]).map(b=>`<button class="brr" onclick="A.gmapsQ('${esc(b[1])}')"><span>${b[0]}</span>${ic('navigation',16)}</button>`).join('')}<button class="brr all" onclick="A.gmapsQ('${esc(p.q||p.n)}')"><span>شوف الفروع القريبة منك</span>${ic('navigation',16)}</button></div>`:''}
-   <div class="acts">
+   <div class="acts" style="grid-template-columns:repeat(${mapOn()&&p.ll?4:3},1fr)">
     <button onclick="A.info('phone','${id}')">${ic('phone',22)}اتصال</button>
     <button onclick="A.info('ig','${id}')">${ic('instagram',22)}انستقرام</button>
     <button onclick="A.info('hrs','${id}')">${ic('clock',22)}الدوام</button>
-    <a href="${maps}" target="_blank" rel="noopener" style="text-decoration:none" onclick="return A.gmaps('${id}')"><button style="width:100%">${ic('map',22)}الخريطة</button></a>
+    ${mapOn()&&p.ll?`<button onclick="A.onMap('${id}')">${ic('map',22)}الخريطة</button>`:''}
    </div>
    <div class="src">${ic('sparkles',16)} ${p.biz?'صفحة يديرها صاحب المكان.':p.v+'. فريق Trekker تأكد من معلومات المكان.'}</div>
    ${!sahaOn()?'':(()=>{qaInit();const n=S.qa.filter(q=>q.pid===id&&q.cc===sahaCC()).length;return `<div class="qask"><span class="qai">${ic('message-circle',20)}</span><span class="t"><b>عندك سؤال عن هالمكان؟</b><small>${n?`${n===1?'سؤال واحد':n===2?'سؤالين':n+' أسئلة'} عنه بالساحة · <button class="lnk" onclick="A.sahaOf('${id}')">شوفها</button>`:'اسأل الناس اللي جربوه قبلك'}</small></span><button class="btn pri" style="flex:none;height:40px;padding:0 14px;font-size:14px" onclick="A.askAbout('${id}')">اسأل</button></div>`})()}
@@ -887,8 +887,10 @@ function myRevs(id){const my=S.rated[id],cs=(S.cm||{})[id]||[],u=S.user;if(!u)re
   cs.forEach((c,i)=>{h+=`<div class="rev mine" role="button" tabindex="0" onclick="this.classList.toggle('open')">${head(c.w||'الحين')}${esc(c.t)}${tools(`A.cmEdit('${id}',${i})`,`A.cmDel('${id}',${i})`)}</div>`});
   h+=`<button class="addcm" onclick="A.cmEdit('${id}',-1)">${ic('plus',16)} أضف تعليق</button>`;
   return h;}
+/* the in-app map is switched on from the admin («مزايا التطبيق» → «الخريطة داخل التطبيق»); off by default */
+const mapOn=()=>!!(S.promoCfg&&S.promoCfg.map);
 function tabs(){
-  const t=[['home','الرئيسية','house'],['map','الخريطة','map'],['saha','الساحة','message-circle'],['trip','طلعتي','calendar'],['me','حسابي','user']].filter(x=>x[0]!=='saha'||sahaOn());
+  const t=[['home','الرئيسية','house'],['map','الخريطة','map'],['saha','الساحة','message-circle'],['trip','طلعتي','calendar'],['me','حسابي','user']].filter(x=>(x[0]!=='saha'||sahaOn())&&(x[0]!=='map'||mapOn()));
   if(S.signed&&S.bizReq&&(S.bizReq.st==='ok'||S.bizReq.st==='live'))t.push(['biz','أعمال','shopping-bag']);
   return `<nav class="tab">${t.map(x=>`<button class="${S.tab===x[0]?'on':''}" onclick="${x[0]==='biz'?'bizGo()':`A.tab('${x[0]}')`}">${ic(x[2],22)}${x[1]}${x[0]==='trip'&&S.trip.length?`<span class="cnt">${S.trip.length}</span>`:''}${x[0]==='biz'&&S.bizReq.st==='ok'?'<span class="cnt">1</span>':''}${x[0]==='saha'&&qaUnread()?`<span class="cnt">${qaUnread()}</span>`:''}</button>`).join('')}</nav>`;
 }
@@ -1368,6 +1370,7 @@ function render(keep){
   const sc=$('#scr'),y=sc.scrollTop,hx=[...sc.querySelectorAll('.cats,.mchips')].map(e=>e.scrollLeft);
   if(LM){try{LM.remove()}catch(e){}LM=null}
   if(S.tab==='saha'&&!sahaOn())S.tab='home';
+  if(S.tab==='map'&&!mapOn())S.tab='home';
   sc.innerHTML={home,map,trip,me,saha}[S.tab]();
   if(S.tab==='map')initMap();
   sc.style.paddingBottom=S.tab==='map'?'0':'';
@@ -1392,6 +1395,7 @@ const A={
  search(v){S.q=v.trim();const pos=$('#q').selectionStart;render(1);const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},
  mcat(c){S.mcat=c;S.sel=null;render()},
  pin(id){S.sel=id;render()},
+ onMap(id){const p=pl(id);if(!p||!p.ll)return;this.closePage();S.tab='map';S.mcat=null;S.sel=id;S.mv={c:[p.ll[0],p.ll[1]],z:15};render()},
  open(id){document.querySelectorAll('#pg').forEach(x=>x.remove());S.page=id;const d=document.createElement('div');d.innerHTML=place(id);$('#app').insertBefore(d.firstChild,ov);},
  closePage(){$('#pg')?.remove();S.page=null},
  close(){this.closePage()},
