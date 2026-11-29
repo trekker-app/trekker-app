@@ -1636,7 +1636,7 @@ function impCity(c){c=String(c||'').trim();if(impNone(c))return['',''];const par
 const impCat=c=>{const k=impK(c);if(/restaurant|مطاعم|مطعم|^food/.test(k))return'food';if(/cafe|coffee|bakery|bakeries|breakfast|dessert|sweet|كافيه|مقهى|مقاهي|حلويات|مخبز|فطور/.test(k))return'cafe';if(/shop|market|mall|souq|outlet|سوق|اسواق|تسوق|مول/.test(k))return'souq';if(/camp|كشت/.test(k))return'camp';return'sight'};
 const impHas=(set,k)=>{if(!k)return false;if(set.has(k))return true;if(k.length<6)return false;for(const x of set){if(x.length>=6&&(k.startsWith(x)||x.startsWith(k)))return true}return false};
 function impKnown(){const s=new Set();Object.values(KNOWN_EN).forEach(n=>s.add(impK(n)));S.places.forEach(p=>s.add(impK(p.name)));Object.values(REVST.ok||{}).forEach(o=>{if(o.p){s.add(impK(o.p.n));if(o.p.en)s.add(impK(o.p.en))}});
- S.review.forEach(r=>{s.add(impK(r.f.name[0]));if(r.app&&r.app.en)s.add(impK(r.app.en))});s.delete('');return s}
+ S.review.forEach(r=>{if(r.imp)return;s.add(impK(r.f.name[0]));if(r.app&&r.app.en)s.add(impK(r.app.en))});s.delete('');return s}
 function impConf(note){if(/probab|not confirm|unconfirm|match not|confirmation|suggest|unclear|may show|not visible|likely|guess|محتمل|مو متأكد/i.test(note))return 60;if(/branch/i.test(note))return 75;return 90}
 /* photo column: a Wikimedia Commons file page becomes its image (Special:FilePath, 960px); a direct image link is used as is */
 function impImg(v){const u=String(v||'').trim();if(!/^https:\/\//.test(u))return'';const m=u.match(/commons\.wikimedia\.org\/wiki\/File:([^?#]+)/i);if(m)return'https://commons.wikimedia.org/wiki/Special:FilePath/'+m[1]+'?width=960';if(/\.(jpe?g|png|webp)(\?|$)/i.test(u)||/images\.unsplash\.com|upload\.wikimedia\.org/.test(u))return u;return''}
@@ -1665,6 +1665,8 @@ async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if
      f:{name:[n,'cap',c],type:[catLbl(cat)+(origCat?' · '+origCat:''),'cap',c],loc:[[area,city].filter(Boolean).join('، ')||ccName(cc),'gm',c],note:[note||(d?'':'بدون وصف، اكتب له وصف قبل النشر'),'cap',c]},app});
     per[cc]=(per[cc]||0)+1})}
   if(!add.length&&!dup.length){toast('ما لقيت أماكن بالملف. تأكد إن فيه عمود «Place Name» أو «اسم المكان»');return}
+  /* a newer file replaces the same places still waiting for review, and un-rejects them */
+  const ids=new Set(add.map(r=>r.id));IMPS=IMPS.filter(r=>!ids.has(r.id));S.review=S.review.filter(r=>!ids.has(r.id));REVST.no=REVST.no.filter(x=>!ids.has('rv_'+x));revSave();
   add.forEach(r=>{IMPS.push(r);S.review.push(r)});impSave();
   S.pImp={f:file.name,add:add.length,dup,bad,per,nodesc,photos};render();toast(add.length+' مكان انضاف لـ«بانتظار المراجعة»'+(dup.length?' · '+dup.length+' موجود عندنا':''))
  }catch(e){console.error(e);toast('ما قدرت أقرا الملف. تأكد إنه إكسل (.xlsx)')}}
