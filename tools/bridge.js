@@ -28,7 +28,7 @@ function _applyEdit(id,e){const p=pl(id);if(!p)return;if(!p._o)p._o={n:p.n,desc:
  if(e.gal&&e.gal.length){IMG['e_'+id]=e.gal[0];p.img='e_'+id;p.gal=e.gal}else{p.gal=null;p.img=String(p._o.img).startsWith('ph_')?p._o.img:('ph_'+(p.cat in {food:1,cafe:1,sight:1,souq:1}?p.cat:'sight'))}
  p.hours=e.hours||null;p.hrs=e.hours?e.hours.map((h,i)=>_ED[i]+': '+(h.open?_t12(h.from)+' – '+_t12(h.to):'مغلق')).join('<br>'):'';
  if(e.ll){p.ll=e.ll;p.q=null}else{p.ll=p._o.ll;p.q=p._o.q}
- p.logo=e.logo!=null?e.logo:p._o.logo;if(e.br){p.br=e.br.length?e.br:p._o.br;p.multi=e.br.length>1?1:p._o.multi}if(typeof tkLogo==='function')tkLogo(p)}
+ p.logo=e.logo!=null?e.logo:p._o.logo;if(e.br){p.br=e.br.length?e.br:p._o.br;p.multi=e.br.length>1?1:p._o.multi;if(e.brm)p.brm=1}if(typeof tkLogo==='function')tkLogo(p)}
 addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')return;
  if(m.t==='edit'){_applyEdit(m.id,m.e);render(1)}
  if(m.t==='edits'){Object.entries(m.e||{}).forEach(([id,x])=>_applyEdit(id,x));render(1)}});
