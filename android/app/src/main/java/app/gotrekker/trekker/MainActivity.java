@@ -110,7 +110,29 @@ public class MainActivity extends Activity {
             try { i = Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME); }
             catch (Exception e) { return; }
         } else i = new Intent(Intent.ACTION_VIEW, u);
+        if (isMaps(u)) { openMaps(u, i); return; }
         try { startActivity(i); } catch (ActivityNotFoundException ignored) { }
+    }
+
+    private static boolean isMaps(Uri u) {
+        String h = u.getHost() == null ? "" : u.getHost();
+        String p = u.getPath() == null ? "" : u.getPath();
+        return (h.endsWith("google.com") && p.startsWith("/maps")) || h.equals("maps.google.com") || h.equals("maps.app.goo.gl");
+    }
+
+    /* Google Maps app if installed; else any maps app (Petal Maps on Huawei) through a geo: link; else the browser. */
+    private void openMaps(Uri u, Intent web) {
+        Intent g = new Intent(Intent.ACTION_VIEW, u).setPackage("com.google.android.apps.maps");
+        try { startActivity(g); return; } catch (ActivityNotFoundException ignored) { }
+        String q = null;
+        try { q = u.getQueryParameter("query"); if (q == null) q = u.getQueryParameter("q"); } catch (Exception ignored) { }
+        if (q != null && q.length() > 0) {
+            String geo = q.matches("^-?\\d+(\\.\\d+)?,\\s*-?\\d+(\\.\\d+)?$")
+                    ? "geo:" + q.replace(" ", "") + "?q=" + Uri.encode(q.replace(" ", ""))
+                    : "geo:0,0?q=" + Uri.encode(q);
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(geo))); return; } catch (ActivityNotFoundException ignored) { }
+        }
+        try { startActivity(web); } catch (ActivityNotFoundException ignored) { }
     }
 
     @Override
