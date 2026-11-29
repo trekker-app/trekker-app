@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 input{font:inherit;color:var(--fg)}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#app{position:relative;height:100%;max-width:440px;margin:0 auto;overflow:hidden;background:var(--bg)}
+#app{position:relative;height:100%;max-width:none;margin:0 auto;overflow:hidden;background:var(--bg)}
 #scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:120px;-webkit-overflow-scrolling:touch}
 .pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,.h{font-family:var(--f-head);margin:0}
@@ -64,6 +64,9 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 .seg button{flex:1;height:38px;border-radius:11px;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 4px rgba(15,23,42,.12)}
 .cats{display:flex;gap:12px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+/* categories row scrolls edge to edge (no cut at the side padding) */
+.pad .cats{--pl:max(20px,env(safe-area-inset-left,0px));--pr:max(20px,env(safe-area-inset-right,0px));margin-left:calc(-1*var(--pl));margin-right:calc(-1*var(--pr));padding-left:var(--pl);padding-right:var(--pr);scroll-padding-inline:20px}
+@media (min-width:600px){.pad .cats{--pl:max(var(--gut),env(safe-area-inset-left,0px));--pr:max(var(--gut),env(safe-area-inset-right,0px))}}
 .cats::-webkit-scrollbar,.hero::-webkit-scrollbar{display:none}
 .cat{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--mute);min-width:62px}
 .cat i{width:58px;height:58px;border-radius:20px;background:var(--card);display:grid;place-items:center;color:var(--fg)}
@@ -555,7 +558,7 @@ body,#app{background:var(--glbg)!important}
 .btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(30,58,95,.28)}
 .btn.ghost{background:var(--gl2)!important;border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),var(--gls)}
 .pbody{background:var(--glpage)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-radius:34px 34px 0 0!important}
-.prof .av{background:var(--gl2)!important;backdrop-filter:blur(16px);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),0 8px 22px rgba(15,23,42,.12)}
+.prof .av{color:var(--acc)!important;font-weight:800;background:var(--gl2)!important;backdrop-filter:blur(16px);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),0 8px 22px rgba(15,23,42,.12)}
 @media (prefers-reduced-transparency: reduce){.tab,.srch,.fld,.list,.acts button,.rate,.src,.qask,.cta,.pbody{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 <script>/* ---------- language: Arabic (default) or English, translated on the fly from one dictionary ---------- */
