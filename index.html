@@ -469,6 +469,7 @@ s .mny{font-size:12px;font-weight:600}
 .bdact{display:flex;gap:8px;align-items:center;background:var(--acc-soft);color:var(--fg);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-bottom:10px}
 .bdpub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-top:14px;line-height:1.6}.bdpub.on{background:#16a34a14;color:var(--fg)}.bdpub.on svg{color:#16a34a}.bdpub span{flex:1;min-width:160px}
 .gal figure{margin:0;flex:none;width:120px}.gal figure img{display:block}.gal figcaption{font-size:9.5px;color:var(--mute);line-height:1.3;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}.ph{position:relative}.phcr{position:absolute;bottom:10px;inset-inline-end:10px;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px;max-width:75%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:ltr}
+.cchips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none;margin-inline:calc(-1*var(--pl,20px));padding-inline:var(--pl,20px)}.cchips::-webkit-scrollbar{display:none}.cchips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:13.5px;color:var(--fg);cursor:pointer}.cchips button small{color:var(--mute);font-weight:500;margin-inline-start:2px}.cchips button.on{background:var(--acc);color:#fff;border-color:transparent}
 .pv{position:absolute;inset:0;background:#000;display:flex;flex-direction:column}.pv .pvs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr}.pv .pvs figure{margin:0;flex:none;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.pv .pvs img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain}.pv figcaption{color:#cbd5e1;font-size:12px;padding:10px 16px;direction:ltr;text-align:center}.pv .pvx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;z-index:2}.pv .pvn{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));inset-inline-end:18px;color:#fff;font-size:14px;font-weight:600;z-index:2}.ph,.gal img{cursor:zoom-in}
 .addph{width:100%;margin:10px 0 4px;height:46px;font-size:14px;gap:8px}
 .gal{display:flex;gap:8px;overflow-x:auto;margin:12px 0 4px;scrollbar-width:none}.gal img{width:120px;height:120px;object-fit:cover;border-radius:14px;flex:none}
@@ -624,7 +625,7 @@ const REG={
  AE:[['دبي',['دبي']],['أبوظبي',['أبوظبي','العين']],['الشارقة',['الشارقة']],['رأس الخيمة',['رأس الخيمة']]],
  OM:[['مسقط',['مسقط','مطرح']],['ظفار',['صلالة']],['الداخلية',['نزوى']]],
  QA:null,BH:null,
- GB:[['إنجلترا',['لندن','مانشستر']],['اسكتلندا',['إدنبرة']]],FR:null,TR:[['إسطنبول',['إسطنبول']],['طرابزون',['طرابزون']]],JP:null,GR:null,ID:null};
+ GB:[['لندن',['لندن']],['إنجلترا',['مانشستر','ليفربول','برمنغهام','ليدز','يورك','باث','برايتون','كامبريدج','أكسفورد','كانتربري','مارلو','بيستر','تشيرتسي','واتفورد']],['اسكتلندا',['إدنبرة','غلاسكو']],['ويلز',['كارديف']]],FR:null,TR:[['إسطنبول',['إسطنبول']],['مرمرة',['بورصة','كوجالي','صقاريا']],['بحر إيجة',['إزمير','موغلا','بودروم','فتحية','دنيزلي']],['البحر المتوسط',['أنطاليا','بوردور']],['وسط الأناضول',['أنقرة','نوشهير','قونية']],['البحر الأسود',['طرابزون','ريزه']],['جنوب شرق الأناضول',['شانلي أورفا','ماردين']]],JP:null,GR:null,ID:null};
 const CITIES={QA:['الدوحة','الوكرة'],BH:['المنامة','المحرق'],FR:['باريس','نيس'],JP:['طوكيو','كيوتو'],GR:['سانتوريني','أثينا'],ID:['بالي','جاكرتا'],AT:['فيينا']};
 const regOf=p=>{const r=REG[p.cc];if(!r)return null;const x=r.find(x=>x[1].includes(p.city));return x?x[0]:null};
 const CATS=[['all','الكل','layout-grid'],['food','مطاعم','utensils'],['cafe','كافيهات','coffee'],['camp','كشتات','tent'],['souq','أسواق','store'],['home','مشاريع منزلية','house'],['sight','معالم','landmark']];
@@ -710,6 +711,9 @@ function home(){
   if(S.cat==='trend')list=list.filter(isTr);else if(S.cat!=='all')list=list.filter(p=>p.cat===S.cat);
   if(S.q)list=P.filter(p=>(p.n+p.city+C[p.cc].n+CN[p.cat]).includes(S.q));
   const hero=list.slice(0,4),rest=S.q?list:list.slice(hero.length?0:0);
+  /* whole-country view with many places: city chips + show 30 at a time (Ahmed 2026-11-29) */
+  const ccs=S.scope==='near'&&!S.q&&!V.city?(()=>{const m={};P.filter(p=>p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)).forEach(p=>{const c=cityOf(p);if(c)m[c]=(m[c]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1])})():[];
+  const lim=S.more||30,restV=rest.slice(0,lim);
   const cur=C[V.cc];const vt=V.city||V.reg||(S.view?'كل '+cur.n:cur.city);
   return `<div class="pad">
   <div class="top"><button style="text-align:start" onclick="A.pickLoc()"><div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:4px">${cur.f} ${cur.n} · ${vt}${ic('chevron-down',16)}</div><div class="loc" style="margin-top:2px"><span class="pin">${ic('map-pin',16)}</span><span>${S.view?'تتصفح':'موقعك'}</span></div></button>
@@ -721,8 +725,9 @@ function home(){
   </div>
   ${!S.q&&hero.length?`<div class="pad"><div class="sec"><b>${S.cat==='trend'?'ترند هالشهر 🔥':S.scope==='near'?'رايج هالأسبوع':'وجهات يتكلم عنها الكل'}</b><span>${nPl(hero.length)}</span></div></div>
   <div class="hero pad">${hero.map(p=>`<button class="card" style="background-image:url(${IMG[p.img||p.id]})" onclick="A.open('${p.id}')"><span class="glass chipw">${ic(p.feat?'sparkles':CATS.find(c=>c[0]===p.cat)[2],13)} ${p.feat?'مميز':CN[p.cat]}</span><span class="glass heart ${S.saved.has(p.id)?'on':''}" onclick="event.stopPropagation();A.save('${p.id}')">${ic('heart',18)}</span><div class="ct"><b>${p.n}</b><small>${rt(p)}<span class="dot" style="background:#fff"></span>${loc(p)}</small></div></button>`).join('')}</div>`:''}
-  <div class="pad"><div class="sec"><b>${S.q?'نتائج البحث':S.scope==='near'?'قريب منك':'من كل العالم'}</b></div>
-  ${rest.length?`<div class="rows">${rest.map(rowH).join('')}</div>`:`<div class="empty"><i>${ic('search',28)}</i>${S.q?'ما لقينا شي بهالاسم.<br>جرب اسم مدينة مثل "لندن" أو "دبي".':S.cat==='trend'?'ما في أماكن بالترند هني للحين.<br>قريب نختار لك أكثر الأماكن اللي الناس تتكلم عنها هالشهر.':'ما عندنا أماكن هني للحين.<br>أول ما نضيف أماكن هني بتطلع لك.'}${!S.q&&S.scope==='near'?`<br><button class="btn ghost" style="margin:14px auto 0;height:44px;background:var(--card)" onclick="A.scope('world')">${ic('globe',18)} شوف أماكن حول العالم</button>`:''}</div>`}</div>`;
+  <div class="pad"><div class="sec"><b>${S.q?'نتائج البحث':S.scope==='near'?'قريب منك':'من كل العالم'}</b>${rest.length>30?`<span>${nPl(rest.length)}</span>`:''}</div>
+  ${ccs.length>1?`<div class="cchips"><button class="on">كل المدن</button>${ccs.map(([c,n])=>`<button onclick="A.setView({cc:'${V.cc}'${V.reg?`,reg:'${V.reg}'`:''},city:'${c}'})">${c} <small>${n}</small></button>`).join('')}</div>`:''}
+  ${rest.length?`<div class="rows">${restV.map(rowH).join('')}</div>${rest.length>lim?`<button class="btn ghost full" style="margin:14px 0 0;height:48px;background:var(--card)" onclick="S.more=${lim+30};render()">${ic('plus',18)} شوف أكثر (${rest.length-lim})</button>`:''}`:`<div class="empty"><i>${ic('search',28)}</i>${S.q?'ما لقينا شي بهالاسم.<br>جرب اسم مدينة مثل "لندن" أو "دبي".':S.cat==='trend'?'ما في أماكن بالترند هني للحين.<br>قريب نختار لك أكثر الأماكن اللي الناس تتكلم عنها هالشهر.':'ما عندنا أماكن هني للحين.<br>أول ما نضيف أماكن هني بتطلع لك.'}${!S.q&&S.scope==='near'?`<br><button class="btn ghost" style="margin:14px auto 0;height:44px;background:var(--card)" onclick="A.scope('world')">${ic('globe',18)} شوف أماكن حول العالم</button>`:''}</div>`}</div>`;
 }
 const rowH=p=>`<button class="row" onclick="A.open('${p.id}')"><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${p.n}</b><span class="m">${rt(p)}<span class="dot"></span>${CN[p.cat]}${p.d?`<span class="dot"></span>${p.d}`:`<span class="dot"></span>${loc(p)}`}</span>${p.cat==='home'?`<span class="hb" style="margin-top:6px">${ic('house',12)} منزلي</span>`:''}</span><span class="addt${S.trip.includes(p.id)?' on':''}" role="button" tabindex="0" aria-label="${S.trip.includes(p.id)?'بطلعتك':'أضف للطلعة'}" onclick="event.stopPropagation();A.qTrip('${p.id}')">${ic(S.trip.includes(p.id)?'calendar-check':'calendar-plus',19)}</span></button>`;
 
@@ -1466,8 +1471,8 @@ function banner(title,body){ov.querySelector('.banner')?.remove();const d=docume
 
 const A={
  tab(t){S.tab=t;S.sel=null;this.closePage();render();$('#scr').scrollTop=0},
- scope(s){S.scope=s;S.cat='all';render(1)},
- cat(c){S.cat=c;render(1)},
+ scope(s){S.scope=s;S.cat='all';S.more=0;render(1)},
+ cat(c){S.cat=c;S.more=0;render(1)},
  search(v){S.q=v.trim();const pos=$('#q').selectionStart;render(1);const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},
  mcat(c){S.mcat=c;S.sel=null;render()},
  pin(id){S.sel=id;render()},
@@ -1598,9 +1603,14 @@ const A={
   /* Kuwait stops at the governorate; other countries list their cities directly, no sub-areas (Ahmed 2026-11-29) */else if(!reg&&REG[cc]&&cc==='KW'){h=`<div style="display:flex;gap:10px;align-items:center">${back('A.locStep(null)')}<h2>${C[cc].f} ${C[cc].n}</h2></div><div style="margin-top:10px">${item('كل '+C[cc].n,cnt(p=>p.cc===cc),0,`A.setView({cc:'${cc}'})`)}${REG[cc].map(r=>item(r[0],cnt(p=>p.cc===cc&&regOf(p)===r[0]),0,`A.setView({cc:'${cc}',reg:'${r[0]}'})`)).join('')}</div>`}
   else{const cities=reg?REG[cc].find(r=>r[0]===reg)[1]:[...(CITIES[cc]||(REG[cc]?REG[cc].flatMap(r=>r[1]):[C[cc].city])),...P.filter(p=>p.cc===cc).map(cityOf)].filter((c,i,a)=>c&&a.indexOf(c)===i);
    if(cities.length===1){A.setView(reg?{cc,reg,city:cities[0]}:{cc,city:cities[0]});return}
-   h=`<div style="display:flex;gap:10px;align-items:center">${back(reg&&REG[cc]?`A.locStep('${cc}')`:'A.locStep(null)')}<h2>${reg||C[cc].f+' '+C[cc].n}</h2></div><div style="margin-top:10px">${item(reg?'كل '+reg:'كل '+C[cc].n,'',0,reg?`A.setView({cc:'${cc}',reg:'${reg}'})`:`A.setView({cc:'${cc}'})`)}${cities.map(c=>item(c,cnt(p=>p.cc===cc&&p.city===c),0,`A.setView({cc:'${cc}'${reg?`,reg:'${reg}'`:''},city:'${c}'})`)).join('')}</div>`}
+   /* big countries (UK, Turkey…): only cities that have places, most first, under region headings + search (Ahmed 2026-11-29) */
+   const nC=c=>P.filter(p=>p.cc===cc&&p.city===c).length,withP=cities.filter(nC).sort((x,y)=>nC(y)-nC(x)),useC=withP.length?withP:cities,big=useC.length>6;
+   const cityBtn=c=>`<div class="lsc" data-n="${c}">${item(c,cnt(p=>p.cc===cc&&p.city===c),0,`A.setView({cc:'${cc}'${reg?`,reg:'${reg}'`:''},city:'${c}'})`)}</div>`;
+   let body;if(!reg&&REG[cc]&&big){const groups=REG[cc].map(r=>[r[0],useC.filter(c=>r[1].includes(c))]).concat([['أخرى',useC.filter(c=>!REG[cc].some(r=>r[1].includes(c)))]]).filter(g=>g[1].length).sort((x,y)=>y[1].reduce((s,c)=>s+nC(c),0)-x[1].reduce((s,c)=>s+nC(c),0));
+    body=groups.map(([g,cs])=>`<div class="lsg"><div style="color:var(--mute);font-size:12px;font-weight:700;margin:14px 0 2px">${g}</div>${cs.map(cityBtn).join('')}</div>`).join('')}else body=useC.map(cityBtn).join('');
+   h=`<div style="display:flex;gap:10px;align-items:center">${back(reg&&REG[cc]&&cc==='KW'?`A.locStep('${cc}')`:'A.locStep(null)')}<h2>${reg||C[cc].f+' '+C[cc].n}</h2></div>${big?`<label class="srch" style="margin:12px 0 4px;height:46px">${ic('search',18)}<input id="lsq" placeholder="دوّر مدينة" oninput="const q=this.value.trim();document.querySelectorAll('.lsc').forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q));document.querySelectorAll('.lsg').forEach(g=>g.hidden=![...g.querySelectorAll('.lsc')].some(b=>!b.hidden))"></label>`:''}<div style="margin-top:10px">${item(reg?'كل '+reg:'كل '+C[cc].n,cnt(p=>p.cc===cc),0,reg?`A.setView({cc:'${cc}',reg:'${reg}'})`:`A.setView({cc:'${cc}'})`)}${body}</div>`}
   sheet(h)},
- setView(v){S.view=v;S.scope='near';S.cat='all';closeTop();render();$('#scr').scrollTop=0;toast(v?'تتصفح '+(v.city||v.reg||C[v.cc].n):'رجعنا لموقعك','map-pin')},
+ setView(v){S.view=v;S.scope='near';S.cat='all';S.more=0;closeTop();render();$('#scr').scrollTop=0;toast(v?'تتصفح '+(v.city||v.reg||C[v.cc].n):'رجعنا لموقعك','map-pin')},
  theme(t){S.theme=t;render(1)},
  logout(){S.signed=false;S.user=null;S.rated={};S.cm={};S.invited=[];render()},
  reset(){try{localStorage.removeItem('trekker')}catch(e){}location.reload()}
