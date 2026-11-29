@@ -941,6 +941,8 @@ function initMap(){
 /* ---------- Google Maps (real app, when a key is set). One map is kept for the whole session and moved between renders, so each app open counts as one map load. ---------- */
 let GM=null,GMdiv=null,GMov=[],GMload=null;
 const GM_DARK=[{elementType:'geometry',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.stroke',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.fill',stylers:[{color:'#a59a8c'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#38414e'}]},{featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#212a37'}]},{featureType:'road.highway',elementType:'geometry',stylers:[{color:'#746855'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#17263c'}]},{featureType:'poi.park',elementType:'geometry',stylers:[{color:'#263c3f'}]},{featureType:'transit',elementType:'geometry',stylers:[{color:'#2f3948'}]}];
+/* billing not active yet (or any key problem): Google only logs it, so watch the console and fall back to the free map */
+(function(){const ce=console.error;console.error=function(...a){try{if(!window.TK_GM_FAIL&&/Google Maps JavaScript API error: (Billing|ApiNotActivated|RefererNotAllowed|InvalidKey|ApiTargetBlocked)/.test(String(a[0])))setTimeout(window.gm_authFailure,0)}catch(e){}return ce.apply(this,a)}})();
 window.gm_authFailure=function(){window.TK_GM_FAIL=1;try{if(GMdiv)GMdiv.remove()}catch(e){}GM=null;if(S.tab==='map')render(1)};
 function gmLoad(){if(window.google&&google.maps&&google.maps.Map)return Promise.resolve();if(GMload)return GMload;
  GMload=new Promise((res,rej)=>{window.__tkgm=()=>res();const sc=document.createElement('script');
