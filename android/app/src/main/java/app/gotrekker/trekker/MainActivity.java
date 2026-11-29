@@ -10,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.database.Cursor;
 import android.provider.ContactsContract;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
@@ -27,7 +28,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/index.html";
-    private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_CONTACT = 3;
+    private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_CONTACT = 3, REQ_CONTACTS_PERM = 4;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
@@ -46,6 +47,11 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public void exit() { runOnUiThread(() -> finish()); }
             /* system contact picker: the user picks one number; no READ_CONTACTS permission needed */
+            /* whole contacts list so the user can pick several in the app (READ_CONTACTS, asked once) */
+            @JavascriptInterface public void contacts() { runOnUiThread(() -> {
+                if (hasContacts()) sendContacts();
+                else if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, REQ_CONTACTS_PERM);
+            }); }
             @JavascriptInterface public void pickContact() { runOnUiThread(() -> {
                 try { startActivityForResult(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI), REQ_CONTACT); }
                 catch (ActivityNotFoundException ignored) { }
@@ -109,6 +115,28 @@ public class MainActivity extends Activity {
         else web.loadUrl(START);
     }
 
+    private boolean hasContacts() {
+        return Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void sendContacts() {
+        new Thread(() -> {
+            JSONArray a = new JSONArray();
+            try (Cursor c = getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI, new String[]{
+                    ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null,
+                    ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC")) {
+                while (c != null && c.moveToNext() && a.length() < 5000) {
+                    JSONObject o = new JSONObject();
+                    o.put("name", c.getString(0) == null ? "" : c.getString(0));
+                    o.put("tel", c.getString(1) == null ? "" : c.getString(1));
+                    a.put(o);
+                }
+            } catch (Exception ignored) { }
+            final String js = "window.tkContacts&&window.tkContacts(" + a.toString() + ")";
+            runOnUiThread(() -> web.evaluateJavascript(js, null));
+        }).start();
+    }
+
     private boolean hasLocation() {
         return Build.VERSION.SDK_INT < 23
                 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -150,6 +178,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        if (code == REQ_CONTACTS_PERM) {
+            if (hasContacts()) sendContacts();
+            else web.evaluateJavascript("window.tkContactsNo&&window.tkContactsNo()", null);
+            return;
+        }
         if (code == REQ_LOC && geoCb != null) {
             geoCb.invoke(geoOrigin, hasLocation(), false);
             geoCb = null;
