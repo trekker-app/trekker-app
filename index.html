@@ -696,7 +696,9 @@ function applyColor(){
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{applyColor()});
 const rt=(p)=>p.biz?`<span class="rt">${ic('sparkles',13)}<b>${p.r}</b></span>`:`<span class="rt">${ic('star',13)}<b>${p.r}</b><i>(${p.k})</i></span>`;
-const loc=p=>`${C[p.cc].f} ${p.city}`;
+/* hide an unknown city ("غير محدد"); show it as soon as one is set (Ahmed 2026-11-29) */
+const cityOf=p=>{const c=String(p&&p.city||'').trim();return !c||/^غير محدد/.test(c)?'':c};
+const loc=p=>{const c=cityOf(p),k=C[p.cc]||C.KW;return `${k.f} ${c||k.n}`};
 const D=()=>C[S.dialect]||C.KW;
 
 /* ---------- views ---------- */
@@ -842,7 +844,7 @@ function trip(){
   ${!t.length?`<div class="empty" style="padding-top:60px"><i>${ic('calendar',28)}</i><b style="color:var(--fg);font-size:16px">ما عندك طلعة للحين</b><br>افتح أي مكان واضغط "أضف لطلعتي"،<br>وبعدين ادع ربعك يطلعون معاك.<br><br><button class="btn pri" style="margin:0 auto;width:auto;display:inline-flex" onclick="A.tab('home')">${ic('search',18)} دور أماكن</button></div>`:`
   <div class="tcard"><div class="hd"><b>خطة الطلعة</b><span style="color:var(--mute);font-size:13px">${t.length} أماكن</span></div>
   <button class="whenb ${S.tripAt?'':'empty'}" onclick="pickWhen()">${ic('calendar',20)}<span><b>${S.tripAt?whenLabel():'حدد موعد الطلعة'}</b><small>${S.tripAt?'اضغط عشان تغيّر اليوم أو الوقت':'اختار اليوم والوقت من التقويم'}</small></span>${ic('chevron-left',16)}</button>
-  <div style="margin-top:8px">${t.map((p,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${p.n}</b><small>${CN[p.cat]} · ${p.city}</small></span><button class="x" onclick="A.up(${i})" aria-label="قدّم">${ic('chevron-right',18,'style="transform:rotate(-90deg)"')}</button><button class="x" onclick="A.rm('${p.id}')" aria-label="شيل">${ic('trash-2',18)}</button></div>`).join('')}</div></div>
+  <div style="margin-top:8px">${t.map((p,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${p.n}</b><small>${CN[p.cat]}${cityOf(p)?' · '+cityOf(p):''}</small></span><button class="x" onclick="A.up(${i})" aria-label="قدّم">${ic('chevron-right',18,'style="transform:rotate(-90deg)"')}</button><button class="x" onclick="A.rm('${p.id}')" aria-label="شيل">${ic('trash-2',18)}</button></div>`).join('')}</div></div>
   <div class="tcard"><div class="hd"><b>الربع</b><button style="color:var(--acc);font-weight:700;font-size:14px;display:flex;gap:4px;align-items:center" onclick="A.invite()">${ic('plus',16)} ادع</button></div>
   <div style="margin-top:6px">${S.invited.length?S.invited.map(i=>{const f=FRIENDS[i[0]];return `<div class="fr"><i style="background:${f[1]}">${f[0][0]}</i><span class="t"><b>${f[0]}</b><small>${f[3]?'وصله تنبيه بالتطبيق':'وصلته دعوة بالواتساب'}</small></span><span class="st ${i[1]}">${{w:'بانتظار الرد',y:'جاي',n:'معتذر',x:'ما رد'}[i[1]]}</span></div>`}).join('')+(S.invited.some(i=>i[1]==='w')&&S.tripAt?`<div class="rsvp">${ic('clock',14)} اللي ما يرد قبل ${tFmt(new Date(S.tripAt-RSVP_H*36e5))} ${new Date(S.tripAt-RSVP_H*36e5).toDateString()===new Date(S.tripAt).toDateString()?'':dFmt(new Date(S.tripAt-RSVP_H*36e5))} تنتهي دعوته وتنشال. ${REAL?'':`<button class="lnk" onclick="S.nowOff=S.tripAt-RSVP_H*36e5-Date.now();expireInvites();render(1)">للتجربة: قدّم الوقت</button>`}</div>`:'')+(S.invited.some(i=>i[1]==='x')?`<div class="rsvp">${ic('x',14)} الدعوات اللي ما انرد عليها انتهت. تقدر تدعيهم مرة ثانية.</div>`:''):`<div style="color:var(--mute);font-size:13.5px;line-height:1.8;padding:6px 0">ادع ربعك برقم تلفونهم. اللي عنده التطبيق يوصله تنبيه، والباقي توصله دعوة بالواتساب.</div>`}</div></div>
   `}</div>`;
