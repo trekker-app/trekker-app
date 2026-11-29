@@ -906,9 +906,9 @@ function waAll(n,href){const big=n>5;return `<a class="btn full wa1" data-k="-1"
 function tripCancel(id){const inv=(S.invited||[]).filter(i=>FRIENDS[i[0]]&&i[1]!=='n');
  const d=sheet(`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:22px;background:#fdecec;color:#dc2626;display:grid;place-items:center;margin:0 auto 12px">${ic('calendar',30)}</div><h2>تبي تلغي الطلعة؟</h2><p>هذا آخر مكان بالطلعة. اذا شلته تنلغي الطلعة${inv.length?' وتنشال الدعوات، ولازم تخبّر ربعك إنها تنلغت.':'.'}</p></div><div class="stack"><button class="btn full" style="flex:none;background:#dc2626;color:#fff" id="tcy">${inv.length?'ألغِ الطلعة وخبّرهم':'ألغِ الطلعة'}</button><button class="btn ghost full" id="tcn">لا، خلها</button></div>`,false,'lg');
  d.querySelector('#tcn').onclick=()=>closeTop();
- d.querySelector('#tcy').onclick=()=>{const wl=whenLabel(),people=inv.map(i=>[FRIENDS[i[0]][0],FRIENDS[i[0]][4]]);S.trip=[];S.invited=[];S.tripAt=null;save();closeTop();render(1);
+ d.querySelector('#tcy').onclick=()=>{const wl=(()=>{const d=new Date(S.tripAt),t0=new Date();t0.setHours(0,0,0,0);const dd=Math.round((new Date(d).setHours(0,0,0,0)-t0)/864e5),en=I18N.lang!=='ar';return en?(dd===0?'today':dd===1?'tomorrow':I18N.tr(dFmt(d)))+' at '+I18N.tr(tFmt(d)):(dd===0?'اليوم':dd===1?'بكرة':'يوم '+dFmt(d).replace('،',''))+' الساعة '+tFmt(d)})(),people=inv.map(i=>[FRIENDS[i[0]][0],FRIENDS[i[0]][4]]);S.trip=[];S.invited=[];S.tripAt=null;save();closeTop();render(1);
   if(!people.length){toast('تنلغت الطلعة','calendar');return}
-  setTimeout(()=>{const msg=I18N.t('هلا 👋 للأسف تنلغت طلعة '+wl+'. نعوضها بطلعة ثانية قريب إن شاء الله 🙏','Hi 👋 Sorry, the outing on '+wl+' has been cancelled. We’ll plan another one soon 🙏');const sent=new Set();
+  setTimeout(()=>{const msg=I18N.t('هلا 👋 الطلعة اللي كانت '+wl+' تكنسلت. نسويها مرة ثانية إن شاء الله 🙏','Hi 👋 The outing we planned for '+wl+' is cancelled. We’ll do it another time 🙏');const sent=new Set();
    const s2=sheet(`<h2>${ic('message-circle',20)} خبّر ربعك إن الطلعة تنلغت</h2><p>الرسالة جاهزة وتقدر تعدلها قبل لا ترسلها.</p><textarea class="cmta" id="cct" rows="4" dir="auto">${esc(msg)}</textarea><div id="ccb"></div>`,true,'lg');let more=people.length<=5;
    const ta=s2.querySelector('#cct'),bx=s2.querySelector('#ccb');
    const dr=()=>{const one=people.length===1;bx.innerHTML=(one?'':waAll(people.length,'https://wa.me/?text='+encodeURIComponent(ta.value)))+(one||more?(one?'':'<div class="wasep">أو كل واحد بروحه</div>')+people.map((p,k)=>`<a class="btn full ${one?'wa1':'wa2'}" data-k="${k}" style="text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${p[1]||''}?text=${encodeURIComponent(ta.value)}">${ic('send',18)} ${sent.has(k)?'✓ ':''}أرسل لـ ${esc(p[0])}</a>`).join(''):`<button class="btn ghost full" id="wamore" style="margin-top:10px">أو أرسل لكل واحد بروحه <span>(${people.length})</span></button>`);
@@ -1544,7 +1544,7 @@ function render(keep){tkCityFix();tkNameFix();frSync();
 /* ---------- overlays ---------- */
 const ov=$('#ov');
 function layer(html,cls='',close=true){const d=document.createElement('div');d.className='scrim '+cls;d.innerHTML=html;if(close)d.onclick=e=>{if(e.target===d)d.remove()};ov.appendChild(d);return d;}
-function sheet(html,close=true,cls=''){return layer(`<div class="sheet${cls?' '+cls:''}" role="dialog"><div class="grab"></div>${html}</div>`,'',close);}
+function sheet(html,close=true,cls='lg'){return layer(`<div class="sheet${cls?' '+cls:''}" role="dialog"><div class="grab"></div>${html}</div>`,'',close);}
 function closeTop(){const l=ov.querySelectorAll('.scrim');l[l.length-1]?.remove();}
 /* Android back button / gesture (Ahmed 2026-11-29): close the top sheet, then the open place page, then return to the home tab; only then leave the app */
 window.TK_BACK=function(){try{if(ov.querySelectorAll('.scrim').length){closeTop();return true}if(S.page||$('#pg')){A.closePage();render(1);return true}if(S.tab&&S.tab!=='home'){A.tab('home');return true}
