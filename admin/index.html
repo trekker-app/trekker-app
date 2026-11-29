@@ -262,6 +262,16 @@ td .who{display:flex;align-items:center;gap:10px;min-width:0}
 :root[dir="ltr"] .switch input:checked+span::after{transform:translateX(20px)}
 .switch input:focus-visible+span{outline:2px solid var(--gold-2);outline-offset:2px}
 
+.uphg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media(min-width:1180px){.uphg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.upht{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.upht.on{border-color:var(--a-acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--a-acc) 25%,transparent)}
+.upht .sq{position:relative;aspect-ratio:1/1;background:var(--panel)}.upht .sq img{width:100%;height:100%;object-fit:cover;display:block}
+.upht .n{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.upht .mt{padding:8px 10px 0}.upht .mt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upht .ac{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px 10px}.upht .ac .btn{padding-inline:6px;justify-content:center}.upht .ac .btn:last-child{grid-column:1/-1}
+kbd{font-family:var(--f-latin);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:var(--panel);color:inherit}
+.btn kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;background:var(--panel)}
 .seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-weight:600;font-size:.88rem;color:var(--mute)}
 .seg button.on{background:var(--bg);color:var(--fg);box-shadow:var(--shadow)}
@@ -1279,7 +1289,7 @@ function pfApply(){S.pf=[...S.pfD];S.pfOn=false;render(true);const q=document.ge
 function filterP(q){q=q.trim().toLowerCase();document.querySelectorAll('#ptb tr').forEach(r=>r.hidden=q&&!r.dataset.n.toLowerCase().includes(q))}
 function askDel(kind,id,label){document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="card" role="dialog" aria-modal="true"><h2>متأكد تبي ${kind==='inf'?'تزيل':'تحذف'} «${label}»؟</h2><p class="mute small">${kind==='p'?'المكان وكل تعليقاته راح تنشال من التطبيق.':kind==='c'?'التعليق راح ينشال نهائياً.':'حساب Trekker راح يلغي متابعته.'}</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeM()">إلغاء</button><button class="btn bad" id="cdel">${ic('trash')} نعم، احذف</button></div></div></div>`;
  document.getElementById('cdel').onclick=()=>{if(kind==='p'){const pp=S.places.find(p=>p.id===id);if(MAN[id]){delete MAN[id];manSave();manDbDel(id)}DELP.includes(id)||DELP.push(id);delSave();if(REVST.ok[id]){delete REVST.ok[id];REVST.no.includes(id)||REVST.no.push(id);revSave()}S.places=S.places.filter(p=>p.id!==id);S.comments=S.comments.filter(c=>c.place!==pp.name);toAppSend({t:'del',id})}else if(kind==='c'){const cc=S.comments.find(c=>c.id===id);dbRepSt(cc,'del');S.comments=S.comments.filter(c=>c.id!==id);if(cc.pid)toAppSend({t:'delRate',id:cc.pid});if(cc.pid0)toAppSend({t:'hideRev',pid:cc.pid0,author:cc.user})}else S.influencers=S.influencers.filter(f=>f.id!==id);closeM();toast('تم الحذف');render()};document.getElementById('cdel').focus()}
-function closeM(){document.getElementById('modal').innerHTML='';if(typeof _stPend!=='undefined'&&_stPend){_stPend=false;stReload()}}
+function closeM(){document.getElementById('modal').innerHTML='';window._uphD=null;if(typeof _stPend!=='undefined'&&_stPend){_stPend=false;stReload()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('tk-theme',r.dataset.theme)}catch(e){}}
 try{const t=localStorage.getItem('tk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -1691,7 +1701,42 @@ function uphTopHTML(){const L=uphTop();return `<div class="sec-h sec"><h2 style=
  <div class="card" style="overflow:hidden;margin-top:12px">${!L.length?`<div class="pad"><p class="mute" style="margin:0">للحين ما في مكان وصلته ${UPH_MIN} صور من المستخدمين. أول ما يصير، بيطلع هني عشان تتواصل مع صاحب المكان وتعرض عليه حساب الأعمال.</p></div>`:
  L.map((q,i)=>{const p=S.places.find(x=>x.id===q.pid)||{},o=S.outreach.find(x=>x.id===q.pid);return `<div class="o-it" style="cursor:default"><span class="rank">${i+1}</span><span class="place"><img src="${q.cover?esc(q.cover):IMG[p.img||'ph_sight']}" alt=""><span class="t"><b>${esc(p.name||q.name)}</b><span>${esc(p.city||'')} · آخر صورة ${uphAgo(q.last)}</span></span></span>
   <span class="row" style="gap:10px;justify-content:flex-end"><span style="text-align:left"><b class="lat num" style="display:block">${q.n}</b><span class="small mute">${q.n<=10?'صور':'صورة'} من ${q.u.size} ${q.u.size>2&&q.u.size<=10?'أشخاص':'شخص'}</span></span>${o&&o.st==='sent'?'<span class="pill p-ok">تم التواصل</span>':`<button class="btn sm pri" onclick="uphReach('${q.pid}')">${ic('send',14)} تواصل معاهم</button>`}</span></div>`}).join('')}</div>`}
-function uphHTML(){const L=UPH.filter(x=>x.st==='new');if(!L.length)return'';return `<div class="card" style="margin-bottom:14px;padding:14px 16px"><h2 style="display:flex;align-items:center;gap:8px;margin:0 0 4px">${ic('camera',18)} صور من المستخدمين <span class="pill p-info lat">${L.length}</span></h2><p class="small mute" style="margin:0 0 12px">ما تطلع بالتطبيق إلا إذا وافقت عليها. تأكد إنها للمكان نفسه وما فيها وجوه ناس واضحة أو شي مو لائق.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">${L.map(x=>`<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="${esc(x.url)}" alt="" style="width:100%;height:150px;object-fit:cover;display:block"><div style="padding:8px 10px"><b style="display:block;font-size:13px">${esc(x.name)}</b><span class="small mute">من ${esc(x.user||'مستخدم')} · يطلع بالتطبيق بدون اسم</span><div class="row" style="gap:6px;margin-top:8px"><button class="btn ok sm" style="flex:1" onclick="uphSet('${x.id}',true)">${ic('check',14)} موافقة</button><button class="btn bad sm" style="flex:1" onclick="uphSet('${x.id}',false)">${ic('x',14)} رفض</button></div></div></div>`).join('')}</div></div>`}
+/* review grid of user photos: square tiles, keyboard first (Ahmed 2026-11-29): arrows move, Enter accept, Delete reject, Space/I = details */
+const uphPend=()=>UPH.filter(x=>x.st==='new');
+function uphHTML(){const L=uphPend();if(!L.length)return'';const k=Math.min(S.uphK||0,L.length-1);
+ return `<div class="card" style="margin-bottom:14px;padding:14px 16px"><h2 style="display:flex;align-items:center;gap:8px;margin:0 0 4px">${ic('camera',18)} صور من المستخدمين <span class="pill p-info lat">${L.length}</span></h2>
+ <p class="small mute" style="margin:0 0 12px">ما تطلع بالتطبيق إلا إذا وافقت عليها. تأكد إنها للمكان نفسه وما فيها وجوه ناس واضحة أو شي مو لائق.<br>بالكيبورد: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> تتنقل · <kbd>Enter</kbd> قبول · <kbd>Delete</kbd> رفض · <kbd>Space</kbd> التفاصيل</p>
+ <div class="uphg" id="uphg">${L.map((x,i)=>`<div class="upht ${i===k?'on':''}" data-i="${i}" onclick="if(!event.target.closest('button')){S.uphK=${i};uphFocus()}">
+  <div class="sq"><img src="${esc(x.url)}" alt="" loading="lazy"><span class="n lat">${i+1}</span></div>
+  <div class="mt"><b>${esc(x.name)}</b><span class="small mute">من ${esc(x.user||'مستخدم')}</span></div>
+  <div class="ac"><button class="btn ok sm" onclick="uphSet('${x.id}',true)" title="قبول (Enter)">${ic('check',14)} قبول</button><button class="btn bad sm" onclick="uphSet('${x.id}',false)" title="رفض (Delete)">${ic('x',14)} رفض</button><button class="btn sm" onclick="uphDet(${i})" title="تفاصيل (Space)">تفاصيل</button></div></div>`).join('')}</div></div>`}
+function uphFocus(){document.querySelectorAll('.upht').forEach(t=>t.classList.toggle('on',+t.dataset.i===(S.uphK||0)));const t=document.querySelector('.upht.on');if(t)t.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function uphCols(){const g=document.getElementById('uphg');if(!g)return 1;return Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length)}
+function uphDet(i){const L=uphPend();if(!L.length){closeM();window._uphD=null;return}i=Math.max(0,Math.min(i,L.length-1));window._uphD=i;S.uphK=i;const x=L[i],u=Object.values(typeof USERS!=='undefined'?USERS:{}).find(v=>v.id&&v.id===x.uid);
+ document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this){closeM()}"><div class="card" role="dialog" aria-modal="true" aria-label="تفاصيل الصورة" style="width:min(980px,96vw);max-width:none;max-height:94vh;display:flex;flex-direction:column;padding:0;overflow:hidden">
+ <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(x.name)}</h2><p class="small mute" style="margin:3px 0 0">صورة <span class="lat">${i+1}</span> من <span class="lat">${L.length}</span> بانتظار المراجعة</p></div>
+  <button class="ib" onclick="uphDet(${i-1})" ${i?'':'disabled'} aria-label="السابقة" title="السابقة" style="width:40px;height:40px;transform:rotate(${EN()?90:-90}deg)">${ic('chev',18)}</button><button class="ib" onclick="uphDet(${i+1})" ${i<L.length-1?'':'disabled'} aria-label="اللي بعدها" title="اللي بعدها" style="width:40px;height:40px;transform:rotate(${EN()?-90:90}deg)">${ic('chev',18)}</button>
+  <button class="ib" onclick="closeM()" aria-label="سكّر" title="سكّر (Esc)" style="width:40px;height:40px">${ic('x',20)}</button></div>
+ <div style="display:flex;flex-wrap:wrap;min-height:0;overflow:auto">
+  <div style="flex:1 1 520px;background:#0b0d12;display:grid;place-items:center;min-height:300px"><img src="${esc(x.url)}" alt="" style="max-width:100%;max-height:64vh;object-fit:contain;display:block"></div>
+  <div style="flex:1 1 260px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+   <div><span class="small mute">المكان</span><div><b>${esc(x.name)}</b></div></div>
+   <div><span class="small mute">أرسلها</span><div><b>${esc(x.user||'مستخدم')}</b>${x.nick?` <span class="small mute">«${esc(x.nick)}»</span>`:''}${u&&u.ph?`<div class="small lat" dir="ltr" style="text-align:right">${esc(u.ph)}</div>`:''}</div></div>
+   <div><span class="small mute">التاريخ</span><div><b>${new Date(x.ts||Date.now()).toLocaleString(EN()?'en-GB':'ar-KW-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</b></div></div>
+   <div class="small mute" style="line-height:1.8">بالتطبيق تطلع بدون اسمه، مختومة بشعار Trekker.</div>
+   <div style="margin-top:auto;display:flex;gap:8px"><button class="btn ok" style="flex:1" onclick="uphDecide(true)">${ic('check',16)} قبول <kbd>Enter</kbd></button><button class="btn bad" style="flex:1" onclick="uphDecide(false)">${ic('x',16)} رفض <kbd>Del</kbd></button></div>
+  </div></div></div></div>`}
+function uphDecide(ok){const L=uphPend(),i=window._uphD;if(i==null||!L[i])return;uphSet(L[i].id,ok);const n=uphPend().length;if(!n){closeM();window._uphD=null;toast('خلصت كل الصور 👍');return}uphDet(Math.min(i,n-1))}
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const L=uphPend();if(!L.length)return;const inDet=window._uphD!=null&&document.querySelector('#modal .modal');if(!inDet){window._uphD=null;if(cur()!=='review'||document.querySelector('#modal .modal')||!document.getElementById('uphg'))return}
+ const rtl=getComputedStyle(document.body).direction!=='ltr',nx=rtl?'ArrowLeft':'ArrowRight',pv=rtl?'ArrowRight':'ArrowLeft';let k=inDet?window._uphD:Math.min(S.uphK||0,L.length-1),h=true;
+ if(e.key===nx)k=Math.min(L.length-1,k+1);else if(e.key===pv)k=Math.max(0,k-1);
+ else if(e.key==='ArrowDown'&&!inDet)k=Math.min(L.length-1,k+uphCols());else if(e.key==='ArrowUp'&&!inDet)k=Math.max(0,k-uphCols());
+ else if(e.key==='Enter'){if(inDet)return e.preventDefault(),uphDecide(true);e.preventDefault();uphSet(L[k].id,true);S.uphK=Math.min(k,uphPend().length-1);setTimeout(uphFocus,30);return}
+ else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(inDet)return uphDecide(false);uphSet(L[k].id,false);S.uphK=Math.min(k,uphPend().length-1);setTimeout(uphFocus,30);return}
+ else if((e.key===' '||e.key==='i'||e.key==='I')&&!inDet){e.preventDefault();return uphDet(k)}
+ else if(e.key==='Escape'&&inDet){window._uphD=null;return}else h=false;
+ if(!h)return;e.preventDefault();if(inDet)uphDet(k);else{S.uphK=k;uphFocus()}});
 /* ---------- places Excel import (Ahmed 2026-11-29): one sheet per country, same layout as the file made from his videos.
    Columns found by header: Place Name, Category, City, Area / Address, Google Maps, Notes (Country optional). Rows already in the app are skipped.
    Every row goes to «بانتظار المراجعة» with a Modern Standard Arabic teaser + English (IMPDESC holds the texts written for known names). ---------- */
