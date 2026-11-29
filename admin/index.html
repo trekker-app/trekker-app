@@ -871,14 +871,6 @@ V.videos=()=>{
  <div class="card pad upc" style="margin-top:14px"><div style="flex:1;min-width:220px"><h2 style="display:flex;align-items:center;gap:8px">${ic('video',18)} ارفع فيديو</h2>
   <p class="small mute" style="margin:4px 0 0">إذا أسماء الأماكن داخل الفيديو بس ومو بالكابشن: من تيك توك اضغط «مشاركة» ثم «حفظ الفيديو»، وارفعه هني. الذكاء يقرا المشاهد ويسمع الصوت ويطلّع كل الأماكن.</p><p class="small mute" style="margin:6px 0 0">لين 20 فيديو بالمرة، وكل فيديو لين 500 ميغا.</p></div>
   <label class="btn gold" style="cursor:pointer">${ic('video',14)} اختار فيديو<input type="file" accept="video/*" multiple hidden onchange="vidUpload(this)"></label></div>
- <div class="card pad" style="margin-top:14px"><h2 style="display:flex;align-items:center;gap:8px">${ic('copy',18)} الصق روابط فيديوهات</h2>
-  <p class="small mute" style="margin:4px 0 10px">للحسابات اللي ما تنسحب تلقائي (مثل تيك توك): من تنبيه الفيديو اضغط «مشاركة» ثم «نسخ الرابط»، وما تحتاج تشوفه. تقدر تلصق كذا رابط مرة وحدة، كل رابط بسطر.</p>
-  <textarea id="vlinks" class="inp" rows="3" dir="ltr" placeholder="https://www.tiktok.com/@kw.foodie/video/7301234567890" style="width:100%;resize:vertical;font-family:var(--lat,inherit)"></textarea>
-  <div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap"><button class="btn" onclick="pasteLinks()">${ic('plus',14)} أضف للقائمة</button>
-  <label class="btn gold" style="cursor:pointer">${ic('file',14)} رفع ملف إكسل<input type="file" id="vxls" accept=".xlsx,.xls,.csv" hidden onchange="xlsUpload(this)"></label>
-  <button class="btn" onclick="xlsTpl()">${ic('download',14)} تنزيل نموذج الإكسل</button>
-  <span class="small mute">الملف: عمود واحد «رابط الفيديو»، كل رابط بسطر.</span></div>
-  ${S.vImp?`<div class="small" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:var(--fg)">${ic('check',14)} آخر رفع (${esc(S.vImp.f)}): <b>${S.vImp.add}</b> فيديو انضاف${S.vImp.dup?` · ${S.vImp.dup} مكرر`:''}${S.vImp.bad.length?` · <span style="color:var(--bad,#dc2626)">${S.vImp.bad.length} سطر فيه مشكلة (سطر ${S.vImp.bad.slice(0,8).join('، ')}${S.vImp.bad.length>8?'…':''})</span>`:''}</div>`:''}</div>
  <div class="card pad" style="margin-top:14px"><h2 style="display:flex;align-items:center;gap:8px">${ic('file',18)} ارفع ملف أماكن (إكسل)</h2>
   <p class="small mute" style="margin:4px 0 10px">نفس شكل ملف الأماكن اللي يطلع من الفيديوهات: صفحة لكل دولة، وفيها أعمدة «Place Name» و«Category» و«City» و«Area / Address» و«Google Maps» و«Notes». الأماكن اللي عندنا ما تنضاف مرة ثانية، والباقي يروح لـ«بانتظار المراجعة» مع وصف جاهز.</p>
   <div class="row" style="gap:10px;flex-wrap:wrap"><label class="btn gold" style="cursor:pointer">${ic('file',14)} ارفع ملف الأماكن<input type="file" accept=".xlsx,.xls" hidden onchange="placesXls(this)"></label>
