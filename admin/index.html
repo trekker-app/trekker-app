@@ -964,7 +964,7 @@ V.review=()=>{const r=S.review.find(x=>x.id===S.rSel)||S.review[0];
  const conf=x=>Math.round(Object.values(x.f).reduce((a,v)=>a+v[2],0)/Object.values(x.f).length);
  const tog=`<div class="seg" role="group" aria-label="طريقة التحليل"><button class="${S.auto?'':'on'}" onclick="setAuto(false)">أختار بنفسي</button><button class="${S.auto?'on':''}" onclick="setAuto(true)">تحليل تلقائي</button></div>`;
  return `<div class="top"><div class="row"><h1>بانتظار المراجعة</h1><span class="pill p-info lat">${S.review.length+S.batches.reduce((a,b)=>a+b.items.length,0)}</span></div><div class="row">${tog}</div></div>
- ${uphHTML()}${impBar()}${batchHTML()}${!r?S.batches.length?'':`<div class="card empty">${ic('check')}<b style="color:var(--fg)">خلصت المراجعة</b><span>ما في أماكن تنتظر. حلّل فيديوهات جديدة من «فيديوهات اليوم».</span><a class="btn sm" href="#videos">روح لفيديوهات اليوم</a></div>`:(()=>{S.rSel=r.id;const ed=S.editing===r.id;const f=inf(r.inf)||{h:r.src,p:r.pf||'tt'};return `
+ ${uphHTML()}${inboxLogHTML()}${impBar()}${batchHTML()}${!r?S.batches.length?'':`<div class="card empty">${ic('check')}<b style="color:var(--fg)">خلصت المراجعة</b><span>ما في أماكن تنتظر. حلّل فيديوهات جديدة من «فيديوهات اليوم».</span><a class="btn sm" href="#videos">روح لفيديوهات اليوم</a></div>`:(()=>{S.rSel=r.id;const ed=S.editing===r.id;const f=inf(r.inf)||{h:r.src,p:r.pf||'tt'};return `
  <div class="rvw">
   ${revList(r,x=>`<button class="qi ${x.id===r.id?'on':''}" onclick="S.rSel='${x.id}';S.editing=null;render()"><img src="${IMG[x.img]}" alt=""><span class="t"><b>${esc(x.f.name[0])}</b><span class="s">${esc(x.f.type[0].split(' · ')[0])} · ${esc(x.app.city)}</span></span><span class="conf ${conf(x)<85?'lo':''}">${conf(x)}%</span></button>`)}
   <div class="card det" id="${r.id}">
@@ -1987,10 +1987,15 @@ let INBOX=[];try{INBOX=JSON.parse(localStorage.getItem('tk-inbox')||'[]')}catch(
 async function inboxSync(manual){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)){if(manual)toast(L('المزامنة تشتغل من رابط الأدمن الحقيقي بس','Sync works on the real admin link only'));return}
  let idx;try{const r=await fetch(inboxBase()+'index.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;idx=await r.json()}catch(e){if(manual)toast(L('ما في ملفات جديدة','No new files'));return}
  const todo=(idx.files||[]).filter(f=>f&&f.id&&(manual||!INBOX.includes(f.id)));if(!todo.length){if(manual)toast(L('ما في ملفات بمجلد «World»','No files in the “World” folder'));return}if(manual)toast(L('جاري تنزيل '+todo.length+' ملف من «World»…','Loading '+todo.length+' file(s) from “World”…'));
- window._inboxMode=1;try{for(const f of todo){const u=inboxBase()+String(f.path).split('/').map(encodeURIComponent).join('/');
+ const LOG=[];window._inboxMode=1;try{for(const f of todo){const _t0=Date.now()+Math.random();window._impT=_t0;window._impErr='';const u=inboxBase()+String(f.path).split('/').map(encodeURIComponent).join('/');
   await placesXls({value:'',files:[{name:(f.country?f.country+' · ':'')+(f.name||f.path),arrayBuffer:()=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('fetch');return r.arrayBuffer()})}]});
+  const pi=S.pImp&&S.pImp._t===_t0?S.pImp:null;LOG.push({c:f.country||f.path,a:pi?pi.add:0,d:pi?pi.dup.length:0,e:pi?'':(window._impErr||'?')});
   INBOX.push(f.id);try{localStorage.setItem('tk-inbox',JSON.stringify(INBOX))}catch(e){}}}finally{window._inboxMode=0}
- toast(L('نزلت أماكن جديدة من ملف «العالم» بـ«بانتظار المراجعة»','New places from the “World” folder are in “Pending review”'))}
+ let saved=-1;try{saved=JSON.parse(localStorage.getItem('tk-imp')||'[]').length}catch(e){}
+ const A=LOG.reduce((x,o)=>x+o.a,0),D=LOG.reduce((x,o)=>x+o.d,0);S.inboxLog={t:Date.now(),L:LOG,rev:S.review.length,imp:IMPS.length,saved};try{Storage.prototype.setItem.call(localStorage,'tk-inbox-log',JSON.stringify(S.inboxLog))}catch(e){}
+ toast(L('«World»: انضاف '+A+' مكان لـ«بانتظار المراجعة»'+(D?' · '+D+' موجود عندنا':'')+(LOG.some(o=>o.e)?' · في ملف ما انقرا':''),'“World”: '+A+' places added to “Pending review”'+(D?' · '+D+' already exist':'')+(LOG.some(o=>o.e)?' · a file failed':'')));render()}
+function inboxLogHTML(){let g=S.inboxLog;if(!g){try{g=JSON.parse(localStorage.getItem('tk-inbox-log')||'null')}catch(e){}}if(!g||Date.now()-g.t>36e5)return '';
+ return `<div class="card small" style="padding:10px 14px;margin-bottom:12px">${ic('inbox',14)} آخر مزامنة «World» (${new Date(g.t).toLocaleTimeString()}): ${g.L.map(o=>esc(o.c)+' '+(o.e?'<span style="color:var(--bad,#dc2626)">خطأ: '+esc(o.e)+'</span>':'+'+o.a+(o.d?' ('+o.d+' موجود)':''))).join(' · ')} · بالمراجعة الحين ${S.review.length} · محفوظ بالجهاز ${g.saved}</div>`}
 async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;toast('جاري قراءة «'+file.name+'»…');
  try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const known=impKnown(),seen=new Set(),add=[],dup=[],bad=[],per={};let nodesc=0,photos=0;
   for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false});
@@ -2023,8 +2028,8 @@ async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if
   /* a newer file replaces the same places still waiting for review, and un-rejects them */
   const ids=new Set(add.map(r=>r.id));IMPS=IMPS.filter(r=>!ids.has(r.id));S.review=S.review.filter(r=>!ids.has(r.id));REVST.no=REVST.no.filter(x=>!ids.has('rv_'+x));revSave();
   add.forEach(r=>{IMPS.push(r);S.review.push(r)});impSave();
-  S.pImp={f:file.name,add:add.length,dup,bad,per,nodesc,photos};render();toast(add.length+' مكان انضاف لـ«بانتظار المراجعة»'+(dup.length?' · '+dup.length+' موجود عندنا':''))
- }catch(e){console.error(e);toast('ما قدرت أقرا الملف. تأكد إنه إكسل (.xlsx)')}}
+  S.pImp={f:file.name,add:add.length,dup,bad,per,nodesc,photos,_t:window._impT};render();toast(add.length+' مكان انضاف لـ«بانتظار المراجعة»'+(dup.length?' · '+dup.length+' موجود عندنا':''))
+ }catch(e){console.error(e);window._impErr=String(e&&e.message||e).slice(0,120);toast('ما قدرت أقرا الملف. تأكد إنه إكسل (.xlsx)')}}
 function impTpl(){loadXLSX().then(()=>{const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet([['UNITED KINGDOM'],['صفحة لكل دولة · اسم الصفحة أو أول خلية = اسم الدولة'],[],['#','Place Name','Category','City','Area / Address','Google Maps','Notes','Image Source URL','Image License','Photographer / Credit','License URL'],[1,'Tower Bridge','Attractions & Experiences','London','Tower Bridge Road','https://www.google.com/maps/search/?api=1&query=Tower+Bridge+London','','https://commons.wikimedia.org/wiki/File:The_Tower_Bridge,_London,_UK.jpg','CC BY-SA 4.0','Maksim Sokolov (maxergon.com)','https://creativecommons.org/licenses/by-sa/4.0/']]);
  ws['!cols']=[{wch:4},{wch:34},{wch:22},{wch:14},{wch:28},{wch:40},{wch:40},{wch:50},{wch:14},{wch:26},{wch:40}];XLSX.utils.book_append_sheet(wb,ws,'UK');XLSX.writeFile(wb,'Trekker-places-template.xlsx')}).catch(()=>toast('ما قدرت أجهز النموذج'))}
 function impBulk(file,ok){const L=S.review.filter(r=>r.imp===file);if(!L.length)return;const ps=[];
