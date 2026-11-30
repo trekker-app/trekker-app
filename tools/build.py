@@ -16,6 +16,28 @@ CFG = '<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key']
 
 app = open(app_src, encoding='utf8').read()
 admin = open(admin_src, encoding='utf8').read()
+# ---------- photos: embedded base64 images become files in img/ (loaded only when shown) ----------
+import base64, hashlib, shutil
+IMGDIR = T('img')
+shutil.rmtree(IMGDIR, ignore_errors=True); os.makedirs(IMGDIR)
+_EXT = {'jpeg': 'jpg', 'jpg': 'jpg', 'png': 'png', 'webp': 'webp', 'gif': 'gif', 'svg+xml': 'svg'}
+_IMRX = re.compile(r'"([A-Za-z0-9_]+)": ?"data:image/(jpeg|jpg|png|webp|gif|svg\+xml);base64,([A-Za-z0-9+/=]+)"')
+def externalize(html, prefix):
+    def rep(m):
+        key, typ, b64 = m.group(1), m.group(2), m.group(3)
+        if len(b64) < 4000: return m.group(0)
+        raw = base64.b64decode(b64); name = key + '.' + hashlib.sha1(raw).hexdigest()[:8] + '.' + _EXT[typ]
+        fp = os.path.join(IMGDIR, name)
+        if not os.path.exists(fp): open(fp, 'wb').write(raw)
+        return '"%s": "%s%s"' % (key, prefix, name)
+    return _IMRX.sub(rep, html)
+app = externalize(app, 'img/')
+_m = re.search(r'const APP_B64="([A-Za-z0-9+/=]+)"', admin)
+if _m:
+    _inner = externalize(base64.b64decode(_m.group(1)).decode('utf8'), '../img/')
+    admin = admin[:_m.start(1)] + base64.b64encode(_inner.encode('utf8')).decode('ascii') + admin[_m.end(1):]
+print('photos', len(os.listdir(IMGDIR)), 'files', sum(os.path.getsize(os.path.join(IMGDIR, f)) for f in os.listdir(IMGDIR)) // 1024, 'KB')
+
 bridge = open(T('tools', 'bridge.js'), encoding='utf8').read().replace('S.introDone=true;\n', '', 1)
 
 # ---------- app ----------
