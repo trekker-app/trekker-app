@@ -11,8 +11,21 @@
   /* data is opened only once the session has every check it needs (password, and the authenticator code when set up) */
   async function full(s) { if (!s) return; try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if (data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') return } catch (e) {} authed(s) }
   window.TK_AAL_OK = async () => { try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return !(data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') } catch (e) { return true } };
-  sb.auth.getSession().then(({data}) => { if (data && data.session) full(data.session) });
-  sb.auth.onAuthStateChange((ev, s) => { if (s) setTimeout(() => full(s), 0) });
+  /* auto sign-out after 20 minutes with no use (Ahmed 2026-12-01), so an old open tab never works on stale data */
+  const IDLE = 20 * 60 * 1000, IK = 'tk-idle';
+  const lastUse = () => { try { return +localStorage.getItem(IK) || 0 } catch (e) { return 0 } };
+  let _iw = 0; const markUse = () => { const n = Date.now(); if (n - _iw < 15000) return; _iw = n; try { localStorage.setItem(IK, String(n)) } catch (e) {} };
+  let _out = false;
+  const idleOut = () => { if (_out) return; _out = true; sb.auth.signOut().catch(() => {}).then(() => { try { localStorage.removeItem(IK) } catch (e) {} location.reload() }) };
+  const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
+  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, markUse, {passive: true, capture: true}));
+  /* use inside the embedded app pane counts too */
+  const hookFrames = () => { document.querySelectorAll('iframe').forEach(f => { try { const w = f.contentWindow; if (!w || w.__tkIdle) return; w.__tkIdle = 1; ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => w.addEventListener(e, markUse, {passive: true, capture: true})) } catch (e) {} }) };
+  setInterval(() => { hookFrames(); idleCheck() }, 30000); setTimeout(hookFrames, 5000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') idleCheck() });
+  addEventListener('focus', idleCheck);
+  sb.auth.getSession().then(({data}) => { if (!(data && data.session)) return; if (lastUse() && Date.now() - lastUse() > IDLE) { idleOut(); return } markUse(); full(data.session) });
+  sb.auth.onAuthStateChange((ev, s) => { if (s && !_out) { if (lastUse() && Date.now() - lastUse() > IDLE) return; setTimeout(() => full(s), 0) } });
   window.TK_AUTH = authReady;
 
   const parent = p => p.split('/').slice(0, -1).join('/');
