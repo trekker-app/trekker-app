@@ -313,15 +313,17 @@ td .who{display:flex;align-items:center;gap:10px;min-width:0}
 .upht .ac{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px 10px}.upht .ac .btn{padding-inline:6px;justify-content:center}.upht .ac .btn:last-child{grid-column:1/-1}
 kbd{font-family:var(--f-latin);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:var(--panel);color:inherit}
 .btn kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
-.qwrap{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px;max-height:calc(100vh - 40px)}
+.qwrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qct{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.qct button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 13px;font:inherit;font-size:.86rem;font-weight:700;color:var(--fg);cursor:pointer;white-space:nowrap}.qct button small{color:var(--mute);font-family:var(--f-latin);margin-inline-start:4px}.qct button.on{background:var(--a-acc);color:#fff;border-color:transparent}.qct button.on small{color:rgba(255,255,255,.8)}
+.qhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.qhd b{font-family:var(--f-head);font-size:1.05rem}.qhd .btn{margin-inline-start:auto}
 .qtools{display:flex;flex-direction:column;gap:8px}.qcc{display:flex;gap:6px;flex-wrap:wrap}
 .qcc button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font:inherit;font-size:.82rem;font-weight:600;color:var(--fg);cursor:pointer}.qcc button small{color:var(--mute)}.qcc button.on{background:var(--ink,#0f172a);color:#fff;border-color:transparent}.qcc button.on small{color:rgba(255,255,255,.7)}
-.qwrap .qlist{overflow:auto;min-height:0;padding:2px;gap:8px}
+.qwrap .qlist{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,270px);overflow-x:auto;gap:8px;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}.qwrap .qi{min-width:0;max-width:none;align-items:center}.qwrap .qi img{width:54px;height:54px}.qwrap .qi span.s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.qwrap .qi b{white-space:normal;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .qcch{font-weight:800;font-size:.85rem;color:var(--mute);margin:8px 2px 0;display:flex;gap:6px;align-items:center}.qcch span{font-family:var(--f-latin)}
 .qg{border:1px solid var(--line);border-radius:14px;background:var(--panel)}.qg>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}.qg>summary::-webkit-details-marker{display:none}
 .qg>summary b{flex:1}.qg>summary .btn{padding:4px 10px}.qg>summary::before{content:'';width:8px;height:8px;border-inline-end:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none}[dir=rtl] .qg>summary::before{transform:rotate(45deg)}.qg[open]>summary::before{transform:rotate(45deg)}[dir=rtl] .qg[open]>summary::before{transform:rotate(45deg) translateY(-2px)}
 .qgi{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px}
-@container (max-width:1050px){.qwrap{position:static;max-height:none}.qwrap .qlist{flex-direction:column;overflow:auto;max-height:52vh}.qgi .qi{flex:none}}
+@container (max-width:760px){.rvw .vframe{height:min(300px,40vh)}}@container (max-width:520px){.rvw .vframe{height:min(240px,34vh)}.qwrap .qlist{grid-auto-columns:82%}.qhd .btn{margin-inline-start:0;width:100%;justify-content:center}.qcc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.qcc button{flex:none;white-space:nowrap}}
 .gbadge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;font:800 12px/1 var(--f-latin);background:linear-gradient(135deg,#4285F4,#34A853 50%,#FBBC05 75%,#EA4335);color:#fff}
 .gphbtn{position:relative}.gphbtn:not(.on) .gbadge{filter:grayscale(1);opacity:.6}.gdot{position:absolute;top:3px;inset-inline-end:3px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
 .gphg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -470,7 +472,7 @@ textarea.inp{resize:vertical;min-height:96px;line-height:1.6}
 .q-it .n{font-family:var(--f-latin);font-weight:800;font-size:1.2rem}
 
 /* review: queue list (right) + detail (left), as in the approved admin mockup */
-.rvw{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.rvw{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 .qlist{display:flex;flex-direction:column;gap:10px}
 .qi{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);width:100%;text-align:start}
 .qi img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:none}
@@ -1019,7 +1021,7 @@ async function xlsUpload(inp){const file=inp.files&&inp.files[0];inp.value='';if
   const res=addLinks(items);res.bad=bad.concat(res.bad);S.vImp={f:file.name,...res};afterAdd(res);
   toast(res.add+' فيديو انضاف من الإكسل'+(res.dup?' · '+res.dup+' مكرر':'')+(res.bad.length?' · '+res.bad.length+' سطر فيه مشكلة':''))}
  catch(e){console.warn(e);toast('ما قدرت أقرا الملف. تأكد إنه .xlsx أو .csv')}}
-V.review=()=>{const r=S.review.find(x=>x.id===S.rSel)||S.review[0];
+V.review=()=>{let r=S.review.find(x=>x.id===S.rSel);{const inC=x=>(!S.rCC||rvCC(x)===S.rCC),inK=x=>!S.rCity||rvCC(x)+'|'+rvCity(x)===S.rCity;if(!r||!inC(r)||!inK(r))r=S.review.find(x=>inC(x)&&inK(x))||S.review.find(inC)||r||S.review[0]}
  const conf=x=>Math.round(Object.values(x.f).reduce((a,v)=>a+v[2],0)/Object.values(x.f).length);
  const tog=`<div class="seg" role="group" aria-label="طريقة التحليل"><button class="${S.auto?'':'on'}" onclick="setAuto(false)">أختار بنفسي</button><button class="${S.auto?'on':''}" onclick="setAuto(true)">تحليل تلقائي</button></div>`;
  return `<div class="top"><div class="row"><h1>بانتظار المراجعة</h1><span class="pill p-info lat">${S.review.length+S.batches.reduce((a,b)=>a+b.items.length,0)}</span></div><div class="row">${tog}</div></div>
@@ -1246,17 +1248,19 @@ function removeRev(id){S.review=S.review.filter(r=>r.id!==id)}
 function toApp(o){return Object.assign({k:'0',r:'جديد',x:30+Math.random()*40,y:30+Math.random()*40,v:'مكان جديد على Trekker'},o)}
 /* review queue grouped by country → city, collapsible, bulk approve per city, search (Ahmed 2026-11-29: the UK list was too long) */
 const rvCC=x=>(x.app&&x.app.cc)||'ZZ',rvCity=x=>(x.app&&x.app.city&&!/^غير محدد/.test(x.app.city)?x.app.city:'بدون مدينة');
-function revList(r,row){const q=(S.rQ||'').trim().toLowerCase(),all=S.review;S.rOpen=S.rOpen||{};
+function revList(r,row){const q=(S.rQ||'').trim().toLowerCase(),all=S.review;
  const ccs={};all.forEach(x=>{const c=rvCC(x);ccs[c]=(ccs[c]||0)+1});const ccL=Object.entries(ccs).sort((a,b)=>b[1]-a[1]);
  const fc=S.rCC&&ccs[S.rCC]?S.rCC:'';const L=all.filter(x=>(!fc||rvCC(x)===fc)&&(!q||(x.f.name[0]+' '+rvCity(x)+' '+((x.app&&x.app.en)||'')).toLowerCase().includes(q)));
  const g={};L.forEach(x=>{const k=rvCC(x)+'|'+rvCity(x);(g[k]=g[k]||[]).push(x)});
  const keys=Object.keys(g).sort((a,b)=>{const ca=ccs[a.split('|')[0]]||0,cb=ccs[b.split('|')[0]]||0;return cb-ca||g[b].length-g[a].length});
- const rk=r?rvCC(r)+'|'+rvCity(r):'';let lastCC='';
+ const rk=r?rvCC(r)+'|'+rvCity(r):'';const ck=g[S.rCity]?S.rCity:g[rk]?rk:keys[0];
  const flag=c=>c&&/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'🌍',cn=c=>c==='ZZ'?'بدون دولة':(typeof ccName==='function'?ccName(c):c);
+ const items=ck?g[ck]:[],city=ck?ck.split('|')[1]:'',cc=ck?ck.split('|')[0]:'',sq=v=>String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
  return `<div class="qwrap"><div class="qtools"><input class="inp" placeholder="دوّر مكان أو مدينة" value="${esc(S.rQ||'')}" oninput="S.rQ=this.value;clearTimeout(window._rqT);window._rqT=setTimeout(()=>{render(true);const e=document.querySelector('.qtools input');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)">
-  ${ccL.length>1?`<div class="qcc"><button class="${fc?'':'on'}" onclick="S.rCC='';render(true)">الكل <small>${all.length}</small></button>${ccL.map(([c,n])=>`<button class="${fc===c?'on':''}" onclick="S.rCC='${c}';render(true)">${flag(c)} ${esc(cn(c))} <small>${n}</small></button>`).join('')}</div>`:''}</div>
- <div class="qlist">${!L.length?'<p class="mute small" style="padding:8px">ما في نتائج.</p>':keys.map(k=>{const [c,city]=k.split('|'),items=g[k],open=q||keys.length===1||(S.rOpen[k]!=null?S.rOpen[k]:k===rk);const hd=c!==lastCC&&!fc?`<div class="qcch">${flag(c)} ${esc(cn(c))} <span>${ccs[c]}</span></div>`:'';lastCC=c;
-  return hd+`<details class="qg" ${open?'open':''} ontoggle="S.rOpen['${k.replace(/'/g,"\\'")}']=this.open"><summary><b>${esc(city)}</b><span class="pill p-info lat">${items.length}</span>${items.some(x=>x.app)?`<button class="btn ok sm" onclick="event.preventDefault();event.stopPropagation();revBulk(${JSON.stringify(items.filter(x=>x.app).map(x=>x.id)).replace(/"/g,"'")},'${esc(city).replace(/'/g,"\\'")}')">${ic('check',13)} وافق على الكل</button>`:''}</summary><div class="qgi">${items.map(row).join('')}</div></details>`}).join('')}</div></div>`}
+  ${ccL.length>1?`<div class="qcc">${[['','الكل',all.length]].concat(ccL.map(([c,n])=>[c,flag(c)+' '+cn(c),n])).map(([c,t,n])=>`<button class="${fc===c?'on':''}" onclick="S.rCC='${c}';S.rCity='';render(true)">${esc(t)} <small>${n}</small></button>`).join('')}</div>`:''}</div>
+ ${!L.length?'<p class="mute small" style="padding:8px">ما في نتائج.</p>':`<div class="qct" role="tablist" aria-label="المدن">${keys.map(k=>{const [c,ct]=k.split('|');return `<button role="tab" aria-selected="${k===ck}" class="${k===ck?'on':''}" onclick="S.rCity='${esc(sq(k))}';S.rSel='${g[k][0].id}';S.editing=null;render(true)">${fc?'':flag(c)+' '}${esc(ct)} <small>${g[k].length}</small></button>`}).join('')}</div>
+ <div class="qhd"><b>${fc?'':flag(cc)+' '}${esc(city)}</b><span class="pill p-info lat">${items.length}</span>${items.some(x=>x.app)?`<button class="btn ok sm" onclick="revBulk(${JSON.stringify(items.filter(x=>x.app).map(x=>x.id)).replace(/"/g,"'")},'${esc(sq(city))}')">${ic('check',13)} وافق على كل ${esc(city)}</button>`:''}</div>
+ <div class="qlist">${items.map(row).join('')}</div>`}</div>`}
 function revBulk(ids,label){const L=S.review.filter(r=>ids.includes(r.id)&&r.app);if(!L.length)return;const ps=[];
  L.forEach(r=>{const p=revPlace(r);REVST.ok[r.pid]={n:p.n,p};undel(r.pid);if(!S.places.some(x=>x.id===p.id))S.places.unshift(revRow(p));ps.push(p)});revSave();
  S.review=S.review.filter(r=>!ids.includes(r.id));IMPS=IMPS.filter(r=>!ids.includes(r.id));impSave();
