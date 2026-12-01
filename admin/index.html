@@ -2288,9 +2288,12 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   const i=c.querySelector('#gcode');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);if(i.value.length===6)c.querySelector('#gf2').requestSubmit()};
   c.querySelector('#gback').onclick=e=>{e.preventDefault();gateOut()};
   c.querySelector('#gf2').onsubmit=async e=>{e.preventDefault();const er=c.querySelector('#ger'),b=c.querySelector('.gbtn');if(i.value.length!==6)return;b.disabled=true;
-   try{const {data:fl}=await sb.auth.mfa.listFactors();const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 0;
-    const {error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value});if(error)throw error;
-    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
+   /* never hang on a dead session (Ahmed 2026-12-01: phone stuck on «تأكيد» after the laptop signed it out): 12 s limit, and an expired login goes back to the password screen */
+   const TO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('timeout'),ms))]);
+   try{const {data:ss}=await TO(sb.auth.getSession(),8000);if(!ss||!ss.session){gateOut();return}
+    const {data:fl,error:fe}=await TO(sb.auth.mfa.listFactors(),12000);if(fe&&/jwt|session|token|401|403/i.test(fe.message||''))throw 'expired';const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 'expired';
+    const {error}=await TO(sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value}),12000);if(error)throw(/jwt|session|token|expired|401|403/i.test(error.message||'')&&!/code|invalid totp/i.test(error.message||'')?'expired':error);
+    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، ادخل بالإيميل وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
  gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
