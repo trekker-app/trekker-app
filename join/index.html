@@ -46,6 +46,7 @@ select option{color:#111}
 .dots i{width:34px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--gold)}
 .link{direction:ltr;font-family:"Inter",sans-serif;font-size:14px;background:rgba(0,0,0,.2);border-radius:12px;padding:12px;word-break:break-all;color:var(--mute)}
 .row{display:flex;gap:10px}.row button{flex:1}
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid var(--line);padding-top:16px;margin-top:4px;color:var(--ink);text-decoration:none;font-size:15px}.ig b{color:var(--gold);font-family:"Inter",sans-serif;font-weight:500}
 .ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:13px;font:inherit;font-size:15px;cursor:pointer}
 </style>
 </head>
@@ -78,14 +79,15 @@ select option{color:#111}
       <button class="go" id="wa" data-t="share"></button>
       <button class="ghost" id="copy" data-t="copy"></button>
     </div>
+    <a class="ig" href="https://www.instagram.com/trekker.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span data-t="ig"></span><b dir="ltr">@trekker.app</b></a>
   </div>
 </main>
 
 <script>
 const SB = {url:"https://qszydmpznwiccvvvqgrn.supabase.co", key:"sb_publishable_MuF2lTbey3rujvgbzUVhwQ_e9luMkGj"};
 const T = {
-  ar:{soon:"قريبًا",h1:"أجمل الأماكن أمام عينيك",sub:"شيءٌ جديد قادم قريبًا. سجّل الآن وكن من أوائل من يجرّبه.",name:"اسمك (اختياري)",contact:"رقم الواتساب أو البريد الإلكتروني",country:"دولتك",go:"سجّل الآن",privacy:"نستخدم رقمك أو بريدك الإلكتروني فقط لإبلاغك عند إطلاق التطبيق، ولن نشاركه مع أي جهة.",you:"ترتيبك في القائمة",invite:"ادعُ ثلاثة من أصدقائك واحصل على شارة «مؤسس» تظهر في حسابك عند إطلاق التطبيق",inv:n=>`دعوت ${n} من 3`,share:"واتساب",copy:"انسخ الرابط",copied:"تم النسخ",bad:"أدخل رقم واتساب مع رمز الدولة أو بريدًا إلكترونيًا صحيحًا",net:"حدث خطأ في الاتصال، حاول مرة أخرى",msg:"تطبيق جديد اسمه Trekker، سجّل معي قبل إطلاقه 👇",other:"دولة أخرى",lang:"English"},
-  en:{soon:"COMING SOON",h1:"The best places, right in front of you",sub:"Something new is on its way. Join now and be among the first to try it.",name:"Your name (optional)",contact:"WhatsApp number or email",country:"Your country",go:"Join the waitlist",privacy:"We only use your number or email to tell you when the app is out. We never share it.",you:"You're number",invite:"Invite 3 friends and get a «Founder» badge on your profile when the app launches",inv:n=>`${n} of 3 invited`,share:"WhatsApp",copy:"Copy link",copied:"Copied",bad:"Enter a WhatsApp number with country code, or a valid email",net:"Connection problem, please try again",msg:"Something new called Trekker. Join me before it launches 👇",other:"Other country",lang:"العربية"}
+  ar:{soon:"قريبًا",h1:"أجمل الأماكن أمام عينيك",sub:"شيءٌ جديد قادم قريبًا. سجّل الآن وكن من أوائل من يجرّبه.",name:"اسمك (اختياري)",contact:"رقم الواتساب أو البريد الإلكتروني",country:"دولتك",go:"سجّل الآن",privacy:"نستخدم رقمك أو بريدك الإلكتروني فقط لإبلاغك عند إطلاق التطبيق، ولن نشاركه مع أي جهة.",you:"ترتيبك في القائمة",invite:"ادعُ ثلاثة من أصدقائك واحصل على شارة «مؤسس» تظهر في حسابك عند إطلاق التطبيق",inv:n=>`دعوت ${n} من 3`,share:"واتساب",copy:"انسخ الرابط",copied:"تم النسخ",bad:"أدخل رقم واتساب مع رمز الدولة أو بريدًا إلكترونيًا صحيحًا",net:"حدث خطأ في الاتصال، حاول مرة أخرى",msg:"تطبيق جديد اسمه Trekker، سجّل معي قبل إطلاقه 👇",other:"دولة أخرى",ig:"تابعنا على إنستغرام",lang:"English"},
+  en:{soon:"COMING SOON",h1:"The best places, right in front of you",sub:"Something new is on its way. Join now and be among the first to try it.",name:"Your name (optional)",contact:"WhatsApp number or email",country:"Your country",go:"Join the waitlist",privacy:"We only use your number or email to tell you when the app is out. We never share it.",you:"You're number",invite:"Invite 3 friends and get a «Founder» badge on your profile when the app launches",inv:n=>`${n} of 3 invited`,share:"WhatsApp",copy:"Copy link",copied:"Copied",bad:"Enter a WhatsApp number with country code, or a valid email",net:"Connection problem, please try again",msg:"Something new called Trekker. Join me before it launches 👇",other:"Other country",ig:"Follow us on Instagram",lang:"العربية"}
 };
 const C = [["KW","الكويت","Kuwait"],["SA","السعودية","Saudi Arabia"],["AE","الإمارات","UAE"],["QA","قطر","Qatar"],["BH","البحرين","Bahrain"],["OM","عُمان","Oman"],["IQ","العراق","Iraq"],["JO","الأردن","Jordan"],["EG","مصر","Egypt"],["GB","بريطانيا","United Kingdom"],["US","أمريكا","United States"],["XX",null,null]];
 const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
