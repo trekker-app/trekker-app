@@ -788,7 +788,7 @@ function home(){
   const V=S.view||{cc:S.cur};
   let list=P.filter(p=>S.scope==='near'?(p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)&&(!V.city||p.city===V.city)):p.cc!==V.cc);
   if(S.cat==='trend')list=list.filter(isTr);else if(S.cat!=='all')list=list.filter(p=>p.cat===S.cat);
-  if(S.q)list=P.filter(p=>(p.n+p.city+C[p.cc].n+CN[p.cat]).includes(S.q));
+  if(S.q){const qq=S.q.toLowerCase();list=P.filter(p=>[p.n,p.en,p.city,p.cityEn,(C[p.cc]||{}).n,p.cc,CN[p.cat]].join(' ').toLowerCase().includes(qq))} /* unknown country codes broke search (Ahmed 2026-12-01); English names too */
   const hero=list.slice(0,4),rest=S.q?list:list.slice(hero.length?0:0);
   /* whole-country view with many places: city chips + show 30 at a time (Ahmed 2026-11-29) */
   const KWG=V.cc==='KW';const ccs=S.scope==='near'&&!S.q?KWG?(()=>{const m={};P.filter(p=>p.cc==='KW').forEach(p=>{const g=regOf(p);if(g)m[g]=(m[g]||0)+1});return Object.entries(m).sort((x,y)=>(y[0]===V.reg)-(x[0]===V.reg)||(x[0]==='أخرى')-(y[0]==='أخرى')||y[1]-x[1]).map(([k,n])=>[k,n,k])})():(()=>{const m={},lb={};P.filter(p=>p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)).forEach(p=>{const c=cityOf(p);if(c){m[p.city]=(m[p.city]||0)+1;lb[p.city]=c}});return Object.entries(m).sort((x,y)=>(y[0]===V.city)-(x[0]===V.city)||y[1]-x[1]).map(([k,n])=>[k,n,lb[k]])})():[];
