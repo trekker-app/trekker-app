@@ -27,7 +27,32 @@
   const lastUse = () => { try { return +localStorage.getItem(IK) || 0 } catch (e) { return 0 } };
   let _iw = 0; const markUse = () => { const n = Date.now(); if (n - _iw < 15000) return; _iw = n; try { localStorage.setItem(IK, String(n)) } catch (e) {} };
   let _out = false;
-  const idleOut = () => { if (_out) return; _out = true; sb.auth.signOut().catch(() => {}).then(() => { try { localStorage.removeItem(IK) } catch (e) {} location.reload() }) };
+  /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
+  window.TK_LOGOUT = async (msg) => {
+    if (_out) return; _out = true;
+    try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
+    try { await sb.auth.signOut({scope: 'local'}) } catch (e) {}
+    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid').forEach(k => localStorage.removeItem(k)) } catch (e) {}
+    if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
+    location.reload();
+  };
+  const idleOut = () => TK_LOGOUT('طلعت تلقائياً بعد 20 دقيقة بدون استخدام');
+  /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
+  const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
+  window.TK_CLAIM = async () => {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(SID, id) } catch (e) {}
+    try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
+    try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
+  };
+  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحد على الأدمن من جهاز ثاني، فطلّعناك من هنا') };
+  const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
+  authReady.then(() => {
+    if (!mySid()) TK_CLAIM(); else loginCheck();
+    sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
+    setInterval(loginCheck, 60000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loginCheck() });
+  });
   const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, markUse, {passive: true, capture: true}));
   /* use inside the embedded app pane counts too */
@@ -853,6 +878,7 @@ function counts(){return{
   content:S.places.length,
   flags:S.comments.filter(c=>c.flag).length,
   business:(S.bizReqs||[]).filter(r=>r.st==='new').length}}
+(function(){try{const v=JSON.parse(sessionStorage.getItem('tk-rs')||'null');if(!v)return;sessionStorage.removeItem('tk-rs');if(v.r)S.rSel=v.r;if(v.y)addEventListener('load',()=>setTimeout(()=>scrollTo(0,v.y),60))}catch(e){}})();
 function cur(){const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'overview'}
 function renderNav(){const c=counts(),k=cur();
   document.getElementById('nav').innerHTML=NAV.map(([id,l,i])=>`<a href="#${id}" class="${id===k?'on':''}${id==='worldmap'?' sub':''}">${ic(i)}<span>${l}</span>${c[id]?`<span class="cnt">${c[id]}</span>`:''}</a>`).join('');
@@ -1851,7 +1877,7 @@ async function stPush(k){if(!DB)return;let v=localStorage.getItem(k);if(v==null)
 function stMerge(a,b){if(Array.isArray(a)&&Array.isArray(b)){const ids=new Set();return [...new Set([...a,...b].map(x=>JSON.stringify(x)))].map(x=>JSON.parse(x)).filter(x=>{if(!x||typeof x!=='object'||x.id==null)return true;if(ids.has(x.id))return false;ids.add(x.id);return true})}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o=Object.assign({},a);for(const k in b)o[k]=k in a?stMerge(a[k],b[k]):b[k];return o}return b===undefined?a:b}
 let _stAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{_stAct=Date.now()},{passive:true,capture:true}));
-function stReload(){if((document.getElementById('modal')||{}).innerHTML){_stPend=true;return}if(Date.now()-_stAct<20000&&document.visibilityState==='visible'){clearTimeout(_stRl);_stRl=setTimeout(stReload,5000);return}clearTimeout(_stRl);_stRl=setTimeout(()=>{let n=0;try{const r=JSON.parse(sessionStorage.getItem('tk-rl')||'[]').filter(t=>Date.now()-t<60000);n=r.length;r.push(Date.now());sessionStorage.setItem('tk-rl',JSON.stringify(r))}catch(e){}if(n>=4)return;toast(L('تحدّثت البيانات من جهازك الثاني','Updated from your other device'));setTimeout(()=>location.reload(),500)},700)}
+function stReload(){if((document.getElementById('modal')||{}).innerHTML){_stPend=true;return}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&Date.now()-_stAct<15000&&document.visibilityState==='visible'){clearTimeout(_stRl);_stRl=setTimeout(stReload,3000);return}clearTimeout(_stRl);_stRl=setTimeout(()=>{let n=0;try{const r=JSON.parse(sessionStorage.getItem('tk-rl')||'[]').filter(t=>Date.now()-t<60000);n=r.length;r.push(Date.now());sessionStorage.setItem('tk-rl',JSON.stringify(r))}catch(e){}if(n>=6)return;try{sessionStorage.setItem('tk-rs',JSON.stringify({h:location.hash,r:S.rSel||null,y:scrollY}))}catch(e){}toast(L('تحدّثت البيانات من جهازك الثاني','Updated from your other device'));setTimeout(()=>location.reload(),300)},400)}
 function stApply(k,v,ts){_stApplying=true;try{localStorage.setItem(k,v)}catch(e){}_stApplying=false;stStsSet(k,ts);
  if(k==='tk-usage'){try{const u=JSON.parse(v);if(u&&u.tot){U=u;S.dir=U.tot.dir||0;S.places.forEach(p=>{const q=U.per[p.id];p.views=q?q.v:0});if(['content','overview'].includes(cur()))render(true)}}catch(e){}return}
  stReload()}
@@ -1872,14 +1898,21 @@ function migAllToReview(){if(REVST.mig===MIG_ALL)return;const f=document.getElem
  REVST.mig=MIG_ALL;revSave();delSave();impSave();render();
  impSum(null,'');const m=document.getElementById('modal');if(m)m.innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="card" role="dialog" aria-modal="true" style="padding:20px;max-width:min(460px,94vw)"><h3 style="margin:0 0 10px">${L('رجعت الأماكن للمراجعة','Places moved back to review')}</h3><p style="margin:0 0 8px"><b class="lat">${n}</b> ${L('مكان رجع لـ«بانتظار المراجعة» وانشال من التطبيق لين توافق عليه.','places are back in “Pending review” and hidden from the app until you approve them.')}</p>${skip.length?`<p class="small mute">${L('ما قدرت أرجّع','Could not move')} ${skip.length}: ${skip.slice(0,20).map(esc).join('، ')}</p>`:''}<div class="row" style="gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ok" onclick="closeM();location.hash='#review'">${L('روح للمراجعة','Go to review')}</button><button class="btn" onclick="closeM()">${L('تم','Done')}</button></div></div></div>`}
 (function(){let k=0;const w=setInterval(()=>{k++;if(k>180){clearInterval(w);return}if(typeof DB==='undefined'||!DB)return;if(!['tk-rev','tk-imp','tk-del','tk-man'].every(x=>_stReady[x]))return;
- let ok=false;try{ok=typeof document.getElementById('appf').contentWindow.tkFull==='function'}catch(e){}if(!ok&&k<60)return;clearInterval(w);/* one-time job done 2026-11-30; disabled 2026-12-01: it re-ran on a device with stale state and pulled every approved place back to review */},1000)})();
+ let ok=false;try{ok=typeof document.getElementById('appf').contentWindow.tkFull==='function'}catch(e){}if(!ok&&k<60)return;clearInterval(w);/* one-time move-to-review job done 2026-11-30; disabled 2026-12-01 (it re-ran on a device with stale state) */setTimeout(()=>{try{cityFix()}catch(e){console.error('cityFix',e)}},4000)},1000)})();
+/* «المدينة المنورة» was given to Moroccan/Tunisian/Libyan medinas (old towns). Fix only those rows, and only when this tab holds the latest saved state. */
+function cityFix(){try{if(localStorage.getItem('tk-rev')!==JSON.stringify(REVST)||localStorage.getItem('tk-imp')!==JSON.stringify(IMPS))return}catch(e){return}
+ const bad=a=>a&&a.city==='المدينة المنورة'&&a.cc&&a.cc!=='SA',ps=[];let ni=0;
+ Object.values(REVST.ok||{}).forEach(o=>{if(bad(o.p)){o.p.city='المدينة القديمة';ps.push(o.p)}});
+ IMPS.forEach(r=>{if(bad(r.app)){r.app.city='المدينة القديمة';if(r.f&&r.f.loc&&typeof r.f.loc[0]==='string')r.f.loc[0]=r.f.loc[0].replace('المدينة المنورة','المدينة القديمة');ni++}});
+ S.places.forEach(x=>{const o=REVST.ok[x.id];if(o&&o.p&&x.city==='المدينة المنورة'&&o.p.cc!=='SA')x.city='المدينة القديمة'});
+ if(ps.length){revSave();toAppSend({t:'addq',ps:JSON.parse(JSON.stringify(ps))})}if(ni)impSave();if(ps.length||ni)render(true)}
 function stListen(){SYNCK.forEach(k=>{try{DB.doc('st/'+k.slice(3)).onSnapshot(d=>{if(d&&d.metadata&&d.metadata.hasPendingWrites)return;
   const o=d&&d.exists?JSON.parse(JSON.stringify(d.data())):null,local=localStorage.getItem(k),sts=stSts(),first=!_stReady[k];_stReady[k]=true;
   if(!o||typeof o.v!=='string'){if(local!=null)stPush(k);return}
   if(o.v===local){stStsSet(k,Math.max(o.ts||0,sts[k]||0));return}
   if(first){let m=o.v;const mine=(sts[k]||0)>(o.ts||0);try{const A=JSON.parse(o.v),B=local?JSON.parse(local):null;if(B!=null)m=JSON.stringify(mine?stMerge(A,B):stMerge(B,A))}catch(e){}
    if(m!==local){stApply(k,m,o.ts||Date.now())}else stStsSet(k,o.ts||Date.now());if(m!==o.v)setTimeout(()=>stPush(k),50);return}
-  stApply(k,o.v,o.ts||Date.now())},e=>console.warn('st',k,e))}catch(e){console.warn('st',k,e)}})}
+  if((o.ts||0)<=(sts[k]||0))return;stApply(k,o.v,o.ts||Date.now())},e=>console.warn('st',k,e))}catch(e){console.warn('st',k,e)}})}
 
 /* ---------- Google place photos (Ahmed 2026-11-29): link each place to its Google place, pick which photos show + the cover.
    Nothing from Google is stored: only the place id and a fingerprint (photographer + size) of the picks. A check flags picks that changed or vanished. ---------- */
@@ -2056,6 +2089,7 @@ const CITY_AR={alhamra:'الحمراء',bidiyah:'بدية',quriyat:'قريات',
  istanbul:'إسطنبول',kocaeli:'كوجالي',sakarya:'صقاريا',nevsehir:'نوشهير',denizli:'دنيزلي',mugla:'موغلا',antalya:'أنطاليا',bursa:'بورصة',izmir:'إزمير',konya:'قونية',trabzon:'طرابزون',sanliurfa:'شانلي أورفا',mardin:'ماردين',rize:'ريزه',burdur:'بوردور',ankara:'أنقرة',bodrum:'بودروم',fethiye:'فتحية',
  vienna:'فيينا',wien:'فيينا',salzburg:'سالزبورغ',paris:'باريس',rome:'روما',milan:'ميلانو',barcelona:'برشلونة',madrid:'مدريد',munich:'ميونخ',berlin:'برلين',zurich:'زيورخ',geneva:'جنيف',amsterdam:'أمستردام',prague:'براغ',baku:'باكو',tbilisi:'تبليسي',tokyo:'طوكيو',seoul:'سيول',bangkok:'بانكوك',kualalumpur:'كوالالمبور',newyork:'نيويورك',
  dubai:'دبي',abudhabi:'أبوظبي',doha:'الدوحة',riyadh:'الرياض',jeddah:'جدة',manama:'المنامة',muscat:'مسقط',kuwaitcity:'مدينة الكويت',hail:'حائل',hael:'حائل',hayil:'حائل',khobar:'الخبر',alkhobar:'الخبر',dammam:'الدمام',dhahran:'الظهران',qatif:'القطيف',jubail:'الجبيل',alahsa:'الأحساء',ahsa:'الأحساء',hofuf:'الهفوف',alhofuf:'الهفوف',mecca:'مكة',makkah:'مكة',medina:'المدينة المنورة',madinah:'المدينة المنورة',almadinah:'المدينة المنورة',taif:'الطائف',abha:'أبها',khamismushait:'خميس مشيط',jazan:'جازان',jizan:'جازان',najran:'نجران',tabuk:'تبوك',alula:'العلا',ula:'العلا',buraidah:'بريدة',buraydah:'بريدة',unaizah:'عنيزة',qassim:'القصيم',alqassim:'القصيم',yanbu:'ينبع',albaha:'الباحة',baha:'الباحة',arar:'عرعر',sakaka:'سكاكا',aljouf:'الجوف',jouf:'الجوف',hafaralbatin:'حفر الباطن',kafji:'الخفجي',khafji:'الخفجي',rasaltanura:'رأس تنورة',alkharj:'الخرج',kharj:'الخرج',diriyah:'الدرعية',addiriyah:'الدرعية',thuwal:'ثول',kaec:'مدينة الملك عبدالله الاقتصادية',neom:'نيوم',umluj:'أملج',alwajh:'الوجه',sharjah:'الشارقة',ajman:'عجمان',rasalkhaimah:'رأس الخيمة',fujairah:'الفجيرة',ummalquwain:'أم القيوين',alain:'العين',hatta:'حتا',khorfakkan:'خورفكان',lusail:'لوسيل',alwakrah:'الوكرة',wakrah:'الوكرة',alkhor:'الخور',alrayyan:'الريان',rayyan:'الريان',thepearl:'اللؤلؤة',pearlqatar:'اللؤلؤة',muharraq:'المحرق',riffa:'الرفاع',isatown:'مدينة عيسى',hamadtown:'مدينة حمد',seef:'السيف',juffair:'الجفير',sitra:'سترة',amwaj:'أمواج',salalah:'صلالة',nizwa:'نزوى',sur:'صور',sohar:'صحار',khasab:'خصب',jabalakhdar:'الجبل الأخضر',duqm:'الدقم',ibri:'عبري',kuwait:'مدينة الكويت',salmiya:'السالمية',hawalli:'حولي',jahra:'الجهراء',farwaniya:'الفروانية',ahmadi:'الأحمدي',fahaheel:'الفحيحيل',mangaf:'المنقف',khairan:'الخيران',failaka:'فيلكا',shuwaikh:'الشويخ',sharq:'شرق',alexandria:'الإسكندرية',sharmelsheikh:'شرم الشيخ',hurghada:'الغردقة',luxor:'الأقصر',aswan:'أسوان',casablanca:'الدار البيضاء',fes:'فاس',tangier:'طنجة',tunis:'تونس',damascus:'دمشق',aqaba:'العقبة',petra:'البتراء',deadsea:'البحر الميت',uzungol:'أوزنجول',sapanca:'سبانجا',cappadocia:'كابادوكيا',yalova:'يالوفا',bolu:'بولو',kartepe:'كارتبي',batumi:'باتومي',sarajevo:'سراييفو',langkawi:'لنكاوي',penang:'بينانغ',bali:'بالي',jakarta:'جاكرتا',phuket:'بوكيت',singapore:'سنغافورة',maldives:'المالديف',male:'ماليه',zanzibar:'زنجبار',nairobi:'نيروبي',interlaken:'إنترلاكن',lucerne:'لوسيرن',zellamsee:'زيلامسي',innsbruck:'إنسبروك',hallstatt:'هالشتات',nice:'نيس',cannes:'كان',florence:'فلورنسا',venice:'البندقية',naples:'نابولي',lisbon:'لشبونة',porto:'بورتو',marbella:'ماربيا',malaga:'ملقة',athens:'أثينا',santorini:'سانتوريني',mykonos:'ميكونوس',budapest:'بودابست',krakow:'كراكوف',warsaw:'وارسو',brussels:'بروكسل',copenhagen:'كوبنهاغن',stockholm:'ستوكهولم',oslo:'أوسلو',dublin:'دبلن',losangeles:'لوس أنجلوس',miami:'ميامي',lasvegas:'لاس فيغاس',sanfrancisco:'سان فرانسيسكو',toronto:'تورونتو',sydney:'سيدني',melbourne:'ملبورن',osaka:'أوساكا',kyoto:'كيوتو',hongkong:'هونغ كونغ',shanghai:'شنغهاي',beijing:'بكين',cairo:'القاهرة',beirut:'بيروت',amman:'عمّان',marrakech:'مراكش'};
+const fixCity=(c,cc)=>c==='المدينة المنورة'&&cc&&cc!=='SA'?'المدينة القديمة':c;
 const impNone=v=>/^(none|null|n\/?a|not specified|unknown|-+|—|غير محدد.*|غير معروف)?$/i.test(String(v||'').trim());
 function impCityA(area,c){const parts=String(area||'').split(/[,/]/).map(x=>x.trim()).filter(Boolean).reverse();for(const p of parts){const k=impK(p),a=CITY_AR[k];if(a&&!/^(muscat|oldmuscat)$/.test(k))return[a,p]}return impCity(c)}
 function impCity(c){c=String(c||'').trim();if(impNone(c)||/multiple|several|عدة|أكثر من/i.test(c))return['',''];const parts=c.split(/[,/]/).map(x=>x.trim()).filter(Boolean);for(const p of parts.slice().reverse()){const a=CITY_AR[impK(p)];if(a)return[a,p]}for(const p of parts){const a=CITY_AR[impK(p)];if(a)return[a,p]}return[c,c]}
@@ -2112,7 +2146,7 @@ async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if
     const multi=/multiple branches|branch not specified|branch unspecified|unspecified\)|verify (selected )?branch|exact branch/i.test(note+' '+nm);
     const q=[nm,area,cityEn,ccName(cc)].filter(Boolean).join(', ');
     const g=String(r[cG]||'').match(/https?:\/\/\S+/);const qq=g&&/[?&]query=([^&]+)/.exec(g[0]);
-    const app={id:pid,n,cat,cc,city,r:'جديد',k:'0',img,desc:d?d[1]:'',v:'جديد على Trekker',q:qq?decodeURIComponent(qq[1].replace(/\+/g,' ')):q};
+    const app={id:pid,n,cat,cc,city:fixCity(city,cc),r:'جديد',k:'0',img,desc:d?d[1]:'',v:'جديد على Trekker',q:qq?decodeURIComponent(qq[1].replace(/\+/g,' ')):q};
     const iu=impImg(r[cI]);if(iu){app.imgUrl=iu;app.img=pid;IMG[pid]=iu;const cr=[String(r[cCr]||'').trim(),String(r[cL]||'').trim()].filter(Boolean).join(' · ');if(cr)app.cr=[cr];photos++}
     if(n!==nm)app.en=nm;if(d)app.dtr={en:d[2]};if(cityEn&&cityEn!==city)app.cityEn=cityEn;if(multi)app.multi=1;
     const gl=String(r[cG]||'').match(/https?:\/\/\S+/g)||[];if(gl[0])app.ml=gl[0];if(area){app.mln=area;app.mlnEn=arToEn(area);app.mlnEnA=1}app.br=[];gl.slice(1).forEach(l=>app.br.push(['',l]));
@@ -2241,14 +2275,15 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
    <div class="gerr" id="ger"></div><button class="gbtn" type="submit">${gT('تأكيد')}</button></form>
   <p style="text-align:center;margin:12px 0 0"><a href="#" id="gback" style="color:inherit;opacity:.8;font-size:13.5px">${gT('رجوع')}</a></p>`;
   const i=c.querySelector('#gcode');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);if(i.value.length===6)c.querySelector('#gf2').requestSubmit()};
-  c.querySelector('#gback').onclick=e=>{e.preventDefault();sb.auth.signOut().then(()=>location.reload())};
+  c.querySelector('#gback').onclick=e=>{e.preventDefault();gateOut()};
   c.querySelector('#gf2').onsubmit=async e=>{e.preventDefault();const er=c.querySelector('#ger'),b=c.querySelector('.gbtn');if(i.value.length!==6)return;b.disabled=true;
    try{const {data:fl}=await sb.auth.mfa.listFactors();const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 0;
     const {error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value});if(error)throw error;
     g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
- gateOut=function(){sb.auth.signOut().then(()=>location.reload())};
+ gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
+ try{const om=sessionStorage.getItem('tk-outmsg');if(om){sessionStorage.removeItem('tk-outmsg');let _k=0;const _w=setInterval(()=>{const c=document.getElementById('gcard');if(++_k>50)clearInterval(_w);if(c&&c.querySelector('form')&&!c.querySelector('.goutm')){clearInterval(_w);const d=document.createElement('p');d.className='goutm';d.textContent=om;d.style.cssText='text-align:center;font-size:13.5px;background:#fff3cd;color:#7a5b00;border-radius:10px;padding:8px 10px;margin:0 0 10px';c.prepend(d)}},100)}}catch(e){}
  sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();
 </script>

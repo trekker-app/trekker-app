@@ -114,14 +114,15 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    <div class="gerr" id="ger"></div><button class="gbtn" type="submit">${gT('تأكيد')}</button></form>
   <p style="text-align:center;margin:12px 0 0"><a href="#" id="gback" style="color:inherit;opacity:.8;font-size:13.5px">${gT('رجوع')}</a></p>`;
   const i=c.querySelector('#gcode');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);if(i.value.length===6)c.querySelector('#gf2').requestSubmit()};
-  c.querySelector('#gback').onclick=e=>{e.preventDefault();sb.auth.signOut().then(()=>location.reload())};
+  c.querySelector('#gback').onclick=e=>{e.preventDefault();gateOut()};
   c.querySelector('#gf2').onsubmit=async e=>{e.preventDefault();const er=c.querySelector('#ger'),b=c.querySelector('.gbtn');if(i.value.length!==6)return;b.disabled=true;
    try{const {data:fl}=await sb.auth.mfa.listFactors();const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 0;
     const {error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value});if(error)throw error;
     g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
- gateOut=function(){sb.auth.signOut().then(()=>location.reload())};
+ gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
+ try{const om=sessionStorage.getItem('tk-outmsg');if(om){sessionStorage.removeItem('tk-outmsg');let _k=0;const _w=setInterval(()=>{const c=document.getElementById('gcard');if(++_k>50)clearInterval(_w);if(c&&c.querySelector('form')&&!c.querySelector('.goutm')){clearInterval(_w);const d=document.createElement('p');d.className='goutm';d.textContent=om;d.style.cssText='text-align:center;font-size:13.5px;background:#fff3cd;color:#7a5b00;border-radius:10px;padding:8px 10px;margin:0 0 10px';c.prepend(d)}},100)}}catch(e){}
  sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();"""
 admin = admin.replace(GATE_OLD, GATE_NEW)

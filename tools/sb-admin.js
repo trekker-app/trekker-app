@@ -16,7 +16,32 @@
   const lastUse = () => { try { return +localStorage.getItem(IK) || 0 } catch (e) { return 0 } };
   let _iw = 0; const markUse = () => { const n = Date.now(); if (n - _iw < 15000) return; _iw = n; try { localStorage.setItem(IK, String(n)) } catch (e) {} };
   let _out = false;
-  const idleOut = () => { if (_out) return; _out = true; sb.auth.signOut().catch(() => {}).then(() => { try { localStorage.removeItem(IK) } catch (e) {} location.reload() }) };
+  /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
+  window.TK_LOGOUT = async (msg) => {
+    if (_out) return; _out = true;
+    try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
+    try { await sb.auth.signOut({scope: 'local'}) } catch (e) {}
+    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid').forEach(k => localStorage.removeItem(k)) } catch (e) {}
+    if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
+    location.reload();
+  };
+  const idleOut = () => TK_LOGOUT('طلعت تلقائياً بعد 20 دقيقة بدون استخدام');
+  /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
+  const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
+  window.TK_CLAIM = async () => {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(SID, id) } catch (e) {}
+    try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
+    try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
+  };
+  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحد على الأدمن من جهاز ثاني، فطلّعناك من هنا') };
+  const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
+  authReady.then(() => {
+    if (!mySid()) TK_CLAIM(); else loginCheck();
+    sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
+    setInterval(loginCheck, 60000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loginCheck() });
+  });
   const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, markUse, {passive: true, capture: true}));
   /* use inside the embedded app pane counts too */
