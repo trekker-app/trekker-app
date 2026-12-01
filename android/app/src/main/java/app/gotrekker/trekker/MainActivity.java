@@ -10,6 +10,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.database.Cursor;
 import android.provider.ContactsContract;
+import android.provider.MediaStore;
+import android.content.ContentValues;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import android.webkit.GeolocationPermissions;
@@ -28,7 +30,8 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/index.html";
-    private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_CONTACT = 3, REQ_CONTACTS_PERM = 4;
+    private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_CONTACT = 3, REQ_CONTACTS_PERM = 4, REQ_CAM = 5;
+    private Uri camUri;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
@@ -98,6 +101,24 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (fileCb != null) fileCb.onReceiveValue(null);
                 fileCb = cb;
+                // «الكاميرا» in the app (input capture): open the camera directly; the photo is saved to the gallery (Android 10+, no permission needed)
+                if (p.isCaptureEnabled() && Build.VERSION.SDK_INT >= 29) {
+                    try {
+                        ContentValues cv = new ContentValues();
+                        cv.put(MediaStore.Images.Media.DISPLAY_NAME, "Trekker_" + System.currentTimeMillis() + ".jpg");
+                        cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                        cv.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Trekker");
+                        camUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                        Intent c = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        c.putExtra(MediaStore.EXTRA_OUTPUT, camUri);
+                        c.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivityForResult(c, REQ_CAM);
+                        return true;
+                    } catch (Exception e) {
+                        if (camUri != null) try { getContentResolver().delete(camUri, null, null); } catch (Exception ignored) { }
+                        camUri = null; // fall back to the normal picker below
+                    }
+                }
                 try {
                     Intent i = p.createIntent();
                     if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE)
@@ -202,6 +223,16 @@ public class MainActivity extends Activity {
                     web.evaluateJavascript("window.tkContact&&window.tkContact(" + o.toString() + ")", null);
                 }
             } catch (Exception ignored) { }
+            return;
+        }
+        if (code == REQ_CAM) {
+            if (fileCb == null) return;
+            if (result == RESULT_OK && camUri != null) fileCb.onReceiveValue(new Uri[]{camUri});
+            else {
+                if (camUri != null) try { getContentResolver().delete(camUri, null, null); } catch (Exception ignored) { }
+                fileCb.onReceiveValue(null);
+            }
+            fileCb = null; camUri = null;
             return;
         }
         if (code != REQ_FILE || fileCb == null) return;
