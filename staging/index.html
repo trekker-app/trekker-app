@@ -575,6 +575,8 @@ html[lang=zh]{--f-body:'TkFlags','Inter','PingFang SC','Hiragino Sans GB','Noto 
 /* legibility pass (Ahmed: font not clear) */
 body{text-rendering:optimizeLegibility}
 .cat{font-size:13px;font-weight:600}
+/* equal spacing: fixed-width category chips, long labels wrap to 2 lines (Ahmed 2026-12-01) */
+.cat{flex:0 0 auto;width:84px;min-width:0;text-align:center;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
 .row .m{font-size:13px;font-weight:500}
 .card:after{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 26% 32%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.86))}
 .card .ct{text-shadow:0 1px 3px rgba(0,0,0,.45)}
