@@ -131,3 +131,30 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')ret
  if(m.t==='verified'&&m.id===BZ.pid){BZ.st='ok';BZ.stats=m.stats;BZ.msgs.push(['them','تم توثيق مكانك ✓ تقدر تشوف إحصائياتك الحين.','الحين']);banner('Trekker للأعمال','تم توثيق «'+pl(m.id).n+'» ✓');if(document.getElementById('bz'))setTimeout(bzDash,600)}
  if(m.t==='bizreply'&&m.id===BZ.pid){BZ.msgs.push(['them',m.txt,'الحين']);banner('Trekker للأعمال','رد من فريق Trekker: '+m.txt.slice(0,50));if(document.getElementById('bzm'))bzChat()}
 });
+
+/* Usage numbers (2026-12-01): counts place opens and «ذهاب للموقع» / share presses into Supabase table "events"
+   (no personal data: place id, what happened, app language, a random id per device). Only the real app sends
+   them: not the claude.ai prototype, not /staging/, not local tests. The admin reads totals for business reports. */
+(function(){
+  const sb = window.TK_SB; if (!sb || !REAL || window.TK_STAGING || /^(127\.|localhost)/.test(location.hostname)) return;
+  let dev = ''; try { dev = localStorage.getItem('tk-dev') || ''; if (!dev) { dev = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('tk-dev', dev) } } catch (e) {}
+  const q = [], seen = {};
+  function ev(type, pid) {
+    if (!pid) return; pid = String(pid).slice(0, 80);
+    if (type === 'open') { const k = pid, t = Date.now(); if (seen[k] && t - seen[k] < 10 * 60 * 1000) return; seen[k] = t }
+    let lang = ''; try { lang = String(I18N.lang || '').slice(0, 5) } catch (e) {}
+    q.push({ev: type, pid, dev: dev.slice(0, 40), lang});
+    if (q.length >= 20) flush();
+  }
+  function flush() {
+    if (!q.length) return; const body = JSON.stringify(q.splice(0));
+    try { fetch(sb.url + '/rest/v1/events', {method: 'POST', keepalive: true, headers: {apikey: sb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal'}, body}).catch(() => {}) } catch (e) {}
+  }
+  setInterval(flush, 15000);
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush() });
+  addEventListener('pagehide', flush);
+  try { const op = window.place; if (typeof op === 'function') window.place = function(id) { try { ev('open', id) } catch (e) {} return op.apply(this, arguments) } } catch (e) {}
+  try { const g = A.gmaps; if (typeof g === 'function') A.gmaps = function(id) { try { ev('go', id) } catch (e) {} return g.apply(this, arguments) } } catch (e) {}
+  try { const s = A.share; if (typeof s === 'function') A.share = function(id) { try { ev('share', id) } catch (e) {} return s.apply(this, arguments) } } catch (e) {}
+  window.TK_EV = ev;
+})();

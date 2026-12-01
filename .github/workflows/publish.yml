@@ -1,0 +1,39 @@
+name: Publish staging to live
+# Copies what is on the test link (staging/) to the live site that users get, after the smoke test passes.
+# Run it from GitHub → Actions → "Publish staging to live" → Run workflow (or ask Claude to run it).
+# The Android APK is rebuilt from the new files right after.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: publish, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-node@v5
+        with: {node-version: '20'}
+      - name: Install browser
+        run: npm i --no-save --no-package-lock playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Smoke test the staging files
+        run: node tools/smoke.js staging
+      - name: Copy staging to live
+        run: |
+          set -e
+          cmp -s staging/index.html index.html && cmp -s staging/admin/index.html admin/index.html && diff -rq staging/img img >/dev/null && { echo "Live already matches staging, nothing to publish"; exit 0; }
+          cp staging/index.html index.html
+          cp staging/admin/index.html admin/index.html
+          rm -rf img && cp -r staging/img img
+          git config user.name "trekker-publish"; git config user.email "actions@users.noreply.github.com"
+          git add -A index.html admin/index.html img
+          git commit -qm "Publish staging to live"
+          git push -q origin HEAD:main
+          echo "PUBLISHED=1" >> "$GITHUB_ENV"
+      - name: Rebuild the Android APK
+        if: env.PUBLISHED == '1'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh workflow run apk.yml --ref main

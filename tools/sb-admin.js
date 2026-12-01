@@ -5,7 +5,16 @@
   if (window.claude) return;
   window.TK_RECOVERY = /type=recovery/.test(location.hash);
   const CFG = window.TK_SB || {};
-  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
+  /* staging: the admin's own saved state lives in memory only, so it can never mix into the live admin
+     (both share one browser storage on this site). The login session still uses the real storage. */
+  const realLS = window.localStorage;
+  if (window.TK_STAGING) {
+    const m = new Map();
+    const mem = {getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)) }, removeItem: k => { m.delete(String(k)) },
+      clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size }};
+    try { Object.defineProperty(window, 'localStorage', {value: mem, configurable: true}) } catch (e) { console.warn('staging storage', e) }
+  }
+  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true, storage: realLS}});
   window.TK_SBC = sb;
   let authed; const authReady = new Promise(r => authed = r);
   /* data is opened only once the session has every check it needs (password, and the authenticator code when set up) */
@@ -30,6 +39,7 @@
   /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
   const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
   window.TK_CLAIM = async () => {
+    if (window.TK_STAGING) return;   /* the read-only staging admin never takes over the live admin's login */
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     try { localStorage.setItem(SID, id) } catch (e) {}
     try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
@@ -37,7 +47,7 @@
   };
   const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحد على الأدمن من جهاز ثاني، فطلّعناك من هنا') };
   const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
-  authReady.then(() => {
+  if (!window.TK_STAGING) authReady.then(() => {
     if (!mySid()) TK_CLAIM(); else loginCheck();
     sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
     setInterval(loginCheck, 60000);
@@ -106,7 +116,10 @@
   }
   setInterval(catchUp, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(catchUp, 800) });
+  /* staging admin (…/staging/admin/): shows the real data but never writes, so testing can't touch live places */
+  const STAGE = !!window.TK_STAGING;
   async function put(path, data) {
+    if (STAGE) { const had = cache.has(path); cache.set(path, clone(data)); emit(path, clone(data), had ? 'modified' : 'added'); return }
     const at = new Date().toISOString();
     const {error} = await sb.from('docs').upsert({path, coll: parent(path), data, updated_at: at});
     if (error) throw error;
@@ -117,7 +130,7 @@
     id: leaf(path), path,
     set: v => put(path, clone(v)),
     async update(v) { const cur = cache.has(path) ? cache.get(path) : null; return put(path, Object.assign({}, cur || {}, clone(v))) },
-    async delete() { const {error} = await sb.from('docs').delete().eq('path', path); if (error) throw error; cache.delete(path); emit(path, null, 'removed') },
+    async delete() { if (!STAGE) { const {error} = await sb.from('docs').delete().eq('path', path); if (error) throw error } cache.delete(path); emit(path, null, 'removed') },
     async get() { await loadPrefix(path, true); return snap(path, cache.has(path) ? cache.get(path) : null) },
     onSnapshot(fn, err) {
       if (!docL.has(path)) docL.set(path, new Set()); docL.get(path).add(fn);
@@ -140,6 +153,7 @@
   const db = Object.freeze({doc, collection});
   const assets = Object.freeze({
     async upload(blob) {
+      if (STAGE) return {id: 'stage' + Date.now().toString(36), url: URL.createObjectURL(blob), sizeBytes: blob.size, contentType: blob.type};
       const ext = ((blob.type || '').split('/')[1] || 'bin').replace('jpeg', 'jpg').replace(/[^a-z0-9]/g, '');
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
       const path = 'a/' + id + '.' + ext;
