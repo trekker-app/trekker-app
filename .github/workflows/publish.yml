@@ -31,7 +31,7 @@ jobs:
           git config user.name "trekker-publish"; git config user.email "actions@users.noreply.github.com"
           git add -A index.html admin/index.html img
           git commit -qm "Publish staging to live"
-          git push -q origin HEAD:main
+          git pull -q --rebase origin main && git push -q origin HEAD:main
           echo "PUBLISHED=1" >> "$GITHUB_ENV"
       - name: Rebuild the Android APK
         if: env.PUBLISHED == '1'
