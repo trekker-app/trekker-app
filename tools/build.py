@@ -87,6 +87,8 @@ GATE_OLD = 'if(!gateOk())gateShow();'
 assert admin.count(GATE_OLD) == 1
 GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow();return}
  I18N.word&&I18N.word('البريد أو كلمة المرور غلط','Wrong email or password');
+ /* phone (Ahmed 2026-12-01): tapping «دخول»/«تأكيد» with the keyboard open closed the keyboard, the card moved and the tap missed; submit on the press itself */
+ (function(){const g=document.getElementById('gate');if(!g||g._tkPd)return;g._tkPd=1;g.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.gbtn');if(!b||b.disabled)return;const f=b.closest('form');if(!f)return;e.preventDefault();f.requestSubmit()})})();
  gateDraw=function(){const c=document.getElementById('gcard');c.innerHTML=gateHead('لوحة الإدارة · دخول المدير')+`
   <form id="gf1" autocomplete="on" novalidate>
    <label for="gem">البريد الإلكتروني</label><input type="email" id="gem" class="lat" dir="ltr" autocomplete="username" value="${GATE.email}">
@@ -102,7 +104,7 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    er.style.color=error?'':'#16a34a';er.textContent=gT(error?'ما قدرنا نرسل الرابط، حاول بعد شوي':'أرسلنا رابط تغيير كلمة المرور لبريدك')};
   const pw=c.querySelector('#gpw');c.querySelector('#gsh').onclick=e=>{const sh=pw.type==='password';pw.type=sh?'text':'password';e.target.textContent=gT(sh?'إخفاء':'إظهار')};
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
-   const {error}=await sb.auth.signInWithPassword({email:em,password:pw.value});b.disabled=false;
+   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('ما وصل رد، سكّر الصفحة وافتحها من جديد');return}b.disabled=false;
    if(error){er.textContent=gT('البريد أو كلمة المرور غلط');return}
    if(!(await TK_AAL_OK())){mfaDraw();return}
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
