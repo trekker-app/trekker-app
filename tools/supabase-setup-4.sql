@@ -1,6 +1,9 @@
 -- Trekker step 4: safety net + usage numbers. Paste all of this into Supabase → SQL Editor → New query → Run.
 -- Safe to run more than once.
 
+-- 0) The nightly backup reads with the Supabase secret key (role service_role), which needs read access too.
+grant select on public.docs to service_role;
+
 -- 1) History of every admin document: before a row in "docs" is changed or deleted, its old copy is kept.
 --    At most one copy per document per hour, kept for 3 days (so the free 500 MB database never fills up).
 create table if not exists public.docs_history (
