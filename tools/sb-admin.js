@@ -25,7 +25,34 @@
   const lastUse = () => { try { return +localStorage.getItem(IK) || 0 } catch (e) { return 0 } };
   let _iw = 0; const markUse = () => { const n = Date.now(); if (n - _iw < 15000) return; _iw = n; try { localStorage.setItem(IK, String(n)) } catch (e) {} };
   let _out = false;
-  const idleOut = () => { if (_out) return; _out = true; sb.auth.signOut().catch(() => {}).then(() => { try { localStorage.removeItem(IK) } catch (e) {} location.reload() }) };
+  /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
+  window.TK_LOGOUT = async (msg) => {
+    if (_out) return; _out = true;
+    try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
+    /* the local sign-out can wait forever on a stuck auth call (Ahmed's phone, 2026-12-01), so it gets a time limit too; the keys below are removed anyway */
+    try { await Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(r => setTimeout(r, 1500))]) } catch (e) {}
+    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid').forEach(k => localStorage.removeItem(k)) } catch (e) {}
+    if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
+    location.reload();
+  };
+  const idleOut = () => TK_LOGOUT('طلعت تلقائياً بعد 20 دقيقة بدون استخدام');
+  /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
+  const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
+  window.TK_CLAIM = async () => {
+    if (window.TK_STAGING) return;   /* the read-only staging admin never takes over the live admin's login */
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(SID, id) } catch (e) {}
+    try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
+    try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
+  };
+  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحد على الأدمن من جهاز ثاني، فطلّعناك من هنا') };
+  const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
+  if (!window.TK_STAGING) authReady.then(() => {
+    if (!mySid()) TK_CLAIM(); else loginCheck();
+    sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
+    setInterval(loginCheck, 60000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loginCheck() });
+  });
   const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, markUse, {passive: true, capture: true}));
   /* use inside the embedded app pane counts too */
@@ -59,21 +86,44 @@
     sb.channel('docs-all').on('postgres_changes', {event: '*', schema: 'public', table: 'docs'}, pl => {
       if (pl.eventType === 'DELETE') { const p = pl.old && pl.old.path; if (!p) return; cache.delete(p); emit(p, null, 'removed'); return }
       const row = pl.new; if (!row || !row.path) return;
+      if (!('data' in row) || row.data == null) { if (docL.has(row.path)) catchUp(); return }   // payload too big: fetch it
+      if (row.updated_at) ver.set(row.path, row.updated_at);
       const had = cache.has(row.path); cache.set(row.path, row.data); emit(row.path, row.data, had ? 'modified' : 'added');
     }).subscribe();
   }
+  const ver = new Map();               // path -> updated_at we last saw
   async function loadPrefix(prefix, exact) {
-    const q = sb.from('docs').select('path,data');
+    const q = sb.from('docs').select('path,data,updated_at');
     const {data, error} = exact ? await q.eq('path', prefix) : await q.like('path', prefix + '/%');
     if (error) throw error;
-    (data || []).forEach(r => { if (exact || parent(r.path) === prefix) cache.set(r.path, r.data) });
+    (data || []).forEach(r => { if (exact || parent(r.path) === prefix) { cache.set(r.path, r.data); ver.set(r.path, r.updated_at) } });
   }
+  /* Catch-up (Ahmed 2026-12-01: laptop did not refresh after changes on the phone). Realtime drops big rows
+     (free plan message limit) and misses changes while the laptop sleeps, so check the small updated_at column
+     of the watched docs every minute and when the tab comes back, and fetch only what changed. */
+  let polling = false;
+  async function catchUp() {
+    if (polling || document.visibilityState !== 'visible' || !docL.size) return; polling = true;
+    try {
+      const paths = [...docL.keys()];
+      const {data, error} = await sb.from('docs').select('path,updated_at').in('path', paths);
+      if (error) return;
+      for (const r of data || []) {
+        if (ver.has(r.path) && Date.parse(ver.get(r.path)) >= Date.parse(r.updated_at)) continue;
+        await loadPrefix(r.path, true); emit(r.path, cache.get(r.path), 'modified');
+      }
+    } catch (e) { console.warn('catchUp', e) } finally { polling = false }
+  }
+  setInterval(catchUp, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(catchUp, 800) });
   /* staging admin (…/staging/admin/): shows the real data but never writes, so testing can't touch live places */
   const STAGE = !!window.TK_STAGING;
   async function put(path, data) {
     if (STAGE) { const had = cache.has(path); cache.set(path, clone(data)); emit(path, clone(data), had ? 'modified' : 'added'); return }
-    const {error} = await sb.from('docs').upsert({path, coll: parent(path), data, updated_at: new Date().toISOString()});
+    const at = new Date().toISOString();
+    const {error} = await sb.from('docs').upsert({path, coll: parent(path), data, updated_at: at});
     if (error) throw error;
+    ver.set(path, at);
     const had = cache.has(path); cache.set(path, clone(data)); emit(path, clone(data), had ? 'modified' : 'added');
   }
   const doc = path => ({

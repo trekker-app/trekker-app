@@ -61,9 +61,12 @@ APP_LOADER = r"""
 (function(){if(typeof REAL==='undefined'||!REAL)return;const C=window.TK_SB||{};if(!C.url||!C.key)return;
  let last=0;const apply=ms=>(ms||[]).forEach(m=>{try{window.postMessage(Object.assign({},m,{src:'trekker-admin'}),'*')}catch(e){}});
  try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(c.msgs)}}catch(e){}
- async function load(){try{const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});if(!r.ok)return;
-  const j=await r.json();const d=j&&j[0]&&j[0].data;if(!d||d.ts===last)return;last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d))}catch(e){}apply(d.msgs)}catch(e){}}
- load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},120000);
+ async function load(){try{const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
+  /* cheap check first (Disk IO, 2026-12-01): download the big content only when the admin published something new */
+  try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu'))return;if(ua)window._tkPubU=ua}}catch(e){}
+  const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',H);if(!r.ok)return;
+  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(d.msgs)}catch(e){}}
+ load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},300000);
  /* pull down at the top of a screen to refresh */
  const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';
  ind.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--acc,#1E3A5F)" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
@@ -101,6 +104,8 @@ GATE_OLD = 'if(!gateOk())gateShow();'
 assert admin.count(GATE_OLD) == 1
 GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow();return}
  I18N.word&&I18N.word('البريد أو كلمة المرور غلط','Wrong email or password');
+ /* phone (Ahmed 2026-12-01): tapping «دخول»/«تأكيد» with the keyboard open closed the keyboard, the card moved and the tap missed; submit on the press itself */
+ (function(){const g=document.getElementById('gate');if(!g||g._tkPd)return;g._tkPd=1;g.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.gbtn');if(!b||b.disabled)return;const f=b.closest('form');if(!f)return;e.preventDefault();f.requestSubmit()})})();
  gateDraw=function(){const c=document.getElementById('gcard');c.innerHTML=gateHead('لوحة الإدارة · دخول المدير')+`
   <form id="gf1" autocomplete="on" novalidate>
    <label for="gem">البريد الإلكتروني</label><input type="email" id="gem" class="lat" dir="ltr" autocomplete="username" value="${GATE.email}">
@@ -116,7 +121,7 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    er.style.color=error?'':'#16a34a';er.textContent=gT(error?'ما قدرنا نرسل الرابط، حاول بعد شوي':'أرسلنا رابط تغيير كلمة المرور لبريدك')};
   const pw=c.querySelector('#gpw');c.querySelector('#gsh').onclick=e=>{const sh=pw.type==='password';pw.type=sh?'text':'password';e.target.textContent=gT(sh?'إخفاء':'إظهار')};
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
-   const {error}=await sb.auth.signInWithPassword({email:em,password:pw.value});b.disabled=false;
+   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('ما وصل رد، سكّر الصفحة وافتحها من جديد');return}b.disabled=false;
    if(error){er.textContent=gT('البريد أو كلمة المرور غلط');return}
    if(!(await TK_AAL_OK())){mfaDraw();return}
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
@@ -128,14 +133,18 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    <div class="gerr" id="ger"></div><button class="gbtn" type="submit">${gT('تأكيد')}</button></form>
   <p style="text-align:center;margin:12px 0 0"><a href="#" id="gback" style="color:inherit;opacity:.8;font-size:13.5px">${gT('رجوع')}</a></p>`;
   const i=c.querySelector('#gcode');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);if(i.value.length===6)c.querySelector('#gf2').requestSubmit()};
-  c.querySelector('#gback').onclick=e=>{e.preventDefault();sb.auth.signOut().then(()=>location.reload())};
+  c.querySelector('#gback').onclick=e=>{e.preventDefault();gateOut()};
   c.querySelector('#gf2').onsubmit=async e=>{e.preventDefault();const er=c.querySelector('#ger'),b=c.querySelector('.gbtn');if(i.value.length!==6)return;b.disabled=true;
-   try{const {data:fl}=await sb.auth.mfa.listFactors();const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 0;
-    const {error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value});if(error)throw error;
-    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
+   /* never hang on a dead session (Ahmed 2026-12-01: phone stuck on «تأكيد» after the laptop signed it out): 12 s limit, and an expired login goes back to the password screen */
+   const TO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('timeout'),ms))]);
+   try{const {data:ss}=await TO(sb.auth.getSession(),8000);if(!ss||!ss.session){gateOut();return}
+    const {data:fl,error:fe}=await TO(sb.auth.mfa.listFactors(),12000);if(fe&&/jwt|session|token|401|403/i.test(fe.message||''))throw 'expired';const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 'expired';
+    const {error}=await TO(sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value}),12000);if(error)throw(/jwt|session|token|expired|401|403/i.test(error.message||'')&&!/code|invalid totp/i.test(error.message||'')?'expired':error);
+    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، ادخل بالإيميل وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
- gateOut=function(){sb.auth.signOut().then(()=>location.reload())};
+ gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
+ try{const om=sessionStorage.getItem('tk-outmsg');if(om){sessionStorage.removeItem('tk-outmsg');let _k=0;const _w=setInterval(()=>{const c=document.getElementById('gcard');if(++_k>50)clearInterval(_w);if(c&&c.querySelector('form')&&!c.querySelector('.goutm')){clearInterval(_w);const d=document.createElement('p');d.className='goutm';d.textContent=om;d.style.cssText='text-align:center;font-size:13.5px;background:#fff3cd;color:#7a5b00;border-radius:10px;padding:8px 10px;margin:0 0 10px';c.prepend(d)}},100)}}catch(e){}
  sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();"""
 admin = admin.replace(GATE_OLD, GATE_NEW)
@@ -151,7 +160,10 @@ PUB = r"""
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
  async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(JSON.parse(JSON.stringify(m)));
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()})}catch(e){console.warn('pub',e)}}
+  /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
+  const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
+  try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
