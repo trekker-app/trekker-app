@@ -76,18 +76,41 @@
     sb.channel('docs-all').on('postgres_changes', {event: '*', schema: 'public', table: 'docs'}, pl => {
       if (pl.eventType === 'DELETE') { const p = pl.old && pl.old.path; if (!p) return; cache.delete(p); emit(p, null, 'removed'); return }
       const row = pl.new; if (!row || !row.path) return;
+      if (!('data' in row) || row.data == null) { if (docL.has(row.path)) catchUp(); return }   // payload too big: fetch it
+      if (row.updated_at) ver.set(row.path, row.updated_at);
       const had = cache.has(row.path); cache.set(row.path, row.data); emit(row.path, row.data, had ? 'modified' : 'added');
     }).subscribe();
   }
+  const ver = new Map();               // path -> updated_at we last saw
   async function loadPrefix(prefix, exact) {
-    const q = sb.from('docs').select('path,data');
+    const q = sb.from('docs').select('path,data,updated_at');
     const {data, error} = exact ? await q.eq('path', prefix) : await q.like('path', prefix + '/%');
     if (error) throw error;
-    (data || []).forEach(r => { if (exact || parent(r.path) === prefix) cache.set(r.path, r.data) });
+    (data || []).forEach(r => { if (exact || parent(r.path) === prefix) { cache.set(r.path, r.data); ver.set(r.path, r.updated_at) } });
   }
+  /* Catch-up (Ahmed 2026-12-01: laptop did not refresh after changes on the phone). Realtime drops big rows
+     (free plan message limit) and misses changes while the laptop sleeps, so check the small updated_at column
+     of the watched docs every minute and when the tab comes back, and fetch only what changed. */
+  let polling = false;
+  async function catchUp() {
+    if (polling || document.visibilityState !== 'visible' || !docL.size) return; polling = true;
+    try {
+      const paths = [...docL.keys()];
+      const {data, error} = await sb.from('docs').select('path,updated_at').in('path', paths);
+      if (error) return;
+      for (const r of data || []) {
+        if (ver.has(r.path) && Date.parse(ver.get(r.path)) >= Date.parse(r.updated_at)) continue;
+        await loadPrefix(r.path, true); emit(r.path, cache.get(r.path), 'modified');
+      }
+    } catch (e) { console.warn('catchUp', e) } finally { polling = false }
+  }
+  setInterval(catchUp, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(catchUp, 800) });
   async function put(path, data) {
-    const {error} = await sb.from('docs').upsert({path, coll: parent(path), data, updated_at: new Date().toISOString()});
+    const at = new Date().toISOString();
+    const {error} = await sb.from('docs').upsert({path, coll: parent(path), data, updated_at: at});
     if (error) throw error;
+    ver.set(path, at);
     const had = cache.has(path); cache.set(path, clone(data)); emit(path, clone(data), had ? 'modified' : 'added');
   }
   const doc = path => ({
