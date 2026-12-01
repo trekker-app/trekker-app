@@ -31,7 +31,8 @@
   window.TK_LOGOUT = async (msg) => {
     if (_out) return; _out = true;
     try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
-    try { await sb.auth.signOut({scope: 'local'}) } catch (e) {}
+    /* the local sign-out can wait forever on a stuck auth call (Ahmed's phone, 2026-12-01), so it gets a time limit too; the keys below are removed anyway */
+    try { await Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(r => setTimeout(r, 1500))]) } catch (e) {}
     try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid').forEach(k => localStorage.removeItem(k)) } catch (e) {}
     if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
     location.reload();
