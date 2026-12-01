@@ -1616,7 +1616,7 @@ async function grvFetch(id){if(!grvOn())return;const p=pl(id);if(!p)return;const
  if(GRC[k]&&GRC[k].lg===grvL()&&GRC[k].wt===!!(S.promoCfg||{}).grevTxt){const b=box();if(b)b.innerHTML=grvHtml(GRC[k],id);return}
  if(GRC[k]==='busy')return;GRC[k]='busy';
  try{await gmLoad();const {Place}=await google.maps.importLibrary('places');const g=new Place({id:gid,requestedLanguage:grvL()});const wt=!!(S.promoCfg||{}).grevTxt;await g.fetchFields({fields:wt?['rating','userRatingCount','reviews','googleMapsURI']:['rating','userRatingCount','googleMapsURI']});
-  const d={lg:grvL(),wt,r:g.rating||0,n:g.userRatingCount||0,u:g.googleMapsURI||'',rv:wt?(g.reviews||[]).slice(0,3):[].map(r=>({a:(r.authorAttribution||{}).displayName||'',au:(r.authorAttribution||{}).uri||'',s:r.rating||0,w:r.relativePublishTimeDescription||'',t:r.text||'',o:r.originalText||''}))};
+  const d={lg:grvL(),wt,r:g.rating||0,n:g.userRatingCount||0,u:g.googleMapsURI||'',rv:(wt?(g.reviews||[]).slice(0,3):[]).map(r=>({a:(r.authorAttribution||{}).displayName||'',au:(r.authorAttribution||{}).uri||'',s:r.rating||0,w:r.relativePublishTimeDescription||'',t:r.text||'',o:r.originalText||''}))};
   GRC[k]=d;if(S.page===id){const b=box();if(b)b.innerHTML=grvHtml(d,id)}}catch(e){delete GRC[k]}}
 const GPC={};
 const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};return (x.displayName||'')+'|'+(ph.widthPx||0)+'x'+(ph.heightPx||0)};
