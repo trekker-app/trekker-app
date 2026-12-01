@@ -149,7 +149,7 @@ PUB = r"""
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
   try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e)}}
+  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}

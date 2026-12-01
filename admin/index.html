@@ -1885,7 +1885,7 @@ const stStsSet=(k,ts)=>{const o=stSts();o[k]=ts;try{Storage.prototype.setItem.ca
 async function stPush(k){if(!DB)return;let v=localStorage.getItem(k);if(v==null)return;
  if(k==='tk-edits'&&ASSETS&&v.includes('data:image')){try{const E=JSON.parse(v);for(const id in E){const g=E[id].gal||[];for(let i=0;i<g.length;i++){if(/^data:/.test(g[i])){const b=await (await fetch(g[i])).blob();const r=await ASSETS.upload(b);g[i]=r.url;if(EDITS[id]&&EDITS[id].gal)EDITS[id].gal[i]=r.url}}if(/^data:/.test(E[id].logo||'')){const b=await (await fetch(E[id].logo)).blob();const r=await ASSETS.upload(b);E[id].logo=r.url;if(EDITS[id])EDITS[id].logo=r.url}}v=JSON.stringify(E);_stApplying=true;try{localStorage.setItem(k,v)}catch(e){}_stApplying=false}catch(e){console.warn('st img',e)}}
  if(k==='tk-uph'&&ASSETS&&v.includes('data:image')){try{const E=JSON.parse(v);for(const x of E){if(/^data:/.test(x.url||'')){const r=await ASSETS.upload(await (await fetch(x.url)).blob());x.url=r.url;const y=UPH.find(z=>z.id===x.id);if(y)y.url=r.url}}v=JSON.stringify(E);_stApplying=true;try{localStorage.setItem(k,v)}catch(e){}_stApplying=false}catch(e){console.warn('st uph',e)}}
- const ts=Date.now();stStsSet(k,ts);try{await DB.doc('st/'+k.slice(3)).set({v,ts})}catch(e){console.warn('st put',k,e)}}
+ const ts=Date.now();stStsSet(k,ts);try{await DB.doc('st/'+k.slice(3)).set({v,ts})}catch(e){console.warn('st put',k,e);/* server busy (Disk IO, 2026-12-01): keep trying so the change is never lost */clearTimeout(_stT[k]);_stT[k]=setTimeout(()=>stPush(k),30000)}}
 function stMerge(a,b){if(Array.isArray(a)&&Array.isArray(b)){const ids=new Set();return [...new Set([...a,...b].map(x=>JSON.stringify(x)))].map(x=>JSON.parse(x)).filter(x=>{if(!x||typeof x!=='object'||x.id==null)return true;if(ids.has(x.id))return false;ids.add(x.id);return true})}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o=Object.assign({},a);for(const k in b)o[k]=k in a?stMerge(a[k],b[k]):b[k];return o}return b===undefined?a:b}
 let _stAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{_stAct=Date.now()},{passive:true,capture:true}));
@@ -2315,7 +2315,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
   try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e)}}
+  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
