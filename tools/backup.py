@@ -8,7 +8,7 @@ can be read, so the backup holds just the published places. The workflow encrypt
 stored, because private rows include business and user details.
 Restore one document: python3 tools/backup.py --show FILE.json.gz  (lists paths, sizes, dates)
 """
-import gzip, json, os, sys, urllib.request, datetime
+import gzip, json, os, sys, urllib.request, urllib.error, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(ROOT, 'tools', 'sb-config.json')))
@@ -29,8 +29,11 @@ if key.startswith('eyJ'): H['Authorization'] = 'Bearer ' + key   # old-style ser
 rows, step = [], 200
 while True:
     url = f"{cfg['url']}/rest/v1/docs?select=path,coll,data,updated_at&order=path&limit={step}&offset={len(rows)}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=120) as r:
-        page = json.load(r)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=120) as r:
+            page = json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit(f'backup: Supabase said {e.code}: {e.read()[:300].decode("utf8", "replace")}')
     rows += page
     if len(page) < step: break
 
