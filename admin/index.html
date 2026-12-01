@@ -2312,7 +2312,10 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
  async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(JSON.parse(JSON.stringify(m)));
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()})}catch(e){console.warn('pub',e)}}
+  /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
+  const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
+  try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e)}}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}

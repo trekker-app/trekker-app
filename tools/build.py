@@ -47,9 +47,12 @@ APP_LOADER = r"""
 (function(){if(typeof REAL==='undefined'||!REAL)return;const C=window.TK_SB||{};if(!C.url||!C.key)return;
  let last=0;const apply=ms=>(ms||[]).forEach(m=>{try{window.postMessage(Object.assign({},m,{src:'trekker-admin'}),'*')}catch(e){}});
  try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(c.msgs)}}catch(e){}
- async function load(){try{const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});if(!r.ok)return;
-  const j=await r.json();const d=j&&j[0]&&j[0].data;if(!d||d.ts===last)return;last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d))}catch(e){}apply(d.msgs)}catch(e){}}
- load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},120000);
+ async function load(){try{const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
+  /* cheap check first (Disk IO, 2026-12-01): download the big content only when the admin published something new */
+  try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu'))return;if(ua)window._tkPubU=ua}}catch(e){}
+  const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',H);if(!r.ok)return;
+  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(d.msgs)}catch(e){}}
+ load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},300000);
  /* pull down at the top of a screen to refresh */
  const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';
  ind.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--acc,#1E3A5F)" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
@@ -143,7 +146,10 @@ PUB = r"""
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
  async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(JSON.parse(JSON.stringify(m)));
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()})}catch(e){console.warn('pub',e)}}
+  /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
+  const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
+  try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e)}}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
