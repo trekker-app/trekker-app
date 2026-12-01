@@ -230,6 +230,76 @@
    "name": "2026-12-01-11.xlsx",
    "country": "Japan",
    "date": "2026-12-01"
+  },
+  {
+   "id": "12SCIaFWWOekMN2A-xkAYLx9pFpga4F1w",
+   "path": "nigeria-2026-12-01-12SCIaFW.xlsx",
+   "name": "2026-12-01-trends.xlsx",
+   "country": "Nigeria",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "1DP6j4Mbu_zUvNS59yUWi5AeIPE0aai19",
+   "path": "lesotho-2026-12-01-1DP6j4Mb.xlsx",
+   "name": "2026-12-01.xlsx",
+   "country": "Lesotho",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "14pGt4w-uGNAgc0o_mE0xCg65v70JFZlB",
+   "path": "nicaragua-2026-12-01-14pGt4w-.xlsx",
+   "name": "2026-12-01-trends-2.xlsx",
+   "country": "Nicaragua",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "1kJvP7gRn7yJS1CZI5gs-x5DKAkzhJ7nx",
+   "path": "nicaragua-2026-12-01-1kJvP7gR.xlsx",
+   "name": "2026-12-01-trends.xlsx",
+   "country": "Nicaragua",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "1hVFVgxDOAE-K5irwDn-n563J-5IpwK7U",
+   "path": "new-zealand-2026-12-01-1hVFVgxD.xlsx",
+   "name": "2026-12-01-trends.xlsx",
+   "country": "New Zealand",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "1mWROw7Cbl7gfg0Wga4XRbnEqrqSwVDz3",
+   "path": "spain-2026-12-01-1mWROw7C.xlsx",
+   "name": "2026-12-01.xlsx",
+   "country": "Spain",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "1CqDZCNFO3yyfm6ZDa2YS-VbgkQNIZlJl",
+   "path": "japan-2026-12-01-1CqDZCNF.xlsx",
+   "name": "2026-12-01-13.xlsx",
+   "country": "Japan",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-01-gulf.xlsx",
+   "path": "saudi-arabia-2026-12-01-f252f577.xlsx",
+   "name": "2026-12-01-gulf.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Turkey/2026-12-01-trends.xlsx",
+   "path": "turkey-2026-12-01-75471162.xlsx",
+   "name": "2026-12-01-trends.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Turkey/2026-12-01.xlsx",
+   "path": "turkey-2026-12-01-0d88b1fe.xlsx",
+   "name": "2026-12-01.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-01"
   }
  ]
 }
