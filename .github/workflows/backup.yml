@@ -1,0 +1,42 @@
+name: Nightly backup
+# Every night at 3:00 AM Kuwait (00:00 UTC) the Supabase "docs" table is saved to the "backups" branch.
+# Secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_SECRET_KEY  Supabase → Project Settings → API Keys → secret key (lets the backup read private rows)
+#   BACKUP_PASSWORD      any long password; the file is encrypted with it (keep it somewhere safe)
+# Without both secrets only the public rows (published places) are saved, unencrypted (they are public anyway).
+on:
+  schedule: [{cron: '0 0 * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: backup, cancel-in-progress: false}
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Save the database
+        env:
+          SB_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          PW: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          set -e
+          D=$(TZ=Asia/Kuwait date +%Y-%m-%d-%H%M)
+          if [ -n "$SB_KEY" ] && [ -n "$PW" ]; then
+            python3 tools/backup.py /tmp/b.json.gz
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in /tmp/b.json.gz -out "/tmp/trekker-$D.json.gz.enc" -pass env:PW
+            echo "FILE=trekker-$D.json.gz.enc" >> "$GITHUB_ENV"
+          else
+            SB_KEY= python3 tools/backup.py "/tmp/trekker-$D-public.json.gz"
+            echo "FILE=trekker-$D-public.json.gz" >> "$GITHUB_ENV"
+          fi
+      - name: Store it on the "backups" branch (last 60 kept)
+        run: |
+          set -e
+          git config user.name "trekker-backup"; git config user.email "actions@users.noreply.github.com"
+          if git fetch origin backups 2>/dev/null; then git checkout -B backups FETCH_HEAD; else git checkout --orphan backups; git rm -rqf .; fi
+          mkdir -p db; cp "/tmp/$FILE" db/
+          ls -1 db | sort | head -n -60 | while read f; do git rm -q "db/$f"; done
+          printf '# Trekker backups\n\nOne file per night in db/. Encrypted files (.enc) need BACKUP_PASSWORD:\n\n    openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in FILE.json.gz.enc -out FILE.json.gz\n    python3 tools/backup.py --show FILE.json.gz\n' > README.md
+          git add -A db README.md
+          git commit -qm "Backup $FILE" && git push -q origin backups

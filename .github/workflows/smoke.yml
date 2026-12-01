@@ -1,0 +1,23 @@
+name: Smoke test
+# Opens the app and the admin in a real browser and fails if places don't load, a place page doesn't open,
+# the admin login doesn't show, or any script error happens. Runs on every pull request and push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: '20'}
+      - name: Install browser
+        run: npm i --no-save --no-package-lock playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Test the staging files
+        if: hashFiles('staging/index.html') != ''
+        run: node tools/smoke.js staging
+      - name: Test the live files
+        run: node tools/smoke.js .

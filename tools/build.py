@@ -1,24 +1,38 @@
 #!/usr/bin/env python3
 """Builds the public site from the two prototype files.
 
-  python3 tools/build.py APP_HTML ADMIN_HTML
+  python3 tools/build.py APP_HTML ADMIN_HTML           -> staging/ (test link, nothing reaches users)
+  python3 tools/build.py APP_HTML ADMIN_HTML --live    -> the live site (only the "Publish staging" workflow should do this)
 
 writes index.html (the app) and admin/index.html (the admin, behind a Supabase login).
+Staging: https://trekker-app.github.io/trekker-app/staging/ (app) and .../staging/admin/ (admin, read-only:
+it shows the real data but never saves anything). Publish to users with the GitHub Actions workflow
+"Publish staging to live" (it runs the smoke test first).
 Supabase project URL + publishable key come from tools/sb-config.json (both are public by design).
 """
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = lambda *p: os.path.join(ROOT, *p)
-app_src, admin_src = sys.argv[1], sys.argv[2]
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+LIVE = '--live' in sys.argv
+app_src, admin_src = args[0], args[1]
+OUT = ROOT if LIVE else T('staging')
+O = lambda *p: os.path.join(OUT, *p)
 cfg = json.load(open(T('tools', 'sb-config.json')))
-CFG = '<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key']}) + ';' + ('window.TK_GM_KEY=' + json.dumps(cfg['gmaps']) + ';' if cfg.get('gmaps') else '') + '</script>\n'
-
+CFG = ('<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key']}) + ';' + ('window.TK_GM_KEY=' + json.dumps(cfg['gmaps']) + ';' if cfg.get('gmaps') else '')
+       + 'window.TK_STAGING=/\\/staging\\//.test(location.pathname);</script>\n')
+# Staging and live files are byte-for-byte the same; the page itself checks whether it runs under /staging/.
+# So "Publish staging to live" only copies files, and what you tested is exactly what users get.
+def stage_bar(text):
+    return ('<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent=' + json.dumps(text, ensure_ascii=False) + ';'
+            'd.style.cssText="position:fixed;z-index:2147483647;left:50%;bottom:6px;transform:translateX(-50%);background:#f59e0b;color:#111;font:700 12px system-ui;padding:4px 12px;border-radius:999px;pointer-events:none;opacity:.92";'
+            'document.body.appendChild(d)}</script>\n')
 app = open(app_src, encoding='utf8').read()
 admin = open(admin_src, encoding='utf8').read()
 # ---------- photos: embedded base64 images become files in img/ (loaded only when shown) ----------
 import base64, hashlib, shutil
-IMGDIR = T('img')
+IMGDIR = O('img')
 shutil.rmtree(IMGDIR, ignore_errors=True); os.makedirs(IMGDIR)
 _EXT = {'jpeg': 'jpg', 'jpg': 'jpg', 'png': 'png', 'webp': 'webp', 'gif': 'gif', 'svg+xml': 'svg'}
 _IMRX = re.compile(r'"([A-Za-z0-9_]+)": ?"data:image/(jpeg|jpg|png|webp|gif|svg\+xml);base64,([A-Za-z0-9+/=]+)"')
@@ -80,7 +94,7 @@ head = '''<!doctype html>
 ''' + CFG + '</head>\n<body>\n'
 tail = ('\n<script>\n' + bridge + '\n</script>\n' + APP_LOADER +
         "<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>\n</body>\n</html>\n")
-open(T('index.html'), 'w', encoding='utf8').write(head + app + tail)
+open(O('index.html'), 'w', encoding='utf8').write(head + app + stage_bar('نسخة تجريبية · STAGING') + tail)
 
 # ---------- admin ----------
 GATE_OLD = 'if(!gateOk())gateShow();'
@@ -217,6 +231,17 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
          + SB + '</head>\n<body>\n' + admin + PUB + CHPW + '</body>\n</html>\n')
-os.makedirs(T('admin'), exist_ok=True)
-open(T('admin', 'index.html'), 'w', encoding='utf8').write(admin)
-print('index.html', os.path.getsize(T('index.html')), 'admin/index.html', os.path.getsize(T('admin', 'index.html')))
+# admin under /staging/ reads the real World inbox files of the live site (no change on the live admin)
+INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
+assert admin.count(INB) == 1, 'inboxBase changed'
+admin = admin.replace(INB, "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'').replace('/staging/admin','/admin')+'/inbox/';")
+admin = admin.replace('</body>\n</html>\n', stage_bar('نسخة تجريبية · للمشاهدة فقط، ما ينحفظ شي') + '</body>\n</html>\n')
+if not LIVE:
+    # static files the pages need, copied next to them
+    for f in ('sw.js', 'manifest.webmanifest'):
+        shutil.copy(T(f), O(f))
+    for d in ('icons', 'vendor'):
+        shutil.rmtree(O(d), ignore_errors=True); shutil.copytree(T(d), O(d))
+os.makedirs(O('admin'), exist_ok=True)
+open(O('admin', 'index.html'), 'w', encoding='utf8').write(admin)
+print('LIVE site' if LIVE else 'STAGING (test link only)', '| index.html', os.path.getsize(O('index.html')), 'admin/index.html', os.path.getsize(O('admin', 'index.html')))
