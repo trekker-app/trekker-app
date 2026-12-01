@@ -728,7 +728,7 @@ function applyPromo(){applyCats();P.forEach(p=>{if(!ALLP.some(x=>x.id===p.id))AL
  P.length=0;P.push(...top,...vis.filter(p=>!top.includes(p)))}
 
 const S={tab:'home',scope:'near',cat:'all',q:'',signed:false,user:null,home:'KW',cur:'KW',dialect:'KW',view:null,saved:new Set(),trip:[],when:'الجمعة',invited:[],sel:null,theme:null,pending:null,rated:{}};
-try{const s=JSON.parse(localStorage.getItem('trekker')||'null');if(s){Object.assign(S,s,{saved:new Set(s.saved||[]),tab:'home',sel:null,pending:null});}if(S.view&&S.view.cc==='KW'&&S.view.city){const r=REG.KW.find(x=>x[1].includes(S.view.city));S.view=r?{cc:'KW',reg:r[0]}:{cc:'KW'}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('trekker')||'null');if(s){Object.assign(S,s,{saved:new Set(s.saved||[]),tab:'home',sel:null,pending:null,scope:'near',view:null});}if(S.view&&S.view.cc==='KW'&&S.view.city){const r=REG.KW.find(x=>x[1].includes(S.view.city));S.view=r?{cc:'KW',reg:r[0]}:{cc:'KW'}}}catch(e){}
 const save=()=>{try{localStorage.setItem('trekker',JSON.stringify({...S,saved:[...S.saved]}))}catch(e){}};
 /* country before any permission: device region / language, then time zone, else Kuwait */
 const TZC={'Asia/Kuwait':'KW','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Dubai':'AE','Asia/Muscat':'OM'};
@@ -780,7 +780,7 @@ function tkNameFix(){try{const lg=window.I18N&&I18N.lang;P.forEach(p=>{if(lg&&lg
  const g=GN[p.id];if(g&&(n===g[0]||n===g[1])){p.n=g[1];p.en=g[2]}else if(!ARS.test(n)){p.en=n;p.n=p.nAr||enToAr(n)}if(lg&&lg!=='ar'&&p.en&&p._enW!==p.n){I18N.word(p.n,{[lg]:p.en});p._enW=p.n}})}catch(e){}}
 /* places whose city came in English (Excel) show it in Arabic when known */function tkCityFix(){try{P.forEach(p=>{const c=String(p.city||'');if(c&&!/[\u0600-\u06FF]/.test(c)){const a=CITY_ARX[cityK(c)];if(a){p.cityEn=p.cityEn||c;p.city=a}}})}catch(e){}}setTimeout(tkCityFix,0);
 const cityOf=p=>{const c=String(p&&p.city||'').trim();if(!c||/^غير محدد/.test(c))return '';if(p.cityEn&&window.I18N&&I18N.lang&&I18N.lang!=='ar')return p.cityEn;return c};
-const loc=p=>{const c=cityOf(p),k=C[p.cc]||C.KW;return `${k.f} ${c||k.n}`};
+const loc=p=>{const c=cityOf(p),k=C[p.cc]||(p.cc?{f:flagOf(p.cc),n:ctryName(p.cc)}:C.KW);return `${k.f} ${c||k.n}`};
 const D=()=>C[S.dialect]||C.KW;
 
 /* ---------- views ---------- */
