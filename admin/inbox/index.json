@@ -300,6 +300,27 @@
    "name": "2026-12-01.xlsx",
    "country": "Turkey",
    "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Georgia/2026-12-01-trends.xlsx",
+   "path": "georgia-2026-12-01-3d181c2d.xlsx",
+   "name": "2026-12-01-trends.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Georgia/2026-12-01.xlsx",
+   "path": "georgia-2026-12-01-fae718b8.xlsx",
+   "name": "2026-12-01.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-01-gulf-2.xlsx",
+   "path": "saudi-arabia-2026-12-01-86851c30.xlsx",
+   "name": "2026-12-01-gulf-2.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-01"
   }
  ]
 }
