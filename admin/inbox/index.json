@@ -419,6 +419,13 @@
    "name": "2026-12-02-trends-4.xlsx",
    "country": "United Kingdom",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Netherlands/2026-12-02.xlsx",
+   "path": "netherlands-2026-12-02-88f2e9dd.xlsx",
+   "name": "2026-12-02.xlsx",
+   "country": "Netherlands",
+   "date": "2026-12-02"
   }
  ]
 }
