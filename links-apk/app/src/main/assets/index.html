@@ -81,7 +81,7 @@ function share(){
   <div class="lnk">${esc(url||'ما لقيت لنك بالمشاركة')}</div>
   <div class="lbl">الدولة (اختياري)</div><div class="chips" id="ch">${chips}</div>
   <select id="w" style="display:${CC&&!GULF.some(c=>c[2]===CC)?'block':'none'}"><option value="">اختر دولة…</option>${WORLD.map(c=>`<option value="${c[2]}"${CC===c[2]?' selected':''}>${c[0]} ${c[1]}</option>`).join('')}</select>
-  <textarea id="n" placeholder="ملاحظة… (مثلًا: كافيه جديد بالرياض عليه طوابير)"></textarea>
+  <textarea id="n" placeholder="اسم المكان أو المنطقة (مهم)… مثلًا: كافيه X بحطين، الرياض"></textarea>
   <button class="btn" id="go"${url?'':' disabled'}>✓ أرسل</button><div class="err" id="e"></div></div>`;
   $('#ch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
     const was=b.classList.contains('on'); document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
