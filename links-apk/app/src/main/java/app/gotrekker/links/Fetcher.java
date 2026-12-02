@@ -49,19 +49,21 @@ final class Fetcher {
                         String type = cr.getType(u);
                         if (type == null) type = "application/octet-stream";
                         byte[] b = readAll(cr.openInputStream(u));
-                        String ext = type.startsWith("video") ? ".mp4" : type.contains("png") ? ".png" : ".jpg";
-                        paths.add(upload(key, id + "-" + (++n) + ext, b, type));
+                        ++n;
+                        if (type.startsWith("video")) { paths.addAll(putVideo(app, key, id + "-" + n, b)); continue; }
+                        String ext = type.contains("png") ? ".png" : ".jpg";
+                        paths.add(upload(key, id + "-" + n + ext, b, type));
                     }
                 } else if (url != null && !url.isEmpty()) {
                     String[] got = videoOf(url);
                     cap = got[1];
                     if (got[0] == null) { report(key, id, paths, "fail", cap); toast(app, "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                     byte[] b = get(got[0], url);
-                    paths.add(upload(key, id + "-1.mp4", b, "video/mp4"));
+                    paths.addAll(putVideo(app, key, id + "-1", b));
                 }
                 if (paths.isEmpty()) { if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                 report(key, id, paths, "ok", cap);
-                msg = paths.size() == 1 ? "✓ انرفع الفيديو، الايجنت بيحلله" : "✓ انرفعت " + paths.size() + " ملفات، الايجنت بيحللها";
+                msg = "✓ انرفع، الايجنت بيحلله بأقرب تشغيلة";
             } catch (Exception e) {
                 try { report(key, id, new ArrayList<>(), "fail", null); } catch (Exception ignored) { }
                 msg = "انحفظ اللنك، بس ما قدرت أرفع الفيديو";
@@ -69,6 +71,84 @@ final class Fetcher {
             toast(app, msg);
             if (after != null) new Handler(Looper.getMainLooper()).post(after);
         }).start();
+    }
+
+
+    /** TikTok offers the same video in several qualities: take the smallest (the scout only needs to read it). */
+    static String smallestTikTok(String html) {
+        try {
+            String js = first(html, "<script id=\"__UNIVERSAL_DATA_FOR_REHYDRATION__\"[^>]*>(.*?)</script>");
+            if (js == null) return null;
+            JSONObject video = new JSONObject(js).getJSONObject("__DEFAULT_SCOPE__").getJSONObject("webapp.video-detail")
+                    .getJSONObject("itemInfo").getJSONObject("itemStruct").getJSONObject("video");
+            JSONArray br = video.optJSONArray("bitrateInfo");
+            String best = null; long min = Long.MAX_VALUE;
+            if (br != null) for (int i = 0; i < br.length(); i++) {
+                JSONObject o = br.getJSONObject(i);
+                long rate = o.optLong("Bitrate", Long.MAX_VALUE);
+                JSONObject pa = o.optJSONObject("PlayAddr");
+                JSONArray ul = pa == null ? null : pa.optJSONArray("UrlList");
+                if (ul != null && ul.length() > 0 && rate < min) { min = rate; best = ul.getString(ul.length() - 1); }
+            }
+            if (best == null) best = video.optString("playAddr", null);
+            return best;
+        } catch (Exception e) { return null; }
+    }
+
+    /** Uploads small picture sheets (9 frames each) instead of the whole video; the video itself only if that fails. */
+    static List<String> putVideo(Context app, String key, String base, byte[] video) throws Exception {
+        List<String> out = new ArrayList<>();
+        try {
+            List<byte[]> sheets = sheets(app, video);
+            if (!sheets.isEmpty()) {
+                for (int i = 0; i < sheets.size(); i++)
+                    out.add(upload(key, base + "-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sheets.get(i), "image/jpeg"));
+                return out;
+            }
+        } catch (Exception ignored) { out.clear(); }
+        out.add(upload(key, base + ".mp4", video, "video/mp4"));
+        return out;
+    }
+
+    /** one frame every 2 s (3 s for long videos, at most 90), 3×3 per sheet, 1080 px wide JPEG */
+    static List<byte[]> sheets(Context app, byte[] video) throws Exception {
+        java.io.File f = java.io.File.createTempFile("tk", ".mp4", app.getCacheDir());
+        List<byte[]> out = new ArrayList<>();
+        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+        try {
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(video); }
+            r.setDataSource(f.getAbsolutePath());
+            long dur = Long.parseLong(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION));
+            long step = dur > 180000 ? 3000 : 2000;
+            List<android.graphics.Bitmap> frames = new ArrayList<>();
+            for (long t = 500; t < dur && frames.size() < 90; t += step) {
+                android.graphics.Bitmap b = r.getFrameAtTime(t * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                if (b == null) continue;
+                int w = 360, h = Math.max(1, Math.round(b.getHeight() * (360f / b.getWidth())));
+                frames.add(android.graphics.Bitmap.createScaledBitmap(b, w, h, true));
+                b.recycle();
+            }
+            for (int i = 0; i < frames.size(); i += 9) {
+                List<android.graphics.Bitmap> part = frames.subList(i, Math.min(i + 9, frames.size()));
+                int cw = 360, ch = 0;
+                for (android.graphics.Bitmap b : part) ch = Math.max(ch, b.getHeight());
+                int rows = (part.size() + 2) / 3;
+                android.graphics.Bitmap sheet = android.graphics.Bitmap.createBitmap(cw * 3, ch * rows, android.graphics.Bitmap.Config.RGB_565);
+                android.graphics.Canvas c = new android.graphics.Canvas(sheet);
+                c.drawColor(android.graphics.Color.BLACK);
+                for (int k = 0; k < part.size(); k++) c.drawBitmap(part.get(k), (k % 3) * cw, (k / 3) * ch, null);
+                ByteArrayOutputStream o = new ByteArrayOutputStream();
+                sheet.compress(android.graphics.Bitmap.CompressFormat.JPEG, 72, o);
+                sheet.recycle();
+                out.add(o.toByteArray());
+            }
+            for (android.graphics.Bitmap b : frames) b.recycle();
+        } finally {
+            try { r.release(); } catch (Exception ignored) { }
+            //noinspection ResultOfMethodCallIgnored
+            f.delete();
+        }
+        return out;
     }
 
     /** returns {videoUrl or null, caption or null} */
@@ -80,7 +160,8 @@ final class Fetcher {
         if (cap == null) cap = meta(html, "og:title");
         String v = null;
         if (finalUrl.contains("tiktok.com")) {
-            v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
+            v = smallestTikTok(html);
+            if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
             String d = first(html, "\"desc\":\"([^\"]{3,})\"");
             if (d != null) cap = unesc(d);
         } else if (finalUrl.contains("instagram.com")) {
