@@ -917,8 +917,9 @@ const gmU=r=>r.app?(r.app.ml&&!gmIsS(r.app.ml)?r.app.ml:r.ll?gmS(r.ll.join(','))
    place link (query_place_id) and the card gets ✓. No match or several → ⚠️ and Ahmed picks on the small map (Maps Embed, free). */
 const gvQ=r=>gmRich(r.app.q||gmQof(r.app.ml)||r.app.en||r.f.name[0],r.app);
 const gvLink=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+encodeURIComponent(id);
-const gvSt=r=>!r.app?'':(r.app.ml&&!gmIsS(r.app.ml))||r.ll?'ok':r.app.gv==='none'||r.app.gv==='multi'?'warn':'wait';
-const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="الموقع مؤكد">✓</span>':s==='warn'?'<span class="gvb warn" title="الموقع يبي فحص">⚠️</span>':''};
+/* 2026-12-02 (Ahmed: Snoopy Island got ✓ but the pin was wrong): one Google match is NOT proof → 🟡 «check» until Ahmed confirms on the map */
+const gvSt=r=>!r.app?'':r.ll||r.app.gv==='ok'?'ok':r.app.gv==='one'?'check':(r.app.ml&&!gmIsS(r.app.ml))?'ok':r.app.gv==='none'||r.app.gv==='multi'?'warn':'wait';
+const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="الموقع مؤكد">✓</span>':s==='check'?'<span class="gvb warn" title="قوقل لقى مكان واحد، تأكد من الخريطة">🟡</span>':s==='warn'?'<span class="gvb warn" title="الموقع يبي فحص">⚠️</span>':''};
 let _gvRun=false;
 async function gvRun(){if(_gvRun||!window.TK_GM_KEY||window.TK_GM_FAIL)return;_gvRun=true;let n=0;
  try{const {Place}=await (gmLoadA().then(()=>google.maps.importLibrary('places')));
@@ -928,12 +929,13 @@ async function gvRun(){if(_gvRun||!window.TK_GM_KEY||window.TK_GM_FAIL)return;_g
     n++;if(n%10===0)impSave()}catch(e){console.warn('gv',e);if(window.TK_GM_FAIL||/API_KEY|not authorized|activated|PERMISSION|billing/i.test(String(e&&e.message)))break}
    await new Promise(z=>setTimeout(z,350))}}catch(e){console.warn('gv load',e)}
  if(n){impSave();if(cur()==='review')render(true)}_gvRun=false}
+function gvYes(id){const r=S.review.find(x=>x.id===id);if(!r)return;r.app.gv='ok';impSave();toast('تثبّت الموقع ✓');render(true)}
 function gvPick(id,i){const r=S.review.find(x=>x.id===id);if(!r)return;r._gvI=i;render(true)}
-function gvOk(id){const r=S.review.find(x=>x.id===id);if(!r||!r.app.gids)return;const g=r.app.gids[r._gvI||0];if(!g)return;r.app.ml=gvLink(r.app.gq||gvQ(r),g);r.app.gv='one';delete r.app.gids;impSave();toast('تثبّت الموقع ✓');render(true)}
+function gvOk(id){const r=S.review.find(x=>x.id===id);if(!r||!r.app.gids)return;const g=r.app.gids[r._gvI||0];if(!g)return;r.app.ml=gvLink(r.app.gq||gvQ(r),g);r.app.gv='ok';delete r.app.gids;impSave();toast('تثبّت الموقع ✓');render(true)}
 function gvMap(r){if(!window.TK_GM_KEY||!r.app)return '';const st=gvSt(r);const m=/[?&]query_place_id=([^&#]+)/.exec(r.app.ml||'');
  const ids=r.app.gids||[],i=r._gvI||0;const q=m?'place_id:'+decodeURIComponent(m[1]):ids[i]?'place_id:'+ids[i]:r.ll?r.ll.join(','):gvQ(r);
  const src='https://www.google.com/maps/embed/v1/place?key='+encodeURIComponent(TK_GM_KEY)+'&language=ar&q='+encodeURIComponent(q);
- const bar=st==='warn'?`<div class="gvbar">${r.app.gv==='none'?'⚠️ قوقل ما لقى هالمكان بالاسم. افتحه بخرائط قوقل وصحّح الرابط من «تعديل».':`⚠️ قوقل لقى ${ids.length} أماكن بهالاسم. هذا ${i+1} من ${ids.length}: ${ids.length>1?`<button class="btn sm" onclick="gvPick('${r.id}',${(i+1)%ids.length})">اللي بعده</button>`:''}<button class="btn ok sm" onclick="gvOk('${r.id}')">${ic('check',13)} هذا هو</button>`}</div>`:st==='ok'?'<div class="gvbar ok">✓ الموقع مؤكد</div>':'<div class="gvbar">جاري التأكد من الموقع…</div>';
+ const bar=st==='warn'?`<div class="gvbar">${r.app.gv==='none'?'⚠️ قوقل ما لقى هالمكان بالاسم. افتحه بخرائط قوقل وصحّح الرابط من «تعديل».':`⚠️ قوقل لقى ${ids.length} أماكن بهالاسم. هذا ${i+1} من ${ids.length}: ${ids.length>1?`<button class="btn sm" onclick="gvPick('${r.id}',${(i+1)%ids.length})">اللي بعده</button>`:''}<button class="btn ok sm" onclick="gvOk('${r.id}')">${ic('check',13)} هذا هو</button>`}</div>`:st==='check'?`<div class="gvbar">🟡 قوقل لقى مكان واحد بهالاسم، بس تأكد إنه هو من الخريطة. <button class="btn ok sm" onclick="gvYes('${r.id}')">${ic('check',13)} صح، هذا هو</button> أو صحّح الرابط من «تعديل».</div>`:st==='ok'?'<div class="gvbar ok">✓ الموقع مؤكد</div>':'<div class="gvbar">جاري التأكد من الموقع…</div>';
  return `<div class="gvmap">${bar}<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="خريطة المكان"></iframe></div>`}
 const FL={name:'الاسم',type:'النوع',loc:'الموقع',phone:'الهاتف',ig:'انستقرام',hours:'الدوام',note:'ليش مو متأكد'};
 /* review decisions on real places (approve/reject) kept per device */
@@ -1590,13 +1592,13 @@ function brOpen(ctx,i){const L=brList(ctx);if(i>=L.length)L.push(['','']);_brW={
  toast('لقيت الفرع؟ اضغط «مشاركة» ← «نسخ الرابط» وارجع هني، وأنا أحطه بروحي')}
 async function brGrab(ctx,i,manual){let t='';try{t=(await navigator.clipboard.readText()||'').trim()}catch(e){if(manual)toast('المتصفح ما سمح أقرا المنسوخ. الصق الرابط بالخانة بنفسك');return false}
  const m=t.match(/https?:\/\/\S+/);t=m?m[0]:'';if(!brIsMap(t)){if(manual)toast('المنسوخ مو رابط خرائط قوقل');return false}
- if(i<0){const r=S.review.find(x=>x.id===ctx);if(r){r.app.ml=t;_brW=null;brSave(ctx);toast('انحط رابط الموقع الأساسي')}return true}
+ if(i<0){const r=S.review.find(x=>x.id===ctx);if(r){r.app.ml=t;r.app.gv='ok';_brW=null;brSave(ctx);toast('انحط رابط الموقع الأساسي')}return true}
  const L=brList(ctx);if(L.some((b,k)=>k!==i&&b[1]===t)){if(manual)toast('هالرابط موجود بفرع ثاني');return false}if(!L[i])L[i]=['',''];L[i][1]=t;_brW=null;brSave(ctx);toast('انحط رابط الفرع'+(L[i][0]?' «'+L[i][0]+'»':' '+(i+1)));return true}
 addEventListener('focus',()=>{if(_brW&&Date.now()-_brW.at<15*60e3)setTimeout(()=>{if(_brW)brGrab(_brW.ctx,_brW.i,false)},300)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&_brW&&Date.now()-_brW.at<15*60e3)setTimeout(()=>{if(_brW)brGrab(_brW.ctx,_brW.i,false)},300)});
 function brMainSet(ctx,k,v){const r=S.review.find(x=>x.id===ctx);if(!r)return;v=String(v||'').trim();
  if(k==='n'){const auto=!r.app.mlnEn||r.app.mlnEnA;if(v){r.app.mln=v;if(auto){r.app.mlnEn=arToEn(v);r.app.mlnEnA=1}}else{delete r.app.mln;if(auto){delete r.app.mlnEn;delete r.app.mlnEnA}}}
- else if(k==='e'){if(v)r.app.mlnEn=v;else delete r.app.mlnEn;delete r.app.mlnEnA}else{if(v)r.app.ml=v;else delete r.app.ml}brSave(ctx)}
+ else if(k==='e'){if(v)r.app.mlnEn=v;else delete r.app.mlnEn;delete r.app.mlnEnA}else{if(v){r.app.ml=v;r.app.gv='ok'}else{delete r.app.ml;delete r.app.gv}}brSave(ctx)}
 function brSetName(ctx,i,v){const b=brList(ctx)[i];if(!b)return;v=String(v||'').trim();b[0]=v;if(!b[2]||b[3]){b[2]=arToEn(v);b[3]=1}brSave(ctx)}
 function brView(r){const L=[[r.app.mln||'',gmU(r),r.app.mlnEn||''],...(r.app.br||[]).map(b=>[b[0],b[1]?gmBest(b[1],Object.assign({},r.app,{mln:''})):b[1],b[2]])];
  return `<div style="display:flex;flex-direction:column;gap:6px">${L.map((b,i)=>`<div class="row" style="gap:8px"><span class="pill ${i?'p-mute':'p-info'} lat" style="min-width:26px;justify-content:center">${i+1}</span><b style="flex:1;min-width:0">${esc(b[0]||'بدون اسم')}${b[2]?` <span class="small mute lat" style="font-weight:400">· ${esc(b[2])}</span>`:''}</b>${b[1]?`<a class="sc sc-gm gmc" href="${esc(b[1])}" target="_blank" rel="noopener">${ic('map',13)} افتح بخرائط قوقل</a>`:'<span class="small mute">ما في رابط</span>'}</div>`).join('')}<button class="btn sm brAdd" style="align-self:flex-start" onclick="S.editing='${r.id}';brAdd('${r.id}')" title="أضف فرع">${ic('plus',16)} أضف فرع</button></div>`}
