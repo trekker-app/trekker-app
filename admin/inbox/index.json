@@ -321,6 +321,27 @@
    "name": "2026-12-01-gulf-2.xlsx",
    "country": "Saudi Arabia",
    "date": "2026-12-01"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-02-gulf.xlsx",
+   "path": "kuwait-2026-12-02-df7e8c67.xlsx",
+   "name": "2026-12-02-gulf.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-02.xlsx",
+   "path": "united-kingdom-2026-12-02-4b411db0.xlsx",
+   "name": "2026-12-02.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-02-trends.xlsx",
+   "path": "united-kingdom-2026-12-02-4721432b.xlsx",
+   "name": "2026-12-02-trends.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-02"
   }
  ]
 }
