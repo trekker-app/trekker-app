@@ -594,6 +594,46 @@ textarea.inp{resize:vertical;min-height:96px;line-height:1.6}
 .sheet>div{background:var(--bg);width:100%;border-radius:20px 20px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px}
 .apay{background:#000;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-family:var(--f-latin)}
 .who-am{font-size:.72rem;color:var(--mute);background:var(--panel);border-radius:8px;padding:5px 9px;margin:0 16px 10px}
+
+/* mobile bottom bar + menu (2026-12-02) */
+.mbar,.mmenu{display:none}
+@media (max-width:860px){
+ .app{align-content:start}
+ .side .nav{display:none}
+ .modes{display:none!important}
+ .main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+ .mbar{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:4px;border-radius:22px;background:color-mix(in srgb,var(--side) 82%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+ .mbar a,.mbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:.7rem;font-weight:600;text-decoration:none;position:relative;cursor:pointer}
+ .mbar a svg,.mbar button svg{width:21px;height:21px}
+ .mbar .on{background:rgba(255,255,255,.14);color:#fff}
+ .mbar .cnt{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold,#c9a05a);color:#111;font-size:.66rem;line-height:18px;font-family:var(--f-latin)}
+ .mmenu.on{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35)}
+ .mmenu .mm{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:82vh;overflow:auto;border-radius:24px;padding:14px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:mmup .22s ease}
+ @keyframes mmup{from{transform:translateY(30px);opacity:0}}
+ .mm h3{margin:2px 4px 10px;font-size:1rem}
+ .mmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .mmg a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--panel);color:var(--fg);text-decoration:none;font-size:.78rem;font-weight:600;text-align:center;position:relative;border:1px solid var(--line)}
+ .mmg a.on{border-color:var(--a-acc,var(--info));color:var(--a-acc,var(--info))}
+ .mmg a svg{width:22px;height:22px}
+ .mmg .cnt{position:absolute;top:6px;inset-inline-end:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold,#c9a05a);color:#111;font-size:.66rem;line-height:18px}
+ .mmrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+ .mmrow button{flex:1;min-width:30%;padding:11px 8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+ .mmrow button.on{background:var(--ink,#111);color:var(--on-ink,#fff);border-color:transparent}
+ .mmrow .out{color:#ef4444}
+ body.m-app .mbar{display:none}
+ body.m-app .mback{display:flex}
+ body.m-app .phone-col{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+.mback{display:none;position:fixed;z-index:40;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:color-mix(in srgb,var(--side) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:inherit;font-size:.8rem;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer}
+@media (max-width:600px){
+ .card.tbl table,.card.tbl tbody,.card.tbl tr,.card.tbl td{display:block;width:auto}
+ .card.tbl thead{display:none}
+ .card.tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .card.tbl tr[hidden]{display:none}
+ .card.tbl td{border:0;padding:0;min-width:0!important;white-space:normal!important}
+ .card.tbl td:first-child,.card.tbl td:last-child{flex:1 1 100%}
+ .card.tbl td:last-child .row{justify-content:flex-start!important;flex-wrap:wrap}
+}
 .modes{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;border-radius:14px;padding:4px;background:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .modes button{border:0;background:transparent;color:var(--on-ink);opacity:.7;padding:7px 14px;border-radius:10px;font-weight:600;font-size:.85rem;white-space:nowrap}
 .modes button.on{opacity:1;background:rgba(255,255,255,.16)}
@@ -738,7 +778,7 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{letter-spacing:-.01em}
   </aside>
 </div>
 <div class="modes" role="group" aria-label="طريقة العرض"><button data-m="admin" onclick="setMode('admin')">الأدمن</button><button class="split" data-m="split" onclick="setMode('split')">الاثنين مع بعض</button><button data-m="app" onclick="setMode('app')">التطبيق</button></div>
-<div class="toast" id="toast" role="status"></div>
+<button class="mback" onclick="setMode('admin')"><span>رجوع للأدمن</span></button><nav class="mbar" id="mbar" aria-label="القائمة"></nav><div class="mmenu" id="mmenu" onclick="if(event.target===this)mmClose()"></div><div class="toast" id="toast" role="status"></div>
 <div id="modal"></div>
 
 <script>// https://github.com/topojson/topojson-client v3.1.0 Copyright 2019 Mike Bostock
@@ -955,7 +995,17 @@ function counts(){return{
 function cur(){const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'overview'}
 function renderNav(){const c=counts(),k=cur();
   document.getElementById('nav').innerHTML=NAV.map(([id,l,i])=>`<a href="#${id}" class="${id===k?'on':''}${id==='worldmap'?' sub':''}">${ic(i)}<span>${l}</span>${c[id]?`<span class="cnt">${c[id]}</span>`:''}</a>`).join('');
-  const a=document.querySelector('.nav a.on'); if(a&&window.innerWidth<=860)a.scrollIntoView({inline:'center',block:'nearest'});}
+  try{mbarDraw(c,k)}catch(e){}}
+const MBAR=['overview','review','content'];
+function mbarDraw(c,k){const el=document.getElementById('mbar');if(!el)return;const lab={overview:L('الرئيسية','Home'),review:L('المراجعة','Review'),content:L('الأماكن','Places')};
+ el.innerHTML=MBAR.map(id=>{const n=NAV.find(x=>x[0]===id);return `<a href="#${id}" onclick="if(document.body.classList.contains('m-app'))setMode('admin')" class="${id===k&&!document.body.classList.contains('m-app')?'on':''}">${ic(n[2])}<span>${lab[id]}</span>${c[id]?`<span class="cnt">${c[id]>999?'999+':c[id]}</span>`:''}</a>`}).join('')+`<button class="${MBAR.includes(k)?'':'on'}" onclick="mmOpen()" aria-label="${L('القائمة','Menu')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>${MBAR.includes(k)?L('القائمة','Menu'):esc((NAV.find(x=>x[0]===k)||[,L('القائمة','Menu')])[1])}</span></button>`;
+ if(document.getElementById('mmenu').classList.contains('on'))mmOpen()}
+function mmOpen(){const c=counts(),k=cur(),m=document.body.className.replace('m-','');const el=document.getElementById('mmenu');
+ el.innerHTML=`<div class="mm" role="dialog"><h3>${L('كل الصفحات','All pages')}</h3><div class="mmg">${NAV.map(([id,l,i])=>`<a href="#${id}" onclick="mmClose();setMode('admin')" class="${id===k&&m!=='app'?'on':''}">${ic(i)}<span>${l}</span>${c[id]?`<span class="cnt">${c[id]>999?'999+':c[id]}</span>`:''}</a>`).join('')}</div>
+ <div class="mmrow"><button class="${m!=='app'?'on':''}" onclick="setMode('admin');mmClose()">${L('الأدمن','Admin')}</button><button class="${m==='app'?'on':''}" onclick="setMode('app');mmClose()">${L('التطبيق','App')}</button></div>
+ <div class="mmrow"><button onclick="toggleTheme()">◐ ${L('ليلي / نهاري','Dark / light')}</button><button onclick="I18N.set(I18N.lang==='en'?'ar':'en');mmClose()">🌐 English / العربية</button><button class="out" onclick="mmClose();gateOut()">${L('تسجيل الخروج','Sign out')}</button></div></div>`;
+ el.classList.add('on')}
+function mmClose(){const el=document.getElementById('mmenu');if(el)el.classList.remove('on')}
 function head(t,p,extra=''){return `<div class="top"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div><div class="row">${extra}</div></div>`}
 
 /* ---------- views ---------- */
@@ -1736,7 +1786,7 @@ async function dbInit(){try{DB=await claude.use('db')}catch(e){DB=null}if(!DB)re
   if(n)render(true)},e=>console.warn('man',e));
  DB.collection('reports').onSnapshot(s=>{s.docChanges().forEach(c=>{if(c.type!=='removed')applyReport(c.doc.id,JSON.parse(JSON.stringify(c.doc.data())),first2)});first2=false;render(true)},e=>console.warn('reports',e))}
 function loadApp(){const f=document.getElementById('appf');try{const b=atob(APP_B64);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);f.srcdoc=new TextDecoder().decode(u)}catch(e){console.error(e)}}
-function setMode(m){document.body.className='m-'+m;document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));try{localStorage.setItem('tk-mode',m)}catch(e){}}
+function setMode(m){document.body.className='m-'+m;try{renderNav()}catch(e){}document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));try{localStorage.setItem('tk-mode',m)}catch(e){}}
 
 let m0='split';try{m0=localStorage.getItem('tk-mode')||m0}catch(e){}if(innerWidth<1280&&m0==='split')m0='admin';setMode(m0);
 dbInit();I18N.start();
