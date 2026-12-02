@@ -50,8 +50,20 @@ public class MainActivity extends Activity {
             /* after the row is saved: get the video (or the shared files) in the background and upload it */
             @JavascriptInterface public void media(String id, String key, String url) {
                 try {
-                    /* the share window stays open (small card) until the video is up, so Android can't stop the upload half way;
-                       in the app screen the list just refreshes */
+                    if (mode().equals("share")) {
+                        /* the card closes at once; a small background service (notification «يرفع…») does the upload */
+                        Intent i = new Intent(MainActivity.this, UploadService.class)
+                                .putExtra("id", Long.parseLong(id)).putExtra("key", key).putExtra("url", url);
+                        if (files != null && !files.isEmpty()) {
+                            android.content.ClipData cd = android.content.ClipData.newRawUri("v", files.get(0));
+                            for (int k = 1; k < files.size(); k++) cd.addItem(new android.content.ClipData.Item(files.get(k)));
+                            i.setClipData(cd).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        }
+                        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+                        runOnUiThread(() -> { Toast.makeText(getApplicationContext(), "✓ انحفظ، يرفع ورا", Toast.LENGTH_SHORT).show(); finish(); });
+                        return;
+                    }
+                    /* in the app screen the list just refreshes */
                     Runnable after = mode().equals("share") ? (Runnable) MainActivity.this::finish
                             : () -> web.evaluateJavascript("window.__tkDone?window.__tkDone():(typeof list==='function'&&list())", null);
                     Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, after);

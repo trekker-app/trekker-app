@@ -13,6 +13,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service android:name=".UploadService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service android:name=".QueueService" android:exported="false" android:foregroundServiceType="dataSync" />
         <activity android:name=".IgLoginActivity" android:exported="false" android:label="Instagram" />
         <activity android:name=".ShareActivity" android:exported="true" android:theme="@style/ShareTheme"
