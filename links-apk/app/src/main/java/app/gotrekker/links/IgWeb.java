@@ -33,6 +33,7 @@ final class IgWeb {
     static Object[] find(Context ctx, String shortcode, long waitMs) {
         final Set<String> vids = new LinkedHashSet<>();
         final String[] cap = {null};
+        final String[] diag = {"no page"};
         final CountDownLatch done = new CountDownLatch(1);
         final Handler h = new Handler(Looper.getMainLooper());
         final WebView[] holder = {null};
@@ -75,16 +76,16 @@ final class IgWeb {
         /* signed in (Ahmed's own sign-in in this app): ask Instagram's web API for the reel's video addresses */
         final String api = "(function(){if(window.__tka)return;window.__tka=1;window.__tkv=[];try{var a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',sc='" + shortcode + "'.slice(0,11),n=0n;"
                 + "for(var i=0;i<sc.length;i++)n=n*64n+BigInt(a.indexOf(sc[i]));"
-                + "fetch('/api/v1/media/'+n+'/info/',{credentials:'include',headers:{'x-ig-app-id':'936619743392459'}}).then(function(r){return r.json()}).then(function(j){"
+                + "fetch('/api/v1/media/'+n+'/info/',{credentials:'include',headers:{'x-ig-app-id':'936619743392459'}}).then(function(r){window.__tks=r.status;return r.json()}).then(function(j){"
                 + "var it=j.items&&j.items[0];if(!it)return;var vv=it.video_versions||[];vv.sort(function(x,y){return (x.width||0)-(y.width||0)});"
                 + "vv.forEach(function(v){window.__tkv.push(v.url)});(it.carousel_media||[]).forEach(function(c){(c.video_versions||[]).slice(-1).forEach(function(v){window.__tkv.push(v.url)})});"
-                + "window.__tkc=it.caption&&it.caption.text||'';}).catch(function(){})}catch(e){}})()";
+                + "window.__tkc=it.caption&&it.caption.text||'';}).catch(function(e){window.__tke=String(e).slice(0,60)})}catch(e){window.__tke='js '+String(e).slice(0,50)}})()";
         final String js = "(function(){try{var o=(window.__tkv||[]).slice();document.querySelectorAll('video').forEach(function(v){v.muted=true;try{v.play()}catch(e){}"
                 + "var s=v.currentSrc||v.src;if(s&&s.indexOf('blob:')!==0)o.push(s);});"
                 + "var h=document.documentElement.innerHTML,re=/\"(?:video_url|url)\\\\?\"\\s*:\\s*\\\\?\"(https:[^\"]+?\\.mp4[^\"]*?)\\\\?\"/g,m;"
                 + "while((m=re.exec(h))&&o.length<12)o.push(m[1]);"
                 + "var c=document.querySelector('meta[property=\"og:description\"]'),t=document.querySelector('.Caption');"
-                + "return JSON.stringify({v:o,c:window.__tkc||(t&&t.innerText)||(c&&c.content)||''});}catch(e){return '{}'}})()";
+                + "return JSON.stringify({v:o,c:window.__tkc||(t&&t.innerText)||(c&&c.content)||'',d:'p='+location.pathname.slice(0,40)+' t='+document.title.slice(0,30)+' api='+(window.__tks||'-')+(window.__tke?' err='+window.__tke:'')+' vids='+document.querySelectorAll('video').length});}catch(e){return '{}'}})()";
         final long start = System.currentTimeMillis();
         final int[] page = {0};
         final Runnable[] tick = {null};
@@ -99,6 +100,7 @@ final class IgWeb {
                     org.json.JSONObject o = new org.json.JSONObject(j);
                     JSONArray a = o.optJSONArray("v");
                     if (a != null) synchronized (vids) { for (int i = 0; i < a.length(); i++) vids.add(clean(Fetcher.unesc(a.getString(i)))); }
+                    diag[0] = o.optString("d", diag[0]);
                     String c = o.optString("c", "");
                     if (!c.isEmpty() && (cap[0] == null || c.length() > cap[0].length())) cap[0] = c;
                 } catch (Exception ignored) { }
@@ -119,7 +121,7 @@ final class IgWeb {
         });
         List<String> out;
         synchronized (vids) { out = new ArrayList<>(vids); }
-        return new Object[]{cap[0], out};
+        return new Object[]{cap[0], out, "in=" + IgLoginActivity.signedIn() + " " + diag[0] + " cands=" + out.size()};
     }
 
     /** the page asks for the video in small pieces (bytestart/byteend); without them the address gives the whole file */

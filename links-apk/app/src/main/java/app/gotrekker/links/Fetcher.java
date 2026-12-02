@@ -41,7 +41,7 @@ final class Fetcher {
             String msg;
             try {
                 List<String> paths = new ArrayList<>();
-                String cap = null;
+                String cap = null, igDiag = null;
                 if (files != null && !files.isEmpty()) {
                     int n = 0;
                     for (Uri u : files) {
@@ -75,6 +75,7 @@ final class Fetcher {
                             Object[] r = IgWeb.find(ctx, m.group(1), 24000);
                             if (cap == null && r[0] != null) cap = (String) r[0];
                             @SuppressWarnings("unchecked") List<String> cands = (List<String>) r[1];
+                            String dl = "";
                             for (String v : cands) {
                                 try {
                                     byte[] b = get(v, url);
@@ -83,8 +84,9 @@ final class Fetcher {
                                     for (int i = 0; i < sh.size(); i++)
                                         paths.add(upload(key, id + "-1-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sh.get(i), "image/jpeg"));
                                     break;
-                                } catch (Exception ignored) { }
+                                } catch (Throwable e) { dl = " dl=" + String.valueOf(e.getMessage()).replaceAll("https?://\\S+", "url"); if (dl.length() > 80) dl = dl.substring(0, 80); }
                             }
+                            igDiag = "[ig " + r[2] + dl + "]";
                             if (!paths.isEmpty()) {
                                 report(key, id, paths, "ok", cap);
                                 toast(app, "✓ انرفع، الايجنت بيحلله بأقرب تشغيلة");
@@ -93,7 +95,7 @@ final class Fetcher {
                             }
                         }
                     }
-                    if (got[0] == null) { report(key, id, paths, "fail", cap); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
+                    if (got[0] == null) { report(key, id, paths, "fail", igDiag == null ? cap : (cap == null ? "" : cap + " ") + igDiag); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                     byte[] b = get(got[0], url);
                     paths.addAll(putVideo(app, key, id + "-1", b));
                 }
