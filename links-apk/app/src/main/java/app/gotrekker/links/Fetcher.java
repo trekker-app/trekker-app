@@ -57,7 +57,33 @@ final class Fetcher {
                 } else if (url != null && !url.isEmpty()) {
                     String[] got = videoOf(url);
                     cap = got[1];
-                    if (got[0] == null) { report(key, id, paths, "fail", cap); toast(app, "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
+                    if (got[0] == null && url.contains("instagram.com")) {
+                        /* Instagram: open the reel in a hidden browser inside the app and take the video it plays */
+                        java.util.regex.Matcher m = Pattern.compile("/(?:reel|reels|p|tv)/([A-Za-z0-9_-]+)").matcher(url);
+                        if (m.find()) {
+                            toast(app, "انستغرام: أفتح الريل وألقط الفيديو…");
+                            Object[] r = IgWeb.find(ctx, m.group(1), 24000);
+                            if (cap == null && r[0] != null) cap = (String) r[0];
+                            @SuppressWarnings("unchecked") List<String> cands = (List<String>) r[1];
+                            for (String v : cands) {
+                                try {
+                                    byte[] b = get(v, url);
+                                    List<byte[]> sh = sheets(app, b);
+                                    if (sh.isEmpty()) continue; // a sound-only piece: try the next one
+                                    for (int i = 0; i < sh.size(); i++)
+                                        paths.add(upload(key, id + "-1-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sh.get(i), "image/jpeg"));
+                                    break;
+                                } catch (Exception ignored) { }
+                            }
+                            if (!paths.isEmpty()) {
+                                report(key, id, paths, "ok", cap);
+                                toast(app, "✓ انرفع، الايجنت بيحلله بأقرب تشغيلة");
+                                if (after != null) new Handler(Looper.getMainLooper()).post(after);
+                                return;
+                            }
+                        }
+                    }
+                    if (got[0] == null) { report(key, id, paths, "fail", cap); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                     byte[] b = get(got[0], url);
                     paths.addAll(putVideo(app, key, id + "-1", b));
                 }
