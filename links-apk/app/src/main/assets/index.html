@@ -120,10 +120,11 @@ async function list(){document.body.className='list';
   $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div>
   <div class="stats"><div class="st"><b>${rows.length}</b>أرسلتها</div><div class="st"><b>${n('new')}</b>بالانتظار</div><div class="st"><b>${n('review')+n('trend')}</b>انضافت</div></div>
   <div class="run" id="run"></div>
+  <div class="run" id="ig"></div>
   <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
   ${rows.length?rows.map(r=>`<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.url&&r.status==='new'&&r.media_st!=='ok'?`<button class="rt" data-id="${+r.id}" data-u="${esc(r.url)}">⟳ نزّل الفيديو مرة ثانية</button>`:''}${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`).join(''):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
   document.querySelectorAll('.rt').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='ينزل…';NAT.media(b.dataset.id,key().toLowerCase().replace(/[^0-9a-f]/g,''),b.dataset.u)});
-  runBar(n('new'));
+  runBar(n('new')); igBar();
   $('#pa').onclick=async()=>{const u=pickUrl($('#p').value); if(!u){$('#p').value='';return} $('#pa').disabled=true;
     try{const r=await rpc('tk_link_add2',{k:key(),u});if(r&&!r.again)NAT.media(String(r.id),key().toLowerCase().replace(/[^0-9a-f]/g,''),u); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
 }
@@ -135,6 +136,11 @@ async function runBar(waiting){const el=$('#run'); if(!el) return;
   if(!waiting){el.innerHTML=st&&st.served?`<div class="rn">✓ آخر تحليل ${hm(st.served)}</div>`:'';return}
   el.innerHTML=`<button class="btn go" id="go">⚡ حلّل الحين (${waiting})</button>`;
   $('#go').onclick=async()=>{$('#go').disabled=true;try{await rpc('tk_run_ask',{k:key()});runBar(waiting)}catch(err){$('#go').textContent=err.message}};
+}
+/* Instagram: Ahmed signs in himself on Instagram's page inside the app, so reels download (sign-in stays on the phone) */
+function igBar(){const el=$('#ig'); if(!el||!NAT.igIn) return;
+  if(NAT.igIn()){el.innerHTML=`<div class="rn" style="display:flex;justify-content:space-between;align-items:center">انستغرام: مسجّل دخول ✓ <button class="rt" style="margin:0" id="igo">خروج</button></div>`;$('#igo').onclick=()=>{NAT.igOut();setTimeout(igBar,400)}}
+  else{el.innerHTML=`<button class="rt" style="width:100%;padding:9px" id="igl">سجّل دخول انستغرام (عشان تنزل الريلز)</button>`;$('#igl').onclick=()=>NAT.igLogin()}
 }
 MODE==='share'?share():list();
 </script></body></html>

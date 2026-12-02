@@ -9,6 +9,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".IgLoginActivity" android:exported="false" android:label="Instagram" />
         <activity android:name=".ShareActivity" android:exported="true" android:theme="@style/ShareTheme"
             android:label="Trekker Links" android:excludeFromRecents="true" android:taskAffinity=""
             android:windowSoftInputMode="adjustResize">

@@ -48,6 +48,8 @@ final class IgWeb {
                 s.setDomStorageEnabled(true);
                 s.setMediaPlaybackRequiresUserGesture(false);
                 s.setUserAgentString(UA);
+                android.webkit.CookieManager.getInstance().setAcceptCookie(true);
+                android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
                 w.setAlpha(0.01f);
                 if (ctx instanceof Activity) {
                     ((Activity) ctx).addContentView(w, new FrameLayout.LayoutParams(4, 4));
@@ -70,18 +72,26 @@ final class IgWeb {
                 w.loadUrl(pages[0]);
             } catch (Exception e) { done.countDown(); }
         });
-        final String js = "(function(){try{var o=[];document.querySelectorAll('video').forEach(function(v){v.muted=true;try{v.play()}catch(e){}"
+        /* signed in (Ahmed's own sign-in in this app): ask Instagram's web API for the reel's video addresses */
+        final String api = "(function(){if(window.__tka)return;window.__tka=1;window.__tkv=[];try{var a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',sc='" + shortcode + "'.slice(0,11),n=0n;"
+                + "for(var i=0;i<sc.length;i++)n=n*64n+BigInt(a.indexOf(sc[i]));"
+                + "fetch('/api/v1/media/'+n+'/info/',{credentials:'include',headers:{'x-ig-app-id':'936619743392459'}}).then(function(r){return r.json()}).then(function(j){"
+                + "var it=j.items&&j.items[0];if(!it)return;var vv=it.video_versions||[];vv.sort(function(x,y){return (x.width||0)-(y.width||0)});"
+                + "vv.forEach(function(v){window.__tkv.push(v.url)});(it.carousel_media||[]).forEach(function(c){(c.video_versions||[]).slice(-1).forEach(function(v){window.__tkv.push(v.url)})});"
+                + "window.__tkc=it.caption&&it.caption.text||'';}).catch(function(){})}catch(e){}})()";
+        final String js = "(function(){try{var o=(window.__tkv||[]).slice();document.querySelectorAll('video').forEach(function(v){v.muted=true;try{v.play()}catch(e){}"
                 + "var s=v.currentSrc||v.src;if(s&&s.indexOf('blob:')!==0)o.push(s);});"
                 + "var h=document.documentElement.innerHTML,re=/\"(?:video_url|url)\\\\?\"\\s*:\\s*\\\\?\"(https:[^\"]+?\\.mp4[^\"]*?)\\\\?\"/g,m;"
                 + "while((m=re.exec(h))&&o.length<12)o.push(m[1]);"
                 + "var c=document.querySelector('meta[property=\"og:description\"]'),t=document.querySelector('.Caption');"
-                + "return JSON.stringify({v:o,c:(t&&t.innerText)||(c&&c.content)||''});}catch(e){return '{}'}})()";
+                + "return JSON.stringify({v:o,c:window.__tkc||(t&&t.innerText)||(c&&c.content)||''});}catch(e){return '{}'}})()";
         final long start = System.currentTimeMillis();
         final int[] page = {0};
         final Runnable[] tick = {null};
         tick[0] = () -> {
             WebView w = holder[0];
             if (w == null) { done.countDown(); return; }
+            if (page[0] == 0 && IgLoginActivity.signedIn()) w.evaluateJavascript(api, null);
             w.evaluateJavascript(js, res -> {
                 try {
                     String j = res == null ? "{}" : res;

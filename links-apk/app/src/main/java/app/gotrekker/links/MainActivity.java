@@ -48,6 +48,10 @@ public class MainActivity extends Activity {
                     Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, after);
                 } catch (Exception ignored) { }
             }
+            /* Instagram sign-in done by Ahmed himself inside the app (kept on the phone only) */
+            @JavascriptInterface public boolean igIn() { return IgLoginActivity.signedIn(); }
+            @JavascriptInterface public void igLogin() { runOnUiThread(() -> startActivity(new Intent(MainActivity.this, IgLoginActivity.class))); }
+            @JavascriptInterface public void igOut() { runOnUiThread(IgLoginActivity::signOut); }
             /* small system toast that stays over TikTok after the window closes */
             @JavascriptInterface public void done(String msg) { runOnUiThread(() -> {
                 Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show(); finish(); }); }
@@ -65,6 +69,11 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl("https://" + HOST + "/assets/index.html#" + mode());
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null && mode().equals("list")) web.evaluateJavascript("typeof igBar==='function'&&igBar()", null);
     }
 
     @Override public void onBackPressed() {
