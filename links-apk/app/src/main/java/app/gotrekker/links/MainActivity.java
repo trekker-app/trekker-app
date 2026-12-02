@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
     /** "list" for the app screen, "share" for the small window opened from the share menu. */
     protected String mode() { return "list"; }
     protected String sharedText() { return ""; }
+    protected java.util.List<android.net.Uri> sharedFiles() { return null; }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -32,9 +33,18 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         final String text = sharedText();
+        final java.util.List<android.net.Uri> files = sharedFiles();
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public String shared() { return text == null ? "" : text; }
             @JavascriptInterface public void close() { runOnUiThread(() -> finish()); }
+            @JavascriptInterface public int fileCount() { return files == null ? 0 : files.size(); }
+            /* after the row is saved: get the video (or the shared files) in the background and upload it */
+            @JavascriptInterface public void media(String id, String key, String url) {
+                try {
+                    boolean wait = files != null && !files.isEmpty(); /* shared files are readable only while this window is open */
+                    Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, wait ? (Runnable) MainActivity.this::finish : null);
+                } catch (Exception ignored) { }
+            }
             /* small system toast that stays over TikTok after the window closes */
             @JavascriptInterface public void done(String msg) { runOnUiThread(() -> {
                 Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show(); finish(); }); }

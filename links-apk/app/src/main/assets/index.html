@@ -49,7 +49,7 @@ select{margin-bottom:10px}
 <script>
 const SB='https://qszydmpznwiccvvvqgrn.supabase.co', PK='sb_publishable_MuF2lTbey3rujvgbzUVhwQ_e9luMkGj';
 const MODE=(location.hash||'#list').slice(1);
-const NAT=window.TkLinks||{shared:()=>'',close:()=>history.back(),done:m=>alert(m)};
+const NAT=window.TkLinks||{shared:()=>'',close:()=>history.back(),done:m=>alert(m),fileCount:()=>0,media(){}};
 const GULF=[['🇰🇼','الكويت','Kuwait'],['🇸🇦','السعودية','Saudi Arabia'],['🇦🇪','الإمارات','United Arab Emirates'],['🇶🇦','قطر','Qatar'],['🇧🇭','البحرين','Bahrain'],['🇴🇲','عُمان','Oman']];
 const WORLD=[['🇹🇷','تركيا','Turkey'],['🇬🇪','جورجيا','Georgia'],['🇬🇧','بريطانيا','United Kingdom'],['🇦🇹','النمسا','Austria'],['🇳🇱','هولندا','Netherlands'],['🇪🇸','إسبانيا','Spain'],['🇺🇸','أمريكا','United States'],['🇹🇭','تايلند','Thailand'],['🇮🇩','إندونيسيا','Indonesia'],['🇱🇰','سريلانكا','Sri Lanka'],['🇵🇭','الفلبين','Philippines'],['🇲🇾','ماليزيا','Malaysia'],['🇪🇬','مصر','Egypt'],['🇲🇦','المغرب','Morocco'],['🇦🇿','أذربيجان','Azerbaijan'],['🇨🇭','سويسرا','Switzerland'],['🇮🇹','إيطاليا','Italy'],['🇫🇷','فرنسا','France'],['🇯🇵','اليابان','Japan']];
 const ALL=[...GULF,...WORLD];
@@ -73,16 +73,16 @@ try{CC=localStorage.getItem('tkLinksLastCC')}catch(e){}
 /* ---------- share window ---------- */
 function share(){
   document.body.className='share';
-  const raw=NAT.shared(), url=pickUrl(raw);
+  const raw=NAT.shared(), url=pickUrl(raw), nf=+(NAT.fileCount&&NAT.fileCount())||0;
   if(!key()){ $('#root').innerHTML=`<div class="card"><div class="hd"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button class="x" onclick="NAT.close()">✕</button></div><p style="color:#9a9aa3;font-size:14px;line-height:1.7;margin:0 0 12px">افتح تطبيق Trekker Links مرة وحدة وحط رمز الربط، وبعدها المشاركة تشتغل على طول.</p><button class="btn" onclick="NAT.close()">تمام</button></div>`; return; }
   const chips=GULF.map(c=>`<button class="chip${CC===c[2]?' on':''}" data-c="${c[2]}">${c[0]} ${c[1]}</button>`).join('')
     +`<button class="chip${CC&&!GULF.some(c=>c[2]===CC)?' on':''}" data-c="__w">🌍 ثانية…</button>`;
   $('#root').innerHTML=`<div class="card"><div class="hd"><svg class="lg"><use href="#lg"/></svg>ترند جديد<button class="x" onclick="NAT.close()">✕</button></div>
-  <div class="lnk">${esc(url||'ما لقيت لنك بالمشاركة')}</div>
+  <div class="lnk">${nf?`📎 ${nf===1?'ملف واحد':nf+' ملفات'} (فيديو / صور)`:esc(url||'ما لقيت لنك بالمشاركة')}</div>
   <div class="lbl">الدولة (اختياري)</div><div class="chips" id="ch">${chips}</div>
   <select id="w" style="display:${CC&&!GULF.some(c=>c[2]===CC)?'block':'none'}"><option value="">اختر دولة…</option>${WORLD.map(c=>`<option value="${c[2]}"${CC===c[2]?' selected':''}>${c[0]} ${c[1]}</option>`).join('')}</select>
   <textarea id="n" placeholder="اسم المكان أو المنطقة (مهم)… مثلًا: كافيه X بحطين، الرياض"></textarea>
-  <button class="btn" id="go"${url?'':' disabled'}>✓ أرسل</button><div class="err" id="e"></div></div>`;
+  <button class="btn" id="go"${url||nf?'':' disabled'}>✓ أرسل</button><div class="err" id="e"></div></div>`;
   $('#ch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
     const was=b.classList.contains('on'); document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
     if(c==='__w'){b.classList.add('on');$('#w').style.display='block';CC=$('#w').value||null;return}
@@ -90,9 +90,12 @@ function share(){
   $('#w').onchange=e=>{CC=e.target.value||null};
   $('#go').onclick=async()=>{
     const b=$('#go'); b.disabled=true; b.textContent='يرسل…'; $('#e').textContent='';
-    try{ const r=await rpc('tk_link_add',{k:key(),u:url,c:CC,n:$('#n').value});
+    try{ const r=await rpc('tk_link_add2',{k:key(),u:nf?null:url,c:CC,n:$('#n').value});
       try{CC?localStorage.setItem('tkLinksLastCC',CC):localStorage.removeItem('tkLinksLastCC')}catch(e){}
-      NAT.done(r&&r.again?'✓ هاللنك مرسل من قبل':'✓ انحفظ، بيقراه ايجنت الترند');
+      if(r&&r.again&&!nf) return NAT.done('✓ هاللنك مرسل من قبل');
+      NAT.media(String(r.id),key().toLowerCase().replace(/[^0-9a-f]/g,''),nf?'':url);
+      if(nf){ b.textContent='يرفع الملفات…'; return; }
+      NAT.done('✓ انحفظ، والفيديو ينزل بالخلفية');
     }catch(err){ $('#e').textContent=err.message; b.disabled=false; b.textContent='✓ أرسل'; }
   };
 }
@@ -116,9 +119,9 @@ async function list(){document.body.className='list';
   $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div>
   <div class="stats"><div class="st"><b>${rows.length}</b>أرسلتها</div><div class="st"><b>${n('new')}</b>بالانتظار</div><div class="st"><b>${n('review')+n('trend')}</b>انضافت</div></div>
   <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
-  ${rows.length?rows.map(r=>`<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.note?`<div class="n">${esc(r.note)}</div>`:''}<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a></div>`).join(''):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
+  ${rows.length?rows.map(r=>`<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`).join(''):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
   $('#pa').onclick=async()=>{const u=pickUrl($('#p').value); if(!u){$('#p').value='';return} $('#pa').disabled=true;
-    try{await rpc('tk_link_add',{k:key(),u}); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
+    try{const r=await rpc('tk_link_add2',{k:key(),u});if(r&&!r.again)NAT.media(String(r.id),key().toLowerCase().replace(/[^0-9a-f]/g,''),u); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
 }
 MODE==='share'?share():list();
 </script></body></html>

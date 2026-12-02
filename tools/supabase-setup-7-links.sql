@@ -78,3 +78,72 @@ grant execute on function public.tk_link_mark(text, bigint, text, text) to anon,
 grant execute on function public.tk_link_del(text, bigint) to anon, authenticated;
 grant select, insert, update, delete on public.trend_links to authenticated;
 -- The private link key is set in a separate step that is NOT kept in this public repository.
+
+
+-- ===== 2026-12-02 b: the video itself (Trekker Links downloads it on Ahmed's phone and uploads it here) =====
+alter table public.trend_links add column if not exists media text[] not null default '{}';  -- storage paths
+alter table public.trend_links add column if not exists media_st text not null default 'none'; -- none | ok | fail
+alter table public.trend_links add column if not exists places int;                            -- how many places the scout found
+alter table public.trend_links alter column url drop not null;  -- shared files from the gallery have no link
+
+-- a key check the storage rules can use (same strength as tk_link_add)
+create or replace function public.tk_media_ok(k text) returns boolean
+language sql stable security definer set search_path = public as $$ select tk_links_ok(k) $$;
+grant execute on function public.tk_media_ok(text) to anon, authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('trend-media', 'trend-media', false, 52428800)
+on conflict (id) do update set public = false, file_size_limit = 52428800;
+
+-- files live under <link key>/... : only holders of the key (Ahmed's app, the Trend Scout) can add, read or delete them
+drop policy if exists "trend media add" on storage.objects;
+create policy "trend media add" on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'trend-media' and public.tk_media_ok((storage.foldername(name))[1]));
+drop policy if exists "trend media read" on storage.objects;
+create policy "trend media read" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'trend-media' and (public.tk_media_ok((storage.foldername(name))[1]) or public.tk_is_admin()));
+drop policy if exists "trend media delete" on storage.objects;
+create policy "trend media delete" on storage.objects for delete to anon, authenticated
+  using (bucket_id = 'trend-media' and (public.tk_media_ok((storage.foldername(name))[1]) or public.tk_is_admin()));
+
+-- add a link and/or files; returns the row id
+create or replace function public.tk_link_add2(k text, u text default null, c text default null, n text default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare r trend_links;
+begin
+  if not tk_links_ok(k) then raise exception 'bad key'; end if;
+  u := nullif(btrim(coalesce(u, '')), '');
+  if u is not null and (u !~ '^https?://' or length(u) > 600) then raise exception 'bad url'; end if;
+  if u is null then
+    insert into trend_links (url, country, note) values (null, nullif(left(btrim(c), 60), ''), nullif(left(btrim(n), 300), '')) returning * into r;
+  else
+    insert into trend_links (url, country, note)
+    values (u, nullif(left(btrim(c), 60), ''), nullif(left(btrim(n), 300), ''))
+    on conflict (url) do update set country = coalesce(excluded.country, trend_links.country),
+      note = coalesce(excluded.note, trend_links.note), updated_at = now()
+    returning * into r;
+  end if;
+  return json_build_object('id', r.id, 'status', r.status, 'again', r.created_at < now() - interval '2 seconds');
+end $$;
+grant execute on function public.tk_link_add2(text, text, text, text) to anon, authenticated;
+
+-- the app reports the uploaded files (or a failed download); the scout clears them after analysis
+create or replace function public.tk_link_media(k text, link_id bigint, paths text[], st text, cap text default null)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not tk_links_ok(k) then raise exception 'bad key'; end if;
+  if st not in ('none', 'ok', 'fail') then raise exception 'bad status'; end if;
+  update trend_links set media = coalesce(paths, '{}'), media_st = st, updated_at = now(),
+    note = case when nullif(btrim(cap), '') is null then note
+                else left(coalesce(note || ' | ', '') || 'Caption: ' || btrim(cap), 1500) end
+  where id = link_id;
+end $$;
+grant execute on function public.tk_link_media(text, bigint, text[], text, text) to anon, authenticated;
+
+create or replace function public.tk_link_mark2(k text, link_id bigint, st text, pl text default null, cnt int default null)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform tk_link_mark(k, link_id, st, pl);
+  if cnt is not null then update trend_links set places = cnt where id = link_id; end if;
+end $$;
+grant execute on function public.tk_link_mark2(text, bigint, text, text, int) to anon, authenticated;
