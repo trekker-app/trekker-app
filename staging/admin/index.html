@@ -2259,7 +2259,7 @@ IMPS.forEach(r=>{if(r.app&&r.app.imgUrl)IMG[r.app.id]=r.app.imgUrl});
 const inboxBase=()=>location.pathname.replace(/\/(index\.html)?$/,'').replace('/staging/admin','/admin')+'/inbox/';
 /* «ليش ترند» reasons from Trend Scout (admin only, 2026-12-02) */
 let TRWHY={};
-function trWhyLoad(){if(!/^https:$/.test(location.protocol))return;fetch(inboxBase()+'trend-why.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;const m={};j.items.forEach(x=>{m['im_'+String(x.cc).toLowerCase()+'_'+impK(x.en).slice(0,40)]=x});TRWHY=m;try{render(true)}catch(e){}}).catch(()=>{})}
+function trWhyLoad(){if(!/^https:$/.test(location.protocol))return;fetch((window.TK_STAGING?'/admin/inbox/':inboxBase())+'trend-why.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;const m={};j.items.forEach(x=>{m['im_'+String(x.cc).toLowerCase()+'_'+impK(x.en).slice(0,40)]=x});TRWHY=m;try{render(true)}catch(e){}}).catch(()=>{})}
 setTimeout(trWhyLoad,1500);
 function trWhyHTML(pid,full){const x=TRWHY[pid];if(!x)return'';const k=x.kind==='social'?'📱 '+L('سوشال','Social'):'📰 '+L('مقال','Article');
  const src=esc(x.src||'')+(x.date?' · <span class="lat">'+esc(x.date)+'</span>':'');
