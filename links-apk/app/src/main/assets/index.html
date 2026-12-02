@@ -75,7 +75,7 @@ try{CC=localStorage.getItem('tkLinksLastCC')}catch(e){}
 /* ---------- share window ---------- */
 function share(){
   document.body.className='share';
-  const raw=NAT.shared(), url=pickUrl(raw), nf=+(NAT.fileCount&&NAT.fileCount())||0;
+  const raw=NAT.shared(), url=pickUrl(raw); let nf=+(NAT.fileCount&&NAT.fileCount())||0;
   if(!key()){ $('#root').innerHTML=`<div class="card"><div class="hd"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button class="x" onclick="NAT.close()">✕</button></div><p style="color:#9a9aa3;font-size:14px;line-height:1.7;margin:0 0 12px">افتح تطبيق Trekker Links مرة وحدة وحط رمز الربط، وبعدها المشاركة تشتغل على طول.</p><button class="btn" onclick="NAT.close()">تمام</button></div>`; return; }
   const chips=GULF.map(c=>`<button class="chip${CC===c[2]?' on':''}" data-c="${c[2]}">${c[0]} ${c[1]}</button>`).join('')
     +`<button class="chip${CC&&!GULF.some(c=>c[2]===CC)?' on':''}" data-c="__w">🌍 ثانية…</button>`;
@@ -92,6 +92,9 @@ function share(){
   $('#w').onchange=e=>{CC=e.target.value||null};
   $('#go').onclick=async()=>{
     const b=$('#go'); b.disabled=true; b.textContent='يرسل…'; $('#e').textContent='';
+    if(nf&&NAT.dupCheck){ b.textContent='يتأكد إنه مو مكرر…'; await new Promise(r=>setTimeout(r,30));
+      const d=JSON.parse(NAT.dupCheck()); if(!d.left) return NAT.done('✓ هذا الفيديو مرسل من قبل، ما أرسلته مرة ثانية');
+      if(d.removed) $('#e').textContent=`تخطيت ${d.removed} مكرر`; nf=d.left; b.textContent='يرسل…'; }
     try{ const r=await rpc('tk_link_add2',{k:key(),u:nf?null:url,c:CC,n:$('#n').value});
       try{CC?localStorage.setItem('tkLinksLastCC',CC):localStorage.removeItem('tkLinksLastCC')}catch(e){}
       if(r&&r.again&&!nf) return NAT.done('✓ هاللنك مرسل من قبل');

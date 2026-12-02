@@ -101,6 +101,7 @@ final class Fetcher {
                 }
                 if (paths.isEmpty()) { if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                 report(key, id, paths, "ok", cap);
+                if (files != null) for (Uri u : files) Dedup.mark(app, Dedup.hash(app, u)); // same video won't be sent twice
                 msg = "✓ انرفع، الايجنت بيحلله بأقرب تشغيلة";
             } catch (Exception e) {
                 try { report(key, id, new ArrayList<>(), "fail", null); } catch (Exception ignored) { }

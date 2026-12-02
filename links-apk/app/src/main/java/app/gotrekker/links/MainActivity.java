@@ -37,6 +37,15 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public String shared() { return text == null ? "" : text; }
             @JavascriptInterface public void close() { runOnUiThread(() -> finish()); }
+            /* drop gallery files already sent before (same content); returns how many were dropped / are left */
+            @JavascriptInterface public String dupCheck() {
+                if (files == null) return "{\"removed\":0,\"left\":0}";
+                int removed = 0;
+                for (java.util.Iterator<android.net.Uri> it = files.iterator(); it.hasNext(); ) {
+                    if (Dedup.seen(MainActivity.this, Dedup.hash(MainActivity.this, it.next()))) { it.remove(); removed++; }
+                }
+                return "{\"removed\":" + removed + ",\"left\":" + files.size() + "}";
+            }
             @JavascriptInterface public int fileCount() { return files == null ? 0 : files.size(); }
             /* after the row is saved: get the video (or the shared files) in the background and upload it */
             @JavascriptInterface public void media(String id, String key, String url) {
