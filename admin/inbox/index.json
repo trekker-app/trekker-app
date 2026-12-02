@@ -363,6 +363,13 @@
    "name": "2026-12-02.xlsx",
    "country": "Austria",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Bahrain/2026-12-02-gulf.xlsx",
+   "path": "bahrain-2026-12-02-b7334568.xlsx",
+   "name": "2026-12-02-gulf.xlsx",
+   "country": "Bahrain",
+   "date": "2026-12-02"
   }
  ]
 }
