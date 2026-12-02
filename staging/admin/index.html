@@ -632,6 +632,8 @@ textarea.inp{resize:vertical;min-height:96px;line-height:1.6}
  .mmrow button{flex:1;min-width:30%;padding:11px 8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
  .mmrow button.on{background:var(--ink,#111);color:var(--on-ink,#fff);border-color:transparent}
  .mmrow .out{color:#ef4444}
+ .toast{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto!important;z-index:10050;transform:translateX(-50%) translateY(-20px);text-align:center;width:max-content}
+ .toast.on{transform:translateX(-50%) translateY(0)}
  body.m-app .mbar{display:none}
  body.m-app .mback{display:flex}
  body.m-app .phone-col{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
@@ -2527,6 +2529,6 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
    d.remove();try{toast(T('تم تفعيل التحقق بخطوتين'))}catch(e){}}};
 })();
 </script>
-<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent="نسخة تجريبية · للمشاهدة فقط، ما ينحفظ شي";d.style.cssText="position:fixed;z-index:2147483647;left:50%;bottom:6px;transform:translateX(-50%);background:#f59e0b;color:#111;font:700 12px system-ui;padding:4px 12px;border-radius:999px;pointer-events:none;opacity:.92";document.body.appendChild(d)}</script>
+<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent="نسخة تجريبية · للمشاهدة فقط، ما ينحفظ شي";d.style.cssText="position:fixed;z-index:2147483647;left:6px;top:calc(env(safe-area-inset-top,0px) + 4px);background:#f59e0b;color:#111;font:700 10px system-ui;padding:2px 8px;white-space:nowrap;border-radius:999px;pointer-events:none;opacity:.92";document.body.appendChild(d)}</script>
 </body>
 </html>

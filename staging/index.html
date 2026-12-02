@@ -2053,7 +2053,7 @@ render();
 const sp=document.createElement('div');sp.className='splash';sp.innerHTML=LOGO+'<div class="nm">Trekker</div><div class="tg">دليلك لأحلى الأماكن حول العالم</div>';$('#app').appendChild(sp);
 setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>{sp.remove();if(!S.introDone)intro()},400)},5000);
 </script>
-<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent="نسخة تجريبية · STAGING";d.style.cssText="position:fixed;z-index:2147483647;left:50%;bottom:6px;transform:translateX(-50%);background:#f59e0b;color:#111;font:700 12px system-ui;padding:4px 12px;border-radius:999px;pointer-events:none;opacity:.92";document.body.appendChild(d)}</script>
+<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent="نسخة تجريبية · STAGING";d.style.cssText="position:fixed;z-index:2147483647;left:6px;top:calc(env(safe-area-inset-top,0px) + 4px);background:#f59e0b;color:#111;font:700 10px system-ui;padding:2px 8px;white-space:nowrap;border-radius:999px;pointer-events:none;opacity:.92";document.body.appendChild(d)}</script>
 
 <script>
 

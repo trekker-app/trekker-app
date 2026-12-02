@@ -26,7 +26,7 @@ CFG = ('<script>window.TK_SB=' + json.dumps({'url': cfg['url'], 'key': cfg['key'
 # So "Publish staging to live" only copies files, and what you tested is exactly what users get.
 def stage_bar(text):
     return ('<script>if(window.TK_STAGING){const d=document.createElement("div");d.id="tk-stage";d.textContent=' + json.dumps(text, ensure_ascii=False) + ';'
-            'd.style.cssText="position:fixed;z-index:2147483647;left:50%;bottom:6px;transform:translateX(-50%);background:#f59e0b;color:#111;font:700 12px system-ui;padding:4px 12px;border-radius:999px;pointer-events:none;opacity:.92";'
+            'd.style.cssText="position:fixed;z-index:2147483647;left:6px;top:calc(env(safe-area-inset-top,0px) + 4px);background:#f59e0b;color:#111;font:700 10px system-ui;padding:2px 8px;white-space:nowrap;border-radius:999px;pointer-events:none;opacity:.92";'
             'document.body.appendChild(d)}</script>\n')
 app = open(app_src, encoding='utf8').read()
 admin = open(admin_src, encoding='utf8').read()
