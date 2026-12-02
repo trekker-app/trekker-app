@@ -740,7 +740,13 @@ const ISTANBUL=[{"id":"ist_galataport","n":"غلطة بورت","cat":"sight","cc
 
 function applyCats(){const c=(S.promoCfg&&S.promoCfg.cats)||[];c.forEach(x=>I18N.word(x.n,x.tr));CATS.length=0;CATS.push(...CATS0,...c.map(x=>[x.id,x.n,ICO[x.i]?x.i:'sparkles']));try{CATS.forEach(x=>CN[x[0]]=x[1])}catch(e){}if(S.cat&&S.cat!=='trend'&&!CATS.some(x=>x[0]===S.cat))S.cat='all'}
 const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
-const isTr=p=>!!((S.promo||{})[p.id]||{}).tr;
+/* «ترند هالشهر» = admin picks + Trend Scout approvals (30 days, trU) + most visited last 7 days (HOT, admin switch autotr, default on) (Ahmed 2026-12-02) */
+let HOT=new Set();try{const h=JSON.parse(localStorage.getItem('tk-hot')||'null');if(h&&h.at>Date.now()-6*36e5)HOT=new Set(h.ids)}catch(e){}
+const isTr=p=>{const f=(S.promo||{})[p.id]||{};if(f.tr&&(!f.trU||f.trU>Date.now()))return true;return !f.noTr&&(S.promoCfg||{}).autotr!==false&&HOT.has(p.id)};
+async function hotLoad(){try{const h=JSON.parse(localStorage.getItem('tk-hot')||'null');if(h&&h.at>Date.now()-6*36e5)return}catch(e){}const sb=window.TK_SB||{};if(!sb.url||!sb.key)return;
+ try{const r=await fetch(sb.url+'/rest/v1/rpc/tk_hot',{method:'POST',headers:{'Content-Type':'application/json',apikey:sb.key,Authorization:'Bearer '+sb.key},body:'{}'});if(!r.ok)return;const j=await r.json();const ids=(Array.isArray(j)?j:[]).map(x=>x.pid).filter(Boolean).slice(0,20);
+  HOT=new Set(ids);try{localStorage.setItem('tk-hot',JSON.stringify({at:Date.now(),ids}))}catch(e){}if(ids.length&&typeof render==='function')render(1)}catch(e){}}
+setTimeout(hotLoad,4000);
 const P=[
  {id:'zaatar',ll:[29.3395,47.9405],n:'مطعم بيت الزعتر',cat:'food',cc:'KW',city:'الشويخ',r:4.8,k:'1.2K',d:'٢٫٤ كم',x:46,y:44,hrs:'١٢ الظهر - ١٢ الليل',ph:'+965 2222 1234',ig:'@baitalzaatar',desc:'مطبخ شامي بلمسة كويتية. أشهر طلباتهم المناقيش على الحطب وفتة الحمص، والجلسة الخارجية حلوة وقت المغرب.',v:'رايج هالشهر'},
  {id:'garden',ll:[29.3485,47.9655],n:'كافيه ذا قاردن',cat:'cafe',cc:'KW',city:'الشامية',r:4.6,k:'860',d:'٣٫١ كم',x:36,y:52,hrs:'٧ الصبح - ١ الليل',ph:'+965 2255 7788',ig:'@thegarden.kw',desc:'كافيه وسط حديقة داخلية مليانة نباتات. قهوة مختصة وحلويات يومية، ومكان هادي للشغل الصبح.',v:'رايج هالأسبوع'},
