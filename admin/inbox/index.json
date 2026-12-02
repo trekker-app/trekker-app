@@ -433,6 +433,27 @@
    "name": "2026-12-02-2.xlsx",
    "country": "Austria",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Algeria/2026-12-03-copilot.xlsx",
+   "path": "algeria-2026-12-03-bcd87cf5.xlsx",
+   "name": "2026-12-03-copilot.xlsx",
+   "country": "Algeria",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-03-copilot.xlsx",
+   "path": "azerbaijan-2026-12-03-bc07fb09.xlsx",
+   "name": "2026-12-03-copilot.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Spain/2026-12-03.xlsx",
+   "path": "spain-2026-12-03-33f7cb16.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Spain",
+   "date": "2026-12-03"
   }
  ]
 }
