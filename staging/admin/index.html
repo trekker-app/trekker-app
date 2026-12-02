@@ -595,6 +595,18 @@ textarea.inp{resize:vertical;min-height:96px;line-height:1.6}
 .apay{background:#000;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-family:var(--f-latin)}
 .who-am{font-size:.72rem;color:var(--mute);background:var(--panel);border-radius:8px;padding:5px 9px;margin:0 16px 10px}
 
+
+@media (max-width:600px){
+ .kbh{display:none}
+ .uphg{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:-4px;padding-inline:4px;scrollbar-width:none}
+ .uphg::-webkit-scrollbar{display:none}
+ .upht{flex:0 0 132px;scroll-snap-align:start}
+ .upht .mt{padding:6px 8px 0}.upht .mt b{font-size:12px}.upht .mt .small{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .upht .ac{padding:6px 8px 8px;gap:5px}.upht .ac .btn{padding:6px 0}.upht .ac .tx{display:none}
+ .upht .ac .btn:last-child{display:none}
+ .uphib{min-height:0!important;padding:10px!important}.uphimg{max-height:38vh!important}
+ .uphbtns{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}.uphbtns kbd{display:none}
+}
 /* mobile bottom bar + menu (2026-12-02) */
 .mbar,.mmenu{display:none}
 @media (max-width:860px){
@@ -2180,11 +2192,11 @@ function uphTopHTML(){const L=uphTop();return `<div class="sec-h sec"><h2 style=
 const uphPend=()=>UPH.filter(x=>x.st==='new');
 function uphHTML(){const L=uphPend();if(!L.length)return'';const k=Math.min(S.uphK||0,L.length-1);
  return `<div class="card" style="margin-bottom:14px;padding:14px 16px"><h2 style="display:flex;align-items:center;gap:8px;margin:0 0 4px">${ic('camera',18)} صور تنتظر موافقتك <span class="pill p-info lat">${L.length}</span></h2>
- <p class="small mute" style="margin:0 0 12px">ما تطلع بالتطبيق إلا إذا وافقت عليها. تأكد إنها للمكان نفسه وما فيها وجوه ناس واضحة أو شي مو لائق.<br>بالكيبورد: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> تتنقل · <kbd>Enter</kbd> قبول · <kbd>Delete</kbd> رفض · <kbd>Space</kbd> التفاصيل</p>
- <div class="uphg" id="uphg">${L.map((x,i)=>`<div class="upht ${i===k?'on':''}" data-i="${i}" onclick="if(!event.target.closest('button')){S.uphK=${i};uphFocus()}">
+ <p class="small mute" style="margin:0 0 12px">ما تطلع بالتطبيق إلا إذا وافقت عليها. تأكد إنها للمكان نفسه وما فيها وجوه ناس واضحة أو شي مو لائق.<span class="kbh"><br>بالكيبورد: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> تتنقل · <kbd>Enter</kbd> قبول · <kbd>Delete</kbd> رفض · <kbd>Space</kbd> التفاصيل</span></p>
+ <div class="uphg" id="uphg">${L.map((x,i)=>`<div class="upht ${i===k?'on':''}" data-i="${i}" onclick="if(!event.target.closest('button')){S.uphK=${i};if(innerWidth<=600)uphDet(${i});else uphFocus()}">
   <div class="sq"><img src="${esc(x.thumb||x.url)}" alt="" loading="lazy"><span class="n lat">${i+1}</span></div>
   <div class="mt"><b>${esc(x.name)}</b><span class="small mute">${STK(x.src)?'من '+SRCN(x.src)+' · <span class="lat">'+esc(x.user)+'</span>':'من '+esc(x.user||'مستخدم')}</span></div>
-  <div class="ac"><button class="btn ok sm" onclick="uphSet('${x.id}',true)" title="قبول (Enter)">${ic('check',14)} قبول</button><button class="btn bad sm" onclick="uphSet('${x.id}',false)" title="رفض (Delete)">${ic('x',14)} رفض</button><button class="btn sm" onclick="uphDet(${i})" title="تفاصيل (Space)">تفاصيل</button></div></div>`).join('')}</div></div>`}
+  <div class="ac"><button class="btn ok sm" onclick="uphSet('${x.id}',true)" title="قبول (Enter)">${ic('check',14)} <span class="tx">قبول</span></button><button class="btn bad sm" onclick="uphSet('${x.id}',false)" title="رفض (Delete)">${ic('x',14)} <span class="tx">رفض</span></button><button class="btn sm" onclick="uphDet(${i})" title="تفاصيل (Space)">تفاصيل</button></div></div>`).join('')}</div></div>`}
 function uphFocus(){document.querySelectorAll('.upht').forEach(t=>t.classList.toggle('on',+t.dataset.i===(S.uphK||0)));const t=document.querySelector('.upht.on');if(t)t.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function uphCols(){const g=document.getElementById('uphg');if(!g)return 1;return Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length)}
 function uphDet(i){const LP=uphPend();if(!LP.length){closeM();window._uphD=null;return}i=Math.max(0,Math.min(i,LP.length-1));window._uphD=i;S.uphK=i;const x=LP[i],u=Object.values(typeof USERS!=='undefined'?USERS:{}).find(v=>v.id&&v.id===x.uid);
@@ -2193,13 +2205,13 @@ function uphDet(i){const LP=uphPend();if(!LP.length){closeM();window._uphD=null;
   <button class="ib" onclick="uphDet(${i-1})" ${i?'':'disabled'} aria-label="السابقة" title="السابقة" style="width:40px;height:40px;transform:rotate(${EN()?90:-90}deg)">${ic('chev',18)}</button><button class="ib" onclick="uphDet(${i+1})" ${i<LP.length-1?'':'disabled'} aria-label="اللي بعدها" title="اللي بعدها" style="width:40px;height:40px;transform:rotate(${EN()?-90:90}deg)">${ic('chev',18)}</button>
   <button class="ib" onclick="closeM()" aria-label="سكّر" title="سكّر (Esc)" style="width:40px;height:40px">${ic('x',20)}</button></div>
  <div style="display:flex;flex-wrap:wrap;min-height:0;overflow:auto">
-  <div style="flex:1 1 520px;padding:14px;display:grid;place-items:center;min-height:300px"><div style="background:#0b0d12;border-radius:18px;overflow:hidden;width:100%;display:grid;place-items:center"><img src="${esc(x.url)}" alt="" style="max-width:100%;max-height:62vh;object-fit:contain;display:block;border-radius:18px"></div></div>
+  <div style="flex:1 1 520px;padding:14px;display:grid;place-items:center;min-height:300px" class="uphib"><div style="background:#0b0d12;border-radius:18px;overflow:hidden;width:100%;display:grid;place-items:center"><img class="uphimg" src="${esc(x.url)}" alt="" style="max-width:100%;max-height:62vh;object-fit:contain;display:block;border-radius:18px"></div></div>
   <div style="flex:1 1 260px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
    <div><span class="small mute">المكان</span><div><b>${esc(x.name)}</b></div></div>
    <div><span class="small mute">${STK(x.src)?'المصوّر':'أرسلها'}</span><div><b>${esc(x.user||'مستخدم')}</b>${STK(x.src)?` <span class="small mute">· ${SRCN(x.src)}</span>${x.link?`<div class="small"><a href="${esc(x.link)}" target="_blank" rel="noopener">شوف الصورة على ${SRCN(x.src)}</a></div>`:''}`:''}${x.nick?` <span class="small mute">«${esc(x.nick)}»</span>`:''}${u&&u.ph?`<div class="small lat" dir="ltr" style="text-align:right">${esc(u.ph)}</div>`:''}</div></div>
    ${STK(x.src)?'':`<div><span class="small mute">التاريخ</span><div><b>${new Date(x.ts||Date.now()).toLocaleString(EN()?'en-GB':'ar-KW-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</b></div></div>`}
    <div class="small mute" style="line-height:1.8">${STK(x.src)?'صورة مجانية من '+SRCN(x.src)+'. تأكد إنها للمكان نفسه، وبالتطبيق تطلع معاها <bdi dir="ltr">'+esc(x.cr||('© '+x.user+' · Unsplash'))+'</bdi>':'بالتطبيق تطلع بدون اسمه، مختومة بشعار Trekker.'}</div>
-   <div style="margin-top:auto;display:flex;gap:8px"><button class="btn ok" style="flex:1" onclick="uphDecide(true)">${ic('check',16)} قبول <kbd>Enter</kbd></button><button class="btn bad" style="flex:1" onclick="uphDecide(false)">${ic('x',16)} رفض <kbd>Del</kbd></button></div>
+   <div class="uphbtns" style="margin-top:auto;display:flex;gap:8px"><button class="btn ok" style="flex:1" onclick="uphDecide(true)">${ic('check',16)} قبول <kbd>Enter</kbd></button><button class="btn bad" style="flex:1" onclick="uphDecide(false)">${ic('x',16)} رفض <kbd>Del</kbd></button></div>
   </div></div></div></div>`}
 function uphDecide(ok){const L=uphPend(),i=window._uphD;if(i==null||!L[i])return;uphSet(L[i].id,ok);const n=uphPend().length;if(!n){closeM();window._uphD=null;toast('خلصت كل الصور 👍');return}uphDet(Math.min(i,n-1))}
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
