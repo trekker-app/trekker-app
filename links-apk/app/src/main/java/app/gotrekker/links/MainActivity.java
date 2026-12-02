@@ -44,11 +44,15 @@ public class MainActivity extends Activity {
                     /* the share window stays open (small card) until the video is up, so Android can't stop the upload half way;
                        in the app screen the list just refreshes */
                     Runnable after = mode().equals("share") ? (Runnable) MainActivity.this::finish
-                            : () -> web.evaluateJavascript("typeof list==='function'&&list()", null);
+                            : () -> web.evaluateJavascript("window.__tkDone?window.__tkDone():(typeof list==='function'&&list())", null);
                     Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, after);
                 } catch (Exception ignored) { }
             }
             /* Instagram sign-in done by Ahmed himself inside the app (kept on the phone only) */
+            /* keep the screen on while the Instagram queue runs */
+            @JavascriptInterface public void awake(boolean on) { runOnUiThread(() -> {
+                if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
             @JavascriptInterface public boolean igIn() { return IgLoginActivity.signedIn(); }
             @JavascriptInterface public void igLogin() { runOnUiThread(() -> startActivity(new Intent(MainActivity.this, IgLoginActivity.class))); }
             @JavascriptInterface public void igOut() { runOnUiThread(IgLoginActivity::signOut); }
