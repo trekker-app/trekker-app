@@ -919,13 +919,18 @@ const gvQ=r=>gmRich(r.app.q||gmQof(r.app.ml)||r.app.en||r.f.name[0],r.app);
 const gvLink=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+encodeURIComponent(id);
 /* 2026-12-02 (Ahmed: Snoopy Island got ✓ but the pin was wrong): one Google match is NOT proof → 🟡 «check» until Ahmed confirms on the map */
 const gvSt=r=>!r.app?'':r.ll||r.app.gv==='ok'?'ok':r.app.gv==='one'?'check':(r.app.ml&&!gmIsS(r.app.ml))?'ok':r.app.gv==='none'||r.app.gv==='multi'?'warn':'wait';
-const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="الموقع مؤكد">✓</span>':s==='check'?'<span class="gvb warn" title="قوقل لقى مكان واحد، تأكد من الخريطة">🟡</span>':s==='warn'?'<span class="gvb warn" title="الموقع يبي فحص">⚠️</span>':''};
+const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="الموقع مؤكد">✓</span>':s==='check'?'<span class="gvb warn" title="البحثين ما تطابقوا، تأكد من الخريطة">🟡</span>':s==='warn'?'<span class="gvb warn" title="الموقع يبي فحص">⚠️</span>':''};
 let _gvRun=false;
 async function gvRun(){if(_gvRun||!window.TK_GM_KEY||window.TK_GM_FAIL)return;_gvRun=true;let n=0;
  try{const {Place}=await (gmLoadA().then(()=>google.maps.importLibrary('places')));
-  for(;;){const r=S.review.find(x=>gvSt(x)==='wait'&&!x._gvT);if(!r)break;r._gvT=1;const q=gvQ(r);
-   try{const res=await Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3});const ids=(res.places||[]).map(x=>x.id);
-    if(ids.length===1){r.app.ml=gvLink(q,ids[0]);r.app.gv='one'}else{r.app.gv=ids.length?'multi':'none';r.app.gids=ids;r.app.gq=q}
+  for(;;){const r=S.review.find(x=>!x._gvT&&(gvSt(x)==='wait'||(x.app&&x.app.gv==='one'&&!x.app.gv2&&!x.app.gvMan)));if(!r)break;r._gvT=1;const q=gvQ(r);
+   try{let ids;if(r.app.gv==='one'&&r.app.ml&&/query_place_id=/.test(r.app.ml))ids=[decodeURIComponent(r.app.ml.split('query_place_id=')[1].split('&')[0])];
+    else{const res=await Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3});ids=(res.places||[]).map(x=>x.id)}
+    if(ids.length===1){r.app.ml=gvLink(q,ids[0]);r.app.gv='one';
+     /* second, independent search (Arabic name + city + country, also free IDs-only): if Google lands on the SAME place → ✓; if not → 🟡 (like Snoopy Island). Ahmed 2026-12-02 */
+     const q2=[r.app.n||r.f.name[0],r.app.city,r.app.cc?ccName(r.app.cc):''].filter(Boolean).join(' ');r.app.gv2=1;
+     if(q2&&q2.trim().toLowerCase()!==q.trim().toLowerCase()){await new Promise(z=>setTimeout(z,350));try{const r2=await Place.searchByText({textQuery:q2,fields:['id'],maxResultCount:3});const i2=(r2.places||[]).map(x=>x.id);if(i2.includes(ids[0]))r.app.gv='ok'}catch(e){}}}
+    else{r.app.gv=ids.length?'multi':'none';r.app.gids=ids;r.app.gq=q}
     n++;if(n%10===0)impSave()}catch(e){console.warn('gv',e);if(window.TK_GM_FAIL||/API_KEY|not authorized|activated|PERMISSION|billing/i.test(String(e&&e.message)))break}
    await new Promise(z=>setTimeout(z,350))}}catch(e){console.warn('gv load',e)}
  if(n){impSave();if(cur()==='review')render(true)}_gvRun=false}
@@ -935,7 +940,7 @@ function gvOk(id){const r=S.review.find(x=>x.id===id);if(!r||!r.app.gids)return;
 function gvMap(r){if(!window.TK_GM_KEY||!r.app)return '';const st=gvSt(r);const m=/[?&]query_place_id=([^&#]+)/.exec(r.app.ml||'');
  const ids=r.app.gids||[],i=r._gvI||0;const q=m?'place_id:'+decodeURIComponent(m[1]):ids[i]?'place_id:'+ids[i]:r.ll?r.ll.join(','):gvQ(r);
  const src='https://www.google.com/maps/embed/v1/place?key='+encodeURIComponent(TK_GM_KEY)+'&language=ar&q='+encodeURIComponent(q);
- const bar=st==='warn'?`<div class="gvbar">${r.app.gv==='none'?'⚠️ قوقل ما لقى هالمكان بالاسم. افتحه بخرائط قوقل وصحّح الرابط من «تعديل».':`⚠️ قوقل لقى ${ids.length} أماكن بهالاسم. هذا ${i+1} من ${ids.length}: ${ids.length>1?`<button class="btn sm" onclick="gvPick('${r.id}',${(i+1)%ids.length})">اللي بعده</button>`:''}<button class="btn ok sm" onclick="gvOk('${r.id}')">${ic('check',13)} هذا هو</button>`}</div>`:st==='check'?`<div class="gvbar">🟡 قوقل لقى مكان واحد بهالاسم، بس تأكد إنه هو من الخريطة. <button class="btn ok sm" onclick="gvYes('${r.id}')">${ic('check',13)} صح، هذا هو</button> أو صحّح الرابط من «تعديل».</div>`:st==='ok'?'<div class="gvbar ok">✓ الموقع مؤكد</div>':'<div class="gvbar">جاري التأكد من الموقع…</div>';
+ const bar=st==='warn'?`<div class="gvbar">${r.app.gv==='none'?'⚠️ قوقل ما لقى هالمكان بالاسم. افتحه بخرائط قوقل وصحّح الرابط من «تعديل».':`⚠️ قوقل لقى ${ids.length} أماكن بهالاسم. هذا ${i+1} من ${ids.length}: ${ids.length>1?`<button class="btn sm" onclick="gvPick('${r.id}',${(i+1)%ids.length})">اللي بعده</button>`:''}<button class="btn ok sm" onclick="gvOk('${r.id}')">${ic('check',13)} هذا هو</button>`}</div>`:st==='check'?`<div class="gvbar">🟡 البحث بالإنجليزي والبحث بالعربي ما وصلوا لنفس المكان، تأكد إنه هو من الخريطة. <button class="btn ok sm" onclick="gvYes('${r.id}')">${ic('check',13)} صح، هذا هو</button> أو صحّح الرابط من «تعديل».</div>`:st==='ok'?'<div class="gvbar ok">✓ الموقع مؤكد</div>':'<div class="gvbar">جاري التأكد من الموقع…</div>';
  return `<div class="gvmap">${bar}<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="خريطة المكان"></iframe></div>`}
 const FL={name:'الاسم',type:'النوع',loc:'الموقع',phone:'الهاتف',ig:'انستقرام',hours:'الدوام',note:'ليش مو متأكد'};
 /* review decisions on real places (approve/reject) kept per device */
@@ -2064,7 +2069,7 @@ function stApply(k,v,ts){_stApplying=true;try{localStorage.setItem(k,v)}catch(e)
    Runs once after login, once the synced state has loaded; the flag REVST.mig travels with tk-rev so other devices skip it. */
 const MIG_ALL='all-2026-11-30';
 function migSnoopy(){if(REVST.mig2==='snoopy-2026-12-02')return;Object.keys(REVST.ok||{}).forEach(id=>{const o=REVST.ok[id];if(o&&/snoopy|سنوبي/i.test((o.n||'')+' '+((o.p&&o.p.en)||'')))try{unapprove(id)}catch(e){}});
- S.review.forEach(r=>{if(/snoopy|سنوبي/i.test(r.f.name[0])&&r.app&&r.app.gv==='ok'&&!r.ll){r.app.gv='one'}});REVST.mig2='snoopy-2026-12-02';revSave();impSave();closeM();render()} /* Ahmed 2026-12-02: «رده للمراجعه بس سنوبي» (wrong Google match had auto ✓) */
+ S.review.forEach(r=>{if(/snoopy|سنوبي/i.test(r.f.name[0])&&r.app&&!r.ll&&r.app.gv!=='none'&&r.app.gv!=='multi'){r.app.gv='one';r.app.gvMan=1}});REVST.mig2='snoopy-2026-12-02';revSave();impSave();closeM();render()} /* Ahmed 2026-12-02: «رده للمراجعه بس سنوبي» (wrong Google match had auto ✓) */
 function migAllToReview(){if(REVST.mig===MIG_ALL)return;const f=document.getElementById('appf');let full=null;try{full=f&&f.contentWindow.tkFull}catch(e){}
  let n=0;const skip=[];
  S.places.slice().forEach(row=>{const id=row.id;if(/^biz/.test(id))return;
