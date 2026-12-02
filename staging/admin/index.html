@@ -2325,7 +2325,7 @@ async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if
    const hi=rows.findIndex(r=>r.some(c=>/place\s*name|^name$|اسم المكان|^الاسم$/i.test(String(c).trim())));if(hi<0)continue;
    const hdr=rows[hi].map(c=>String(c).trim());const col=re=>hdr.findIndex(c=>re.test(c));
    const cI=col(/image source|image url|photo url|رابط الصورة/i),cL=col(/^image license|^license$|^الرخصة|^الترخيص/i),cCr=col(/photographer|credit|المصور/i);
-   const cDa=col(/description.*arab|الوصف.*عرب|^الوصف$/i),cDe=col(/description.*eng|^description$/i);const cNa=col(/name.*\(?arab|arabic name|الاسم.*عرب|بالعربي/i),cN0=col(/name.*english|english name|الاسم.*انج|بالانجليزي/i),cN=cN0>=0?cN0:hdr.findIndex((c,i)=>i!==cNa&&/place\s*name|^name$|اسم/i.test(c)),cC=col(/categ|فئة|النوع|التصنيف/i),cCi=col(/^city|مدينة/i),cA=col(/area|address|منطقة|عنوان/i),cG=col(/google|maps|خرائط/i),cNo=col(/note|ملاحظ/i),cCo=col(/country|الدولة|دولة/i);
+   const cDa=col(/description.*arab|الوصف.*عرب|^الوصف$/i),cDe=col(/description.*eng|^description$/i);const cNa=col(/name.*\(?arab|arabic name|الاسم.*عرب|بالعربي/i),cN0=col(/name.*english|english name|الاسم.*انج|بالانجليزي/i),cN=cN0>=0?cN0:hdr.findIndex((c,i)=>i!==cNa&&/place\s*name|^name$|اسم/i.test(c)),cC=col(/categ|فئة|النوع|التصنيف/i),cCi=col(/^city|مدينة/i),cA=col(/area|address|منطقة|عنوان/i),cG=col(/google|maps|خرائط/i),cNo=col(/note|ملاحظ|location comment/i),cCo=col(/country|الدولة|دولة/i);
    const sheetCC=impCC([sn,String((rows[0]||[])[0]||'')]);
    rows.slice(hi+1).forEach((r,k)=>{const nm=String(r[cN]||'').trim();if(!nm)return;const rowNo=hi+2+k;
     const cc=(cCo>=0&&impCC([r[cCo]]))||sheetCC;if(!cc){bad.push(sn+' '+rowNo);return}
