@@ -82,6 +82,7 @@ APP_LOADER = r"""
 })();
 </script>
 """
+LZ = '<script>' + open(T('tools','lz-string.min.js'),encoding='utf8').read() + '\n' + open(T('tools','ls-compress.js'),encoding='utf8').read() + '</script>\n'
 head = '''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -97,7 +98,7 @@ head = '''<!doctype html>
 ''' + CFG + '</head>\n<body>\n'
 tail = ('\n<script>\n' + bridge + '\n</script>\n' + APP_LOADER +
         "<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>\n</body>\n</html>\n")
-open(O('index.html'), 'w', encoding='utf8').write(head + app + stage_bar('نسخة تجريبية · STAGING') + tail)
+open(O('index.html'), 'w', encoding='utf8').write(head.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n'+LZ,1) + app + stage_bar('نسخة تجريبية · STAGING') + tail)
 
 # ---------- admin ----------
 GATE_OLD = 'if(!gateOk())gateShow();'
@@ -248,7 +249,7 @@ CHPW = r"""
 SB = ('<script src="../vendor/supabase-2.45.4.js"></script>\n' + CFG +
       '<script>\n' + open(T('tools', 'sb-admin.js'), encoding='utf8').read() + '\n</script>\n')
 admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
-         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+         + LZ + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
