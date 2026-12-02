@@ -370,6 +370,13 @@
    "name": "2026-12-02-gulf.xlsx",
    "country": "Bahrain",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-02-trends.xlsx",
+   "path": "kuwait-2026-12-02-959c5cf6.xlsx",
+   "name": "2026-12-02-trends.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-02"
   }
  ]
 }
