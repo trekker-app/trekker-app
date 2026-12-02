@@ -948,7 +948,11 @@ function revEn(){if(!(window.I18N&&I18N.lang==='en'))return;S.review.forEach(r=>
 let REV0=[];function revInit(){revEn();REV0=JSON.parse(JSON.stringify(S.review));S.review=S.review.filter(r=>{if(REVST.no.includes(r.pid))return false;const ok=REVST.ok[r.pid];if(ok){r.f.name[0]=ok.n||r.f.name[0];if(!S.places.some(p=>p.id===r.pid))S.places.unshift(revRow(revPlace(r)));REVST.ok[r.pid]=Object.assign({},ok,{p:revPlace(r)});return false}return true})
  /* places approved from imported files / batches have no seeded review item: rebuild their rows too (Ahmed 2026-11-30: Oman showed 1 on the world map) */
  const dl=typeof DELP!=='undefined'?DELP:[];Object.entries(REVST.ok||{}).forEach(([id,o])=>{if(!o||!o.p||dl.includes(id)||S.places.some(p=>p.id===id))return;try{S.places.push(revRow(gFix(Object.assign({},o.p))))}catch(e){}})}
-function unapprove(pid){const o=REV0.find(r=>r.pid===pid);if(!o)return;delete REVST.ok[pid];REVST.no=REVST.no.filter(x=>x!==pid);revSave();
+/* build a review row from a published place (approved imports are not in REV0 after reload, so «تراجع» used to do nothing) */
+function toRevRow(id,a,nm){a=JSON.parse(JSON.stringify(a));a.id=id;if(!a.imgUrl&&IMG[a.img]&&/^https?:/.test(IMG[a.img]))a.imgUrl=IMG[a.img];if(a.gv==='ok'&&!a.ll)a.gv='one';
+ const cat=a.cat||'sight',cc=a.cc||'',city=a.city||'';return {id:'rv_'+id,img:a.img,pid:id,src:'الأماكن',pf:'xls',imp:'رجعت من «الأماكن»',when:'كان منشور',cap:(cc?ccName(cc)+' · ':'')+catLbl(cat),ll:a.ll||null,
+  f:{name:[a.n||nm||'','cap',90],type:[catLbl(cat),'cap',90],loc:[[a.mln,city].filter(Boolean).join('، ')||(cc?ccName(cc):''),'gm',90],note:['كان منشور ورجع للمراجعة','cap',90]},app:a}}
+function unapprove(pid){let o=REV0.find(r=>r.pid===pid);if(!o){const a=REVST.ok[pid]&&REVST.ok[pid].p;if(!a)return;o=toRevRow(pid,a,REVST.ok[pid].n);IMPS=IMPS.filter(r=>r.id!==o.id);IMPS.push(o);impSave();DELP.includes(pid)||DELP.push(pid);delSave()}delete REVST.ok[pid];REVST.no=REVST.no.filter(x=>x!==pid);revSave();
  S.places=S.places.filter(p=>p.id!==pid);toAppSend({t:'del',id:pid});if(!S.review.some(r=>r.pid===pid))S.review.unshift(JSON.parse(JSON.stringify(o)));S.rSel=o.id;closeM();
  toast('تراجعت: «'+o.f.name[0]+'» رجع لـ«بانتظار المراجعة» وانشال من التطبيق');render(true)}
 let DELP=[];try{DELP=JSON.parse(localStorage.getItem('tk-del')||'[]')}catch(e){}
@@ -2059,6 +2063,8 @@ function stApply(k,v,ts){_stApplying=true;try{localStorage.setItem(k,v)}catch(e)
 /* one-time (Ahmed 2026-11-30 «رجع كل الأماكن الحالية إلى انتظار المراجعة»): every published place goes back to «بانتظار المراجعة» and off the app.
    Runs once after login, once the synced state has loaded; the flag REVST.mig travels with tk-rev so other devices skip it. */
 const MIG_ALL='all-2026-11-30';
+function migSnoopy(){if(REVST.mig2==='snoopy-2026-12-02')return;Object.keys(REVST.ok||{}).forEach(id=>{const o=REVST.ok[id];if(o&&/snoopy|سنوبي/i.test((o.n||'')+' '+((o.p&&o.p.en)||'')))try{unapprove(id)}catch(e){}});
+ S.review.forEach(r=>{if(/snoopy|سنوبي/i.test(r.f.name[0])&&r.app&&r.app.gv==='ok'&&!r.ll){r.app.gv='one'}});REVST.mig2='snoopy-2026-12-02';revSave();impSave();closeM();render()} /* Ahmed 2026-12-02: «رده للمراجعه بس سنوبي» (wrong Google match had auto ✓) */
 function migAllToReview(){if(REVST.mig===MIG_ALL)return;const f=document.getElementById('appf');let full=null;try{full=f&&f.contentWindow.tkFull}catch(e){}
  let n=0;const skip=[];
  S.places.slice().forEach(row=>{const id=row.id;if(/^biz/.test(id))return;
@@ -2072,7 +2078,7 @@ function migAllToReview(){if(REVST.mig===MIG_ALL)return;const f=document.getElem
  REVST.mig=MIG_ALL;revSave();delSave();impSave();render();
  impSum(null,'');const m=document.getElementById('modal');if(m)m.innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="card" role="dialog" aria-modal="true" style="padding:20px;max-width:min(460px,94vw)"><h3 style="margin:0 0 10px">${L('رجعت الأماكن للمراجعة','Places moved back to review')}</h3><p style="margin:0 0 8px"><b class="lat">${n}</b> ${L('مكان رجع لـ«بانتظار المراجعة» وانشال من التطبيق لين توافق عليه.','places are back in “Pending review” and hidden from the app until you approve them.')}</p>${skip.length?`<p class="small mute">${L('ما قدرت أرجّع','Could not move')} ${skip.length}: ${skip.slice(0,20).map(esc).join('، ')}</p>`:''}<div class="row" style="gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ok" onclick="closeM();location.hash='#review'">${L('روح للمراجعة','Go to review')}</button><button class="btn" onclick="closeM()">${L('تم','Done')}</button></div></div></div>`}
 (function(){let k=0;const w=setInterval(()=>{k++;if(k>180){clearInterval(w);return}if(typeof DB==='undefined'||!DB)return;if(!['tk-rev','tk-imp','tk-del','tk-man'].every(x=>_stReady[x]))return;
- let ok=false;try{ok=typeof document.getElementById('appf').contentWindow.tkFull==='function'}catch(e){}if(!ok&&k<60)return;clearInterval(w);/* one-time move-to-review job done 2026-11-30; disabled 2026-12-01 (it re-ran on a device with stale state) */setTimeout(()=>{try{cityFix()}catch(e){console.error('cityFix',e)}},4000)},1000)})();
+ let ok=false;try{ok=typeof document.getElementById('appf').contentWindow.tkFull==='function'}catch(e){}if(!ok&&k<60)return;clearInterval(w);/* one-time move-to-review job done 2026-11-30; disabled 2026-12-01 (it re-ran on a device with stale state) */setTimeout(()=>{try{cityFix()}catch(e){console.error('cityFix',e)}},4000);setTimeout(()=>{try{if(localStorage.getItem('tk-rev')===JSON.stringify(REVST))migSnoopy()}catch(e){console.error('migSnoopy',e)}},6000)},1000)})();
 /* «المدينة المنورة» was given to Moroccan/Tunisian/Libyan medinas (old towns). Fix only those rows, and only when this tab holds the latest saved state. */
 function cityFix(){try{if(localStorage.getItem('tk-rev')!==JSON.stringify(REVST)||localStorage.getItem('tk-imp')!==JSON.stringify(IMPS))return}catch(e){return}
  const bad=a=>a&&a.city==='المدينة المنورة'&&a.cc&&a.cc!=='SA',ps=[];let ni=0;
