@@ -159,11 +159,21 @@ PUB = r"""
 (function(){if(!window.TK_SBC||typeof toAppSend!=='function')return;let t=null;const orig=toAppSend;
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
  async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(JSON.parse(JSON.stringify(m)));
+  /* 2026-12-03: a device with stale local state published 22 places over 2,168. Publish only once the synced state has loaded. */
+  if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){clearTimeout(t);t=setTimeout(pub,3000);return}
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
   try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  /* and never shrink the app by a lot without Ahmed saying so */
+  const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
+  if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
+   if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}
   try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
+ function pubBlock(n0,n1){if(document.getElementById('tkpubb'))return;const en=I18N.lang==='en',d=document.createElement('div');d.id='tkpubb';
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px #0006';
+  d.innerHTML=(en?'Not published: the app has '+n0+' places and this page would leave '+n1+'. Reload the page first.':'ما نشرت: التطبيق فيه '+n0+' مكان وهالصفحة بتخليهم '+n1+'. سوّ تحديث للصفحة أول.')+' <button style="margin-inline-start:8px">'+(en?'Publish anyway':'انشر رغم كذا')+'</button> <button>✕</button>';
+  const b=d.querySelectorAll('button');b[0].onclick=()=>{window.TK_PUBOK=1;d.remove();pub()};b[1].onclick=()=>d.remove();document.body.appendChild(d)}
  window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
