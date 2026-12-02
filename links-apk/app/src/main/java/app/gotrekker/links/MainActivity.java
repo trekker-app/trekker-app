@@ -53,6 +53,17 @@ public class MainActivity extends Activity {
             @JavascriptInterface public void awake(boolean on) { runOnUiThread(() -> {
                 if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
+            /* background Instagram queue (notification with «وقّف»; works with the screen off) */
+            @JavascriptInterface public void igQueue(String key) { runOnUiThread(() -> {
+                if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
+                Intent i = new Intent(MainActivity.this, QueueService.class).putExtra("key", key);
+                if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); }); }
+            @JavascriptInterface public void igQueueStop() { startService(new Intent(MainActivity.this, QueueService.class).setAction("stop")); }
+            @JavascriptInterface public boolean igRunning() { return QueueService.running; }
+            @JavascriptInterface public String igStatus() { return QueueService.status; }
+            @JavascriptInterface public boolean igFree() { return IgPace.free(MainActivity.this); }
+            @JavascriptInterface public void igMark() { IgPace.mark(MainActivity.this); }
             @JavascriptInterface public boolean igIn() { return IgLoginActivity.signedIn(); }
             @JavascriptInterface public void igLogin() { runOnUiThread(() -> startActivity(new Intent(MainActivity.this, IgLoginActivity.class))); }
             @JavascriptInterface public void igOut() { runOnUiThread(IgLoginActivity::signOut); }

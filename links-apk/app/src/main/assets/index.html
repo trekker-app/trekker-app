@@ -147,34 +147,17 @@ function igBar(){const el=$('#ig'); if(!el||!NAT.igIn) return;
   else{el.innerHTML=`<button class="rt" style="width:100%;padding:9px" id="igl">سجّل دخول انستغرام (عشان تنزل الريلز)</button>`;$('#igl').onclick=()=>NAT.igLogin()}
 }
 /* ---------- Instagram queue: human pace (Ahmed: «حتى لو ألف ريلز خلها بشرية») ----------
-   one reel at a time, a random pause of 40–110 s between reels, a longer 4–8 min break every 8–12 reels,
-   at most 60 reels per hour and 300 per day. Runs only while this screen is open. */
-const IGK='tkIgLog';
-function igLog(){try{return JSON.parse(localStorage.getItem(IGK)||'[]').filter(t=>Date.now()-t<864e5)}catch(e){return[]}}
-function igMark(){try{const l=igLog();l.push(Date.now());localStorage.setItem(IGK,JSON.stringify(l))}catch(e){}}
-function igFree(){const l=igLog(),now=Date.now();
-  if(l.length&&now-l[l.length-1]<60e3) return false;
-  if(l.filter(t=>now-t<36e5).length>=60||l.length>=300) return false; return true;}
-let IQ=null; const sleep=ms=>new Promise(r=>setTimeout(r,ms)), rnd=(a,b)=>a+Math.random()*(b-a);
+   runs in the background (QueueService) with a small notification; pacing and caps are in IgPace.java */
+function igFree(){return NAT.igFree?NAT.igFree():true}
+function igMark(){NAT.igMark&&NAT.igMark()}
 function igWaiting(rows){return rows.filter(r=>r.url&&/instagram\.com/.test(r.url)&&r.status==='new'&&r.media_st!=='ok')}
-function igQueueBar(rows){const el=$('#iq'); if(!el) return; const w=igWaiting(rows||[]);
-  if(IQ){el.innerHTML=`<div class="rn">⬇ ${esc(IQ.msg)} <button class="rt" style="margin:0 8px 0 0" id="iqs">وقّف</button></div>`;$('#iqs').onclick=()=>{IQ.stop=true;IQ.msg='يوقف…';igQueueBar()};return}
-  if(!w.length){el.innerHTML='';return}
+let IQT=null;
+function igQueueBar(rows){const el=$('#iq'); if(!el||!NAT.igQueue) return;
+  if(NAT.igRunning()){el.innerHTML=`<div class="rn" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>⬇ ${esc(NAT.igStatus())}</span><button class="rt" style="margin:0" id="iqs">وقّف</button></div>`;
+    $('#iqs').onclick=()=>NAT.igQueueStop(); clearTimeout(IQT); IQT=setTimeout(()=>igQueueBar(),2000); return}
+  if(IQT){clearTimeout(IQT);IQT=null; return list()}
+  const w=igWaiting(rows||[]); if(!w.length){el.innerHTML='';return}
   el.innerHTML=`<button class="rt" style="width:100%;padding:9px" id="iqg">⬇ نزّل ريلز الانستغرام المنتظرة (${w.length}) على راحتها</button>`;
-  $('#iqg').onclick=()=>igRun(w)}
-async function igRun(list0){IQ={stop:false,msg:'يبدأ…'}; NAT.awake&&NAT.awake(true); igQueueBar();
-  const k=key().toLowerCase().replace(/[^0-9a-f]/g,''); let done=0, nextBreak=Math.round(rnd(8,12));
-  for(const r of list0){ if(IQ.stop) break;
-    while(!igFree()&&!IQ.stop){ IQ.msg=`ينطر شوي مثل الإنسان… (${done}/${list0.length})`; igQueueBar(); await sleep(15e3); }
-    if(IQ.stop) break;
-    IQ.msg=`ينزّل ريل ${done+1} من ${list0.length}`; igQueueBar(); igMark();
-    await new Promise(res=>{window.__tkDone=res; NAT.media(String(r.id),k,r.url); setTimeout(res,120e3)}); window.__tkDone=null; done++;
-    if(done>=list0.length||IQ.stop) break;
-    let wait=done%nextBreak===0?rnd(240,480):rnd(40,110); if(done%nextBreak===0) nextBreak=Math.round(rnd(8,12));
-    const end=Date.now()+wait*1000;
-    while(Date.now()<end&&!IQ.stop){ IQ.msg=`استراحة ${Math.ceil((end-Date.now())/1000)} ثانية (${done}/${list0.length})`; igQueueBar(); await sleep(1000); }
-  }
-  IQ=null; NAT.awake&&NAT.awake(false); list();
-}
+  $('#iqg').onclick=()=>{NAT.igQueue(key()); setTimeout(()=>igQueueBar(),800)}}
 MODE==='share'?share():list();
 </script></body></html>
