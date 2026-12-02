@@ -102,6 +102,42 @@
 },
 {
 "cc": "GB",
+"en": "Battersea Power Station",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Battersea_Power_Station",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Camden Passage",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Camden_Passage",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Canary Wharf",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Canary_Wharf",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Coal Drops Yard",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Coal_Drops_Yard",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Edmondo",
 "why": "New opening 6 Nov 2026",
 "src": "Time Out London / Hot Dinners",
@@ -165,6 +201,24 @@
 },
 {
 "cc": "GB",
+"en": "Old Spitalfields Market",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Old_Spitalfields_Market",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Olympia London",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Olympia_London",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Osteria Panzano",
 "why": "New November 2026 opening (Hot Dinners lists 25 Nov)",
 "src": "Restaurant Online / Hot Dinners",
@@ -174,11 +228,29 @@
 },
 {
 "cc": "GB",
+"en": "Paddington Basin",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Paddington_Basin",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Sit With Us",
 "why": "New November 2026 opening",
 "src": "Restaurant Online (Restaurant radar: November 2026)",
 "date": "2026-11-02",
 "url": "https://www.restaurantonline.co.uk/Article/2026/11/02/restaurant-radar-november-2026/",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Royal Exchange",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Royal_Exchange,_London",
 "kind": "article"
 },
 {
@@ -219,11 +291,38 @@
 },
 {
 "cc": "KW",
+"en": "Al Barrak Complex Abaya Basement",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Al Rumaih Samboosa",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Al Salam Palace Museum",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Al_Salam_Palace_(Kuwait)",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Assima Mall",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://en.wikipedia.org/wiki/Assima_Mall",
 "kind": "article"
 },
 {
@@ -273,6 +372,15 @@
 },
 {
 "cc": "KW",
+"en": "Hessah Al Mubarak District",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Hosh Bu Yaqoub",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
@@ -287,6 +395,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.aljarida.com/article/118760",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Kuwait Luna Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
 "kind": "article"
 },
 {
@@ -309,8 +426,26 @@
 },
 {
 "cc": "KW",
+"en": "Murouj",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Naanaa Cafe",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Safir Camp",
+"why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
@@ -324,6 +459,15 @@
 "date": "2026-12-02",
 "url": "",
 "kind": "social"
+},
+{
+"cc": "KW",
+"en": "Winter Wonderland Kuwait",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "",
+"kind": "article"
 },
 {
 "cc": "TR",

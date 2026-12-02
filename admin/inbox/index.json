@@ -377,6 +377,20 @@
    "name": "2026-12-02-trends.xlsx",
    "country": "Kuwait",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-02-trends-2.xlsx",
+   "path": "kuwait-2026-12-02-ca885e87.xlsx",
+   "name": "2026-12-02-trends-2.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-02-trends-2.xlsx",
+   "path": "united-kingdom-2026-12-02-c33de597.xlsx",
+   "name": "2026-12-02-trends-2.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-02"
   }
  ]
 }
