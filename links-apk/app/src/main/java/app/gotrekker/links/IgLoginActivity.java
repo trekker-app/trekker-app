@@ -26,7 +26,7 @@ public class IgLoginActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(24, 18, 24, 18);
-        TextView t = new TextView(this);
+        final TextView t = new TextView(this);
         t.setText("سجّل دخولك بانستغرام، وبعدين اضغط «خلصت»");
         t.setTextColor(0xFFE8D9A8);
         t.setTextSize(13);
@@ -45,8 +45,18 @@ public class IgLoginActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
         w.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                String h = r.getUrl().getHost();
+                String sc = r.getUrl().getScheme(), h = r.getUrl().getHost();
+                if (!"https".equals(sc) && !"http".equals(sc)) {
+                    // Instagram tries to hand over to its app (intent://…) after signing in: stay here instead
+                    CookieManager.getInstance().flush();
+                    if (signedIn()) { t.setText("✓ دخلت. اضغط «خلصت»"); }
+                    v.loadUrl("https://www.instagram.com/");
+                    return true;
+                }
                 return h == null || !(h.endsWith("instagram.com") || h.endsWith("facebook.com"));
+            }
+            @Override public void onPageFinished(WebView v, String url) {
+                if (signedIn()) t.setText("✓ دخلت. اضغط «خلصت»");
             }
         });
         root.addView(w, new LinearLayout.LayoutParams(-1, 0, 1));
