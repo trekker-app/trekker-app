@@ -391,6 +391,34 @@
    "name": "2026-12-02-trends-2.xlsx",
    "country": "United Kingdom",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:France/2026-12-02-trends.xlsx",
+   "path": "france-2026-12-02-9e8b2625.xlsx",
+   "name": "2026-12-02-trends.xlsx",
+   "country": "France",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-02-trends.xlsx",
+   "path": "saudi-arabia-2026-12-02-7285556c.xlsx",
+   "name": "2026-12-02-trends.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-02-trends-3.xlsx",
+   "path": "united-kingdom-2026-12-02-8a3ffae0.xlsx",
+   "name": "2026-12-02-trends-3.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-02-trends-4.xlsx",
+   "path": "united-kingdom-2026-12-02-9a7a5281.xlsx",
+   "name": "2026-12-02-trends-4.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-02"
   }
  ]
 }
