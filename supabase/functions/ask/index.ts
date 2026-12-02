@@ -88,7 +88,7 @@ ${near ? `Nearby places in Trekker:\n${near}` : "No nearby places list."}`;
 // «سعد يخطط لك» — AI travel agent: builds day-by-day plans from Trekker places only.
 async function plan(b: any, cc: string, msgs: any[], left: number, ar: boolean) {
   const places = (Array.isArray(b.places) ? b.places : []).slice(0, 90).map((x: any) =>
-    `${clip(x.id, 60)} | ${clip(x.n, 70)}${x.en ? " / " + clip(x.en, 70) : ""} | ${clip(x.cat, 20)} | ${clip(x.city, 40)}${x.area ? " · " + clip(x.area, 50) : ""}${x.ll ? " | " + clip(x.ll, 30) : ""}${x.d ? " | " + clip(x.d, 140) : ""}`).join("\n");
+    `${x.tr ? "🔥 " : ""}${clip(x.id, 60)} | ${clip(x.n, 70)}${x.en ? " / " + clip(x.en, 70) : ""} | ${clip(x.cat, 20)} | ${clip(x.city, 40)}${x.area ? " · " + clip(x.area, 50) : ""}${x.ll ? " | " + clip(x.ll, 30) : ""}${x.d ? " | " + clip(x.d, 140) : ""}`).join("\n");
   const dests = clip(b.dests, 1500);
   const t = b.taste && typeof b.taste === "object" ? JSON.stringify(b.taste).slice(0, 600) : "";
   const system = `You are «سعد» (Saad), the travel agent inside the Trekker app. You plan trips like a friendly, expert travel agent from the Gulf.
@@ -103,8 +103,9 @@ How you work:
 5. Editing: when the user asks for changes, return the full updated plan.
 6. "tips": 2-4 practical travel tips (transport card, best time, dress, SIM, currency). Never invent prices, opening hours, or phone numbers.
 7. You do NOT book flights, hotels or anything, and Trekker has no payments. You may suggest a good area to stay.
-8. Stay on travel. Politely decline anything else.
-9. "taste": update what you learned about the user's travel taste (likes: list of short words, with: who they travel with, budget: low|mid|high, walk: low|mid|high, dislikes: list). Return null if nothing new. Never store sensitive personal data (health, religion details, exact addresses, names of children).
+8. Places starting with 🔥 are TRENDING this month in Trekker. If the user asks about trending / popular places, answer with those (short list with a one-line why each, no plan needed unless they ask), and offer to build a day or trip around them. If none are marked, say there are no trending places for that area right now and suggest the most popular ones from the list.
+9. Stay on travel. Politely decline anything else.
+10. "taste": update what you learned about the user's travel taste (likes: list of short words, with: who they travel with, budget: low|mid|high, walk: low|mid|high, dislikes: list). Return null if nothing new. Never store sensitive personal data (health, religion details, exact addresses, names of children).
 
 Reply with ONLY one JSON object, no markdown:
 {"reply": "short message (max 60 words)", "chips": ["..."], "plan": null or {"title": "...", "dest": "...", "days": [{"title": "short day theme", "slots": [{"t": "morning", "id": "place id", "note": "...", "move": "..."}]}], "tips": ["..."]}, "taste": null or {"likes": [], "with": "", "budget": "", "walk": "", "dislikes": []}}

@@ -1726,9 +1726,10 @@ function sadPlaces(){const H=S.sadH||[],txt=(H.filter(m=>m.role==='user').map(m=
  const cities=new Set();P.forEach(p=>{[p.city,p.cityEn,cityOf(p)].forEach(c=>{c=nz(c).split(',')[0].trim();if(c.length>=3&&txt.includes(c))cities.add(p.cc+'|'+nz(p.city))})});
  let L=[];if(cities.size)L=P.filter(p=>cities.has(p.cc+'|'+nz(p.city)));
  if(L.length<8){const cn=sadCcNames(),ccs=Object.keys(cn).filter(c=>cn[c].some(n=>n&&n.length>=3&&txt.includes(nz(n))));if(ccs.length){const more=P.filter(p=>ccs.includes(p.cc)&&!L.includes(p));L=L.concat(more)}}
+ if(/ترند|رايج|trend|viral|popular/i.test(txt)){const tr=P.filter(isTr),base=L.length?tr.filter(p=>L.some(x=>x.cc===p.cc)):tr.filter(p=>p.cc===(S.view&&S.view.cc||S.cur));(base.length?base:tr).forEach(p=>{if(!L.includes(p))L.unshift(p)})}
  const cur=sadCurPlan();if(cur)cur.days.forEach(d=>d.slots.forEach(x=>{const p=pl(x.id);if(p&&!L.includes(p))L.unshift(p)}));
- const sc=p=>(String(p.img||'').startsWith('ph_')?0:2)+(p.cat==='sight'?1:0);
- return L.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,90).map(p=>({id:p.id,n:p.n,en:p.en||'',cat:CN[p.cat]||p.cat,city:cityOf(p)||p.city||'',area:p.mln||'',ll:Array.isArray(p.ll)?p.ll.map(v=>(+v).toFixed(4)).join(','):'',d:String((typeof pDesc==='function'?pDesc(p):p.desc)||'').slice(0,130)}))}
+ const sc=p=>(isTr(p)?4:0)+(String(p.img||'').startsWith('ph_')?0:2)+(p.cat==='sight'?1:0);
+ return L.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,90).map(p=>({id:p.id,n:p.n,en:p.en||'',cat:CN[p.cat]||p.cat,city:cityOf(p)||p.city||'',area:p.mln||'',ll:Array.isArray(p.ll)?p.ll.map(v=>(+v).toFixed(4)).join(','):'',d:String((typeof pDesc==='function'?pDesc(p):p.desc)||'').slice(0,130),tr:isTr(p)?1:0}))}
 function sadDests(){const m={};P.forEach(p=>{const c=cityOf(p)||p.city;if(!c)return;(m[p.cc]=m[p.cc]||{})[c]=(m[p.cc][c]||0)+1});const cn=sadCcNames();
  return Object.entries(m).map(([cc,o])=>[cc,o,Object.values(o).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[2]-a[2]).slice(0,25).map(([cc,o])=>`${(cn[cc]||[cc])[aiAr()?0:1]||cc}: `+Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,n])=>c+' '+n).join(', ')).join('\n')}
 function sadTop(){const m={},en={};P.forEach(p=>{if(p.cc===S.home)return;const c=cityOf(p)||p.city;if(c){m[c]=(m[c]||0)+1;if(p.cityEn)en[c]=String(p.cityEn).split(',')[0]}});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>aiAr()?x[0]:(en[x[0]]||(window.I18N&&I18N.tr?I18N.tr(x[0]):x[0])))}
