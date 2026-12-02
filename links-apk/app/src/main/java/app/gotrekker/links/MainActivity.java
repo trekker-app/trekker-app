@@ -41,8 +41,11 @@ public class MainActivity extends Activity {
             /* after the row is saved: get the video (or the shared files) in the background and upload it */
             @JavascriptInterface public void media(String id, String key, String url) {
                 try {
-                    boolean wait = files != null && !files.isEmpty(); /* shared files are readable only while this window is open */
-                    Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, wait ? (Runnable) MainActivity.this::finish : null);
+                    /* the share window stays open (small card) until the video is up, so Android can't stop the upload half way;
+                       in the app screen the list just refreshes */
+                    Runnable after = mode().equals("share") ? (Runnable) MainActivity.this::finish
+                            : () -> web.evaluateJavascript("typeof list==='function'&&list()", null);
+                    Fetcher.start(MainActivity.this, Long.parseLong(id), key, url, files, after);
                 } catch (Exception ignored) { }
             }
             /* small system toast that stays over TikTok after the window closes */
