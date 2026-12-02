@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
                         if (files != null && !files.isEmpty()) {
                             android.content.ClipData cd = android.content.ClipData.newRawUri("v", files.get(0));
                             for (int k = 1; k < files.size(); k++) cd.addItem(new android.content.ClipData.Item(files.get(k)));
-                            i.setClipData(cd).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            i.setClipData(cd); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         }
                         if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
                         runOnUiThread(() -> { Toast.makeText(getApplicationContext(), "✓ انحفظ، يرفع ورا", Toast.LENGTH_SHORT).show(); finish(); });
