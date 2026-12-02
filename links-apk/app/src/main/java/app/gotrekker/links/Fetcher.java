@@ -48,9 +48,19 @@ final class Fetcher {
                         ContentResolver cr = app.getContentResolver();
                         String type = cr.getType(u);
                         if (type == null) type = "application/octet-stream";
-                        byte[] b = readAll(cr.openInputStream(u));
                         ++n;
-                        if (type.startsWith("video")) { paths.addAll(putVideo(app, key, id + "-" + n, b)); continue; }
+                        if (type.startsWith("video")) {
+                            List<byte[]> sh = new ArrayList<>();
+                            try { sh = sheets(app, null, u); } catch (Throwable ignored) { }
+                            if (!sh.isEmpty()) {
+                                for (int i = 0; i < sh.size(); i++)
+                                    paths.add(upload(key, id + "-" + n + "-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sh.get(i), "image/jpeg"));
+                                continue;
+                            }
+                            paths.addAll(putVideo(app, key, id + "-" + n, readAll(cr.openInputStream(u))));
+                            continue;
+                        }
+                        byte[] b = readAll(cr.openInputStream(u));
                         String ext = type.contains("png") ? ".png" : ".jpg";
                         paths.add(upload(key, id + "-" + n + ext, b, type));
                     }
@@ -68,7 +78,7 @@ final class Fetcher {
                             for (String v : cands) {
                                 try {
                                     byte[] b = get(v, url);
-                                    List<byte[]> sh = sheets(app, b);
+                                    List<byte[]> sh = sheets(app, b, null);
                                     if (sh.isEmpty()) continue; // a sound-only piece: try the next one
                                     for (int i = 0; i < sh.size(); i++)
                                         paths.add(upload(key, id + "-1-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sh.get(i), "image/jpeg"));
@@ -125,31 +135,37 @@ final class Fetcher {
     static List<String> putVideo(Context app, String key, String base, byte[] video) throws Exception {
         List<String> out = new ArrayList<>();
         try {
-            List<byte[]> sheets = sheets(app, video);
+            List<byte[]> sheets = sheets(app, video, null);
             if (!sheets.isEmpty()) {
                 for (int i = 0; i < sheets.size(); i++)
                     out.add(upload(key, base + "-s" + String.format(java.util.Locale.US, "%02d", i + 1) + ".jpg", sheets.get(i), "image/jpeg"));
                 return out;
             }
-        } catch (Exception ignored) { out.clear(); }
+        } catch (Throwable ignored) { out.clear(); }
         out.add(upload(key, base + ".mp4", video, "video/mp4"));
         return out;
     }
 
     /** one frame every 2 s (3 s for long videos, at most 90), 3×3 per sheet, 1080 px wide JPEG */
-    static List<byte[]> sheets(Context app, byte[] video) throws Exception {
+    static List<byte[]> sheets(Context app, byte[] video, Uri uri) throws Exception {
         java.io.File f = java.io.File.createTempFile("tk", ".mp4", app.getCacheDir());
         List<byte[]> out = new ArrayList<>();
         android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
         try {
-            try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(video); }
-            r.setDataSource(f.getAbsolutePath());
-            long dur = Long.parseLong(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION));
+            if (uri != null) r.setDataSource(app, uri);
+            else {
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(video); }
+                r.setDataSource(f.getAbsolutePath());
+            }
+            String ds = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
+            long dur = ds == null ? 180000 : Long.parseLong(ds);
             long step = dur > 180000 ? 3000 : 2000;
             List<android.graphics.Bitmap> frames = new ArrayList<>();
             for (long t = 500; t < dur && frames.size() < 90; t += step) {
-                android.graphics.Bitmap b = r.getFrameAtTime(t * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
-                if (b == null) continue;
+                android.graphics.Bitmap b = android.os.Build.VERSION.SDK_INT >= 27
+                        ? r.getScaledFrameAtTime(t * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 360, 640)
+                        : r.getFrameAtTime(t * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                if (b == null) { if (ds == null) break; continue; }
                 int w = 360, h = Math.max(1, Math.round(b.getHeight() * (360f / b.getWidth())));
                 frames.add(android.graphics.Bitmap.createScaledBitmap(b, w, h, true));
                 b.recycle();
