@@ -1,0 +1,124 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trekker Links</title>
+<style>
+:root{--g:#d4af37;--bg:#0b0b0d;--c:#141418;--l:#2a2a30;--t:#f4f4f5;--m:#9a9aa3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Noto Sans Arabic",sans-serif;color:var(--t)}
+body.list{background:var(--bg)}
+body.share{background:rgba(0,0,0,.5)}
+button{font:inherit;cursor:pointer}
+.lg{width:30px;height:30px;flex:none}
+/* share card */
+.card{position:fixed;left:12px;right:12px;bottom:14px;background:var(--c);border:1px solid #3a3320;border-radius:22px;padding:16px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.hd{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:12px}
+.hd .x{margin-inline-start:auto;background:none;border:0;color:var(--m);font-size:22px;padding:0 6px}
+.lnk{background:var(--bg);border:1px solid var(--l);border-radius:12px;padding:10px;font-size:12px;color:#bbb;direction:ltr;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:10px}
+.lbl{font-size:12px;color:var(--m);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:13px;padding:6px 11px;border-radius:20px;border:1px solid #34343b;color:#ccc;background:none}
+.chip.on{background:var(--g);color:#000;border-color:var(--g);font-weight:700}
+select,input,textarea{width:100%;background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:12px;padding:10px;font:inherit;font-size:14px}
+textarea{height:58px;resize:none;margin-bottom:12px}
+select{margin-bottom:10px}
+.btn{width:100%;background:var(--g);color:#000;font-weight:800;border:0;border-radius:14px;padding:13px;font-size:16px}
+.btn:disabled{opacity:.5}
+.err{color:#ff8a80;font-size:13px;margin:8px 0 0;min-height:1em}
+/* list */
+.top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 12px;font-weight:800;font-size:19px}
+.top button{margin-inline-start:auto;background:none;border:1px solid var(--l);color:var(--m);border-radius:12px;padding:6px 10px;font-size:12px}
+.stats{display:flex;gap:8px;padding:0 14px 12px}
+.st{flex:1;background:var(--c);border-radius:14px;padding:10px;text-align:center;font-size:11px;color:var(--m)}
+.st b{display:block;font-size:20px;color:var(--g)}
+.add{display:flex;gap:8px;padding:0 14px 12px}
+.add button{flex:none;width:auto;padding:0 16px}
+.row{margin:0 14px 9px;background:var(--c);border-radius:14px;padding:10px 12px;font-size:13px}
+.row .a{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row .u{direction:ltr;text-align:left;color:#888;font-size:11px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-decoration:none}
+.row .n{color:var(--m);font-size:12px;margin-top:3px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;flex:none}
+.t-new{background:#2a2a30;color:#ccc}.t-review{background:#3a3320;color:var(--g)}.t-trend{background:var(--g);color:#000;font-weight:700}.t-exists{background:#1d2b22;color:#8fd19e}.t-unclear{background:#2b1d1d;color:#e59a9a}
+.empty{text-align:center;color:var(--m);padding:40px 20px;font-size:14px}
+.setup{padding:30px 20px;text-align:center}
+.setup p{color:var(--m);font-size:14px;line-height:1.7}
+.setup input{direction:ltr;text-align:center;letter-spacing:2px;margin:14px 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 120 120"><path d="M28 30h64" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M60 30v44" stroke="#fff" stroke-width="14"/><path d="M60 112 44 86h32z" fill="#d4af37"/></symbol></defs></svg>
+<div id="root"></div>
+<script>
+const SB='https://qszydmpznwiccvvvqgrn.supabase.co', PK='sb_publishable_MuF2lTbey3rujvgbzUVhwQ_e9luMkGj';
+const MODE=(location.hash||'#list').slice(1);
+const NAT=window.TkLinks||{shared:()=>'',close:()=>history.back(),done:m=>alert(m)};
+const GULF=[['🇰🇼','الكويت','Kuwait'],['🇸🇦','السعودية','Saudi Arabia'],['🇦🇪','الإمارات','United Arab Emirates'],['🇶🇦','قطر','Qatar'],['🇧🇭','البحرين','Bahrain'],['🇴🇲','عُمان','Oman']];
+const WORLD=[['🇹🇷','تركيا','Turkey'],['🇬🇪','جورجيا','Georgia'],['🇬🇧','بريطانيا','United Kingdom'],['🇦🇹','النمسا','Austria'],['🇳🇱','هولندا','Netherlands'],['🇪🇸','إسبانيا','Spain'],['🇺🇸','أمريكا','United States'],['🇹🇭','تايلند','Thailand'],['🇮🇩','إندونيسيا','Indonesia'],['🇱🇰','سريلانكا','Sri Lanka'],['🇵🇭','الفلبين','Philippines'],['🇲🇾','ماليزيا','Malaysia'],['🇪🇬','مصر','Egypt'],['🇲🇦','المغرب','Morocco'],['🇦🇿','أذربيجان','Azerbaijan'],['🇨🇭','سويسرا','Switzerland'],['🇮🇹','إيطاليا','Italy'],['🇫🇷','فرنسا','France'],['🇯🇵','اليابان','Japan']];
+const ALL=[...GULF,...WORLD];
+const flag=en=>(ALL.find(c=>c[2]===en)||['🌍'])[0];
+const arName=en=>(ALL.find(c=>c[2]===en)||[,en])[1];
+const ST={new:'بالانتظار',review:'انضاف للمراجعة',trend:'🔥 صار ترند',exists:'موجود عندنا',unclear:'ما انعرف المكان'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+function key(){try{return localStorage.getItem('tkLinksKey')||''}catch(e){return ''}}
+function setKey(k){try{localStorage.setItem('tkLinksKey',k)}catch(e){}}
+async function rpc(fn,body){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(); let j=null; try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const m=(j&&j.message)||t; throw new Error(/bad key/.test(m)?'رمز الربط غلط':/bad url/.test(m)?'اللنك مو صحيح':'ما قدرت أوصل للسيرفر، جرب مرة ثانية')}
+  return j;
+}
+function pickUrl(t){const m=String(t||'').match(/https?:\/\/[^\s"'<>]+/);return m?m[0].replace(/[).,،]+$/,''):''}
+let CC=null;
+try{CC=localStorage.getItem('tkLinksLastCC')}catch(e){}
+
+/* ---------- share window ---------- */
+function share(){
+  document.body.className='share';
+  const raw=NAT.shared(), url=pickUrl(raw);
+  if(!key()){ $('#root').innerHTML=`<div class="card"><div class="hd"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button class="x" onclick="NAT.close()">✕</button></div><p style="color:#9a9aa3;font-size:14px;line-height:1.7;margin:0 0 12px">افتح تطبيق Trekker Links مرة وحدة وحط رمز الربط، وبعدها المشاركة تشتغل على طول.</p><button class="btn" onclick="NAT.close()">تمام</button></div>`; return; }
+  const chips=GULF.map(c=>`<button class="chip${CC===c[2]?' on':''}" data-c="${c[2]}">${c[0]} ${c[1]}</button>`).join('')
+    +`<button class="chip${CC&&!GULF.some(c=>c[2]===CC)?' on':''}" data-c="__w">🌍 ثانية…</button>`;
+  $('#root').innerHTML=`<div class="card"><div class="hd"><svg class="lg"><use href="#lg"/></svg>ترند جديد<button class="x" onclick="NAT.close()">✕</button></div>
+  <div class="lnk">${esc(url||'ما لقيت لنك بالمشاركة')}</div>
+  <div class="lbl">الدولة (اختياري)</div><div class="chips" id="ch">${chips}</div>
+  <select id="w" style="display:${CC&&!GULF.some(c=>c[2]===CC)?'block':'none'}"><option value="">اختر دولة…</option>${WORLD.map(c=>`<option value="${c[2]}"${CC===c[2]?' selected':''}>${c[0]} ${c[1]}</option>`).join('')}</select>
+  <textarea id="n" placeholder="ملاحظة… (مثلًا: كافيه جديد بالرياض عليه طوابير)"></textarea>
+  <button class="btn" id="go"${url?'':' disabled'}>✓ أرسل</button><div class="err" id="e"></div></div>`;
+  $('#ch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
+    const was=b.classList.contains('on'); document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    if(c==='__w'){b.classList.add('on');$('#w').style.display='block';CC=$('#w').value||null;return}
+    $('#w').style.display='none'; CC=was?null:c; if(!was)b.classList.add('on');};
+  $('#w').onchange=e=>{CC=e.target.value||null};
+  $('#go').onclick=async()=>{
+    const b=$('#go'); b.disabled=true; b.textContent='يرسل…'; $('#e').textContent='';
+    try{ const r=await rpc('tk_link_add',{k:key(),u:url,c:CC,n:$('#n').value});
+      try{CC?localStorage.setItem('tkLinksLastCC',CC):localStorage.removeItem('tkLinksLastCC')}catch(e){}
+      NAT.done(r&&r.again?'✓ هاللنك مرسل من قبل':'✓ انحفظ، بيقراه ايجنت الترند');
+    }catch(err){ $('#e').textContent=err.message; b.disabled=false; b.textContent='✓ أرسل'; }
+  };
+}
+
+/* ---------- app screen ---------- */
+function setup(msg){document.body.className='list';
+  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links</div>
+  <div class="setup"><p>حط <b>رمز الربط</b> مرة وحدة بس.<br>تلقاه بالأدمن: القائمة ☰ ← «Trekker Links».</p>
+  <input id="k" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="btn" id="s">حفظ</button><div class="err" id="e">${esc(msg||'')}</div></div>`;
+  $('#s').onclick=async()=>{const k=$('#k').value.trim(); if(!k)return; $('#s').disabled=true;
+    try{await rpc('tk_link_list',{k,only_new:true}); setKey(k); list();}catch(err){$('#e').textContent=err.message;$('#s').disabled=false}};
+}
+async function list(){document.body.className='list';
+  if(!key()) return setup();
+  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div><div class="empty">يحمّل…</div>`;
+  let rows;
+  try{ rows=await rpc('tk_link_list',{k:key()}) }catch(err){ if(/رمز/.test(err.message)){setKey('');return setup(err.message)} $('.empty').textContent=err.message; return; }
+  rows=rows||[];
+  const n=s=>rows.filter(r=>r.status===s).length;
+  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div>
+  <div class="stats"><div class="st"><b>${rows.length}</b>أرسلتها</div><div class="st"><b>${n('new')}</b>بالانتظار</div><div class="st"><b>${n('review')+n('trend')}</b>انضافت</div></div>
+  <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
+  ${rows.length?rows.map(r=>`<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.note?`<div class="n">${esc(r.note)}</div>`:''}<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a></div>`).join(''):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
+  $('#pa').onclick=async()=>{const u=pickUrl($('#p').value); if(!u){$('#p').value='';return} $('#pa').disabled=true;
+    try{await rpc('tk_link_add',{k:key(),u}); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
+}
+MODE==='share'?share():list();
+</script></body></html>

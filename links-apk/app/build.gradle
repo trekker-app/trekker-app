@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.gotrekker.links'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.gotrekker.links'
+        minSdk 23
+        targetSdk 34
+        def bn = System.getenv('BUILD_NUMBER') ?: '1'
+        versionCode Integer.parseInt(bn)
+        versionName "1.0.${bn}"
+    }
+    signingConfigs {
+        // Test-only key for installing outside the stores. The store release will use a private key.
+        test {
+            storeFile file('trekker-test.jks')
+            storePassword 'trekker-test'
+            keyAlias 'trekker'
+            keyPassword 'trekker-test'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.test }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

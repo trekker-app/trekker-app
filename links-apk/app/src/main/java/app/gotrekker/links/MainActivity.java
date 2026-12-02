@@ -1,0 +1,60 @@
+package app.gotrekker.links;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.webkit.JavascriptInterface;
+import android.widget.Toast;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.webkit.WebViewAssetLoader;
+
+/** Trekker Links: a private helper that sends shared TikTok / Instagram links to Trekker's trend list. */
+public class MainActivity extends Activity {
+    static final String HOST = "appassets.androidplatform.net";
+    protected WebView web;
+
+    /** "list" for the app screen, "share" for the small window opened from the share menu. */
+    protected String mode() { return "list"; }
+    protected String sharedText() { return ""; }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        web = new WebView(this);
+        if (mode().equals("share")) web.setBackgroundColor(Color.TRANSPARENT);
+        setContentView(web);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        final String text = sharedText();
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface public String shared() { return text == null ? "" : text; }
+            @JavascriptInterface public void close() { runOnUiThread(() -> finish()); }
+            /* small system toast that stays over TikTok after the window closes */
+            @JavascriptInterface public void done(String msg) { runOnUiThread(() -> {
+                Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show(); finish(); }); }
+        }, "TkLinks");
+        final WebViewAssetLoader loader = new WebViewAssetLoader.Builder().setDomain(HOST)
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        web.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                return loader.shouldInterceptRequest(r.getUrl());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                if (r.getUrl().getHost() != null && r.getUrl().getHost().equals(HOST)) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception ignored) { }
+                return true;
+            }
+        });
+        web.loadUrl("https://" + HOST + "/assets/index.html#" + mode());
+    }
+
+    @Override public void onBackPressed() {
+        if (mode().equals("list") && web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+}

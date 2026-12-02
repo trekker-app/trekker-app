@@ -1,0 +1,30 @@
+name: Build Trekker Links APK
+on:
+  push:
+    branches: [main]
+    paths: ['links-apk/**', '.github/workflows/links-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: links-apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - name: Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Build
+        working-directory: links-apk
+        env: { BUILD_NUMBER: '${{ github.run_number }}' }
+        run: gradle --no-daemon assembleRelease
+      - name: Publish to the "links-apk-latest" release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp links-apk/app/build/outputs/apk/release/app-release.apk TrekkerLinks.apk
+          gh release delete links-apk-latest --yes --cleanup-tag || true
+          gh release create links-apk-latest TrekkerLinks.apk --title "Trekker Links APK (build ${{ github.run_number }})" --notes "Private helper: share TikTok / Instagram links to Trekker's trend list." --latest=false

@@ -994,6 +994,7 @@ const NAV=[
  ['inbox','الرسائل','chat'],
  ['terms','الشروط والأحكام','file'],
  ['features','مزايا التطبيق','grid'],
+ ['links','Trekker Links','paste'],
 ];
 function counts(){return{
   videos:S.videos.filter(v=>v.st==='new').length,
@@ -1024,6 +1025,24 @@ function head(t,p,extra=''){return `<div class="top"><div><h1>${t}</h1>${p?`<p>$
 
 /* ---------- views ---------- */
 const V={};
+/* Trekker Links (2026-12-02): Ahmed's share-menu app → trend_links table; the Trend Scout reads the new ones first */
+let LNK={rows:null,key:'',show:0,err:''};
+async function lnkLoad(){const sb=window.TK_SBC;if(!sb){LNK.err='يشتغل بالأدمن الحقيقي (gotrekker.app/admin)';LNK.rows=[];return render()}
+ try{const [a,b]=await Promise.all([sb.from('trend_links').select('*').order('created_at',{ascending:false}).limit(300),sb.rpc('tk_links_key')]);
+  if(a.error)throw a.error;LNK.rows=a.data||[];LNK.key=b.data||'';LNK.err=''}catch(e){LNK.rows=[];LNK.err=/trend_links|tk_links_key|does not exist|schema cache/.test(String(e&&e.message))?'شغّل ملف SQL «4-sql-links.sql» بـ Supabase أول':'ما قدرت أحمّل: '+(e&&e.message||e)}
+ if(cur()==='links')render()}
+async function lnkDel(id){const sb=window.TK_SBC;if(!sb||!confirm('تحذف هاللنك؟'))return;const {error}=await sb.from('trend_links').delete().eq('id',id);if(error)return toast('ما انحذف');LNK.rows=LNK.rows.filter(r=>r.id!==id);render()}
+function lnkCopy(){const k=LNK.key.replace(/(.{4})(?=.)/g,'$1-');try{navigator.clipboard.writeText(k);toast('انسخ رمز الربط ✓')}catch(e){prompt('رمز الربط',k)}}
+V.links=()=>{if(LNK.rows===null){setTimeout(lnkLoad,0)}
+ const ST={new:['بالانتظار','#64748b'],review:['انضاف للمراجعة','#b45309'],trend:['🔥 صار ترند','#d4af37'],exists:['موجود عندنا','#15803d'],unclear:['ما انعرف المكان','#b91c1c']};
+ const rows=LNK.rows||[],k=LNK.key?LNK.key.replace(/(.{4})(?=.)/g,'$1-'):'';
+ return head('Trekker Links','اللنكات اللي ترسلها من زر «مشاركة» بتيك توك وانستا. ايجنت الترند يقرا الجديدة أول شي كل تشغيلة.')+
+ `<div class="card" style="padding:16px;margin-bottom:14px"><b>تطبيق Trekker Links</b><div style="color:var(--mut,#64748b);font-size:13px;margin:6px 0 10px">نزّله على تلفونك، وأول ما تفتحه حط رمز الربط.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn" href="https://github.com/trekker-app/trekker-app/releases/download/links-apk-latest/TrekkerLinks.apk">⬇ تنزيل APK</a>
+ ${k?`<code style="direction:ltr;font-size:15px;letter-spacing:1px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)">${LNK.show?esc(k):'••••-••••-••••-••••'}</code><button class="btn ghost" onclick="LNK.show=!LNK.show;render()">${LNK.show?'إخفاء':'إظهار'}</button><button class="btn ghost" onclick="lnkCopy()">نسخ الرمز</button>`:''}</div>
+ ${LNK.err?`<div style="color:#b91c1c;font-size:13px;margin-top:10px">${esc(LNK.err)}</div>`:''}</div>`+
+ (LNK.rows===null?'<div class="card" style="padding:16px">يحمّل…</div>':rows.length?`<div class="card tbl"><table><thead><tr><th>الدولة</th><th>اللنك</th><th>ملاحظة</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.country||'—')}</td><td style="direction:ltr;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a></td><td>${esc(r.note||'')}${r.place?`<div style="font-size:12px;opacity:.7">📍 ${esc(r.place)}</div>`:''}</td><td><span class="pill" style="background:${(ST[r.status]||['',''])[1]}22;color:${(ST[r.status]||['','#64748b'])[1]}">${esc((ST[r.status]||[r.status])[0])}</span></td><td>${esc(String(r.created_at||'').slice(0,10))}</td><td><button class="btn ghost sm" onclick="lnkDel(${+r.id})">${ic('x',14)}</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="card" style="padding:16px">للحين ما في لنكات.</div>')};
+
 V.overview=()=>{const c=counts();return head((h=>h>=4&&h<12?'صباح الخير يا أحمد':'مساء الخير يا أحمد')(new Date().getHours()),'هذا ملخص اليوم. كل شي يحتاج قرارك موجود تحت.')+`
  <div class="grid g4">
   <div class="card stat"><span class="k">أماكن منشورة</span><span class="v">${S.places.length}</span><span class="s">${new Set(S.places.map(p=>p.city.split(" · ")[0])).size} ${S.places.length?"دولة":""}</span></div>
