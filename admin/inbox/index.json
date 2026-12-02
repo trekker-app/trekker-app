@@ -342,6 +342,27 @@
    "name": "2026-12-02-trends.xlsx",
    "country": "United Kingdom",
    "date": "2026-12-02"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-02-gulf.xlsx",
+   "path": "united-arab-emirates-2026-12-02-3e6ceaaf.xlsx",
+   "name": "2026-12-02-gulf.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Austria/2026-12-02-trends.xlsx",
+   "path": "austria-2026-12-02-7618874b.xlsx",
+   "name": "2026-12-02-trends.xlsx",
+   "country": "Austria",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "pf:Austria/2026-12-02.xlsx",
+   "path": "austria-2026-12-02-97563244.xlsx",
+   "name": "2026-12-02.xlsx",
+   "country": "Austria",
+   "date": "2026-12-02"
   }
  ]
 }
