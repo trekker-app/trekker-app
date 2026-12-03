@@ -1887,6 +1887,22 @@
    "country": "Singapore",
    "date": "2026-12-03",
    "v": "c1f9e27f"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-03-trends.xlsx",
+   "path": "saudi-arabia-2026-12-03-04f5ee1a.xlsx",
+   "name": "2026-12-03-trends.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-03",
+   "v": "c71a47fc"
+  },
+  {
+   "id": "pf:South Korea/2026-12-03.xlsx",
+   "path": "south-korea-2026-12-03-c9427b96.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-03",
+   "v": "1026c653"
   }
  ]
 }
