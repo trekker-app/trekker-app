@@ -6574,5 +6574,1539 @@
 "old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
 "n": "طريق قرى الساحل",
 "oldn": "Amalfi Coast Coastal Villages Route"
+},
+"im_jp_sensojitemple": {
+"ar": "أقدم معبد في طوكيو في حي أساكوسا، بوابة ضخمة وفانوس أحمر عملاق وأجواء اليابان القديمة.",
+"old": "استكشف التراث الثقافي والعمارة في Senso-ji Temple.",
+"n": "معبد سينسوجي",
+"oldn": "Senso-ji Temple"
+},
+"im_jp_kaminarimongate": {
+"ar": "بوابة الرعد بفانوسها الأحمر العملاق، مدخل معبد سينسوجي ورمز أساكوسا.",
+"old": "اكتشف تاريخ Kaminarimon Gate وموقعه المميز.",
+"n": "بوابة كاميناريمون",
+"oldn": "Kaminarimon Gate"
+},
+"im_jp_nakamiseshoppingstreet": {
+"ar": "شارع تقليدي يقود إلى معبد سينسوجي، حلويات يابانية وتذكارات منذ قرون.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Nakamise Shopping Street.",
+"n": "شارع ناكاميسي",
+"oldn": "Nakamise Shopping Street"
+},
+"im_jp_meijijingushrine": {
+"ar": "مزار شنتو وسط غابة كثيفة في قلب طوكيو، بوابة خشبية ضخمة وهدوء مدهش قرب هاراجوكو.",
+"old": "استكشف التراث الثقافي والعمارة في Meiji Jingu Shrine.",
+"n": "مزار ميجي",
+"oldn": "Meiji Jingu Shrine"
+},
+"im_jp_hamarikyugardens": {
+"ar": "حديقة إقطاعية قديمة على الخليج، بيت شاي على بحيرة وناطحات السحاب خلفها.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Hamarikyu Gardens.",
+"n": "حدائق هاماريكيو",
+"oldn": "Hamarikyu Gardens"
+},
+"im_jp_edotokyoopenairarchitecturalmuseum": {
+"ar": "بيوت ومحلات تاريخية نُقلت كاملة إلى حديقة، ترى فيها طوكيو القديمة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Edo-Tokyo Open Air Architectural Museum.",
+"n": "متحف إيدو طوكيو المفتوح",
+"oldn": "Edo-Tokyo Open Air Architectural Museum"
+},
+"im_jp_tokyoskytree": {
+"ar": "أعلى برج في اليابان بارتفاع ٦٣٤ مترًا، منصاته تطلّ على طوكيو وجبل فوجي في الأيام الصافية.",
+"old": "استمتع بإطلالات لا تُنسى من Tokyo Skytree.",
+"n": "برج طوكيو سكاي تري",
+"oldn": "Tokyo Skytree"
+},
+"im_jp_tokyotower": {
+"ar": "برج أحمر وأبيض مستوحى من برج إيفل، رمز طوكيو ومنصة إطلالة رائعة ليلًا.",
+"old": "استمتع بإطلالات لا تُنسى من Tokyo Tower.",
+"n": "برج طوكيو",
+"oldn": "Tokyo Tower"
+},
+"im_jp_sumidarivercruise": {
+"ar": "رحلة بالقارب على نهر سوميدا بين أساكوسا والخليج.",
+"old": "خصص وقتاً لتجربة مميزة في Sumida River Cruise.",
+"n": "رحلة نهر سوميدا",
+"oldn": "Sumida River Cruise"
+},
+"im_jp_ginza": {
+"ar": "حي التسوّق الفاخر في طوكيو، متاجر عالمية ويابانية كبرى.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Ginza.",
+"n": "غينزا",
+"oldn": "Ginza"
+},
+"im_jp_odaibawaterfront": {
+"ar": "جزيرة صناعية على خليج طوكيو، جسر قوس قزح ومراكز ترفيه وتسوّق.",
+"old": "استمتع بنزهة هادئة عبر Odaiba Waterfront.",
+"n": "واجهة أودايبا",
+"oldn": "Odaiba Waterfront"
+},
+"im_jp_shibuyascramblecrossing": {
+"ar": "أشهر تقاطع مشاة في العالم، آلاف يعبرون معًا في كل اتجاه بمشهد مذهل.",
+"old": "اكتشف تاريخ Shibuya Scramble Crossing وموقعه المميز.",
+"n": "تقاطع شيبويا",
+"oldn": "Shibuya Scramble Crossing"
+},
+"im_jp_yoyogipark": {
+"ar": "حديقة واسعة بجوار مزار ميجي، يجتمع فيها أهل طوكيو في العطل.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Yoyogi Park.",
+"n": "حديقة يويوغي",
+"oldn": "Yoyogi Park"
+},
+"im_jp_uenopark": {
+"ar": "حديقة كبيرة تضمّ متاحف وحديقة حيوان، وتزدهر بأزهار الكرز في الربيع.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Ueno Park.",
+"n": "حديقة أوينو",
+"oldn": "Ueno Park"
+},
+"im_jp_uenozoo": {
+"ar": "أقدم حديقة حيوان في اليابان، فيها دببة الباندا.",
+"old": "استمتع بنزهة عائلية في Ueno Zoo.",
+"n": "حديقة حيوان أوينو",
+"oldn": "Ueno Zoo"
+},
+"im_jp_nationalmuseumofnatureandscience": {
+"ar": "متحف كبير في أوينو، ديناصورات وتاريخ طبيعي واختراعات.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في National Museum of Nature and Science.",
+"n": "المتحف الوطني للطبيعة والعلوم",
+"oldn": "National Museum of Nature and Science"
+},
+"im_jp_miraikan": {
+"ar": "متحف المستقبل في أودايبا، روبوتات وعلوم حديثة تفاعلية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Miraikan.",
+"n": "متحف ميرايكان",
+"oldn": "Miraikan"
+},
+"im_jp_tokyonationalmuseum": {
+"ar": "أقدم وأكبر متحف في اليابان، كنوز فنية وساموراي وخزف.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Tokyo National Museum.",
+"n": "متحف طوكيو الوطني",
+"oldn": "Tokyo National Museum"
+},
+"im_jp_ameyokoshoppingstreet": {
+"ar": "سوق شعبي حيوي تحت سكة القطار في أوينو، أطعمة ومحلات وأسعار محلية.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Ameyoko Shopping Street.",
+"n": "سوق أمي يوكو",
+"oldn": "Ameyoko Shopping Street"
+},
+"im_jp_shinjukugyoen": {
+"ar": "حديقة واسعة تجمع الطراز الياباني والفرنسي والإنجليزي، من أجمل أماكن أزهار الكرز.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Shinjuku Gyoen.",
+"n": "حديقة شينجوكو غيوين",
+"oldn": "Shinjuku Gyoen"
+},
+"im_jp_nezumuseum": {
+"ar": "متحف للفن الآسيوي بحديقة يابانية مخفية في أوموتيساندو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Nezu Museum.",
+"n": "متحف نيزو",
+"oldn": "Nezu Museum"
+},
+"im_jp_tokyomidtown": {
+"ar": "مجمّع تسوّق وفنون في روبونغي، حديقة ومتاحف تصميم.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Tokyo Midtown.",
+"n": "طوكيو ميدتاون",
+"oldn": "Tokyo Midtown"
+},
+"im_jp_roppongihills": {
+"ar": "مجمّع حديث يضمّ متاجر ومطاعم ومتحفًا للفن ومنصة إطلالة.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Roppongi Hills.",
+"n": "روبونغي هيلز",
+"oldn": "Roppongi Hills"
+},
+"im_jp_tokyocityview": {
+"ar": "منصة إطلالة في روبونغي هيلز، طوكيو تحت قدميك ليلًا.",
+"old": "استمتع بإطلالات لا تُنسى من Tokyo City View.",
+"n": "منصة طوكيو سيتي فيو",
+"oldn": "Tokyo City View"
+},
+"im_jp_mounttakao": {
+"ar": "جبل قريب من طوكيو، مسارات مشي ومعبد وإطلالة على جبل فوجي.",
+"old": "خطط لرحلة إلى Mount Takao واستمتع بالمنطقة المحيطة.",
+"n": "جبل تاكاو",
+"oldn": "Mount Takao"
+},
+"im_jp_kyotorailwaymuseum": {
+"ar": "من أكبر متاحف القطارات في اليابان، قطارات بخارية وقطار الطلقة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Kyoto Railway Museum.",
+"n": "متحف قطارات كيوتو",
+"oldn": "Kyoto Railway Museum"
+},
+"im_jp_kifuneshrine": {
+"ar": "مزار في جبال شمال كيوتو، درج حجري تصطف عليه فوانيس حمراء.",
+"old": "استكشف التراث الثقافي والعمارة في Kifune Shrine.",
+"n": "مزار كيفوني",
+"oldn": "Kifune Shrine"
+},
+"im_jp_rakushisha": {
+"ar": "كوخ شاعر قديم في أراشياما بحديقة هادئة.",
+"old": "اكتشف تاريخ Rakushisha وموقعه المميز.",
+"n": "راكوشيشا",
+"oldn": "Rakushisha"
+},
+"im_jp_kyotoaquarium": {
+"ar": "حوض أسماك حديث في كيوتو، عروض للعائلات.",
+"old": "استمتع بنزهة عائلية في Kyoto Aquarium.",
+"n": "حوض كيوتو المائي",
+"oldn": "Kyoto Aquarium"
+},
+"im_jp_teradayainn": {
+"ar": "نزل تاريخي في فوشيمي، مرتبط بأحداث نهاية عهد الساموراي.",
+"old": "اكتشف تاريخ Teradaya Inn وموقعه المميز.",
+"n": "نُزُل تيرادايا",
+"oldn": "Teradaya Inn"
+},
+"im_jp_nationalmuseumofmodernartkyoto": {
+"ar": "متحف للفن الياباني الحديث في حي أوكازاكي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في National Museum of Modern Art Kyoto.",
+"n": "المتحف الوطني للفن الحديث في كيوتو",
+"oldn": "National Museum of Modern Art Kyoto"
+},
+"im_jp_teamlabbiovortexkyoto": {
+"ar": "معرض فني رقمي غامر، أضواء وألوان تتفاعل معك.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في teamLab Biovortex Kyoto.",
+"n": "تيم لاب كيوتو",
+"oldn": "teamLab Biovortex Kyoto"
+},
+"im_jp_sanzenintemple": {
+"ar": "معبد في قرية أوهارا، حدائق طحالب خضراء وتماثيل صغيرة باسمة.",
+"old": "استكشف التراث الثقافي والعمارة في Sanzen-in Temple.",
+"n": "معبد سانزين إن",
+"oldn": "Sanzen-in Temple"
+},
+"im_jp_tofukujitemple": {
+"ar": "معبد زن شهير بجسر خشبي فوق وادٍ من أشجار القيقب، ساحر في الخريف.",
+"old": "استكشف التراث الثقافي والعمارة في Tofuku-ji Temple.",
+"n": "معبد توفوكوجي",
+"oldn": "Tofuku-ji Temple"
+},
+"im_jp_gionkagaiartmuseum": {
+"ar": "متحف صغير عن فنون الغيشا في حي غيون.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Gion Kagai Art Museum.",
+"n": "متحف غيون للفن",
+"oldn": "Gion Kagai Art Museum"
+},
+"im_jp_shugakuinimperialvilla": {
+"ar": "حدائق إمبراطورية واسعة على سفح جبل، تحتاج حجزًا مسبقًا.",
+"old": "اكتشف تاريخ Shugakuin Imperial Villa وموقعه المميز.",
+"n": "فيلا شوغاكوين الإمبراطورية",
+"oldn": "Shugakuin Imperial Villa"
+},
+"im_jp_jakkointemple": {
+"ar": "معبد صغير هادئ في أوهارا.",
+"old": "استكشف التراث الثقافي والعمارة في Jakko-in Temple.",
+"n": "معبد جاكوإن",
+"oldn": "Jakko-in Temple"
+},
+"im_jp_eikandotemple": {
+"ar": "معبد بإطلالة على كيوتو، من أجمل أماكن أوراق الخريف الحمراء.",
+"old": "استكشف التراث الثقافي والعمارة في Eikan-do Temple.",
+"n": "معبد إيكاندو",
+"oldn": "Eikan-do Temple"
+},
+"im_jp_kodaijitemple": {
+"ar": "معبد بحدائق زن وغابة خيزران صغيرة قرب غيون.",
+"old": "استكشف التراث الثقافي والعمارة في Kodai-ji Temple.",
+"n": "معبد كوداي جي",
+"oldn": "Kodai-ji Temple"
+},
+"im_jp_nijocastle": {
+"ar": "قلعة الشوغون بأرضيات «العندليب» التي تصدر صوتًا عند المشي لكشف المتسللين.",
+"old": "اكتشف تاريخ Nijo Castle وموقعه المميز.",
+"n": "قلعة نيجو",
+"oldn": "Nijo Castle"
+},
+"im_jp_kyotonationalmuseum": {
+"ar": "متحف للفن والآثار اليابانية قرب معبد سانجوسانجين.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Kyoto National Museum.",
+"n": "متحف كيوتو الوطني",
+"oldn": "Kyoto National Museum"
+},
+"im_jp_daigojitemple": {
+"ar": "معبد بباغودا خشبية قديمة، من أجمل أماكن أزهار الكرز.",
+"old": "استكشف التراث الثقافي والعمارة في Daigo-ji Temple.",
+"n": "معبد دايغوجي",
+"oldn": "Daigo-ji Temple"
+},
+"im_jp_saihojimosstemple": {
+"ar": "حديقة تغطيها أكثر من مئة نوع من الطحالب، تحتاج حجزًا مسبقًا.",
+"old": "استكشف التراث الثقافي والعمارة في Saiho-ji Moss Temple.",
+"n": "معبد الطحالب سايهوجي",
+"oldn": "Saiho-ji Moss Temple"
+},
+"im_jp_kiyomizudera": {
+"ar": "معبد على منصة خشبية ضخمة فوق التلال، بإطلالة رائعة على كيوتو.",
+"old": "استكشف التراث الثقافي والعمارة في Kiyomizu-dera.",
+"n": "معبد كيوميزو",
+"oldn": "Kiyomizu-dera"
+},
+"im_jp_fushimiinaritaisha": {
+"ar": "آلاف البوابات الحمراء المتتالية على درب جبلي، أشهر مشاهد كيوتو.",
+"old": "استكشف التراث الثقافي والعمارة في Fushimi Inari Taisha.",
+"n": "مزار فوشيمي إيناري",
+"oldn": "Fushimi Inari Taisha"
+},
+"im_jp_arashiyamabamboogrove": {
+"ar": "ممرّ بين أعواد خيزران شاهقة، يحفّ بك صوت الريح فيها، أجمل وقت لها الصباح الباكر.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Arashiyama Bamboo Grove.",
+"n": "غابة خيزران أراشياما",
+"oldn": "Arashiyama Bamboo Grove"
+},
+"im_jp_osakacastlemuseum": {
+"ar": "قلعة بيضاء ذهبية وسط حديقة واسعة، متحف يحكي تاريخها وإطلالة من قمتها.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Osaka Castle Museum.",
+"n": "متحف قلعة أوساكا",
+"oldn": "Osaka Castle Museum"
+},
+"im_jp_universalstudiosjapan": {
+"ar": "مدينة ملاهٍ بعوالم الأفلام الشهيرة، ألعاب مثيرة للعائلة.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في Universal Studios Japan.",
+"n": "يونيفرسال ستوديوز اليابان",
+"oldn": "Universal Studios Japan"
+},
+"im_jp_supernintendoworld": {
+"ar": "عالم ماريو داخل يونيفرسال، تعيش اللعبة بنفسك.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في Super Nintendo World.",
+"n": "عالم سوبر نينتندو",
+"oldn": "Super Nintendo World"
+},
+"im_jp_tsutenkakutower": {
+"ar": "برج قديم في حي شينسيكاي الشعبي، رمز أوساكا الأصيل.",
+"old": "استمتع بإطلالات لا تُنسى من Tsutenkaku Tower.",
+"n": "برج تسوتنكاكو",
+"oldn": "Tsutenkaku Tower"
+},
+"im_jp_osakaaquariumkaiyukan": {
+"ar": "من أكبر أحواض الأسماك في العالم، فيه قرش الحوت العملاق.",
+"old": "استمتع بنزهة عائلية في Osaka Aquarium Kaiyukan.",
+"n": "حوض كايوكان",
+"oldn": "Osaka Aquarium Kaiyukan"
+},
+"im_jp_dotonbori": {
+"ar": "قلب أوساكا الليلي، لوحات مضيئة على القناة وأكلات شوارع لا تنتهي.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Dotonbori.",
+"n": "دوتونبوري",
+"oldn": "Dotonbori"
+},
+"im_jp_minohfalls": {
+"ar": "شلال في غابة شمال أوساكا، يصله مسار مشي جميل.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Minoh Falls.",
+"n": "شلالات مينو",
+"oldn": "Minoh Falls"
+},
+"im_jp_expo70commemorativepark": {
+"ar": "حديقة واسعة فيها برج الشمس الشهير، من معرض أوساكا الدولي.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Expo '70 Commemorative Park.",
+"n": "حديقة إكسبو ٧٠",
+"oldn": "Expo '70 Commemorative Park"
+},
+"im_jp_hirakatapark": {
+"ar": "مدينة ملاهٍ قديمة محبوبة بين كيوتو وأوساكا.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في Hirakata Park.",
+"n": "حديقة هيراكاتا",
+"oldn": "Hirakata Park"
+},
+"im_jp_abenoharukasartmuseum": {
+"ar": "متحف في أعلى ناطحات سحاب أوساكا.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Abeno Harukas Art Museum.",
+"n": "متحف أبينو هاروكاس للفن",
+"oldn": "Abeno Harukas Art Museum"
+},
+"im_jp_kyoceradomeosaka": {
+"ar": "ملعب مسقوف ضخم، مباريات بيسبول وحفلات.",
+"old": "استمتع بنزهة عائلية في Kyocera Dome Osaka.",
+"n": "قبة كيوسيرا",
+"oldn": "Kyocera Dome Osaka"
+},
+"im_jp_nambayasakashrine": {
+"ar": "مزار بمسرح على شكل رأس أسد ضخم فاتح فمه.",
+"old": "استكشف التراث الثقافي والعمارة في Namba Yasaka Shrine.",
+"n": "مزار نامبا ياساكا",
+"oldn": "Namba Yasaka Shrine"
+},
+"im_jp_kuromonichibamarket": {
+"ar": "مطبخ أوساكا، سوق مأكولات بحرية طازجة وأكلات شارع.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Kuromon Ichiba Market.",
+"n": "سوق كورومون",
+"oldn": "Kuromon Ichiba Market"
+},
+"im_jp_shinsaibashisuji": {
+"ar": "شارع تسوّق مسقوف طويل، متاجر من كل نوع.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Shinsaibashi-suji.",
+"n": "شينسايباشي",
+"oldn": "Shinsaibashi-suji"
+},
+"im_jp_osakamuseumofhousingandliving": {
+"ar": "متحف يعيد بناء شارع من أوساكا القديمة، تمشي فيه بالكيمونو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Osaka Museum of Housing and Living.",
+"n": "متحف السكن والمعيشة",
+"oldn": "Osaka Museum of Housing and Living"
+},
+"im_jp_tenjinbashisujishoppingstreet": {
+"ar": "من أطول شوارع التسوق المسقوفة في اليابان.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Tenjinbashisuji Shopping Street.",
+"n": "شارع تينجينباشي",
+"oldn": "Tenjinbashisuji Shopping Street"
+},
+"im_jp_sumiyoshitaisha": {
+"ar": "من أقدم مزارات اليابان، جسر أحمر مقوّس فوق بحيرة.",
+"old": "استكشف التراث الثقافي والعمارة في Sumiyoshi Taisha.",
+"n": "مزار سوميوشي",
+"oldn": "Sumiyoshi Taisha"
+},
+"im_jp_umedaskybuilding": {
+"ar": "برجان يربطهما مرصد عائم، إطلالة على أوساكا عند الغروب.",
+"old": "استمتع بإطلالات لا تُنسى من Umeda Sky Building.",
+"n": "مبنى أومدا سكاي",
+"oldn": "Umeda Sky Building"
+},
+"im_jp_osakasciencemuseum": {
+"ar": "متحف علوم تفاعلي وقبة فلكية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Osaka Science Museum.",
+"n": "متحف أوساكا للعلوم",
+"oldn": "Osaka Science Museum"
+},
+"im_jp_nakanoshimapark": {
+"ar": "حديقة على جزيرة نهرية في وسط أوساكا، حديقة ورود.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Nakanoshima Park.",
+"n": "حديقة ناكانوشيما",
+"oldn": "Nakanoshima Park"
+},
+"im_jp_hakoneopenairmuseum": {
+"ar": "منحوتات في حديقة جبلية واسعة، وجناح لأعمال بيكاسو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Open-Air Museum.",
+"n": "متحف هاكوني المفتوح",
+"oldn": "Hakone Open-Air Museum"
+},
+"im_jp_narukawaartmuseum": {
+"ar": "متحف فن ياباني بإطلالة على بحيرة آشي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Narukawa Art Museum.",
+"n": "متحف ناروكاوا للفن",
+"oldn": "Narukawa Art Museum"
+},
+"im_jp_hakoneartmuseum": {
+"ar": "متحف خزف بحديقة طحالب هادئة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Art Museum.",
+"n": "متحف هاكوني للفن",
+"oldn": "Hakone Art Museum"
+},
+"im_jp_hakonegeomuseum": {
+"ar": "متحف يشرح براكين هاكوني ونشأتها.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Geo Museum.",
+"n": "متحف هاكوني الجيولوجي",
+"oldn": "Hakone Geo Museum"
+},
+"im_jp_hakonedollhousemuseum": {
+"ar": "متحف دمى صغير في هاكوني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Doll House Museum.",
+"n": "متحف بيت الدمى",
+"oldn": "Hakone Doll House Museum"
+},
+"im_jp_hakonevenetianglassmuseum": {
+"ar": "متحف وحديقة زجاجية لامعة في هاكوني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Venetian Glass Museum.",
+"n": "متحف الزجاج الفينيسي",
+"oldn": "Hakone Venetian Glass Museum"
+},
+"im_jp_okadamuseumofart": {
+"ar": "متحف فن شرقي بحمّام قدمين ساخن في حديقته.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Okada Museum of Art.",
+"n": "متحف أوكادا للفن",
+"oldn": "Okada Museum of Art"
+},
+"im_jp_polamuseumofart": {
+"ar": "متحف وسط الغابة، لوحات انطباعية وفن ياباني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Pola Museum of Art.",
+"n": "متحف بولا للفن",
+"oldn": "Pola Museum of Art"
+},
+"im_jp_laliquemuseumhakone": {
+"ar": "متحف لأعمال الزجاج الفرنسي لاليك بحديقة جميلة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Lalique Museum Hakone.",
+"n": "متحف لاليك",
+"oldn": "Lalique Museum Hakone"
+},
+"im_jp_hakonetownhistorymuseum": {
+"ar": "متحف يحكي تاريخ بلدة هاكوني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hakone Town History Museum.",
+"n": "متحف تاريخ هاكوني",
+"oldn": "Hakone Town History Museum"
+},
+"im_jp_owakudani": {
+"ar": "وادٍ بركاني تتصاعد منه الأبخرة، والبيض الأسود المسلوق في الينابيع الحارة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Owakudani.",
+"n": "أواكودان",
+"oldn": "Owakudani"
+},
+"im_jp_lakeashi": {
+"ar": "بحيرة جبلية وجبل فوجي في الخلفية، وسفن قراصنة سياحية تعبرها.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Lake Ashi.",
+"n": "بحيرة آشي",
+"oldn": "Lake Ashi"
+},
+"im_jp_hakonetozanrailway": {
+"ar": "قطار يتعرّج في الجبال، ساحر في موسم الأزهار.",
+"old": "خصص وقتاً لتجربة مميزة في Hakone Tozan Railway.",
+"n": "قطار هاكوني الجبلي",
+"oldn": "Hakone Tozan Railway"
+},
+"im_jp_hakoneoldhighway": {
+"ar": "درب حجري قديم بين أشجار الأرز العملاقة.",
+"old": "اكتشف تاريخ Hakone Old Highway وموقعه المميز.",
+"n": "طريق هاكوني القديم",
+"oldn": "Hakone Old Highway"
+},
+"im_jp_hakoneshrine": {
+"ar": "مزار ببوابة حمراء على ماء بحيرة آشي، من أجمل صور اليابان.",
+"old": "استكشف التراث الثقافي والعمارة في Hakone Shrine.",
+"n": "مزار هاكوني",
+"oldn": "Hakone Shrine"
+},
+"im_jp_sengokuharapampasgrassfields": {
+"ar": "تلال من العشب الذهبي المتموّج، ساحرة في الخريف.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Sengokuhara Pampas Grass Fields.",
+"n": "حقول عشب سينغوكوهارا",
+"oldn": "Sengokuhara Pampas Grass Fields"
+},
+"im_jp_todaijitemple": {
+"ar": "أكبر مبنى خشبي قديم في العالم، يضمّ تمثال بوذا البرونزي العملاق.",
+"old": "استكشف التراث الثقافي والعمارة في Todai-ji Temple.",
+"n": "معبد تودايجي",
+"oldn": "Todai-ji Temple"
+},
+"im_jp_narapark": {
+"ar": "حديقة تتجوّل فيها الغزلان بحرية، وتنحني لك مقابل البسكويت.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Nara Park.",
+"n": "حديقة نارا",
+"oldn": "Nara Park"
+},
+"im_jp_kasugataishashrine": {
+"ar": "مزار بآلاف الفوانيس الحجرية والبرونزية وسط الغابة.",
+"old": "استكشف التراث الثقافي والعمارة في Kasuga Taisha Shrine.",
+"n": "مزار كاسوغا",
+"oldn": "Kasuga Taisha Shrine"
+},
+"im_jp_naranationalmuseum": {
+"ar": "متحف للفن البوذي الياباني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Nara National Museum.",
+"n": "متحف نارا الوطني",
+"oldn": "Nara National Museum"
+},
+"im_jp_isuiengarden": {
+"ar": "حديقة يابانية تستعير منظر التلال ومعبد تودايجي.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Isuien Garden.",
+"n": "حديقة إيسوين",
+"oldn": "Isuien Garden"
+},
+"im_jp_naracitymuseumofphotography": {
+"ar": "متحف صغير للتصوير الفوتوغرافي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Nara City Museum of Photography.",
+"n": "متحف نارا للتصوير",
+"oldn": "Nara City Museum of Photography"
+},
+"im_jp_kofukujinationaltreasurehall": {
+"ar": "قاعة تضمّ تماثيل بوذية من الكنوز الوطنية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Kofuku-ji National Treasure Hall.",
+"n": "قاعة كنوز كوفوكوجي",
+"oldn": "Kofuku-ji National Treasure Hall"
+},
+"im_jp_nigatsudo": {
+"ar": "قاعة على تلّة في تودايجي بإطلالة على نارا.",
+"old": "استكشف التراث الثقافي والعمارة في Nigatsu-do.",
+"n": "نيغاتسو دو",
+"oldn": "Nigatsu-do"
+},
+"im_jp_heijopalacesite": {
+"ar": "موقع العاصمة القديمة، بوابات وقاعات أُعيد بناؤها.",
+"old": "اكتشف تاريخ Heijo Palace Site وموقعه المميز.",
+"n": "موقع قصر هيجو",
+"oldn": "Heijo Palace Site"
+},
+"im_jp_naraprefecturalmuseumofart": {
+"ar": "متحف فني في نارا.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Nara Prefectural Museum of Art.",
+"n": "متحف نارا للفن",
+"oldn": "Nara Prefectural Museum of Art"
+},
+"im_jp_kasugataishamanyobotanicalgarden": {
+"ar": "حديقة نباتات مذكورة في الشعر الياباني القديم.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Kasuga Taisha Manyo Botanical Garden.",
+"n": "حديقة مانيو النباتية",
+"oldn": "Kasuga Taisha Manyo Botanical Garden"
+},
+"im_jp_naramachi": {
+"ar": "حي قديم ببيوت تجار خشبية ومقاهٍ هادئة.",
+"old": "اكتشف تاريخ Naramachi وموقعه المميز.",
+"n": "ناراماتشي",
+"oldn": "Naramachi"
+},
+"im_jp_yakushijitemple": {
+"ar": "معبد بباغودا قديمة وقاعات حمراء زاهية.",
+"old": "استكشف التراث الثقافي والعمارة في Yakushi-ji Temple.",
+"n": "معبد ياكوشيجي",
+"oldn": "Yakushi-ji Temple"
+},
+"im_jp_toshodaijitemple": {
+"ar": "معبد قديم أسسه راهب صيني، قاعة خشبية أصلية.",
+"old": "استكشف التراث الثقافي والعمارة في Toshodai-ji Temple.",
+"n": "معبد توشوداي جي",
+"oldn": "Toshodai-ji Temple"
+},
+"im_jp_mtkasugaprimevalforest": {
+"ar": "غابة بدائية محمية خلف مزار كاسوغا.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Mt. Kasuga Primeval Forest.",
+"n": "غابة جبل كاسوغا",
+"oldn": "Mt. Kasuga Primeval Forest"
+},
+"im_jp_yamanobenomichi": {
+"ar": "أقدم درب في اليابان، بين المزارع والمعابد.",
+"old": "استكشف المناظر المحيطة بـYamanobe-no-Michi وتحقق من الظروف قبل الانطلاق.",
+"n": "درب يامانوبي",
+"oldn": "Yamanobe-no-Michi"
+},
+"im_jp_kyototrailkitayamaeasterncourse": {
+"ar": "مسار مشي جبلي على أطراف كيوتو الشمالية.",
+"old": "استكشف هذا المعلم في Kyoto وتعرّف على جانب مميز من المنطقة.",
+"n": "مسار كيوتو الشمالي",
+"oldn": "Kyoto Trail Kitayama Eastern Course"
+},
+"im_jp_kyotonortherncyclingcourse": {
+"ar": "مسار دراجات بمحاذاة النهر في كيوتو.",
+"old": "استكشف هذا المعلم في Kyoto وتعرّف على جانب مميز من المنطقة.",
+"n": "مسار دراجات شمال كيوتو",
+"oldn": "Kyoto Northern Cycling Course"
+},
+"im_jp_sountemple": {
+"ar": "معبد زن هادئ في هاكوني.",
+"old": "استكشف هذا المعلم في Hakone وتعرّف على جانب مميز من المنطقة.",
+"n": "معبد سوون جي",
+"oldn": "Soun Temple"
+},
+"im_jp_hakoneyosegizaikucraftexperience": {
+"ar": "ورشة لصناعة الفسيفساء الخشبية التقليدية في هاكوني.",
+"old": "استكشف هذا المعلم في Hakone وتعرّف على جانب مميز من المنطقة.",
+"n": "تجربة حرفة يوسيغي",
+"oldn": "Hakone Yosegi Zaiku Craft Experience"
+},
+"im_jp_hakonesekishotabimonogatarikan": {
+"ar": "تجربة تحكي قصة نقطة التفتيش التاريخية في هاكوني.",
+"old": "استكشف هذا المعلم في Hakone وتعرّف على جانب مميز من المنطقة.",
+"n": "متحف نقطة التفتيش القديمة",
+"oldn": "Hakone Sekisho Tabimonogatari Kan"
+},
+"im_jp_sengokuharamountainbiking": {
+"ar": "جولة دراجات في طبيعة هاكوني.",
+"old": "استكشف هذا المعلم في Hakone وتعرّف على جانب مميز من المنطقة.",
+"n": "الدراجات الجبلية في سينغوكوهارا",
+"oldn": "Sengokuhara Mountain Biking"
+},
+"im_jp_jikointemple": {
+"ar": "معبد زن قرب نارا بحديقة هادئة.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "معبد جيكوإن",
+"oldn": "Jikoin Temple"
+},
+"im_jp_imaichohistorictown": {
+"ar": "بلدة بشوارع خشبية تقليدية محفوظة.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة إيماي القديمة",
+"oldn": "Imaicho Historic Town"
+},
+"im_jp_muroujitemple": {
+"ar": "معبد في الجبال بباغودا صغيرة جميلة.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "معبد موروجي",
+"oldn": "Murouji Temple"
+},
+"im_jp_mitaraivalley": {
+"ar": "وادٍ بمياه زمردية وشلالات وجسور معلقة.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "وادي ميتاراي",
+"oldn": "Mitarai Valley"
+},
+"im_jp_mtyoshino": {
+"ar": "أشهر جبل لأزهار الكرز في اليابان، آلاف الأشجار.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "جبل يوشينو",
+"oldn": "Mt. Yoshino"
+},
+"im_jp_odaigaharaplateau": {
+"ar": "هضبة جبلية من أمطر أماكن اليابان، طبيعة بكر.",
+"old": "استكشف هذا المعلم في Nara وتعرّف على جانب مميز من المنطقة.",
+"n": "هضبة أوداي غاهارا",
+"oldn": "Odaigahara Plateau"
+},
+"im_jp_toyokunishrine": {
+"ar": "مزار في قلعة أوساكا لهيديوشي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Toyokuni Shrine.",
+"n": "مزار تويوكوني",
+"oldn": "Toyokuni Shrine"
+},
+"im_jp_tamatsukuriinarishrine": {
+"ar": "مزار قديم قرب قلعة أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Tamatsukuri Inari Shrine.",
+"n": "مزار تاماتسوكوري إيناري",
+"oldn": "Tamatsukuri Inari Shrine"
+},
+"im_jp_ikasurishrine": {
+"ar": "مزار في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Ikasuri Shrine.",
+"n": "مزار إيكاسوري",
+"oldn": "Ikasuri Shrine"
+},
+"im_jp_sukunahikonashrine": {
+"ar": "مزار صغير في حي الأدوية بأوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Sukunahikona Shrine.",
+"n": "مزار سوكوناهيكونا",
+"oldn": "Sukunahikona Shrine"
+},
+"im_jp_hinoneshrine": {
+"ar": "مزار في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Hinone Shrine.",
+"n": "مزار هينوني",
+"oldn": "Hinone Shrine"
+},
+"im_jp_takatsushrine": {
+"ar": "مزار على تلّة في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Takatsu Shrine.",
+"n": "مزار تاكاتسو",
+"oldn": "Takatsu Shrine"
+},
+"im_jp_goryoshrine": {
+"ar": "مزار في وسط أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Goryo Shrine.",
+"n": "مزار غوريو",
+"oldn": "Goryo Shrine"
+},
+"im_jp_nozakikannontemple": {
+"ar": "معبد على تلّة شرق أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Nozaki Kannon Temple.",
+"n": "معبد نوزاكي كانون",
+"oldn": "Nozaki Kannon Temple"
+},
+"im_jp_nanbabetsuintemple": {
+"ar": "معبد في وسط أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Nanba Betsuin Temple.",
+"n": "معبد نامبا بيتسوين",
+"oldn": "Nanba Betsuin Temple"
+},
+"im_jp_hoanjitemple": {
+"ar": "معبد في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Hoanji Temple.",
+"n": "معبد هوانجي",
+"oldn": "Hoanji Temple"
+},
+"im_jp_moriguchihistorymuseum": {
+"ar": "متحف محلي يحكي تاريخ المنطقة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Moriguchi History Museum.",
+"n": "متحف موريغوتشي للتاريخ",
+"oldn": "Moriguchi History Museum"
+},
+"im_jp_kyuhojijinanimachi": {
+"ar": "حي قديم في يائو.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Kyuhoji Jinanimachi.",
+"n": "حي كيوهوجي القديم",
+"oldn": "Kyuhoji Jinanimachi"
+},
+"im_jp_shibagakishrine": {
+"ar": "مزار في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Shibagaki Shrine.",
+"n": "مزار شيباغاكي",
+"oldn": "Shibagaki Shrine"
+},
+"im_jp_mozuhachimanshrine": {
+"ar": "مزار في ساكاي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Mozu Hachiman Shrine.",
+"n": "مزار موزو هاتشيمان",
+"oldn": "Mozu Hachiman Shrine"
+},
+"im_jp_takemikurashrine": {
+"ar": "مزار في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Takemikura Shrine.",
+"n": "مزار تاكيميكورا",
+"oldn": "Takemikura Shrine"
+},
+"im_jp_hachikenyahamapier": {
+"ar": "رصيف نهري تاريخي في أوساكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Hachikenyahama Pier.",
+"n": "رصيف هاتشيكنيا",
+"oldn": "Hachikenyahama Pier"
+},
+"im_jp_midosujisculpturestreet": {
+"ar": "منحوتات فنية على طول شارع ميدوسوجي الرئيسي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Midosuji Sculpture Street.",
+"n": "شارع منحوتات ميدوسوجي",
+"oldn": "Midosuji Sculpture Street"
+},
+"im_jp_tennojisevenslopes": {
+"ar": "أزقة منحدرة هادئة بين المعابد.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Tennoji Seven Slopes.",
+"n": "المنحدرات السبعة في تينوجي",
+"oldn": "Tennoji Seven Slopes"
+},
+"im_jp_hankaitramway": {
+"ar": "آخر ترام في أوساكا، جولة بطيئة في الأحياء القديمة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Hankai Tramway.",
+"n": "ترام هانكاي",
+"oldn": "Hankai Tramway"
+},
+"im_jp_katsuragikodopath": {
+"ar": "درب قديم على سفوح الجبال بين المعابد.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Katsuragi Kodo Path.",
+"n": "درب كاتسوراغي القديم",
+"oldn": "Katsuragi Kodo Path"
+},
+"im_jp_ishibutaitumulus": {
+"ar": "مقبرة حجرية ضخمة قديمة في أسوكا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Ishibutai Tumulus.",
+"n": "مقبرة إيشيبوتاي",
+"oldn": "Ishibutai Tumulus"
+},
+"im_jp_fujiwarapalacesite": {
+"ar": "موقع عاصمة قديمة، حقول أزهار موسمية.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Fujiwara Palace Site.",
+"n": "موقع قصر فوجيوارا",
+"oldn": "Fujiwara Palace Site"
+},
+"im_jp_kashiharajingushrine": {
+"ar": "مزار كبير مرتبط بأول إمبراطور ياباني.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Kashihara Jingu Shrine.",
+"n": "مزار كاشيهارا",
+"oldn": "Kashihara Jingu Shrine"
+},
+"im_jp_ohmiwashrine": {
+"ar": "من أقدم مزارات اليابان، الجبل نفسه مقدس.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Ohmiwa Shrine.",
+"n": "مزار أوميوا",
+"oldn": "Ohmiwa Shrine"
+},
+"im_jp_ohnojitemple": {
+"ar": "معبد بتمثال بوذا منحوت في الجرف.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Ohnoji Temple.",
+"n": "معبد أونوجي",
+"oldn": "Ohnoji Temple"
+},
+"im_jp_taimaderatemple": {
+"ar": "معبد بباغودتين قديمتين.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Taimadera Temple.",
+"n": "معبد تايمادير",
+"oldn": "Taimadera Temple"
+},
+"im_jp_katsuragicitysumomuseumkehayaza": {
+"ar": "متحف عن رياضة السومو في كاتسوراغي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Katsuragi City Sumo Museum Kehayaza.",
+"n": "متحف السومو",
+"oldn": "Katsuragi City Sumo Museum Kehayaza"
+},
+"im_jp_naravisitorcenterandinn": {
+"ar": "مركز معلومات للزوار في نارا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Nara Visitor Center and Inn.",
+"n": "مركز زوار نارا",
+"oldn": "Nara Visitor Center and Inn"
+},
+"im_jp_japannationalstadium": {
+"ar": "الملعب الأولمبي في طوكيو بتصميم خشبي أخضر.",
+"old": "استكشف معلم Japan National Stadium ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "الملعب الوطني الياباني",
+"oldn": "Japan National Stadium"
+},
+"im_jp_tokyometropolitangymnasium": {
+"ar": "صالة رياضية حديثة.",
+"old": "استكشف معلم Tokyo Metropolitan Gymnasium ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "صالة طوكيو الرياضية",
+"oldn": "Tokyo Metropolitan Gymnasium"
+},
+"im_jp_nipponbudokan": {
+"ar": "قاعة فنون قتالية شهيرة، حفلات كبرى.",
+"old": "استكشف معلم Nippon Budokan ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "نيبون بودوكان",
+"oldn": "Nippon Budokan"
+},
+"im_jp_ryogokukokugikan": {
+"ar": "قاعة مباريات السومو في طوكيو.",
+"old": "استكشف معلم Ryogoku Kokugikan ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ريوغوكو كوكوغيكان",
+"oldn": "Ryogoku Kokugikan"
+},
+"im_jp_jiyugaokashoppingdistrict": {
+"ar": "حي تسوّق هادئ بحلويات ومحلات أنيقة.",
+"old": "استكشف معلم Jiyugaoka Shopping District ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "جيوغاوكا",
+"oldn": "Jiyugaoka Shopping District"
+},
+"im_jp_daikanyamashoppingdistrict": {
+"ar": "حي أنيق بمتاجر ومكتبة تصميم شهيرة.",
+"old": "استكشف معلم Daikanyama Shopping District ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "دايكانياما",
+"oldn": "Daikanyama Shopping District"
+},
+"im_jp_shinbashidistrict": {
+"ar": "حي موظفين بمطاعم صغيرة تحت السكك.",
+"old": "استكشف معلم Shinbashi District ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "شينباشي",
+"oldn": "Shinbashi District"
+},
+"im_jp_kichijojishoppingdistrict": {
+"ar": "حي محبوب بحديقة إينوكاشيرا ومحلات.",
+"old": "استكشف معلم Kichijoji Shopping District ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كيتشيجوجي",
+"oldn": "Kichijoji Shopping District"
+},
+"im_jp_harmonicayokocho": {
+"ar": "أزقة صغيرة متشعبة بمطاعم ضيقة في كيتشيجوجي.",
+"old": "استكشف معلم Harmonica Yokocho ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "هارمونيكا يوكوتشو",
+"oldn": "Harmonica Yokocho"
+},
+"im_jp_ikebukuroshoppingdistrict": {
+"ar": "حي تسوّق كبير وعالم الأنمي والألعاب.",
+"old": "استكشف معلم Ikebukuro Shopping District ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "إيكيبوكورو",
+"oldn": "Ikebukuro Shopping District"
+},
+"im_jp_nakanobroadway": {
+"ar": "مجمّع لهواة الأنمي والمقتنيات النادرة.",
+"old": "استكشف معلم Nakano Broadway ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ناكانو برودواي",
+"oldn": "Nakano Broadway"
+},
+"im_jp_akihabaraelectrictown": {
+"ar": "مدينة الإلكترونيات والأنمي والألعاب في طوكيو.",
+"old": "استكشف معلم Akihabara Electric Town ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "أكيهابارا",
+"oldn": "Akihabara Electric Town"
+},
+"im_jp_tokyometropolitangovernmentobservationde": {
+"ar": "منصة إطلالة مجانية في شينجوكو، ومنها جبل فوجي.",
+"old": "استكشف معلم Tokyo Metropolitan Government Observation Deck ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مرصد مبنى حكومة طوكيو",
+"oldn": "Tokyo Metropolitan Government Observation Deck"
+},
+"im_jp_rainbowbridgepromenade": {
+"ar": "ممشى على جسر قوس قزح فوق خليج طوكيو.",
+"old": "استكشف معلم Rainbow Bridge Promenade ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ممشى جسر قوس قزح",
+"oldn": "Rainbow Bridge Promenade"
+},
+"im_jp_asakusaculturetouristinformationcenter": {
+"ar": "سطح مجاني يطلّ على شارع ناكاميسي وسكاي تري.",
+"old": "استكشف معلم Asakusa Culture Tourist Information Center ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مركز معلومات أساكوسا",
+"oldn": "Asakusa Culture Tourist Information Center"
+},
+"im_jp_kitanomarupark": {
+"ar": "حديقة بجوار القصر الإمبراطوري، أزهار كرز وخندق.",
+"old": "استكشف معلم Kitanomaru Park ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حديقة كيتانومارو",
+"oldn": "Kitanomaru Park"
+},
+"im_jp_manateihakone": {
+"ar": "منتجع ينابيع حارة في هاكوني.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "ماناتي هاكوني",
+"oldn": "Manatei Hakone"
+},
+"im_jp_tenseien": {
+"ar": "ينابيع حارة كبيرة في هاكوني.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "تنسيين",
+"oldn": "Tenseien"
+},
+"im_jp_hotelnanpuso": {
+"ar": "فندق ريوكان على بحيرة آشي.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "فندق نانبوسو",
+"oldn": "Hotel Nanpuso"
+},
+"im_jp_hotelsasuiro": {
+"ar": "فندق تقليدي في هاكوني.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "فندق ساسويرو",
+"oldn": "Hotel Sasuiro"
+},
+"im_jp_kajikaso": {
+"ar": "ريوكان تقليدي على النهر.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "كاجيكاسو",
+"oldn": "Kajikaso"
+},
+"im_jp_washinteihougetsu": {
+"ar": "ريوكان ياباني في هاكوني.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "واشينتي هوغيتسو",
+"oldn": "Washintei Hougetsu"
+},
+"im_jp_fujihakoneizunationalpark": {
+"ar": "منتزه وطني يضمّ جبل فوجي والبحيرات والينابيع.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "منتزه فوجي هاكوني إيزو الوطني",
+"oldn": "Fuji-Hakone-Izu National Park"
+},
+"im_jp_hakonenineheadeddragonshrine": {
+"ar": "مزار على ضفة بحيرة آشي.",
+"old": "اكتشف هذا المعلم في منطقة Hakone واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "مزار التنين ذي الرؤوس التسعة",
+"oldn": "Hakone Nine-Headed Dragon Shrine"
+},
+"im_jp_hokijitemple": {
+"ar": "معبد بباغودا من أقدم المباني الخشبية في العالم.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "معبد هوكيجي",
+"oldn": "Hokiji Temple"
+},
+"im_jp_nandaimongate": {
+"ar": "البوابة الكبرى لتودايجي بتمثالي حارسين ضخمين.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "بوابة نانداي مون",
+"oldn": "Nandaimon Gate"
+},
+"im_jp_todaijigreatbuddhahall": {
+"ar": "القاعة الخشبية العملاقة في تودايجي.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "قاعة بوذا العظيم",
+"oldn": "Todaiji Great Buddha Hall"
+},
+"im_jp_kohfukujicentralgoldenhall": {
+"ar": "قاعة كبيرة أعيد بناؤها في نارا.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "القاعة الذهبية في كوفوكوجي",
+"oldn": "Kohfukuji Central Golden Hall"
+},
+"im_jp_asukahistoricalcyclingroute": {
+"ar": "جولة دراجات بين آثار أسوكا القديمة.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "مسار دراجات أسوكا",
+"oldn": "Asuka Historical Cycling Route"
+},
+"im_jp_dorogawaonsen": {
+"ar": "قرية ينابيع حارة في الجبال.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "ينابيع دوروغاوا",
+"oldn": "Dorogawa Onsen"
+},
+"im_jp_sonihighland": {
+"ar": "هضبة بعشب ذهبي ساحر في الخريف.",
+"old": "اكتشف هذا المعلم في منطقة Nara واستمتع بتجربة محلية مميزة. تحقق من مواعيد الزيارة مسبقاً.",
+"n": "هضبة سوني",
+"oldn": "Soni Highland"
+},
+"im_kg_alatoosquare": {
+"ar": "الساحة الرئيسية في بيشكيك، يتوسطها تمثال ماناس البطل الأسطوري، وتبديل الحرس عند سارية العلم.",
+"old": "اكتشف ساحة ألا تو في منطقة Ala-Too Square للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_statehistoricalmuseum": {
+"ar": "متحف التاريخ الوطني على ساحة ألا تو، يروي تاريخ قيرغيزستان من البدو الرحّل حتى اليوم.",
+"old": "اكتشف متحف التاريخ الحكومي في منطقة Ala-Too Square للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_alaarchanationalpark": {
+"ar": "منتزه جبلي قريب من بيشكيك، وادٍ أخضر وقمم ثلجية ومسارات مشي إلى نهر جليدي.",
+"old": "اكتشف منتزه ألا آرتشا الوطني في منطقة Ala-Archa للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_buranatower": {
+"ar": "مئذنة قديمة من القرن الحادي عشر قرب توكموك، بقايا مدينة بلاساغون على طريق الحرير، وحولها شواهد حجرية قديمة.",
+"old": "اكتشف برج بورانا في منطقة Tokmok للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_chongkeminvalley": {
+"ar": "وادٍ أخضر واسع بين الجبال، قرى ريفية وركوب خيل وطبيعة بكر.",
+"old": "اكتشف وادي تشونغ كيمين في منطقة Chong-Kemin للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_lakeissykkul": {
+"ar": "ثاني أكبر بحيرة جبلية في العالم، مياه زرقاء صافية لا تتجمّد شتاءً تحيط بها جبال ثلجية.",
+"old": "اكتشف بحيرة إيسيك كول في منطقة Lake Issyk-Kul للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_altynarashanvalley": {
+"ar": "وادٍ جبلي فيه ينابيع حارة طبيعية، تصله سيرًا أو بسيارة دفع رباعي وسط غابات الصنوبر.",
+"old": "اكتشف وادي ألتين أراشان في منطقة Altyn-Arashan للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_jetioguzgorge": {
+"ar": "مضيق بصخور حمراء شهيرة، منها صخرة «الثيران السبعة» وصخرة «القلب المكسور».",
+"old": "اكتشف مضيق جيتي أوغوز في منطقة Jeti-Ögüz للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_skazkacanyon": {
+"ar": "وادٍ بتكوينات صخرية ملوّنة كأنها قلاع من الحكايات، قرب الشاطئ الجنوبي للبحيرة.",
+"old": "اكتشف وادي الحكايات في منطقة Tosor للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_eaglehuntingdemonstration": {
+"ar": "عرض تقليدي للصيد بالنسور الذهبية، تراث قيرغيزي عريق يعيشه الصيّادون حتى اليوم.",
+"old": "اكتشف عرض الصيد بالصقور والنسور في منطقة Bokonbaevo للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_holytrinitycathedralkarakol": {
+"ar": "كاتدرائية خشبية أرثوذكسية في كاراكول، بُنيت دون مسامير.",
+"old": "اكتشف كاتدرائية الثالوث المقدس في كاراكول في منطقة Karakol للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_dunganmosque": {
+"ar": "مسجد خشبي فريد في كاراكول بطراز صيني ملوّن، بناه مسلمو الدونغان دون مسامير.",
+"old": "اكتشف مسجد الدونغان في منطقة Karakol للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_karakolrussianquarter": {
+"ar": "حي ببيوت خشبية روسية قديمة ونوافذ مزخرفة في كاراكول.",
+"old": "اكتشف الحي الروسي في كاراكول في منطقة Karakol Russian Quarter للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_kg_karakolhistoricalmuseum": {
+"ar": "متحف محلي يحكي تاريخ كاراكول ومنطقة إيسيك كول.",
+"old": "اكتشف متحف كاراكول التاريخي في منطقة Karakol للتعرف على الطبيعة والثقافة المحلية. تحقق من ظروف الوصول والموسم قبل الزيارة."
+},
+"im_ma_lejardinsecret": {
+"ar": "حديقة إسلامية مستعادة داخل قصر قديم في المدينة العتيقة، نوافير وأشجار وبرج يطلّ على مراكش.",
+"old": "اكتشف الحديقة السرية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Mouassine بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_dargnawamuseum": {
+"ar": "متحف صغير يعرّفك بموسيقى كناوة وتراثها الروحي في مراكش.",
+"old": "اكتشف متحف دار كناوة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina / Bab El Khmiss بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_fekharapotterycomplex": {
+"ar": "ورش فخار تقليدية على أطراف مراكش، ترى فيها صناعة الطاجين والزليج.",
+"old": "اكتشف مجمع الفخارة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Outskirts / Pottery Quarter بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_thepalmeraie": {
+"ar": "واحة نخيل شاسعة على أطراف مراكش، جولات بالجِمال ومنتجعات هادئة.",
+"old": "اكتشف النخيل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Annakhil بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_sidighanem": {
+"ar": "حي صناعي يضم محلات حرفيين ومصممين مغاربة بأسعار المعامل.",
+"old": "اكتشف سيدي غانم، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Sidi Ghanem بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_gueliz": {
+"ar": "الحي الحديث في مراكش، شوارع واسعة ومقاهٍ ومتاجر.",
+"old": "اكتشف كيليز، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Guéliz بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hivernage": {
+"ar": "حي راقٍ في مراكش بفنادق فاخرة ومطاعم وحدائق.",
+"old": "اكتشف الحي الشتوي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hivernage بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_marrakechkasbah": {
+"ar": "حي القصبة التاريخي، فيه قبور السعديين ومسجد القصبة.",
+"old": "اكتشف قصبة مراكش، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Kasbah بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mellahofmarrakech": {
+"ar": "الحي اليهودي القديم في مراكش، سوق البهارات وأزقة تاريخية.",
+"old": "اكتشف الملاح، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Mellah بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_medinaofmarrakech": {
+"ar": "مدينة مراكش العتيقة المدرجة في التراث العالمي، أسواق وساحة جامع الفنا وأسوار حمراء.",
+"old": "اكتشف المدينة العتيقة بمراكش، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_museumofmoroccanelegance": {
+"ar": "متحف يعرض أزياء مغربية تقليدية وأناقتها عبر العصور.",
+"old": "اكتشف متحف الأناقة المغربية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_museumofmoroccanculinaryart": {
+"ar": "متحف يحكي أسرار المطبخ المغربي ومكوناته، مع ورش طبخ.",
+"old": "اكتشف متحف فن الطبخ المغربي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_cactusthiemann": {
+"ar": "حديقة صبار واسعة قرب مراكش، آلاف الأنواع في مشهد صحراوي.",
+"old": "اكتشف حديقة صبار تيمان، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Outskirts بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_jamaaelfnamuseumofintangibleheritage": {
+"ar": "متحف على ساحة جامع الفنا، يحكي تراثها الشفوي من حكواتيين وموسيقيين.",
+"old": "اكتشف متحف جامع الفنا للتراث اللامادي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Jemaa el-Fna بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mondedesartsdelaparure": {
+"ar": "متحف يعرض حليًا وزينة من أنحاء العالم في مراكش.",
+"old": "اكتشف متحف فنون الزينة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Kasbah بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_almutamidibnabbadmausoleum": {
+"ar": "ضريح الملك الشاعر المعتمد بن عباد في أغمات قرب مراكش.",
+"old": "اكتشف ضريح المعتمد بن عباد، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Aghmat / Ourika Road بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_tinmelmosque": {
+"ar": "مسجد موحّدي من القرن الثاني عشر في جبال الأطلس، شاهد على قيام الدولة الموحدية.",
+"old": "اكتشف مسجد تينمل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Tinmel / High Atlas بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_toubkalnationalpark": {
+"ar": "منتزه وطني يضمّ جبل توبكال أعلى قمة في شمال إفريقيا، قرى أمازيغية ومسارات جبلية.",
+"old": "اكتشف المنتزه الوطني لتوبقال، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة High Atlas بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_ourikabioaromaticgarden": {
+"ar": "حديقة نباتات عطرية وطبية في وادي أوريكا.",
+"old": "اكتشف الحديقة البيوعطرية بأوريكا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Ourika Valley بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mohammedviavenuepromenade": {
+"ar": "شارع واسع في مراكش الحديثة بفنادق ومراكز ترفيه.",
+"old": "اكتشف شارع محمد السادس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Mohammed VI Avenue بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_babjdidolivegrove": {
+"ar": "بستان زيتون قديم قرب أسوار المدينة العتيقة.",
+"old": "اكتشف بستان الزيتون باب الجديد، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Bab Jdid بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_elhartipark": {
+"ar": "حديقة عامة في جيليز، مساحة خضراء للعائلات.",
+"old": "اكتشف حديقة الحارثي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Guéliz بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_jardindesarts": {
+"ar": "حديقة صغيرة في جيليز، منحوتات ومعارض.",
+"old": "اكتشف حديقة الفنون، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Guéliz بمدينة Marrakech. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hassaniimosque": {
+"ar": "من أكبر مساجد العالم، مئذنته الشاهقة ونصفه مشيّد فوق مياه المحيط الأطلسي، ومفتوح لزيارات مرشدة.",
+"old": "اكتشف مسجد الحسن الثاني، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Sour Jdid / Corniche بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_sacredheartchurch": {
+"ar": "كنيسة بيضاء بطراز آرت ديكو في الدار البيضاء، تحوّلت إلى فضاء ثقافي.",
+"old": "اكتشف كنيسة القلب المقدس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Parc de la Ligue Arabe بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_abderrahmanslaouimuseum": {
+"ar": "متحف في فيلا قديمة، مجوهرات وملصقات وتحف مغربية جمعها رجل أعمال.",
+"old": "اكتشف متحف عبد الرحمن السلاوي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_onafoundationculturalcomplex": {
+"ar": "مجمّع ثقافي في الدار البيضاء، معارض فنية.",
+"old": "اكتشف المجمع الثقافي لمؤسسة أونا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_sindibadkarting": {
+"ar": "حلبة كارتينغ في الدار البيضاء، نشاط ممتع للشباب.",
+"old": "اكتشف سندباد كارتينغ، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Ain Diab بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_passagefitnessmoroccomall": {
+"ar": "نادٍ رياضي في موروكو مول بالدار البيضاء.",
+"old": "اكتشف باساج فيتنس موروكو مول، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Ain Diab بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_passagefitnessanfaplace": {
+"ar": "نادٍ رياضي في أنفا بلاص بالدار البيضاء.",
+"old": "اكتشف باساج فيتنس أنفا بلاص، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Ain Diab بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_babmarrakech": {
+"ar": "سوق شعبي قرب المدينة القديمة في الدار البيضاء.",
+"old": "اكتشف باب مراكش، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Old Medina بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_royalequestrianclubanfa": {
+"ar": "نادي فروسية في أنفا، دروس ركوب الخيل.",
+"old": "اكتشف النادي الملكي للفروسية أنفا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Anfa بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_touptigym": {
+"ar": "صالة ألعاب للأطفال في الدار البيضاء.",
+"old": "اكتشف توبتي جيم، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Casablanca بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_shiatsuspa": {
+"ar": "مركز سبا للاسترخاء في الدار البيضاء.",
+"old": "اكتشف شياتسو سبا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Casablanca بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_spadivaspa": {
+"ar": "مركز سبا للاسترخاء في الدار البيضاء.",
+"old": "اكتشف سباديفا سبا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Casablanca بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_casasurfhouse": {
+"ar": "مدرسة لركوب الأمواج في الدار البيضاء.",
+"old": "اكتشف كازا سيرف هاوس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Coast / Ain Diab بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_dreamworld": {
+"ar": "مدينة ألعاب للأطفال في الدار البيضاء.",
+"old": "اكتشف دريم وورلد، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Casablanca بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_museumofmoroccanjudaism": {
+"ar": "المتحف الوحيد في العالم العربي المخصص لتاريخ اليهود المغاربة.",
+"old": "اكتشف متحف اليهودية المغربية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Oasis بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hotelexcelsior": {
+"ar": "فندق تاريخي في وسط الدار البيضاء، بعمارة كولونيالية قديمة.",
+"old": "اكتشف فندق إكسلسيور، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_habousquarter": {
+"ar": "حي الأحباس، المدينة الجديدة بطراز تقليدي، مكتبات وحلويات ومحلات حرف.",
+"old": "اكتشف حي الأحباس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Habous بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_oldmedinaofcasablanca": {
+"ar": "المدينة القديمة في الدار البيضاء، أسواق شعبية قرب الميناء.",
+"old": "اكتشف المدينة القديمة بالدار البيضاء، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Old Medina بمدينة Casablanca. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hassantower": {
+"ar": "مئذنة موحّدية غير مكتملة من القرن الثاني عشر، حولها أعمدة مسجد لم يُكمل، رمز الرباط.",
+"old": "اكتشف صومعة حسان، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hassan بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_kasbahoftheoudayas": {
+"ar": "قصبة على المحيط بأزقة بيضاء وزرقاء وحديقة أندلسية، من أجمل زوايا الرباط.",
+"old": "اكتشف قصبة الأوداية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Oudayas بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_chellahnecropolis": {
+"ar": "أطلال رومانية ومرينية وسط حدائق، تعشّش فيها طيور اللقلق.",
+"old": "اكتشف شالة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Chellah بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_rabatarchaeologicalmuseum": {
+"ar": "متحف يعرض آثار المغرب من ما قبل التاريخ حتى الحقبة الرومانية.",
+"old": "اكتشف المتحف الأثري بالرباط، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hassan بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mausoleumofmohammedv": {
+"ar": "ضريح ملكي بزخارف مغربية فاخرة مقابل صومعة حسان.",
+"old": "اكتشف ضريح محمد الخامس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hassan بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mohammedvimuseumofmodernandcontemporarya": {
+"ar": "متحف للفن الحديث والمعاصر في الرباط، أعمال فنانين مغاربة وعالميين.",
+"old": "اكتشف متحف محمد السادس للفن الحديث والمعاصر، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hassan بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_exoticgardensofbouknadel": {
+"ar": "حدائق نباتية غريبة شمال الرباط، ممرات بين نباتات من أنحاء العالم.",
+"old": "اكتشف الحدائق العجيبة ببوقنادل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Bouknadel بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_botanicaltestgarden": {
+"ar": "حديقة نباتية تاريخية في الرباط.",
+"old": "اكتشف حديقة التجارب النباتية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Agdal بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_rabatmedina": {
+"ar": "المدينة العتيقة في الرباط، أسواق هادئة ونظيفة نسبيًا.",
+"old": "اكتشف المدينة العتيقة بالرباط، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Rabat. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_grandmosqueoftangier": {
+"ar": "الجامع الكبير في طنجة العتيقة.",
+"old": "اكتشف الجامع الكبير بطنجة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_kasbahoftangier": {
+"ar": "قصبة طنجة على أعلى نقطة في المدينة، إطلالة على المضيق وإسبانيا.",
+"old": "اكتشف قصبة طنجة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Kasbah بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_capespartel": {
+"ar": "رأس يلتقي عنده البحر المتوسط بالمحيط الأطلسي، منارة وإطلالة ساحرة.",
+"old": "اكتشف رأس سبارطيل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Cape Spartel بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_cavesofhercules": {
+"ar": "مغارة بحرية مفتوحة على المحيط بشكل خريطة إفريقيا.",
+"old": "اكتشف مغارة هرقل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Achakkar بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_mendoubiagardens": {
+"ar": "حدائق تاريخية في وسط طنجة.",
+"old": "اكتشف حدائق المندوبية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Grand Socco بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_grandsocco": {
+"ar": "ساحة السوق البراني، قلب طنجة النابض وبوابة المدينة العتيقة.",
+"old": "اكتشف السوق البراني، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Grand Socco بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_sultanspalace": {
+"ar": "قصر دار المخزن في قصبة طنجة، يضمّ متحفًا للآثار.",
+"old": "اكتشف قصر السلطان، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Kasbah بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_granteatrocervantes": {
+"ar": "مسرح تاريخي بواجهة فنية من بدايات القرن العشرين في طنجة.",
+"old": "اكتشف مسرح سيرفانتس الكبير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_plazadetoros": {
+"ar": "حلبة قديمة لمصارعة الثيران في طنجة، أثر من الحقبة الإسبانية.",
+"old": "اكتشف ساحة مصارعة الثيران، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_capmalabata": {
+"ar": "رأس شرقي طنجة، إطلالة على المضيق والمدينة.",
+"old": "اكتشف رأس مالاباطا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Malabata بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_daliabeach": {
+"ar": "شاطئ هادئ شرق طنجة على المضيق.",
+"old": "اكتشف شاطئ الدالية، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Dalia بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_portoftangier": {
+"ar": "ميناء طنجة القديم، ممشى ومارينا حديثة.",
+"old": "اكتشف ميناء طنجة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Port بمدينة Tangier. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_chefchaouenmedina": {
+"ar": "المدينة الزرقاء، أزقة مطلية بدرجات الأزرق تحت جبال الريف، من أجمل مدن المغرب.",
+"old": "اكتشف المدينة العتيقة بشفشاون، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_cascadesdakchour": {
+"ar": "شلالات وبرك طبيعية في جبال الريف، و«جسر الله» الصخري الطبيعي.",
+"old": "اكتشف شلالات أقشور، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Akchour بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_bouzafermosque": {
+"ar": "مسجد صغير على تلّة فوق شفشاون، أجمل إطلالة على المدينة الزرقاء عند الغروب.",
+"old": "اكتشف مسجد بوزعافر، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Hillside above Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_placeoutaelhammam": {
+"ar": "الساحة الرئيسية في شفشاون أمام القصبة الحمراء والجامع الكبير.",
+"old": "اكتشف ساحة وطاء الحمام، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_placeelhaouta": {
+"ar": "ساحة صغيرة هادئة في المدينة العتيقة.",
+"old": "اكتشف ساحة الحوطة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_callejonelasri": {
+"ar": "زقاق ضيّق مطلي بالأزرق في شفشاون، من أكثر الزوايا تصويرًا.",
+"old": "اكتشف زقاق العصري، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_casasabila": {
+"ar": "فندق صغير في المدينة الزرقاء.",
+"old": "اكتشف كازا سابيلا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_casaperleta": {
+"ar": "فندق صغير في المدينة الزرقاء.",
+"old": "اكتشف كازا بيرليتا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_darechchaouen": {
+"ar": "فندق على أطراف شفشاون، إطلالة على المدينة.",
+"old": "اكتشف دار شفشاون، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Outskirts of Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_linaryadspa": {
+"ar": "رياض بسبا في شفشاون.",
+"old": "اكتشف لينا رياض وسبا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hotelalkhalifa": {
+"ar": "فندق في المدينة العتيقة بشفشاون.",
+"old": "اكتشف فندق الخليفة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_puertaazul": {
+"ar": "فندق صغير في المدينة العتيقة.",
+"old": "اكتشف بويرتا أزول، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_todacreperieicecream": {
+"ar": "محل كريب وآيس كريم في شفشاون.",
+"old": "اكتشف تودا كريب وآيس كريم، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_bilmos": {
+"ar": "مطعم في المدينة العتيقة بشفشاون.",
+"old": "اكتشف بيلموس، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_elcielo": {
+"ar": "مطعم بسطح في شفشاون.",
+"old": "اكتشف إل سييلو، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_restaurantpaloma": {
+"ar": "مطعم في المدينة العتيقة بشفشاون.",
+"old": "اكتشف مطعم بالوما، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_caferestaurantsofia": {
+"ar": "مقهى ومطعم في شفشاون.",
+"old": "اكتشف مقهى ومطعم صوفيا، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_cafeclockchefchaouen": {
+"ar": "فرع شفشاون من مقهى كلوك الثقافي، أطباق مغربية وأنشطة ثقافية.",
+"old": "اكتشف مقهى كلوك شفشاون، وهي وجهة من فئة المطاعم والمقاهي في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_talassemtanenationalpark": {
+"ar": "منتزه وطني في جبال الريف، غابات أرز وقمم.",
+"old": "اكتشف المنتزه الوطني تلاسمطان، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Rif Mountains بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_raselma": {
+"ar": "نبع وسيل ماء عند أطراف المدينة، تغسل فيه النساء الثياب كما في القديم.",
+"old": "اكتشف رأس الماء، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة East Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_kasbahmuseum": {
+"ar": "متحف داخل القصبة الحمراء، حديقة وبرج يطلّ على الساحة.",
+"old": "اكتشف متحف القصبة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Outa el Hammam بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_riadhicham": {
+"ar": "رياض في المدينة العتيقة بشفشاون.",
+"old": "اكتشف رياض هشام، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_riadlasultana": {
+"ar": "رياض في المدينة العتيقة بشفشاون.",
+"old": "اكتشف رياض السلطانة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_palaciodelsol": {
+"ar": "فندق في المدينة العتيقة بشفشاون.",
+"old": "اكتشف بالاسيو ديل سول، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_dardadicilef": {
+"ar": "دار ضيافة في المدينة العتيقة.",
+"old": "اكتشف دار داديشلف، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_hotelcasamiguel": {
+"ar": "فندق في شفشاون.",
+"old": "اكتشف فندق كازا ميغيل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_lapetitechefchaouen": {
+"ar": "فندق صغير في شفشاون.",
+"old": "اكتشف لا بيتيت شفشاون، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_tajchefchaouenluxuryhotelandspa": {
+"ar": "فندق فاخر بسبا على أطراف شفشاون.",
+"old": "اكتشف تاج شفشاون، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Chefchaouen بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_riadcherifa": {
+"ar": "رياض في المدينة العتيقة بشفشاون.",
+"old": "اكتشف رياض شريفة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_lallaghayta": {
+"ar": "دار ضيافة في شفشاون.",
+"old": "اكتشف لالة غيثة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Medina بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_darbasidiandspa": {
+"ar": "رياض بسبا في شفشاون.",
+"old": "اكتشف دار با سيدي وسبا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Chefchaouen بمدينة Chefchaouen. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_alquaraouiyinemosque": {
+"ar": "جامع القرويين، أقدم جامعة قائمة في العالم، أسستها فاطمة الفهرية عام ٨٥٩.",
+"old": "اكتشف جامع القرويين، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes el Bali بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_chouaratanneries": {
+"ar": "دار الدباغة الأشهر في فاس، أحواض ألوان تُصبغ فيها الجلود كما قبل قرون، تُرى من شرفات المحلات.",
+"old": "اكتشف دار الدباغ شوارة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes el Bali بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_merenidtombs": {
+"ar": "أطلال قبور مرينية على تلّة شمال فاس، أجمل إطلالة على المدينة القديمة.",
+"old": "اكتشف قبور المرينيين، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Northern Hills بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_nejjarinemuseum": {
+"ar": "فندق قديم تحوّل إلى متحف للفنون الخشبية، وسطحه يطلّ على فاس.",
+"old": "اكتشف متحف النجارين، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes el Bali بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_moulayyacoubthermalbaths": {
+"ar": "حمامات معدنية حارة قرب فاس.",
+"old": "اكتشف حمامات مولاي يعقوب، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Moulay Yacoub بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_jnansbilgardens": {
+"ar": "حديقة تاريخية قرب باب بوجلود، أحواض ونوافير.",
+"old": "اكتشف حديقة جنان السبيل، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes Jdid بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_babboujloud": {
+"ar": "البوابة الزرقاء الشهيرة، المدخل الرئيسي إلى فاس البالي.",
+"old": "اكتشف باب بوجلود، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes el Bali بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_feselbalimedina": {
+"ar": "أكبر مدينة قديمة بلا سيارات في العالم، آلاف الأزقة والحرف والأسواق.",
+"old": "اكتشف فاس البالي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes el Bali بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_royalpalacegateoffez": {
+"ar": "أبواب ذهبية ضخمة للقصر الملكي في فاس، تحفة من النحاس والزليج.",
+"old": "اكتشف باب القصر الملكي بفاس، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Fes Jdid بمدينة Fes. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_agadirbeach": {
+"ar": "شاطئ رملي طويل على المحيط، ممشى واسع وشمس طوال العام.",
+"old": "اكتشف شاطئ أكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Seafront بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_agadiroufellakasbah": {
+"ar": "أطلال قصبة على تلّة تطلّ على أكادير، وكتابة «الله الوطن الملك» عليها.",
+"old": "اكتشف قصبة أكادير أوفلا، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Oufella بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_agadircablecar": {
+"ar": "تلفريك يصعد بك إلى قصبة أكادير أوفلا بإطلالة على الخليج.",
+"old": "اكتشف تلفريك أكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Tildi / Oufella بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_soukelhad": {
+"ar": "سوق الأحد الكبير، آلاف المحلات من الخضار إلى الحرف.",
+"old": "اكتشف سوق الأحد، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Souk El Had بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_agadirfishingport": {
+"ar": "ميناء الصيد، أسماك مشوية طازجة بأسعار محلية.",
+"old": "اكتشف ميناء الصيد بأكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Port بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_agadirmarina": {
+"ar": "مارينا أكادير، مطاعم ومقاهٍ على اليخوت.",
+"old": "اكتشف مارينا أكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Marina بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_memoryofagadirmuseum": {
+"ar": "متحف يحكي زلزال أكادير عام ١٩٦٠ وإعادة بنائها.",
+"old": "اكتشف متحف ذاكرة أكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Olhão Garden بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_olhaogarden": {
+"ar": "حديقة في وسط أكادير، فيها متحف الذاكرة.",
+"old": "اكتشف حديقة أولهاو، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_amazighheritagemuseum": {
+"ar": "متحف يعرض التراث الأمازيغي من حلي وأزياء.",
+"old": "اكتشف متحف التراث الأمازيغي، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_valleyofthebirds": {
+"ar": "حديقة طيور وحيوانات صغيرة مجانية في وسط أكادير.",
+"old": "اكتشف وادي الطيور، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة City Centre بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_lamedinadagadir": {
+"ar": "مدينة حديثة بطابع المدينة العتيقة، ورش حرفيين.",
+"old": "اكتشف مدينة أكادير، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Bensergao بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_taghazout": {
+"ar": "قرية صيادين ومركز شهير لركوب الأمواج شمال أكادير.",
+"old": "اكتشف تغازوت، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Taghazout بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_paradisevalley": {
+"ar": "وادٍ ببرك طبيعية خضراء وسط جبال الأطلس.",
+"old": "اكتشف وادي الجنة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Imouzzer Road بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
+},
+"im_ma_soussmassanationalpark": {
+"ar": "منتزه وطني ساحلي جنوب أكادير، طيور نادرة ومنها أبو منجل الأصلع.",
+"old": "اكتشف المنتزه الوطني سوس ماسة، وهي وجهة من فئة المعالم والأنشطة السياحية في منطقة Souss-Massa بمدينة Agadir. إنها محطة متنوعة ضمن رحلتك."
 }
 }
