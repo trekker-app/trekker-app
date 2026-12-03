@@ -13516,5 +13516,44 @@
 "im_tn_ajimferryport": {
 "ar": "ميناء العبارات في أجيم.",
 "old": "شاهد العبارات وهي تعبر بين الجزيرة والبر الرئيسي."
+},
+"im_sa_aleelah": {
+"q": "حير نحلة ونخلة حائل",
+"oldq": "عليلة, Hail, Saudi Arabia"
+},
+"im_sa_nahlawanakhla": {
+"del": 1
+},
+"im_om_ainathum": {
+"n": "عين أثوم",
+"oldn": "أاين أثوم"
+},
+"im_om_ainjarziz": {
+"n": "عين جرزيز",
+"oldn": "أاين جارزيز"
+},
+"im_om_ainrazat": {
+"n": "عين رزات",
+"oldn": "أاين رازات"
+},
+"im_om_mohammedalameenmosque": {
+"n": "جامع محمد الأمين",
+"oldn": "مسجد موهاميد ال أمين",
+"en": "Mohammed Al Ameen Mosque",
+"olden": "Masjad Mohamid Al Amin"
+},
+"im_om_omannaturalhistorymuseum": {
+"n": "متحف التاريخ الطبيعي العُماني",
+"oldn": "متحف أومان ناتورال هيستوري",
+"en": "Oman Natural History Museum",
+"olden": "Mathf Aoman Natoral Histori"
+},
+"kw_grandmosque": {
+"en": "Grand Mosque",
+"olden": "Al Masjad Al Kabir"
+},
+"kw_museum": {
+"en": "Kuwait National Museum",
+"olden": "Mathf Kuwait Al Watni"
 }
 }
