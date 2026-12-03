@@ -878,7 +878,7 @@ const D=()=>C[S.dialect]||C.KW;
 /* ---------- views ---------- */
 function home(){
   const V=S.view||{cc:S.cur};
-  let list=P.filter(p=>S.scope==='near'?(p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)&&(!V.city||p.city===V.city)):p.cc!==V.cc);
+  let list=P.filter(p=>S.scope==='near'?(p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)&&(!V.city||p.city===V.city||p.cityEn===V.city)):p.cc!==V.cc);
   if(S.cat==='trend')list=list.filter(isTr);else if(S.cat!=='all')list=list.filter(p=>p.cat===S.cat);
   if(S.q){const qq=S.q.toLowerCase();list=P.filter(p=>[p.n,p.en,p.city,p.cityEn,(C[p.cc]||{}).n,p.cc,CN[p.cat]].join(' ').toLowerCase().includes(qq))} /* unknown country codes broke search (Ahmed 2026-12-01); English names too */
   const hero=list.slice(0,4),rest=S.q?list:list.slice(hero.length?0:0);
@@ -2005,8 +2005,8 @@ const A={
   else{const cities=reg?REG[cc].find(r=>r[0]===reg)[1]:[...(CITIES[cc]||(REG[cc]?REG[cc].flatMap(r=>r[1]):[C[cc].city])),...P.filter(p=>p.cc===cc).map(cityOf)].filter((c,i,a)=>c&&a.indexOf(c)===i);
    if(cities.length===1){A.setView(reg?{cc,reg,city:cities[0]}:{cc,city:cities[0]});return}
    /* big countries (UK, Turkey…): only cities that have places, most first, under region headings + search (Ahmed 2026-11-29) */
-   const nC=c=>P.filter(p=>p.cc===cc&&p.city===c).length,withP=cities.filter(nC).sort((x,y)=>nC(y)-nC(x)),useC=withP.length?withP:cities,big=useC.length>5;
-   const cityBtn=c=>`<div class="lsc" data-n="${c}">${item(c,cnt(p=>p.cc===cc&&p.city===c),0,`A.setView({cc:'${cc}'${reg?`,reg:'${reg}'`:''},city:'${c}'})`)}</div>`;
+   const nC=c=>P.filter(p=>p.cc===cc&&(p.city===c||p.cityEn===c)).length,withP=cities.filter(nC).sort((x,y)=>nC(y)-nC(x)),useC=withP.length?withP:cities,big=useC.length>5;
+   const cityBtn=c=>`<div class="lsc" data-n="${c}">${item(c,cnt(p=>p.cc===cc&&(p.city===c||p.cityEn===c)),0,`A.setView({cc:'${cc}'${reg?`,reg:'${reg}'`:''},city:'${c}'})`)}</div>`;
    /* top 5 cities by places; the rest folded under «كل المدن» + search (Ahmed chose 2026-11-29) */
    const top=reg?useC:useC.slice(0,5),more=reg?[]:useC.slice(5);
    let body=top.map(cityBtn).join('')+(more.length?`<details class="lsg lsd"><summary class="fr" style="width:100%"><span class="t"><b>كل المدن</b><small>${({en:more.length+' more cities',fr:more.length+' autres villes',es:more.length+' ciudades más',ru:'Ещё городов: '+more.length,zh:'另外 '+more.length+' 个城市'})[(window.I18N&&I18N.lang)]||more.length+' مدن ثانية'}</small></span>${ic('chevron-down',18,'style="color:var(--mute2)"')}</summary><div class="lsi">${more.map(cityBtn).join('')}</div></details>`:'');
