@@ -2030,6 +2030,13 @@
    "name": "2026-12-03-trends.xlsx",
    "country": "United States",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Portugal/2026-12-03.xlsx",
+   "path": "portugal-2026-12-03-125fb498.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Portugal",
+   "date": "2026-12-03"
   }
  ]
 }
