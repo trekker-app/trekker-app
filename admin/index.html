@@ -2572,6 +2572,25 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
 
 
 <script>
+/* 2026-12-03 (Ahmed «التنبيهات… لونها نفس لون الخلفية السودا و صغيرة»): every admin notice now shows at the TOP, large and in a clear colour,
+   newest first, and stays until its ✕ is pressed. Notices with an id (publishing, saving…) update in place instead of piling up. */
+(function(){const C={info:['#C9B48A','#111'],ok:['#16a34a','#fff'],warn:['#f59e0b','#111'],err:['#dc2626','#fff']};
+ function box(){let b=document.getElementById('tknotes');if(!b){b=document.createElement('div');b.id='tknotes';b.setAttribute('role','status');b.setAttribute('aria-live','polite');
+  b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10050;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100vw - 24px));max-height:70vh;overflow:auto;pointer-events:none';document.body.appendChild(b)}return b}
+ function clearBtn(){const b=box(),n=b.querySelectorAll('.tkn').length;let c=b.querySelector('.tkclr');if(n>=3){if(!c){c=document.createElement('button');c.className='tkclr';c.textContent=(window.I18N&&I18N.lang==='en')?'Clear all':'امسح الكل';c.style.cssText='pointer-events:auto;align-self:center;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:999px;padding:5px 14px;font:13px system-ui,sans-serif;cursor:pointer';c.onclick=()=>{b.querySelectorAll('.tkn').forEach(x=>x.remove());c.remove()};b.appendChild(c)}}else if(c)c.remove()}
+ window.tkNote=function(id,text,kind,busy){const b=box();let d=id?b.querySelector('.tkn[data-id="'+id+'"]'):null;
+  if(!text){if(d)d.remove();clearBtn();return}
+  if(!d){d=document.createElement('div');d.className='tkn';if(id)d.dataset.id=id;d.style.cssText='pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif';
+   const t=document.createElement('span');t.className='tkt';t.style.flex='1';const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','close');x.style.cssText='flex:none;background:rgba(0,0,0,.18);color:inherit;border:0;border-radius:999px;width:30px;height:30px;font-size:15px;cursor:pointer';x.onclick=()=>{d.remove();clearBtn()};d.append(t,x);b.prepend(d)}
+  else if(d!==b.firstChild)b.prepend(d);
+  const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';clearBtn()};
+ if(typeof toast==='function'){toast=function(m){if(!m)return;const ok=/✓|✅|تم |انحفظ|انشر|انتشر|نجح|Done|Saved|Published/.test(m),bad=/ما قدر|خطأ|غلط|فشل|error|failed|could not/i.test(m);tkNote(null,m,bad?'err':ok?'ok':'info')};window.toast=toast}
+ if(typeof stWarn==='function'){stWarn=function(t){tkNote('stw',t,'err')};window.stWarn=stWarn}
+ try{const st=document.createElement('style');st.textContent='#toast{display:none!important}';document.head.appendChild(st)}catch(e){}
+})();
+</script>
+
+<script>
 /* Publishes the app's content (the same messages the admin sends to its app preview) to docs/pub/app. */
 (function(){if(!window.TK_SBC||typeof toAppSend!=='function')return;let t=null;const orig=toAppSend;
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
@@ -2591,14 +2610,13 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
   if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
    if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
-  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;if(document.getElementById('tkpst')&&document.getElementById('tkpst').dataset.s==='1')pubSt(0)}}
+  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;{const pn=document.querySelector('.tkn[data-id="pub"]');if(pn&&/جاري النشر|Publishing/.test(pn.textContent))pubSt(0)}}}
  /* 2026-12-03 (Ahmed: an edit never reached the app and nothing said so): small status pill 1 = publishing, 2 = published ✓, 3 = failed (retrying), 0 = hide */
- function pubSt(k,why){let d=document.getElementById('tkpst');if(!k){if(d)d.remove();return}const en=window.I18N&&I18N.lang==='en';if(!d){d=document.createElement('div');d.id='tkpst';d.style.cssText='position:fixed;inset-inline-start:12px;bottom:96px;z-index:9998;padding:6px 12px;border-radius:999px;font:12.5px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px #0004;pointer-events:none';document.body.appendChild(d)}
-  d.dataset.s=k;d.style.background=k===2?'#15803d':k===3||k===4?'#b45309':'#0f172a';d.textContent=k===4?(en?'Waiting for data to load before publishing… ':'ينتظر البيانات تحمل قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…');clearTimeout(d._t);if(k===2)d._t=setTimeout(()=>d.remove(),4000)}
+ function pubSt(k,why){if(!k){tkNote('pub','');return}const en=window.I18N&&I18N.lang==='en';tkNote('pub',k===4?(en?'Waiting for data to load before publishing… ':'ينتظر البيانات تحمل قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…'),k===2?'ok':k===1?'info':'warn',k===1||k===4)}
  let _busy=0,_wait=0;
  const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
- function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
+ function plBar(txt){tkNote('pl',txt||'','info',1)}
  async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
   const pr=await sb.from('places').select('id').limit(1);if(pr.error){if(/PGRST205|42P01|does not exist|schema cache/i.test(String(pr.error.code||'')+' '+String(pr.error.message||'')))return null;throw pr.error}
   const seen=new Set(),L=[];out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps.forEach(p=>{if(p&&p.id&&!seen.has(p.id)){seen.add(p.id);L.push(p)}})});
@@ -2644,7 +2662,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
  let B={},ts='',busy=false,again=false,mine=false,pt=null;
  const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
  const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}};
- function bar(t){let d=document.getElementById('tkrwb');if(!t){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkrwb';d.style.cssText='position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=t}
+ function bar(t){tkNote('rows',t||'',/ما قدرت|ما نجح|امتلت|failed|full|Could not/i.test(t||'')?'err':'info',1)}
  /* the local lists as rows: ok|pid, no|pid, rx|setting, imp|id */
  function rows(){const m=new Map(),R=REVST||{};Object.keys(R.ok||{}).forEach(id=>m.set('ok|'+id,{k:'ok',id,v:R.ok[id]}));
   (R.no||[]).forEach(id=>m.set('no|'+id,{k:'no',id:String(id),v:1}));
