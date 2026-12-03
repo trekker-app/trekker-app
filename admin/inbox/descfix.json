@@ -5068,5 +5068,1511 @@
 "im_is_gljufrabuiwaterfall": {
 "ar": "شلال مخفي داخل شق صخري قرب سيليالاندسفوس، تصله عبر الماء.",
 "old": "اكتشف شلال غليوفرابوي في منطقة Seljalandsfoss، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_it_trevifountain": {
+"ar": "أشهر نوافير روما بتماثيلها الباروكية الضخمة، ارمِ قطعة نقدية فيها لتعود إلى روما يومًا ما.",
+"old": "اكتشف تاريخ Trevi Fountain وموقعه المميز.",
+"n": "نافورة تريفي",
+"oldn": "Trevi Fountain"
+},
+"im_it_castelsantangelo": {
+"ar": "ضريح الإمبراطور هادريان الذي تحوّل إلى قلعة بابوية، وسطحه يطلّ على نهر التيبر والفاتيكان.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Castel Sant'Angelo.",
+"n": "قلعة سانت أنجلو",
+"oldn": "Castel Sant'Angelo"
+},
+"im_it_centralemontemartini": {
+"ar": "محطة كهرباء قديمة تحوّلت إلى متحف، تماثيل رومانية رخامية بين الآلات الحديدية الضخمة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Centrale Montemartini.",
+"n": "متحف سنترالي مونتيمارتيني",
+"oldn": "Centrale Montemartini"
+},
+"im_it_casadigoethe": {
+"ar": "الشقة التي سكنها الأديب الألماني غوته في روما، متحف صغير عن رحلته الإيطالية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Casa di Goethe.",
+"n": "بيت غوته",
+"oldn": "Casa di Goethe"
+},
+"im_it_giorgiodechiricohousemuseum": {
+"ar": "شقة الرسام دي كيريكو قرب ساحة إسبانيا، بلوحاته وأثاثه كما تركه.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Giorgio de Chirico House Museum.",
+"n": "بيت جورجو دي كيريكو",
+"oldn": "Giorgio de Chirico House Museum"
+},
+"im_it_boncompagniludovisihousemuseum": {
+"ar": "فيلا أنيقة في روما تعرض فنون الزخرفة والأزياء الإيطالية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Boncompagni Ludovisi House Museum.",
+"n": "متحف بيت بونكومباني لودوفيزي",
+"oldn": "Boncompagni Ludovisi House Museum"
+},
+"im_it_albertomoraviahousemuseum": {
+"ar": "شقة الروائي الإيطالي مورافيا، مكتبته ومقتنياته الشخصية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Alberto Moravia House Museum.",
+"n": "بيت ألبرتو مورافيا",
+"oldn": "Alberto Moravia House Museum"
+},
+"im_it_hendrikchristianandersenhousemuseum": {
+"ar": "بيت الفنان أندرسن ومرسمه، بمنحوتات ضخمة تملأ القاعات.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Hendrik Christian Andersen House Museum.",
+"n": "بيت هندريك أندرسن",
+"oldn": "Hendrik Christian Andersen House Museum"
+},
+"im_it_marioprazhousemuseum": {
+"ar": "شقة جامع التحف ماريو براز، أثاث وتحف من القرن التاسع عشر.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Mario Praz House Museum.",
+"n": "بيت ماريو براز",
+"oldn": "Mario Praz House Museum"
+},
+"im_it_chiostrodelbramante": {
+"ar": "دير من عصر النهضة صمّمه برامانتي، تُقام فيه معارض فنية معاصرة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Chiostro del Bramante.",
+"n": "دير برامانتي",
+"oldn": "Chiostro del Bramante"
+},
+"im_it_miacitalianmuseumofaudiovisualandcinema": {
+"ar": "متحف تفاعلي في روما يحكي تاريخ السينما والتلفزيون الإيطالي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في MIAC Italian Museum of Audiovisual and Cinema.",
+"n": "المتحف الإيطالي للسينما",
+"oldn": "MIAC Italian Museum of Audiovisual and Cinema"
+},
+"im_it_antiquariumoflucreziaromana": {
+"ar": "متحف أثري صغير في ضواحي روما، قطع من الحقبة الرومانية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Antiquarium of Lucrezia Romana.",
+"n": "متحف لوكريزيا رومانا",
+"oldn": "Antiquarium of Lucrezia Romana"
+},
+"im_it_casabellonci": {
+"ar": "بيت الكاتبة ماريا بيلونشي، صالون أدبي تاريخي في روما.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Casa Bellonci.",
+"n": "بيت بيلونشي",
+"oldn": "Casa Bellonci"
+},
+"im_it_housemuseumpasolini": {
+"ar": "متحف صغير مخصص للمخرج والشاعر بازوليني.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في House Museum Pasolini.",
+"n": "بيت بازوليني",
+"oldn": "House Museum Pasolini"
+},
+"im_it_casapertinivoltolina": {
+"ar": "بيت الرئيس الإيطالي الأسبق ساندرو بيرتيني في روما.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Casa Pertini Voltolina.",
+"n": "بيت بيرتيني",
+"oldn": "Casa Pertini Voltolina"
+},
+"im_it_galleriavittorioemanueleii": {
+"ar": "رواق تسوّق مسقوف بقبّة زجاجية وأرضيات فسيفساء، من أجمل المباني التجارية في العالم.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Galleria Vittorio Emanuele II.",
+"n": "رواق فيتوريو إيمانويلي الثاني",
+"oldn": "Galleria Vittorio Emanuele II"
+},
+"im_it_armanisilos": {
+"ar": "متحف للمصمم جورجو أرماني يعرض أزياءه عبر عقود في مبنى حديث.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Armani Silos.",
+"n": "مخازن أرماني",
+"oldn": "Armani Silos"
+},
+"im_it_boscoverticale": {
+"ar": "برجان سكنيان تكسو شرفاتهما مئات الأشجار، رمز العمارة الخضراء في ميلانو.",
+"old": "تأمل التصميم المعماري اللافت في Bosco Verticale.",
+"n": "الغابة العمودية",
+"oldn": "Bosco Verticale"
+},
+"im_it_fondazioneprada": {
+"ar": "مجمّع للفن المعاصر في مصنع قديم، ببرج ذهبي ومقهى بتصميم المخرج ويس أندرسون.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Fondazione Prada.",
+"n": "مؤسسة برادا",
+"oldn": "Fondazione Prada"
+},
+"im_it_basilicadisantambrogio": {
+"ar": "من أقدم كنائس ميلانو، طراز روماني بفناء أعمدة جميل.",
+"old": "استكشف التراث الثقافي والعمارة في Basilica di Sant'Ambrogio.",
+"n": "بازيليك سانت أمبروجو",
+"oldn": "Basilica di Sant'Ambrogio"
+},
+"im_it_sanmaurizioalmonasteromaggiore": {
+"ar": "كنيسة جدرانها مغطاة بلوحات جدارية من عصر النهضة، تُلقّب بسيستينا ميلانو.",
+"old": "استكشف التراث الثقافي والعمارة في San Maurizio al Monastero Maggiore.",
+"n": "كنيسة سان موريتسيو",
+"oldn": "San Maurizio al Monastero Maggiore"
+},
+"im_it_sanbernardinoalleossa": {
+"ar": "كنيسة صغيرة جدران مصلّاها الجانبي مزيّنة بالعظام والجماجم.",
+"old": "استكشف التراث الثقافي والعمارة في San Bernardino alle Ossa.",
+"n": "كنيسة العظام",
+"oldn": "San Bernardino alle Ossa"
+},
+"im_it_galleriatowerfondazioneprada": {
+"ar": "برج أبيض من تسعة طوابق، معارض فنية ومطعم بإطلالة على ميلانو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Galleria Tower Fondazione Prada.",
+"n": "برج مؤسسة برادا",
+"oldn": "Galleria Tower Fondazione Prada"
+},
+"im_it_viamontenapoleone": {
+"ar": "أفخم شوارع التسوق في ميلانو، دور الأزياء العالمية الكبرى.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Via Montenapoleone.",
+"n": "شارع مونتينابوليوني",
+"oldn": "Via Montenapoleone"
+},
+"im_it_duomodimilano": {
+"ar": "كاتدرائية قوطية من الرخام الأبيض بمئات التماثيل، اصعد إلى سطحها وامشِ بين أبراجها.",
+"old": "اكتشف تاريخ Duomo di Milano وموقعه المميز.",
+"n": "كاتدرائية ميلانو",
+"oldn": "Duomo di Milano"
+},
+"im_it_sforzacastle": {
+"ar": "قلعة ضخمة من القرن الخامس عشر، متاحف وآخر منحوتة لمايكل أنجلو.",
+"old": "اكتشف تاريخ Sforza Castle وموقعه المميز.",
+"n": "قلعة سفورتسا",
+"oldn": "Sforza Castle"
+},
+"im_it_pinacotecadibrera": {
+"ar": "من أهم متاحف الفن في إيطاليا، لوحات عصر النهضة في حي بريرا.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Pinacoteca di Brera.",
+"n": "بيناكوتيكا بريرا",
+"oldn": "Pinacoteca di Brera"
+},
+"im_it_parcosempione": {
+"ar": "الحديقة الكبرى خلف قلعة سفورتسا، بحيرة وقوس السلام.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Parco Sempione.",
+"n": "حديقة سمبيوني",
+"oldn": "Parco Sempione"
+},
+"im_it_navigligrande": {
+"ar": "قناة تاريخية تصطف على ضفتيها المقاهي والمطاعم، أجمل وقتها المساء.",
+"old": "استمتع بنزهة هادئة عبر Navigli Grande.",
+"n": "قناة نافيليو غراندي",
+"oldn": "Navigli Grande"
+},
+"im_it_museodelnovecento": {
+"ar": "متحف الفن الإيطالي الحديث بجوار الكاتدرائية، بإطلالة على الساحة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Museo del Novecento.",
+"n": "متحف القرن العشرين",
+"oldn": "Museo del Novecento"
+},
+"im_it_museodegliinnocenti": {
+"ar": "دار أيتام تاريخية من عصر النهضة في فلورنسا، متحف وسطح بمقهى.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Museo degli Innocenti.",
+"n": "متحف إينوتشينتي",
+"oldn": "Museo degli Innocenti"
+},
+"im_it_bargellonationalmuseum": {
+"ar": "قصر قديم يضمّ أروع منحوتات عصر النهضة لدوناتيلو ومايكل أنجلو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Bargello National Museum.",
+"n": "متحف بارجيلو الوطني",
+"oldn": "Bargello National Museum"
+},
+"im_it_pratolinomedicipark": {
+"ar": "حديقة آل ميديشي شمال فلورنسا، فيها تمثال العملاق أبنينو.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Pratolino Medici Park.",
+"n": "حديقة براتولينو",
+"oldn": "Pratolino Medici Park"
+},
+"im_it_stibbertmuseum": {
+"ar": "قصر غريب يضمّ مجموعة ضخمة من الدروع والأسلحة من أنحاء العالم.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Stibbert Museum.",
+"n": "متحف ستيبرت",
+"oldn": "Stibbert Museum"
+},
+"im_it_sanmarcomuseum": {
+"ar": "دير يضمّ لوحات فرا أنجليكو الجدارية في صوامع الرهبان.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في San Marco Museum.",
+"n": "متحف سان ماركو",
+"oldn": "San Marco Museum"
+},
+"im_it_vasaricorridor": {
+"ar": "ممرّ مرتفع سرّي يصل قصر فيكيو بقصر بيتي عبر الجسر القديم.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Vasari Corridor.",
+"n": "ممرّ فاساري",
+"oldn": "Vasari Corridor"
+},
+"im_it_casamonticollection": {
+"ar": "مجموعة فنية خاصة في قصر بفلورنسا، أعمال إيطالية حديثة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Casamonti Collection.",
+"n": "مجموعة كازامونتي",
+"oldn": "Casamonti Collection"
+},
+"im_it_uffizigalleries": {
+"ar": "من أعظم متاحف العالم، ولادة فينوس لبوتيتشيلي وروائع عصر النهضة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Uffizi Galleries.",
+"n": "معرض أوفيزي",
+"oldn": "Uffizi Galleries"
+},
+"im_it_pontevecchio": {
+"ar": "جسر من القرون الوسطى تصطف عليه محلات الذهب، رمز فلورنسا على نهر أرنو.",
+"old": "اكتشف تاريخ Ponte Vecchio وموقعه المميز.",
+"n": "الجسر القديم",
+"oldn": "Ponte Vecchio"
+},
+"im_it_piazzalemichelangelo": {
+"ar": "شرفة على تلّة تطلّ على فلورنسا كلها، وأجمل وقتها الغروب.",
+"old": "استمتع بإطلالات لا تُنسى من Piazzale Michelangelo.",
+"n": "ساحة مايكل أنجلو",
+"oldn": "Piazzale Michelangelo"
+},
+"im_it_boboligardens": {
+"ar": "حدائق قصر بيتي الواسعة، تماثيل ونوافير وإطلالات على المدينة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Boboli Gardens.",
+"n": "حدائق بوبولي",
+"oldn": "Boboli Gardens"
+},
+"im_it_mercatocentrale": {
+"ar": "سوق فلورنسا التاريخي، طابقه العلوي ساحة طعام بأكلات توسكانية.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Mercato Centrale.",
+"n": "السوق المركزي",
+"oldn": "Mercato Centrale"
+},
+"im_it_mercatodisantambrogio": {
+"ar": "سوق محلي يرتاده أهل فلورنسا، خضار وأجبان بأسعار محلية.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Mercato di Sant'Ambrogio.",
+"n": "سوق سانت أمبروجو",
+"oldn": "Mercato di Sant'Ambrogio"
+},
+"im_it_accademiagallery": {
+"ar": "المتحف الذي يحتضن تمثال داوود الأصلي لمايكل أنجلو.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Accademia Gallery.",
+"n": "معرض الأكاديمية",
+"oldn": "Accademia Gallery"
+},
+"im_it_palazzopitti": {
+"ar": "قصر آل ميديشي الضخم، متاحف للفن والأزياء والكنوز.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Palazzo Pitti.",
+"n": "قصر بيتي",
+"oldn": "Palazzo Pitti"
+},
+"im_it_dogespalace": {
+"ar": "قصر قوطي فخم كان مقرّ حكام البندقية، ومنه تعبر جسر التنهدات.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Doge's Palace.",
+"n": "قصر الدوجي",
+"oldn": "Doge's Palace"
+},
+"im_it_museocorrer": {
+"ar": "متحف على ساحة سان ماركو يحكي تاريخ البندقية وفنها.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Museo Correr.",
+"n": "متحف كورير",
+"oldn": "Museo Correr"
+},
+"im_it_carezzonico": {
+"ar": "قصر على القناة الكبرى يعيدك إلى حياة البندقية في القرن الثامن عشر.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Ca' Rezzonico.",
+"n": "كا ريزونيكو",
+"oldn": "Ca' Rezzonico"
+},
+"im_it_capesaro": {
+"ar": "قصر باروكي على القناة الكبرى، متحف للفن الحديث والفن الشرقي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Ca' Pesaro.",
+"n": "كا بيزارو",
+"oldn": "Ca' Pesaro"
+},
+"im_it_muranoglassmuseum": {
+"ar": "متحف في جزيرة مورانو يحكي قرونًا من صناعة الزجاج الشهير.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Murano Glass Museum.",
+"n": "متحف زجاج مورانو",
+"oldn": "Murano Glass Museum"
+},
+"im_it_buranolacemuseum": {
+"ar": "متحف في جزيرة بورانو الملوّنة يعرض فن الدانتيل اليدوي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Burano Lace Museum.",
+"n": "متحف دانتيل بورانو",
+"oldn": "Burano Lace Museum"
+},
+"im_it_peggyguggenheimcollection": {
+"ar": "قصر على القناة الكبرى يضمّ أعمال بيكاسو ودالي وكبار الفن الحديث.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Peggy Guggenheim Collection.",
+"n": "مجموعة بيغي غوغنهايم",
+"oldn": "Peggy Guggenheim Collection"
+},
+"im_it_palazzograssi": {
+"ar": "قصر على القناة الكبرى تُقام فيه معارض فنية معاصرة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Palazzo Grassi.",
+"n": "قصر غراسي",
+"oldn": "Palazzo Grassi"
+},
+"im_it_puntadelladogana": {
+"ar": "جمارك قديمة عند ملتقى القنوات، تحوّلت إلى معرض فن معاصر.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Punta della Dogana.",
+"n": "بونتا ديلا دوغانا",
+"oldn": "Punta della Dogana"
+},
+"im_it_venicenaturalhistorymuseum": {
+"ar": "متحف في قصر على القناة الكبرى، هياكل ديناصورات ومجموعات طبيعية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Venice Natural History Museum.",
+"n": "متحف التاريخ الطبيعي في البندقية",
+"oldn": "Venice Natural History Museum"
+},
+"im_it_palazzomocenigo": {
+"ar": "قصر يحكي تاريخ الأزياء والعطور في البندقية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Palazzo Mocenigo.",
+"n": "قصر موتشينيغو",
+"oldn": "Palazzo Mocenigo"
+},
+"im_it_fortunymuseum": {
+"ar": "قصر قوطي كان بيت المصمم فورتوني ومرسمه.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Fortuny Museum.",
+"n": "متحف فورتوني",
+"oldn": "Fortuny Museum"
+},
+"im_it_carlogoldonishouse": {
+"ar": "بيت الكاتب المسرحي غولدوني في البندقية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Carlo Goldoni's House.",
+"n": "بيت كارلو غولدوني",
+"oldn": "Carlo Goldoni's House"
+},
+"im_it_giorgiofranchettigalleryatcadoro": {
+"ar": "قصر قوطي بواجهة دانتيلية على القناة الكبرى، يضمّ معرضًا فنيًا.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Giorgio Franchetti Gallery at Ca' d'Oro.",
+"n": "كا دورو",
+"oldn": "Giorgio Franchetti Gallery at Ca' d'Oro"
+},
+"im_it_churchofsantamariadeimiracoli": {
+"ar": "كنيسة صغيرة مكسوّة بالرخام الملوّن، جوهرة مخفية في البندقية.",
+"old": "استكشف التراث الثقافي والعمارة في Church of Santa Maria dei Miracoli.",
+"n": "كنيسة سانتا ماريا دي ميراكولي",
+"oldn": "Church of Santa Maria dei Miracoli"
+},
+"im_it_churchofsantalvise": {
+"ar": "كنيسة هادئة في شمال البندقية، لوحات تيبولو.",
+"old": "استكشف التراث الثقافي والعمارة في Church of Sant'Alvise.",
+"n": "كنيسة سانت ألفيزي",
+"oldn": "Church of Sant'Alvise"
+},
+"im_it_jewishghetto": {
+"ar": "أول حي يهودي في العالم يحمل اسم «غيتو»، تاريخ وأزقة هادئة.",
+"old": "اكتشف تاريخ Jewish Ghetto وموقعه المميز.",
+"n": "الحي اليهودي في البندقية",
+"oldn": "Jewish Ghetto"
+},
+"im_it_teatrolafenice": {
+"ar": "دار أوبرا البندقية الفخمة، نهضت من رمادها مرتين بعد الحرائق.",
+"old": "استكشف التراث الثقافي والعمارة في Teatro La Fenice.",
+"n": "مسرح لا فينيتشي",
+"oldn": "Teatro La Fenice"
+},
+"im_it_m9museum": {
+"ar": "متحف تفاعلي حديث في ميستري يحكي إيطاليا في القرن العشرين.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في M9 Museum.",
+"n": "متحف إم ٩",
+"oldn": "M9 Museum"
+},
+"im_it_venicenavalhistorymuseum": {
+"ar": "متحف قرب الترسانة يحكي تاريخ البندقية البحري.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Venice Naval History Museum.",
+"n": "متحف التاريخ البحري",
+"oldn": "Venice Naval History Museum"
+},
+"im_it_villadelbalbianello": {
+"ar": "فيلا على لسان مشجّر في بحيرة كومو، حدائق بإطلالة ساحرة على الماء.",
+"old": "اكتشف تاريخ Villa del Balbianello وموقعه المميز.",
+"n": "فيلا ديل بالبيانيللو",
+"oldn": "Villa del Balbianello"
+},
+"im_it_villacarlotta": {
+"ar": "فيلا وحدائق نباتية شهيرة بأزهار الأزاليا، تطلّ على بلاجيو.",
+"old": "اكتشف الفن والحدائق في Villa Carlotta.",
+"n": "فيلا كارلوتا",
+"oldn": "Villa Carlotta"
+},
+"im_it_villamelzigardens": {
+"ar": "حدائق على ضفة البحيرة في بلاجيو، ممرات وتماثيل وأشجار نادرة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Villa Melzi Gardens.",
+"n": "حدائق فيلا ملزي",
+"oldn": "Villa Melzi Gardens"
+},
+"im_it_comocathedral": {
+"ar": "كاتدرائية رخامية في قلب كومو تجمع القوطي وعصر النهضة.",
+"old": "استكشف التراث الثقافي والعمارة في Como Cathedral.",
+"n": "كاتدرائية كومو",
+"oldn": "Como Cathedral"
+},
+"im_it_tempiovoltiano": {
+"ar": "متحف بطابع كلاسيكي يكرّم العالم فولتا مخترع البطارية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Tempio Voltiano.",
+"n": "معبد فولتا",
+"oldn": "Tempio Voltiano"
+},
+"im_it_comobrunatefunicular": {
+"ar": "قطار جبلي يصعد بك إلى قرية برونات بإطلالة على البحيرة.",
+"old": "خصص وقتاً لتجربة مميزة في Como-Brunate Funicular.",
+"n": "قطار كومو برونات الجبلي",
+"oldn": "Como-Brunate Funicular"
+},
+"im_it_farovoltiano": {
+"ar": "منارة في برونات، اصعد إليها لإطلالة على جبال الألب والبحيرة.",
+"old": "استمتع بإطلالات لا تُنسى من Faro Voltiano.",
+"n": "منارة فولتا",
+"oldn": "Faro Voltiano"
+},
+"im_it_isolacomacina": {
+"ar": "الجزيرة الوحيدة في بحيرة كومو، أطلال كنائس قديمة وهدوء.",
+"old": "خطط لرحلة إلى Isola Comacina واستمتع بالمنطقة المحيطة.",
+"n": "جزيرة كوماتشينا",
+"oldn": "Isola Comacina"
+},
+"im_it_villaolmo": {
+"ar": "فيلا كلاسيكية على البحيرة في كومو، حديقة مفتوحة للعامة.",
+"old": "اكتشف تاريخ Villa Olmo وموقعه المميز.",
+"n": "فيلا أولمو",
+"oldn": "Villa Olmo"
+},
+"im_it_villamonastero": {
+"ar": "دير قديم تحوّل إلى فيلا بحدائق نباتية في فارينا.",
+"old": "اكتشف الفن والحدائق في Villa Monastero.",
+"n": "فيلا موناستيرو",
+"oldn": "Villa Monastero"
+},
+"im_it_bellagiowaterfront": {
+"ar": "ممشى بلاجيو على البحيرة، لؤلؤة بحيرة كومو.",
+"old": "استمتع بنزهة هادئة عبر Bellagio Waterfront.",
+"n": "واجهة بلاجيو",
+"oldn": "Bellagio Waterfront"
+},
+"im_it_villaserbellonipark": {
+"ar": "حديقة على تلّة بلاجيو بإطلالة على أذرع البحيرة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Villa Serbelloni Park.",
+"n": "حديقة فيلا سيربيلوني",
+"oldn": "Villa Serbelloni Park"
+},
+"im_it_villacipressigardens": {
+"ar": "حدائق متدرجة على البحيرة في فارينا.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Villa Cipressi Gardens.",
+"n": "حدائق فيلا شيبريسي",
+"oldn": "Villa Cipressi Gardens"
+},
+"im_it_teresioolivellipark": {
+"ar": "حديقة على الواجهة المائية في تريميتسو.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Teresio Olivelli Park.",
+"n": "حديقة تيريزيو أوليفيلي",
+"oldn": "Teresio Olivelli Park"
+},
+"im_it_comorationalistarchitecturewalk": {
+"ar": "جولة بين مبانٍ حديثة شهيرة من القرن العشرين في كومو.",
+"old": "خصص وقتاً لتجربة مميزة في Como Rationalist Architecture Walk.",
+"n": "جولة العمارة العقلانية في كومو",
+"oldn": "Como Rationalist Architecture Walk"
+},
+"im_it_amalficathedral": {
+"ar": "كاتدرائية بدرج عريض وواجهة ملوّنة مخططة، قلب بلدة أمالفي.",
+"old": "استكشف التراث الثقافي والعمارة في Amalfi Cathedral.",
+"n": "كاتدرائية أمالفي",
+"oldn": "Amalfi Cathedral"
+},
+"im_it_villacimbronegardens": {
+"ar": "حدائق فوق رافيلو تنتهي بشرفة اللانهاية المطلة على البحر.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Villa Cimbrone Gardens.",
+"n": "حدائق فيلا شيمبروني",
+"oldn": "Villa Cimbrone Gardens"
+},
+"im_it_terraceofinfinity": {
+"ar": "شرفة بتماثيل رخامية تطلّ على ساحل أمالفي من علٍ، إطلالة لا تُنسى.",
+"old": "استمتع بإطلالات لا تُنسى من Terrace of Infinity.",
+"n": "شرفة اللانهاية",
+"oldn": "Terrace of Infinity"
+},
+"im_it_fiordodifurorebeach": {
+"ar": "شاطئ صغير في مضيق صخري تحت جسر مقوّس.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Fiordo di Furore Beach.",
+"n": "شاطئ مضيق فوروري",
+"oldn": "Fiordo di Furore Beach"
+},
+"im_it_pathofthegods": {
+"ar": "مسار مشي جبلي فوق ساحل أمالفي، إطلالة على البحر وبوزيتانو.",
+"old": "استكشف المناظر المحيطة بـPath of the Gods وتحقق من الظروف قبل الانطلاق.",
+"n": "درب الآلهة",
+"oldn": "Path of the Gods"
+},
+"im_it_pathoflemons": {
+"ar": "مسار بين بساتين الليمون من مايوري إلى مينوري.",
+"old": "استكشف المناظر المحيطة بـPath of Lemons وتحقق من الظروف قبل الانطلاق.",
+"n": "درب الليمون",
+"oldn": "Path of Lemons"
+},
+"im_it_emeraldgrotto": {
+"ar": "مغارة بحرية بمياه خضراء متلألئة، تدخلها بالقارب.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Emerald Grotto.",
+"n": "مغارة الزمرد",
+"oldn": "Emerald Grotto"
+},
+"im_it_marinagrandebeachamalfi": {
+"ar": "الشاطئ الرئيسي في أمالفي بجوار البلدة.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Marina Grande Beach Amalfi.",
+"n": "شاطئ مارينا غراندي في أمالفي",
+"oldn": "Marina Grande Beach Amalfi"
+},
+"im_it_duogliobeach": {
+"ar": "شاطئ هادئ قرب أمالفي، تصله بالدرج أو القارب.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Duoglio Beach.",
+"n": "شاطئ دوولو",
+"oldn": "Duoglio Beach"
+},
+"im_it_santacrocebeach": {
+"ar": "شاطئ صغير بمياه صافية قرب أمالفي.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Santa Croce Beach.",
+"n": "شاطئ سانتا كروتشي",
+"oldn": "Santa Croce Beach"
+},
+"im_it_valledelleferriere": {
+"ar": "وادٍ أخضر محمي فوق أمالفي، شلالات ونباتات نادرة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Valle delle Ferriere.",
+"n": "وادي فيريري",
+"oldn": "Valle delle Ferriere"
+},
+"im_it_positanobeach": {
+"ar": "شاطئ بوزيتانو الرئيسي وبيوتها الملوّنة تتدرّج فوقه.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Positano Beach.",
+"n": "شاطئ بوزيتانو",
+"oldn": "Positano Beach"
+},
+"im_it_atranivillage": {
+"ar": "من أصغر قرى إيطاليا، ساحة صغيرة وبيوت بيضاء بجوار أمالفي.",
+"old": "اكتشف تاريخ Atrani Village وموقعه المميز.",
+"n": "قرية أتراني",
+"oldn": "Atrani Village"
+},
+"im_it_vietriceramicsdistrict": {
+"ar": "بلدة فيتري المشهورة بالخزف الملوّن المرسوم يدويًا.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Vietri Ceramics District.",
+"n": "حي خزف فيتري",
+"oldn": "Vietri Ceramics District"
+},
+"im_it_romanvillaminori": {
+"ar": "أطلال فيلا رومانية قديمة في بلدة مينوري.",
+"old": "اكتشف تاريخ Roman Villa Minori وموقعه المميز.",
+"n": "الفيلا الرومانية في مينوري",
+"oldn": "Roman Villa Minori"
+},
+"im_it_cloisterofparadise": {
+"ar": "دير بأقواس متشابكة بجوار كاتدرائية أمالفي.",
+"old": "اكتشف تاريخ Cloister of Paradise وموقعه المميز.",
+"n": "دير الجنة",
+"oldn": "Cloister of Paradise"
+},
+"im_it_acquapaolafountain": {
+"ar": "نافورة ضخمة على تلة جانيكولو، تطلّ على روما.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة أكوا باولا",
+"oldn": "Acqua Paola Fountain"
+},
+"im_it_tritonfountain": {
+"ar": "نافورة لبرنيني في ساحة باربريني، إله البحر ينفخ في صدفة.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة تريتون",
+"oldn": "Triton Fountain"
+},
+"im_it_fountainofthenaiads": {
+"ar": "نافورة في ساحة الجمهورية بتماثيل الحوريات البرونزية.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة الحوريات",
+"oldn": "Fountain of the Naiads"
+},
+"im_it_mosesfountain": {
+"ar": "نافورة ضخمة بتمثال موسى في روما.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة موسى",
+"oldn": "Moses Fountain"
+},
+"im_it_fountainofthefourrivers": {
+"ar": "تحفة برنيني في ساحة نافونا، تمثّل أربعة أنهار عظيمة.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة الأنهار الأربعة",
+"oldn": "Fountain of the Four Rivers"
+},
+"im_it_fountainofthemoor": {
+"ar": "نافورة في طرف ساحة نافونا، من تصميم برنيني.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة المغربي",
+"oldn": "Fountain of the Moor"
+},
+"im_it_neptunefountain": {
+"ar": "نافورة في الطرف الشمالي لساحة نافونا.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة نبتون",
+"oldn": "Neptune Fountain"
+},
+"im_it_turtlefountain": {
+"ar": "نافورة صغيرة ساحرة في الحي اليهودي القديم بروما.",
+"old": "استكشف هذا المعلم في Rome وتعرّف على جانب مميز من المنطقة.",
+"n": "نافورة السلاحف",
+"oldn": "Turtle Fountain"
+},
+"im_it_teatroallascala": {
+"ar": "أشهر دار أوبرا في العالم، تاريخ موسيقي عريق في قلب ميلانو.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "مسرح لا سكالا",
+"oldn": "Teatro alla Scala"
+},
+"im_it_lascalamuseum": {
+"ar": "متحف المسرح، تطلّ منه على قاعة الأوبرا الذهبية.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "متحف لا سكالا",
+"oldn": "La Scala Museum"
+},
+"im_it_arcodellapace": {
+"ar": "قوس نصر كلاسيكي في طرف حديقة سمبيوني.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "قوس السلام",
+"oldn": "Arco della Pace"
+},
+"im_it_brerabotanicalgarden": {
+"ar": "حديقة نباتية صغيرة هادئة خلف بيناكوتيكا بريرا.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "حديقة بريرا النباتية",
+"oldn": "Brera Botanical Garden"
+},
+"im_it_braidensenationallibrary": {
+"ar": "مكتبة تاريخية في قصر بريرا بقاعات خشبية جميلة.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "مكتبة بريدنسي الوطنية",
+"oldn": "Braidense National Library"
+},
+"im_it_piazzadellascala": {
+"ar": "ساحة بين مسرح لا سكالا ورواق فيتوريو إيمانويلي.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "ساحة لا سكالا",
+"oldn": "Piazza della Scala"
+},
+"im_it_piazzasanbabila": {
+"ar": "ساحة في وسط ميلانو عند بداية شوارع التسوّق.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "ساحة سان بابيلا",
+"oldn": "Piazza San Babila"
+},
+"im_it_viadante": {
+"ar": "شارع مشاة يصل الكاتدرائية بقلعة سفورتسا.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "شارع دانتي",
+"oldn": "Via Dante"
+},
+"im_it_piazzacordusio": {
+"ar": "ساحة بمبانٍ مصرفية فخمة في وسط ميلانو.",
+"old": "استكشف هذا المعلم في Milan وتعرّف على جانب مميز من المنطقة.",
+"n": "ساحة كوردوزيو",
+"oldn": "Piazza Cordusio"
+},
+"im_it_mediciriccardipalace": {
+"ar": "قصر آل ميديشي الأول في فلورنسا، بقاعات ولوحات جدارية.",
+"old": "استكشف هذا المعلم في Florence وتعرّف على جانب مميز من المنطقة.",
+"n": "قصر ميديشي ريكاردي",
+"oldn": "Medici Riccardi Palace"
+},
+"im_it_chapelofthemagi": {
+"ar": "مصلّى صغير داخل قصر ميديشي، لوحة جدارية ملوّنة لموكب المجوس.",
+"old": "استكشف هذا المعلم في Florence وتعرّف على جانب مميز من المنطقة.",
+"n": "كنيسة المجوس",
+"oldn": "Chapel of the Magi"
+},
+"im_it_greenwaydellagodicomo": {
+"ar": "مسار مشي يربط قرى الضفة الغربية للبحيرة.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "المسار الأخضر لبحيرة كومو",
+"oldn": "Greenway del Lago di Como"
+},
+"im_it_lennoweeklymarket": {
+"ar": "سوق أسبوعي على ضفة البحيرة في لينو.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "سوق لينو الأسبوعي",
+"oldn": "Lenno Weekly Market"
+},
+"im_it_colonnohistoriccentre": {
+"ar": "قرية حجرية صغيرة على ضفة بحيرة كومو.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة كولونو القديمة",
+"oldn": "Colonno Historic Centre"
+},
+"im_it_salacomacinahistoriccentre": {
+"ar": "قرية مقابل جزيرة كوماتشينا، أزقة على الماء.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة سالا كوماتشينا القديمة",
+"oldn": "Sala Comacina Historic Centre"
+},
+"im_it_ossucciohistoriccentre": {
+"ar": "قرية على البحيرة، قربها مزار جبل مقدس.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة أوسوتشو القديمة",
+"oldn": "Ossuccio Historic Centre"
+},
+"im_it_mezzegrahistoriccentre": {
+"ar": "قرية هادئة فوق البحيرة.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة ميتسيغرا القديمة",
+"oldn": "Mezzegra Historic Centre"
+},
+"im_it_tremezzohistoriccentre": {
+"ar": "بلدة أنيقة على البحيرة، فيها فيلا كارلوتا.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة تريميتسو القديمة",
+"oldn": "Tremezzo Historic Centre"
+},
+"im_it_cadenabbialakeside": {
+"ar": "ممشى على البحيرة مقابل بلاجيو.",
+"old": "استكشف هذا المعلم في Lake Como وتعرّف على جانب مميز من المنطقة.",
+"n": "ضفاف كادينابيا",
+"oldn": "Cadenabbia Lakeside"
+},
+"im_it_cetaravillage": {
+"ar": "قرية صيادين على ساحل أمالفي، مشهورة بصلصة الأنشوجة.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية تشيتارا",
+"oldn": "Cetara Village"
+},
+"im_it_praianovillage": {
+"ar": "قرية هادئة بين أمالفي وبوزيتانو، بإطلالة على البحر.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية برايانو",
+"oldn": "Praiano Village"
+},
+"im_it_tramontivillage": {
+"ar": "قرية جبلية خضراء فوق ساحل أمالفي، كروم وطبيعة.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية ترامونتي",
+"oldn": "Tramonti Village"
+},
+"im_it_scalavillage": {
+"ar": "من أقدم قرى ساحل أمالفي، فوق التلال مقابل رافيلو.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية سكالا",
+"oldn": "Scala Village"
+},
+"im_it_maiorivillage": {
+"ar": "بلدة على الساحل بأطول شاطئ في منطقة أمالفي.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية مايوري",
+"oldn": "Maiori Village"
+},
+"im_it_concadeimarinivillage": {
+"ar": "قرية صغيرة فوق مغارة الزمرد.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية كونكا دي ماريني",
+"oldn": "Conca dei Marini Village"
+},
+"im_it_raitovillage": {
+"ar": "قرية صغيرة فوق فيتري بإطلالة على خليج ساليرنو.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "قرية رايتو",
+"oldn": "Raito Village"
+},
+"im_it_cavadetirrenioldtown": {
+"ar": "بلدة قريبة من ساحل أمالفي، شارع رئيسي بأروقة طويلة.",
+"old": "استكشف هذا المعلم في Amalfi Coast وتعرّف على جانب مميز من المنطقة.",
+"n": "بلدة كافا دي تيريني القديمة",
+"oldn": "Cava de Tirreni Old Town"
+},
+"im_it_capitolinemuseums": {
+"ar": "أقدم متاحف العالم العامة على تلة الكابيتول، تمثال الذئبة وتمثال ماركوس أوريليوس.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Capitoline Museums.",
+"n": "متاحف الكابيتول",
+"oldn": "Capitoline Museums"
+},
+"im_it_arapacismuseum": {
+"ar": "مذبح روماني رخامي للإمبراطور أغسطس داخل جناح زجاجي حديث.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Ara Pacis Museum.",
+"n": "متحف مذبح السلام",
+"oldn": "Ara Pacis Museum"
+},
+"im_it_trajanmarketsmuseumoftheimperialfora": {
+"ar": "مجمّع تجاري روماني متعدد الطوابق يطلّ على المنتديات الإمبراطورية.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Trajan Markets Museum of the Imperial Fora.",
+"n": "أسواق تراجان",
+"oldn": "Trajan Markets Museum of the Imperial Fora"
+},
+"im_it_romeplanetarium": {
+"ar": "قبة سماوية تأخذك في رحلة بين النجوم، ممتعة للعائلة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Rome Planetarium.",
+"n": "قبة روما الفلكية",
+"oldn": "Rome Planetarium"
+},
+"im_it_museumofromepalazzobraschi": {
+"ar": "قصر يطلّ على ساحة نافونا، يحكي تاريخ روما بلوحاته.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Museum of Rome Palazzo Braschi.",
+"n": "متحف روما في قصر براسكي",
+"oldn": "Museum of Rome Palazzo Braschi"
+},
+"im_it_galleryofmodernartrome": {
+"ar": "متحف للفن الإيطالي الحديث في روما.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Gallery of Modern Art Rome.",
+"n": "معرض الفن الحديث في روما",
+"oldn": "Gallery of Modern Art Rome"
+},
+"im_it_museumofromeintrastevere": {
+"ar": "متحف صغير يحكي الحياة الشعبية في روما قديمًا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Museum of Rome in Trastevere.",
+"n": "متحف روما في تراستيفيري",
+"oldn": "Museum of Rome in Trastevere"
+},
+"im_it_villatorloniamuseums": {
+"ar": "فيلا وحديقة في روما تضمّ عدة مبانٍ متحفية لافتة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Villa Torlonia Museums.",
+"n": "متاحف فيلا تورلونيا",
+"oldn": "Villa Torlonia Museums"
+},
+"im_it_casinonobile": {
+"ar": "القصر الرئيسي في فيلا تورلونيا بقاعات مزخرفة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Casino Nobile.",
+"n": "القصر النبيل في فيلا تورلونيا",
+"oldn": "Casino Nobile"
+},
+"im_it_casinadellecivette": {
+"ar": "بيت خيالي بنوافذ زجاجية ملوّنة تزيّنها رسوم البوم، داخل فيلا تورلونيا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Casina delle Civette.",
+"n": "بيت البوم",
+"oldn": "Casina delle Civette"
+},
+"im_it_serramoresca": {
+"ar": "بيت زجاجي بطابع أندلسي داخل فيلا تورلونيا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Serra Moresca.",
+"n": "البيت الزجاجي المغربي",
+"oldn": "Serra Moresca"
+},
+"im_it_romezoologicalmuseum": {
+"ar": "متحف حيوانات محنّطة بجوار حديقة حيوان روما.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Rome Zoological Museum.",
+"n": "متحف علم الحيوان في روما",
+"oldn": "Rome Zoological Museum"
+},
+"im_it_giovannibarraccomuseumofancientsculpture": {
+"ar": "متحف صغير مجاني في روما، منحوتات قديمة من حضارات متوسطية.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Giovanni Barracco Museum of Ancient Sculpture.",
+"n": "متحف باراكو للنحت القديم",
+"oldn": "Giovanni Barracco Museum of Ancient Sculpture"
+},
+"im_it_museumofthewalls": {
+"ar": "متحف داخل بوابة سان سيباستيانو، تمشي فوق أسوار روما القديمة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Museum of the Walls.",
+"n": "متحف الأسوار",
+"oldn": "Museum of the Walls"
+},
+"im_it_museumoftheromanrepublic": {
+"ar": "متحف في روما يحكي أحداث الجمهورية الرومانية عام ١٨٤٩.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Museum of the Roman Republic.",
+"n": "متحف الجمهورية الرومانية",
+"oldn": "Museum of the Roman Republic"
+},
+"im_it_villaofmaxentius": {
+"ar": "أطلال قصر وسيرك روماني على طريق أبيا القديم.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Villa of Maxentius.",
+"n": "فيلا ماكسنتيوس",
+"oldn": "Villa of Maxentius"
+},
+"im_it_napoleonicmuseum": {
+"ar": "متحف في روما يعرض مقتنيات عائلة بونابرت.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Napoleonic Museum.",
+"n": "المتحف النابليوني",
+"oldn": "Napoleonic Museum"
+},
+"im_it_carlobilottimuseum": {
+"ar": "متحف صغير في حدائق بورغيزي، أعمال دي كيريكو.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Carlo Bilotti Museum.",
+"n": "متحف كارلو بيلوتي",
+"oldn": "Carlo Bilotti Museum"
+},
+"im_it_pietrocanonicamuseum": {
+"ar": "بيت النحات كانونيكا ومرسمه داخل حدائق بورغيزي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Pietro Canonica Museum.",
+"n": "متحف بييترو كانونيكا",
+"oldn": "Pietro Canonica Museum"
+},
+"im_it_palazzovecchiomuseum": {
+"ar": "قصر الحكم في فلورنسا، قاعة الخمسمئة الضخمة وبرج تصعده لإطلالة رائعة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Palazzo Vecchio Museum.",
+"n": "متحف قصر فيكيو",
+"oldn": "Palazzo Vecchio Museum"
+},
+"im_it_santamarianovellamonumentalcomplex": {
+"ar": "كنيسة ودير بلوحات جدارية رائعة، بواجهة رخامية مخططة.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Santa Maria Novella Monumental Complex.",
+"n": "مجمّع سانتا ماريا نوفيلا",
+"oldn": "Santa Maria Novella Monumental Complex"
+},
+"im_it_museonovecento": {
+"ar": "متحف للفن الإيطالي الحديث على ساحة سانتا ماريا نوفيلا.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Museo Novecento.",
+"n": "متحف القرن العشرين في فلورنسا",
+"oldn": "Museo Novecento"
+},
+"im_it_brancaccichapel": {
+"ar": "مصلّى بلوحات مازاتشو الجدارية التي غيّرت فن الرسم.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Brancacci Chapel.",
+"n": "مصلّى برانكاتشي",
+"oldn": "Brancacci Chapel"
+},
+"im_it_stefanobardinimuseum": {
+"ar": "قصر جامع التحف بارديني، منحوتات ولوحات على جدران زرقاء.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Stefano Bardini Museum.",
+"n": "متحف ستيفانو بارديني",
+"oldn": "Stefano Bardini Museum"
+},
+"im_it_salvatoreromanofoundation": {
+"ar": "متحف منحوتات في دير قديم بجوار كنيسة سانتو سبيريتو.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Salvatore Romano Foundation.",
+"n": "مؤسسة سالفاتوري رومانو",
+"oldn": "Salvatore Romano Foundation"
+},
+"im_it_fortebelvedere": {
+"ar": "قلعة على تلة فلورنسا بإطلالة على المدينة والريف.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Forte Belvedere.",
+"n": "قلعة بلفيدير",
+"oldn": "Forte Belvedere"
+},
+"im_it_ginobartalicyclingmuseum": {
+"ar": "متحف يكرّم بطل الدراجات الإيطالي بارتالي.",
+"old": "استكشف هذا المعلم وتعرّف على جانب مميز من المدينة: Gino Bartali Cycling Museum.",
+"n": "متحف جينو بارتالي للدراجات",
+"oldn": "Gino Bartali Cycling Museum"
+},
+"im_it_milanarchaeologicalmuseum": {
+"ar": "متحف في دير قديم، آثار ميلانو الرومانية وبرج قديم.",
+"old": "استكشف معلم Milan Archaeological Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "المتحف الأثري في ميلانو",
+"oldn": "Milan Archaeological Museum"
+},
+"im_it_palazzomoriggiamuseumoftherisorgimento": {
+"ar": "قصر في ميلانو يحكي توحيد إيطاليا.",
+"old": "استكشف معلم Palazzo Moriggia Museum of the Risorgimento ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف النهضة الإيطالية",
+"oldn": "Palazzo Moriggia Museum of the Risorgimento"
+},
+"im_it_palazzomorandocostumefashionimage": {
+"ar": "قصر يعرض أزياء ولوحات من ميلانو القديمة.",
+"old": "استكشف معلم Palazzo Morando Costume Fashion Image ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "قصر موراندو للأزياء",
+"oldn": "Palazzo Morando Costume Fashion Image"
+},
+"im_it_boschidistefanohousemuseum": {
+"ar": "شقة جامعي تحف، لوحات القرن العشرين الإيطالية.",
+"old": "استكشف معلم Boschi Di Stefano House Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "بيت بوسكي دي ستيفانو",
+"oldn": "Boschi Di Stefano House Museum"
+},
+"im_it_francescomessinastudiomuseum": {
+"ar": "كنيسة قديمة تحوّلت إلى مرسم النحات ميسينا.",
+"old": "استكشف معلم Francesco Messina Studio Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مرسم فرانشيسكو ميسينا",
+"oldn": "Francesco Messina Studio Museum"
+},
+"im_it_mudecmuseumofcultures": {
+"ar": "متحف بفناء زجاجي مضيء، معارض عن ثقافات العالم.",
+"old": "استكشف معلم MUDEC Museum of Cultures ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف الثقافات",
+"oldn": "MUDEC Museum of Cultures"
+},
+"im_it_milannaturalhistorymuseum": {
+"ar": "متحف عريق بهياكل ديناصورات ومعارض للطبيعة.",
+"old": "استكشف معلم Milan Natural History Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف التاريخ الطبيعي في ميلانو",
+"oldn": "Milan Natural History Museum"
+},
+"im_it_civicaquariumofmilan": {
+"ar": "من أقدم أحواض الأسماك في أوروبا، في مبنى بطراز الفن الجديد.",
+"old": "استكشف معلم Civic Aquarium of Milan ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حوض ميلانو المدني",
+"oldn": "Civic Aquarium of Milan"
+},
+"im_it_sforzacastlemuseumofancientart": {
+"ar": "قاعات القلعة بمنحوتات وقاعة رسمها ليوناردو دافنشي.",
+"old": "استكشف معلم Sforza Castle Museum of Ancient Art ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف الفن القديم في قلعة سفورتسا",
+"oldn": "Sforza Castle Museum of Ancient Art"
+},
+"im_it_sforzacastlemuseumofmusicalinstruments": {
+"ar": "آلات موسيقية قديمة داخل قلعة سفورتسا.",
+"old": "استكشف معلم Sforza Castle Museum of Musical Instruments ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف الآلات الموسيقية",
+"oldn": "Sforza Castle Museum of Musical Instruments"
+},
+"im_it_sforzacastlemuseumofdecorativearts": {
+"ar": "أثاث وتحف وخزف داخل قلعة سفورتسا.",
+"old": "استكشف معلم Sforza Castle Museum of Decorative Arts ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف الفنون الزخرفية",
+"oldn": "Sforza Castle Museum of Decorative Arts"
+},
+"im_it_sforzacastlepietarondaninimuseum": {
+"ar": "متحف يضمّ آخر منحوتة عمل عليها مايكل أنجلو.",
+"old": "استكشف معلم Sforza Castle Pietà Rondanini Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف بييتا روندانيني",
+"oldn": "Sforza Castle Pietà Rondanini Museum"
+},
+"im_it_sforzacastlepinacoteca": {
+"ar": "لوحات إيطالية من عصر النهضة داخل القلعة.",
+"old": "استكشف معلم Sforza Castle Pinacoteca ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "معرض اللوحات في قلعة سفورتسا",
+"oldn": "Sforza Castle Pinacoteca"
+},
+"im_it_sforzacastleegyptianmuseum": {
+"ar": "آثار مصرية قديمة في سراديب القلعة.",
+"old": "استكشف معلم Sforza Castle Egyptian Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "المتحف المصري في قلعة سفورتسا",
+"oldn": "Sforza Castle Egyptian Museum"
+},
+"im_it_florencecathedral": {
+"ar": "كاتدرائية بقبّة برونليسكي الحمراء العملاقة، اصعد إلى قمتها لإطلالة ساحرة.",
+"old": "استكشف معلم Florence Cathedral ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كاتدرائية فلورنسا",
+"oldn": "Florence Cathedral"
+},
+"im_it_operadelduomomuseum": {
+"ar": "متحف يحفظ روائع الكاتدرائية الأصلية، ومنها أبواب الجنة البرونزية.",
+"old": "استكشف معلم Opera del Duomo Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "متحف أوبرا ديل دومو",
+"oldn": "Opera del Duomo Museum"
+},
+"im_it_sangiovannibaptistery": {
+"ar": "مبنى ثماني الأضلاع أمام الكاتدرائية، سقفه فسيفساء ذهبية وأبوابه البرونزية شهيرة.",
+"old": "استكشف معلم San Giovanni Baptistery ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "معمودية سان جوفاني",
+"oldn": "San Giovanni Baptistery"
+},
+"im_it_orsanmichelechurch": {
+"ar": "مخزن حبوب قديم تحوّل إلى كنيسة، تماثيل في واجهاتها.",
+"old": "استكشف معلم Orsanmichele Church ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة أورسانميكيلي",
+"oldn": "Orsanmichele Church"
+},
+"im_it_dantehousemuseum": {
+"ar": "متحف عن حياة الشاعر دانتي في حيّه القديم.",
+"old": "استكشف معلم Dante House Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "بيت دانتي",
+"oldn": "Dante House Museum"
+},
+"im_it_badiafiorentina": {
+"ar": "دير قديم ببرج رشيق في قلب فلورنسا.",
+"old": "استكشف معلم Badia Fiorentina ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "دير الفيورنتينا",
+"oldn": "Badia Fiorentina"
+},
+"im_it_palazzodavanzatimuseum": {
+"ar": "بيت من القرون الوسطى يعيدك إلى حياة عائلات فلورنسا الثرية.",
+"old": "استكشف معلم Palazzo Davanzati Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "قصر دافانزاتي",
+"oldn": "Palazzo Davanzati Museum"
+},
+"im_it_santatrinitabasilica": {
+"ar": "كنيسة بلوحات جدارية جميلة قرب جسر سانتا تريينيتا.",
+"old": "استكشف معلم Santa Trinita Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سانتا ترينيتا",
+"oldn": "Santa Trinita Basilica"
+},
+"im_it_medicichapels": {
+"ar": "أضرحة آل ميديشي بمنحوتات مايكل أنجلو وقبة ملوّنة بالرخام.",
+"old": "استكشف معلم Medici Chapels ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنائس آل ميديشي",
+"oldn": "Medici Chapels"
+},
+"im_it_laurentianlibrary": {
+"ar": "مكتبة صمّمها مايكل أنجلو بدرج فريد وقاعة قراءة خشبية.",
+"old": "استكشف معلم Laurentian Library ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مكتبة لورنتيانا",
+"oldn": "Laurentian Library"
+},
+"im_it_santissimaannunziatabasilica": {
+"ar": "كنيسة على ساحة جميلة تحيط بها أروقة عصر النهضة.",
+"old": "استكشف معلم Santissima Annunziata Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة البشارة",
+"oldn": "Santissima Annunziata Basilica"
+},
+"im_it_florencearchaeologicalmuseum": {
+"ar": "آثار إتروسكية ومصرية، منها تمثال الكيميرا البرونزي.",
+"old": "استكشف معلم Florence Archaeological Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "المتحف الأثري في فلورنسا",
+"oldn": "Florence Archaeological Museum"
+},
+"im_it_santacrocebasilica": {
+"ar": "كنيسة يرقد فيها مايكل أنجلو وغاليليو، ولوحات جوتو الجدارية.",
+"old": "استكشف معلم Santa Croce Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سانتا كروتشي",
+"oldn": "Santa Croce Basilica"
+},
+"im_it_casabuonarroti": {
+"ar": "بيت عائلة مايكل أنجلو، يضم بعض أعماله المبكرة.",
+"old": "استكشف معلم Casa Buonarroti ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "بيت بوناروتي",
+"oldn": "Casa Buonarroti"
+},
+"im_it_santospiritobasilica": {
+"ar": "كنيسة لبرونليسكي على ساحة شعبية حيوية.",
+"old": "استكشف معلم Santo Spirito Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سانتو سبيريتو",
+"oldn": "Santo Spirito Basilica"
+},
+"im_it_sanminiatoalmontebasilica": {
+"ar": "كنيسة رومانية بواجهة رخامية على تلة، أجمل إطلالة على فلورنسا.",
+"old": "استكشف معلم San Miniato al Monte Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان مينياتو",
+"oldn": "San Miniato al Monte Basilica"
+},
+"im_it_santafelicitachurch": {
+"ar": "كنيسة صغيرة قرب الجسر القديم، لوحة بونتورمو الشهيرة.",
+"old": "استكشف معلم Santa Felicita Church ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سانتا فيليتشيتا",
+"oldn": "Santa Felicita Church"
+},
+"im_it_sanlorenzobasilica": {
+"ar": "كنيسة آل ميديشي بواجهة حجرية غير مكتملة.",
+"old": "استكشف معلم San Lorenzo Basilica ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان لورينزو",
+"oldn": "San Lorenzo Basilica"
+},
+"im_it_sansalvatorealmontechurch": {
+"ar": "كنيسة هادئة بين ساحة مايكل أنجلو وسان مينياتو.",
+"old": "استكشف معلم San Salvatore al Monte Church ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان سالفاتوري",
+"oldn": "San Salvatore al Monte Church"
+},
+"im_it_piazzadellasignoria": {
+"ar": "قلب فلورنسا السياسي، قصر فيكيو ونسخة من داوود وتماثيل في الهواء الطلق.",
+"old": "استكشف معلم Piazza della Signoria ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ساحة السينيوريا",
+"oldn": "Piazza della Signoria"
+},
+"im_it_bardinigardens": {
+"ar": "حدائق متدرجة بممر الوستارية البنفسجي وإطلالة على فلورنسا.",
+"old": "استكشف معلم Bardini Gardens ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حدائق بارديني",
+"oldn": "Bardini Gardens"
+},
+"im_it_churchofsangiacomodallorio": {
+"ar": "كنيسة قديمة على ساحة محلية هادئة في البندقية.",
+"old": "استكشف معلم Church of San Giacomo dall’Orio ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان جاكومو",
+"oldn": "Church of San Giacomo dall’Orio"
+},
+"im_it_churchofsanzandegola": {
+"ar": "كنيسة صغيرة قديمة في البندقية.",
+"old": "استكشف معلم Church of San Zan Degolà ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان زان ديغولا",
+"oldn": "Church of San Zan Degolà"
+},
+"im_it_campodeitolentini": {
+"ar": "ساحة هادئة قرب محطة البندقية.",
+"old": "استكشف معلم Campo dei Tolentini ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ساحة تولينتيني",
+"oldn": "Campo dei Tolentini"
+},
+"im_it_churchofsanpietrodicastello": {
+"ar": "كاتدرائية البندقية القديمة في حي كاستيلو الهادئ.",
+"old": "استكشف معلم Church of San Pietro di Castello ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سان بييترو",
+"oldn": "Church of San Pietro di Castello"
+},
+"im_it_churchofsantamariaassuntatorcello": {
+"ar": "أقدم كنيسة في البحيرة، فسيفساء بيزنطية مذهلة.",
+"old": "استكشف معلم Church of Santa Maria Assunta Torcello ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كاتدرائية تورتشيلو",
+"oldn": "Church of Santa Maria Assunta Torcello"
+},
+"im_it_churchofsantostefano": {
+"ar": "كنيسة قوطية بسقف خشبي كالسفينة المقلوبة.",
+"old": "استكشف معلم Church of Santo Stefano ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كنيسة سانتو ستيفانو",
+"oldn": "Church of Santo Stefano"
+},
+"im_it_fondazionequerinistampalia": {
+"ar": "قصر ومكتبة وحديقة من تصميم كارلو سكاربا.",
+"old": "استكشف معلم Fondazione Querini Stampalia ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مؤسسة كويريني ستامباليا",
+"oldn": "Fondazione Querini Stampalia"
+},
+"im_it_venicebiennalegardens": {
+"ar": "حدائق بأجنحة دول العالم في معرض البينالي الشهير.",
+"old": "استكشف معلم Venice Biennale Gardens ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حدائق البينالي",
+"oldn": "Venice Biennale Gardens"
+},
+"im_it_giardinipapadopoli": {
+"ar": "حديقة صغيرة قرب ساحة روما في البندقية.",
+"old": "استكشف معلم Giardini Papadopoli ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حدائق بابادوبولي",
+"oldn": "Giardini Papadopoli"
+},
+"im_it_ghettojewishmuseum": {
+"ar": "متحف في الحي اليهودي يحكي تاريخ يهود البندقية.",
+"old": "استكشف معلم Ghetto Jewish Museum ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "المتحف اليهودي",
+"oldn": "Ghetto Jewish Museum"
+},
+"im_it_teatromalibran": {
+"ar": "مسرح تاريخي قرب جسر ريالتو.",
+"old": "استكشف معلم Teatro Malibran ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "مسرح ماليبران",
+"oldn": "Teatro Malibran"
+},
+"im_it_cavendramincalergi": {
+"ar": "قصر على القناة الكبرى، يضمّ كازينو البندقية.",
+"old": "استكشف معلم Ca’ Vendramin Calergi ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "كا فندرامين كاليرجي",
+"oldn": "Ca’ Vendramin Calergi"
+},
+"im_it_sangiacomodalloriosquare": {
+"ar": "ساحة محلية حيوية يجتمع فيها أهل البندقية.",
+"old": "استكشف معلم San Giacomo dall’Orio Square ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "ساحة سان جاكومو",
+"oldn": "San Giacomo dall’Orio Square"
+},
+"im_it_muranoisland": {
+"ar": "جزيرة الزجاج، ورش تشاهد فيها نفخ الزجاج أمامك.",
+"old": "استكشف معلم Murano Island ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "جزيرة مورانو",
+"oldn": "Murano Island"
+},
+"im_it_buranoisland": {
+"ar": "جزيرة البيوت الملوّنة الزاهية والدانتيل، من أجمل مشاهد البندقية.",
+"old": "استكشف معلم Burano Island ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "جزيرة بورانو",
+"oldn": "Burano Island"
+},
+"im_it_torcelloisland": {
+"ar": "جزيرة هادئة تكاد تكون مهجورة، أقدم مستوطنات البحيرة.",
+"old": "استكشف معلم Torcello Island ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "جزيرة تورتشيلو",
+"oldn": "Torcello Island"
+},
+"im_it_rialtomarket": {
+"ar": "سوق السمك والخضار التاريخي قرب جسر ريالتو.",
+"old": "استكشف معلم Rialto Market ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "سوق ريالتو",
+"oldn": "Rialto Market"
+},
+"im_it_lidodiveneziabeach": {
+"ar": "جزيرة شاطئية طويلة قرب البندقية، مقرّ مهرجان البندقية السينمائي.",
+"old": "استكشف معلم Lido di Venezia Beach ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "شاطئ ليدو",
+"oldn": "Lido di Venezia Beach"
+},
+"im_it_mestresangiulianopark": {
+"ar": "حديقة واسعة في ميستري على البحيرة.",
+"old": "استكشف معلم Mestre San Giuliano Park ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "حديقة سان جوليانو",
+"oldn": "Mestre San Giuliano Park"
+},
+"im_it_venicebiennalearsenale": {
+"ar": "أحواض بناء سفن قديمة تحتضن معارض البينالي.",
+"old": "استكشف معلم Venice Biennale Arsenale ومحيطه الثقافي أو الطبيعي المميز.",
+"n": "آرسنال البينالي",
+"oldn": "Venice Biennale Arsenale"
+},
+"im_it_basilicaofsannicolo": {
+"ar": "كنيسة في ليكو ببرج عالٍ يطلّ على البحيرة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سان نيكولو",
+"oldn": "Basilica of San Nicolo"
+},
+"im_it_torreviscontea": {
+"ar": "برج من القرون الوسطى في ليكو.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "برج فيسكونتيا",
+"oldn": "Torre Viscontea"
+},
+"im_it_villamanzonimuseum": {
+"ar": "فيلا الأديب مانزوني في ليكو.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "متحف فيلا مانزوني",
+"oldn": "Villa Manzoni Museum"
+},
+"im_it_luciahouse": {
+"ar": "بيت مرتبط برواية «المخطوبون» الشهيرة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "بيت لوتشيا",
+"oldn": "Lucia House"
+},
+"im_it_veziocastle": {
+"ar": "قلعة فوق فارينا بإطلالة على البحيرة، وعروض صقور.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "قلعة فيتسيو",
+"oldn": "Vezio Castle"
+},
+"im_it_orridodibellano": {
+"ar": "مضيق صخري عميق بشلال، تمشي فيه على ممرات معلّقة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "مضيق بيلانو",
+"oldn": "Orrido di Bellano"
+},
+"im_it_fortoffuentes": {
+"ar": "أطلال قلعة إسبانية على تلة شمال البحيرة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "قلعة فوينتس",
+"oldn": "Fort of Fuentes"
+},
+"im_it_pionaabbey": {
+"ar": "دير هادئ على شبه جزيرة في البحيرة، فناء أعمدة قديم.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "دير بيونا",
+"oldn": "Piona Abbey"
+},
+"im_it_villamyliusvigoni": {
+"ar": "فيلا بحديقة واسعة فوق مناجيو.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "فيلا ميليوس فيغوني",
+"oldn": "Villa Mylius Vigoni"
+},
+"im_it_menaggiolakesidepromenade": {
+"ar": "ممشى على ضفة البحيرة في مناجيو.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "ممشى مناجيو",
+"oldn": "Menaggio Lakeside Promenade"
+},
+"im_it_varennaloverspromenade": {
+"ar": "ممشى ضيّق على الماء في فارينا، من أجمل زوايا البحيرة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "ممشى العشاق في فارينا",
+"oldn": "Varenna Lovers Promenade"
+},
+"im_it_sacromontediossuccio": {
+"ar": "مسار يصعد بين مصلّيات إلى مزار، مدرج في التراث العالمي.",
+"old": "اكتشف هذا المعلم المميز في منطقة Lake Como واستمتع بالتعرف على طابعه الخاص.",
+"n": "الجبل المقدس في أوسوتشو",
+"oldn": "Sacro Monte di Ossuccio"
+},
+"im_it_piazzaumbertoiatrani": {
+"ar": "ساحة صغيرة في أتراني، قلب القرية.",
+"old": "اكتشف هذا المعلم المميز في منطقة Amalfi Coast واستمتع بالتعرف على طابعه الخاص.",
+"n": "ساحة أومبرتو الأول",
+"oldn": "Piazza Umberto I Atrani"
+},
+"im_it_churchofsansalvatoredebireto": {
+"ar": "كنيسة قديمة في أتراني.",
+"old": "اكتشف هذا المعلم المميز في منطقة Amalfi Coast واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سان سالفاتوري",
+"oldn": "Church of San Salvatore de Bireto"
+},
+"im_it_churchofthecarmineatrani": {
+"ar": "كنيسة على صخرة في أتراني.",
+"old": "اكتشف هذا المعلم المميز في منطقة Amalfi Coast واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة الكرمل في أتراني",
+"oldn": "Church of the Carmine Atrani"
+},
+"im_it_churchofsanmichelefuorilemura": {
+"ar": "كنيسة قديمة على ساحل أمالفي.",
+"old": "اكتشف هذا المعلم المميز في منطقة Amalfi Coast واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سان ميكيلي",
+"oldn": "Church of San Michele Fuori le Mura"
+},
+"im_it_atranibeach": {
+"ar": "شاطئ صغير في قرية أتراني.",
+"old": "اكتشف هذا المعلم المميز في منطقة Amalfi Coast واستمتع بالتعرف على طابعه الخاص.",
+"n": "شاطئ أتراني",
+"oldn": "Atrani Beach"
+},
+"im_it_sanctuaryofourladyofpeace": {
+"ar": "مزار على البحيرة في كومو.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "مزار سيدة السلام",
+"oldn": "Sanctuary of Our Lady of Peace"
+},
+"im_it_castleofmenaggio": {
+"ar": "أطلال قلعة فوق بلدة مناجيو.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "قلعة مناجيو",
+"oldn": "Castle of Menaggio"
+},
+"im_it_valsanagrapark": {
+"ar": "وادٍ طبيعي فوق مناجيو، مسارات مشي.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة فال سناغرا",
+"oldn": "Val Sanagra Park"
+},
+"im_it_menaggioandcadenabbiagolfclub": {
+"ar": "ملعب غولف قديم بإطلالة على البحيرة.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "نادي مناجيو للغولف",
+"oldn": "Menaggio and Cadenabbia Golf Club"
+},
+"im_it_churchofsangiovannibattistavarenna": {
+"ar": "كنيسة صغيرة قديمة في فارينا.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سان جوفاني في فارينا",
+"oldn": "Church of San Giovanni Battista Varenna"
+},
+"im_it_churchofsangiorgiovarenna": {
+"ar": "الكنيسة الرئيسية في ساحة فارينا.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سان جورجو في فارينا",
+"oldn": "Church of San Giorgio Varenna"
+},
+"im_it_churchofsantamariadellegrazievarenna": {
+"ar": "كنيسة في فارينا.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "كنيسة سانتا ماريا في فارينا",
+"oldn": "Church of Santa Maria delle Grazie Varenna"
+},
+"im_it_sanctuaryofmadonnadelsoccorso": {
+"ar": "مزار على تلة فوق البحيرة.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "مزار مادونا ديل سوكورسو",
+"oldn": "Sanctuary of Madonna del Soccorso"
+},
+"im_it_museumofnavigationinstruments": {
+"ar": "متحف صغير في بلاجيو لأدوات الملاحة القديمة.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "متحف أدوات الملاحة",
+"oldn": "Museum of Navigation Instruments"
+},
+"im_it_madonnadelghisallocyclingmuseum": {
+"ar": "متحف ومزار لراكبي الدراجات على تلة فوق البحيرة.",
+"old": "اكتشف هذا الموقع المميز في منطقة بحيرة كومو واستمتع بالتعرف على طابعه الخاص.",
+"n": "متحف دراجات غيزالو",
+"oldn": "Madonna del Ghisallo Cycling Museum"
+},
+"im_it_pogerolavillage": {
+"ar": "قرية فوق أمالفي بإطلالة على الساحل.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "قرية بوغيرولا",
+"oldn": "Pogerola Village"
+},
+"im_it_amalfioldtown": {
+"ar": "أزقة ودرج ضيّق في البلدة القديمة.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "أمالفي القديمة",
+"oldn": "Amalfi Old Town"
+},
+"im_it_piazzaduomoamalfi": {
+"ar": "ساحة بأسفل درج الكاتدرائية، مقاهٍ ونافورة.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "ساحة الكاتدرائية في أمالفي",
+"oldn": "Piazza Duomo Amalfi"
+},
+"im_it_arsenaledellarepubblica": {
+"ar": "أحواض بناء سفن من القرون الوسطى في أمالفي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "ترسانة الجمهورية",
+"oldn": "Arsenale della Repubblica"
+},
+"im_it_salonemorelli": {
+"ar": "قاعة فنية في أمالفي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "صالون موريلي",
+"oldn": "Salone Morelli"
+},
+"im_it_amalficemeteryviewpoint": {
+"ar": "شرفة فوق أمالفي بإطلالة على البلدة والبحر.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "إطلالة مقبرة أمالفي",
+"oldn": "Amalfi Cemetery Viewpoint"
+},
+"im_it_santegidiodelmontealbino": {
+"ar": "بلدة قرب ساحل أمالفي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "سانت إيجيديو",
+"oldn": "Sant’Egidio del Monte Albino"
+},
+"im_it_montefalconello": {
+"ar": "مسار مشي جبلي فوق ساحل أمالفي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "جبل فالكونيلو",
+"oldn": "Monte Falconello"
+},
+"im_it_amalfipapermillsruins": {
+"ar": "أطلال مطاحن الورق القديمة في وادي أمالفي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "أطلال مطاحن الورق",
+"oldn": "Amalfi Paper Mills Ruins"
+},
+"im_it_amalfiironworksruins": {
+"ar": "أطلال مصانع حديد قديمة في وادي فيريري.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "أطلال مصانع الحديد",
+"oldn": "Amalfi Ironworks Ruins"
+},
+"im_it_amalficoastcoastalvillagesroute": {
+"ar": "جولة بين قرى ساحل أمالفي على الطريق الساحلي.",
+"old": "اكتشف هذا الموقع المميز في منطقة ساحل أمالفي واستمتع بالتعرف على طابعه الخاص.",
+"n": "طريق قرى الساحل",
+"oldn": "Amalfi Coast Coastal Villages Route"
 }
 }
