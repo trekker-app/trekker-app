@@ -2739,7 +2739,7 @@ table tr:hover td{background:rgba(127,127,127,.06)}
  const H=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
  const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const en=()=>window.I18N&&I18N.lang==='en',missing=e=>/PGRST205|42P01|does not exist|schema cache/i.test(String(e&&e.code||'')+' '+String(e&&e.message||''));
- let B={},ts='',busy=false,again=false,mine=false,pt=null;
+ let B={},ts='',busy=false,again=false,mine=false,pt=null;const JC=new Map();
  const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
  const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}};
  function bar(t){tkNote('rows',t||'',/ما قدرت|ما نجح|امتلت|failed|full|Could not/i.test(t||'')?'err':'info',1)}
@@ -2768,7 +2768,7 @@ table tr:hover td{background:rgba(127,127,127,.06)}
    if(full&&list.length>1000)bar((en()?'Loading the review list ':'جاري تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
   bar('');const ch=apply(list,full);ts=mx||ts;svB();if(ch)saveLocal();return ch}
  async function push(){const cur=rows(),up=[],gone={};let okGone=0,okB=0,nB=0;
-  cur.forEach((r,key)=>{const h='2'+H(CJ(r.v));if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
+  /* 2026-12-04 (Ahmed: rejecting places felt slow): hashing every approved place (~8,000) after each tap froze the phone; now only rows whose JSON changed are re-hashed */cur.forEach((r,key)=>{const j=JSON.stringify(r.v),c=JC.get(key);let h;if(c&&c[0]===j)h=c[1];else{h='2'+H(CJ(r.v));JC.set(key,[j,h])}if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
   Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|')okB++;if(!cur.has(key)){const i=key.indexOf('|'),k=key.slice(0,i);(gone[k]=gone[k]||[]).push(key.slice(i+1));if(k==='ok')okGone++}});
   if(!up.length&&!Object.keys(gone).length)return;
   /* a page that could not load its lists must never wipe the server */
@@ -2781,7 +2781,7 @@ table tr:hover td{background:rgba(127,127,127,.06)}
   try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
   finally{busy=false;if(again){again=false;setTimeout(sync,500)}}}
  window.TK_ROWSYNC=sync;
- const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,800)}}catch(e){}};
+ const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,2500)}}catch(e){}}; /* 2026-12-04: wait for a pause in tapping, so 10 quick rejects save once */
  async function start(){ldB();
   if(on()){const full=!ts||!Object.keys(B).length;
    /* 2026-12-03: this device's lists were synced before, so the page (and publishing) can work at once; uploading/downloading changes runs behind */
