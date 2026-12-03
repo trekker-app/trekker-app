@@ -2443,6 +2443,286 @@
    "name": "2026-12-04.xlsx",
    "country": "Turkey",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Austria/2026-12-04-travel.xlsx",
+   "path": "austria-2026-12-04-87c93724.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Austria",
+   "date": "2026-12-04",
+   "v": "87c93724"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-04-travel.xlsx",
+   "path": "azerbaijan-2026-12-04-a6406a87.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-04",
+   "v": "a6406a87"
+  },
+  {
+   "id": "pf:Bahrain/2026-12-04-gulfdeep.xlsx",
+   "path": "bahrain-2026-12-04-fd78b1a4.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "Bahrain",
+   "date": "2026-12-04",
+   "v": "fd78b1a4"
+  },
+  {
+   "id": "pf:Bosnia and Herzegovina/2026-12-04-travel.xlsx",
+   "path": "bosnia-and-herzegovina-2026-12-04-aedca507.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Bosnia and Herzegovina",
+   "date": "2026-12-04",
+   "v": "aedca507"
+  },
+  {
+   "id": "pf:Czech Republic/2026-12-04-travel.xlsx",
+   "path": "czech-republic-2026-12-04-16660fbf.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Czech Republic",
+   "date": "2026-12-04",
+   "v": "16660fbf"
+  },
+  {
+   "id": "pf:Egypt/2026-12-04-travel.xlsx",
+   "path": "egypt-2026-12-04-1d7639d4.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Egypt",
+   "date": "2026-12-04",
+   "v": "1d7639d4"
+  },
+  {
+   "id": "pf:France/2026-12-04-travel.xlsx",
+   "path": "france-2026-12-04-63d0f63d.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "France",
+   "date": "2026-12-04",
+   "v": "63d0f63d"
+  },
+  {
+   "id": "pf:Georgia/2026-12-04-travel.xlsx",
+   "path": "georgia-2026-12-04-0458d006.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-04",
+   "v": "0458d006"
+  },
+  {
+   "id": "pf:Germany/2026-12-04-travel.xlsx",
+   "path": "germany-2026-12-04-518f5da1.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Germany",
+   "date": "2026-12-04",
+   "v": "518f5da1"
+  },
+  {
+   "id": "pf:Indonesia/2026-12-04-travel.xlsx",
+   "path": "indonesia-2026-12-04-384c00c5.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Indonesia",
+   "date": "2026-12-04",
+   "v": "384c00c5"
+  },
+  {
+   "id": "pf:Italy/2026-12-04-travel.xlsx",
+   "path": "italy-2026-12-04-45e64789.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Italy",
+   "date": "2026-12-04",
+   "v": "45e64789"
+  },
+  {
+   "id": "pf:Japan/2026-12-04-travel.xlsx",
+   "path": "japan-2026-12-04-44938675.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Japan",
+   "date": "2026-12-04",
+   "v": "44938675"
+  },
+  {
+   "id": "pf:Jordan/2026-12-04-travel.xlsx",
+   "path": "jordan-2026-12-04-021fbb32.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Jordan",
+   "date": "2026-12-04",
+   "v": "021fbb32"
+  },
+  {
+   "id": "pf:Kazakhstan/2026-12-04-travel.xlsx",
+   "path": "kazakhstan-2026-12-04-0936c91d.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Kazakhstan",
+   "date": "2026-12-04",
+   "v": "0936c91d"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-04-gulfdeep.xlsx",
+   "path": "kuwait-2026-12-04-a305832e.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-04",
+   "v": "a305832e"
+  },
+  {
+   "id": "pf:Malaysia/2026-12-04-travel.xlsx",
+   "path": "malaysia-2026-12-04-dc7263ab.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Malaysia",
+   "date": "2026-12-04",
+   "v": "dc7263ab"
+  },
+  {
+   "id": "pf:Maldives/2026-12-04-travel.xlsx",
+   "path": "maldives-2026-12-04-7afad45e.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-04",
+   "v": "7afad45e"
+  },
+  {
+   "id": "pf:Mauritius/2026-12-04-travel.xlsx",
+   "path": "mauritius-2026-12-04-fce1442f.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Mauritius",
+   "date": "2026-12-04",
+   "v": "fce1442f"
+  },
+  {
+   "id": "pf:Morocco/2026-12-04-travel.xlsx",
+   "path": "morocco-2026-12-04-fae590ca.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Morocco",
+   "date": "2026-12-04",
+   "v": "fae590ca"
+  },
+  {
+   "id": "pf:Netherlands/2026-12-04-travel.xlsx",
+   "path": "netherlands-2026-12-04-53b0f515.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Netherlands",
+   "date": "2026-12-04",
+   "v": "53b0f515"
+  },
+  {
+   "id": "pf:Oman/2026-12-04-gulfdeep.xlsx",
+   "path": "oman-2026-12-04-f903ef43.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "Oman",
+   "date": "2026-12-04",
+   "v": "f903ef43"
+  },
+  {
+   "id": "pf:Qatar/2026-12-04-gulfdeep.xlsx",
+   "path": "qatar-2026-12-04-1150807b.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-04",
+   "v": "1150807b"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-04-gulfdeep.xlsx",
+   "path": "saudi-arabia-2026-12-04-c324efea.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-04",
+   "v": "c324efea"
+  },
+  {
+   "id": "pf:Seychelles/2026-12-04-travel.xlsx",
+   "path": "seychelles-2026-12-04-dbd9c28c.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Seychelles",
+   "date": "2026-12-04",
+   "v": "dbd9c28c"
+  },
+  {
+   "id": "pf:Singapore/2026-12-04-travel.xlsx",
+   "path": "singapore-2026-12-04-150f8f65.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-04",
+   "v": "150f8f65"
+  },
+  {
+   "id": "pf:South Korea/2026-12-04-travel.xlsx",
+   "path": "south-korea-2026-12-04-7038f853.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-04",
+   "v": "7038f853"
+  },
+  {
+   "id": "pf:Spain/2026-12-04-travel.xlsx",
+   "path": "spain-2026-12-04-b8644965.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Spain",
+   "date": "2026-12-04",
+   "v": "b8644965"
+  },
+  {
+   "id": "pf:Sri Lanka/2026-12-04-travel.xlsx",
+   "path": "sri-lanka-2026-12-04-69225b63.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Sri Lanka",
+   "date": "2026-12-04",
+   "v": "69225b63"
+  },
+  {
+   "id": "pf:Switzerland/2026-12-04-travel.xlsx",
+   "path": "switzerland-2026-12-04-bb93852a.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Switzerland",
+   "date": "2026-12-04",
+   "v": "bb93852a"
+  },
+  {
+   "id": "pf:Tanzania/2026-12-04-travel.xlsx",
+   "path": "tanzania-2026-12-04-49724981.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Tanzania",
+   "date": "2026-12-04",
+   "v": "49724981"
+  },
+  {
+   "id": "pf:Thailand/2026-12-04-travel.xlsx",
+   "path": "thailand-2026-12-04-ec1f21af.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-04",
+   "v": "ec1f21af"
+  },
+  {
+   "id": "pf:Turkey/2026-12-04-travel.xlsx",
+   "path": "turkey-2026-12-04-93067c20.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-04",
+   "v": "93067c20"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-04-gulfdeep.xlsx",
+   "path": "united-arab-emirates-2026-12-04-32e792ed.xlsx",
+   "name": "2026-12-04-gulfdeep.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-04",
+   "v": "32e792ed"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-04-travel.xlsx",
+   "path": "united-kingdom-2026-12-04-c6f45fdd.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-04",
+   "v": "c6f45fdd"
+  },
+  {
+   "id": "pf:Uzbekistan/2026-12-04-travel.xlsx",
+   "path": "uzbekistan-2026-12-04-ff4c4582.xlsx",
+   "name": "2026-12-04-travel.xlsx",
+   "country": "Uzbekistan",
+   "date": "2026-12-04",
+   "v": "ff4c4582"
   }
  ]
 }
