@@ -13678,7 +13678,7 @@
 "cityEn": "Srinagar",
 "den": "Glide across Dal Lake in a wooden shikara boat, past floating gardens and houseboats.",
 "oldden": "This verified activity & experience is in Boulevard Road / Dal Lake, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for an organized experience during the trip.",
-"q": "Dal Lake Shikara Ride, Boulevard Road / Dal Lake, Srinagar, الهند",
+"q": "Shikara Ghat, Boulevard Road, Dal Lake, Srinagar, الهند",
 "oldq": "Dal Lake Shikara Ride, Boulevard Road / Dal Lake, Kashmir (Srinagar), الهند"
 },
 "im_in_dillihaatina": {
@@ -13739,7 +13739,9 @@
 "oldcity": "Kerala",
 "cityEn": "Kochi",
 "den": "A seaside promenade famous for its giant Chinese fishing nets and its sunsets.",
-"oldden": "This verified historical & cultural site is in Fort Kochi, Kerala, with an active official or current map listing. It is a useful choice for local history and architecture."
+"oldden": "This verified historical & cultural site is in Fort Kochi, Kerala, with an active official or current map listing. It is a useful choice for local history and architecture.",
+"q": "Fort Kochi Beach, Fort Kochi, Kochi, Kerala, الهند",
+"oldq": "Fort Kochi Waterfront, Fort Kochi, Kerala, الهند"
 },
 "im_in_grandhyattkochibolgatty": {
 "city": "كوتشي",
@@ -13776,7 +13778,9 @@
 "oldcity": "Agra",
 "cityEn": "Agra",
 "den": "A marble tomb inlaid with semi-precious stones, nicknamed the “Baby Taj”.",
-"oldden": "This verified historical & cultural site is in Moti Bagh, Agra, with an active official or current map listing. It is a useful choice for local history and architecture."
+"oldden": "This verified historical & cultural site is in Moti Bagh, Agra, with an active official or current map listing. It is a useful choice for local history and architecture.",
+"q": "Tomb of Itimad-ud-Daulah, Agra, الهند",
+"oldq": "Itmad-ud-Daulah's Tomb, Moti Bagh, Agra, الهند"
 },
 "im_in_jamamasjiddelhi": {
 "city": "دلهي",
