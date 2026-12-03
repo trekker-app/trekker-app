@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: {node-version: '20'}
       - name: Install browser
+        timeout-minutes: 8
         run: npm i --no-save --no-package-lock playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Smoke test the staging files
         run: node tools/smoke.js staging
