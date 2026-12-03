@@ -2586,6 +2586,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
  function pubSt(k){let d=document.getElementById('tkpst');if(!k){if(d)d.remove();return}const en=window.I18N&&I18N.lang==='en';if(!d){d=document.createElement('div');d.id='tkpst';d.style.cssText='position:fixed;inset-inline-start:12px;bottom:96px;z-index:9998;padding:6px 12px;border-radius:999px;font:12.5px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px #0004;pointer-events:none';document.body.appendChild(d)}
   d.dataset.s=k;d.style.background=k===2?'#15803d':k===3?'#b45309':'#0f172a';d.textContent=k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…');clearTimeout(d._t);if(k===2)d._t=setTimeout(()=>d.remove(),4000)}
  let _busy=0;
+ const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
  function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
  async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
@@ -2594,7 +2595,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   const srv=new Map();let mx=-1;for(let a=0;;a+=1000){const r=await sb.from('places').select('id,h,del,o').order('id').range(a,a+999);if(r.error)throw r.error;r.data.forEach(x=>{srv.set(x.id,x);if(x.o>mx)mx=x.o});if(r.data.length<1000)break}
   const live=[...srv.values()].filter(x=>!x.del).length;
   if(!window.TK_PUBOK&&live>50&&L.length<live*0.8){pubBlock(live,L.length);return 'blocked'}
-  const up=[];L.forEach((p,i)=>{const h=plH(JSON.stringify(p)),x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
+  const up=[];L.forEach((p,i)=>{const h='2'+plH(CJ(p)),x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
   const gone=[...srv.values()].filter(x=>!x.del&&!seen.has(x.id)).map(x=>x.id);
   const en=window.I18N&&I18N.lang==='en';
   for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جاري نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
@@ -2628,6 +2629,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
 (function(){const sb=window.TK_SBC;if(!sb||window.TK_STAGING)return;
  const T='review_rows',LS=localStorage,K2=['tk-rev','tk-imp'],on=()=>{try{return LS.getItem('tk-rows')==='1'}catch(e){return false}};
  const H=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+ const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const en=()=>window.I18N&&I18N.lang==='en',missing=e=>/PGRST205|42P01|does not exist|schema cache/i.test(String(e&&e.code||'')+' '+String(e&&e.message||''));
  let B={},ts='',busy=false,again=false,mine=false,pt=null;
  const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
@@ -2648,7 +2650,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   list.forEach(r=>{if(r.k==='meta')return;const key=r.k+'|'+r.id;
    if(r.del){delete B[key];if(!cur.has(key))return;ch++;
     if(r.k==='ok')delete REVST.ok[r.id];else if(r.k==='no')REVST.no=REVST.no.filter(x=>String(x)!==r.id);else if(r.k==='rx')delete REVST[r.id];else if(r.k==='imp')IMPS=IMPS.filter(x=>String(x.id)!==r.id);return}
-   if(B[key]===r.h)return;B[key]=r.h;const c=cur.get(key);if(c&&H(JSON.stringify(c.v))===r.h)return;ch++;
+   if(B[key]===r.h)return;B[key]=r.h;const c=cur.get(key);if(c&&'2'+H(CJ(c.v))===r.h)return;ch++;
    if(r.k==='ok')(REVST.ok=REVST.ok||{})[r.id]=r.v;else if(r.k==='no'){REVST.no=REVST.no||[];if(!REVST.no.some(x=>String(x)===r.id))REVST.no.push(r.id)}
    else if(r.k==='rx')REVST[r.id]=r.v;else if(r.k==='imp'){const i=IMPS.findIndex(x=>String(x.id)===r.id);if(i>=0)IMPS[i]=r.v;else IMPS.push(r.v)}});
   return ch>0}
@@ -2658,7 +2660,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
    if(full&&list.length>1000)bar((en()?'Loading the review list ':'جاري تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
   bar('');const ch=apply(list,full);ts=mx||ts;svB();if(ch)saveLocal();return ch}
  async function push(){const cur=rows(),up=[],gone={};let okGone=0,okB=0,nB=0;
-  cur.forEach((r,key)=>{const h=H(JSON.stringify(r.v));if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
+  cur.forEach((r,key)=>{const h='2'+H(CJ(r.v));if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
   Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|')okB++;if(!cur.has(key)){const i=key.indexOf('|'),k=key.slice(0,i);(gone[k]=gone[k]||[]).push(key.slice(i+1));if(k==='ok')okGone++}});
   if(!up.length&&!Object.keys(gone).length)return;
   /* a page that could not load its lists must never wipe the server */
