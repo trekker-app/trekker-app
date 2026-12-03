@@ -503,6 +503,20 @@
    "name": "2026-12-03.xlsx",
    "country": "Germany",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Czechia/2026-12-03.xlsx",
+   "path": "czechia-2026-12-03-11e6cf0c.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-03-trends.xlsx",
+   "path": "kuwait-2026-12-03-3436a20b.xlsx",
+   "name": "2026-12-03-trends.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-03"
   }
  ]
 }
