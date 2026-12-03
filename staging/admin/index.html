@@ -930,7 +930,7 @@ const gvQ=r=>gmRich(r.app.q||gmQof(r.app.ml)||r.app.en||r.f.name[0],r.app);
 const gvLink=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+encodeURIComponent(id);
 /* 2026-12-02 (Ahmed: Snoopy Island got ✓ but the pin was wrong): one Google match is NOT proof → 🟡 «check» until Ahmed confirms on the map */
 const gvSt=r=>!r.app?'':r.ll||r.app.gv==='ok'?'ok':r.app.gv==='one'?'check':(r.app.ml&&!gmIsS(r.app.ml))?'ok':r.app.gv==='none'||r.app.gv==='multi'?'warn':'wait';
-const gvNeed=r=>{const s=gvSt(r);return s==='warn'||s==='check'};/* ⚠️ + 🟡 together (Ahmed 2026-12-03 «حط فلتر») */
+const gvNeed=r=>{const s=gvSt(r);return s==='warn'||s==='check'||(s!=='ok'&&/⚠️ OpenStreetMap/.test(String(r.f&&r.f.note&&r.f.note[0]||'')))};/* + places my OpenStreetMap check flagged in the note (Ahmed 2026-12-03 «وين اللي مالقيت لهم موقع») *//* ⚠️ + 🟡 together (Ahmed 2026-12-03 «حط فلتر») */
 const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="الموقع مؤكد">✓</span>':s==='check'?'<span class="gvb warn" title="البحثين ما تطابقوا، تأكد من الخريطة">🟡</span>':s==='warn'?'<span class="gvb warn" title="الموقع يبي فحص">⚠️</span>':''};
 let _gvRun=false;
 /* 2026-12-03: the check stopped silently on Ahmed's phone. Keep the reason (shown on the bar), time out hung calls, and never stay locked. */
@@ -2366,11 +2366,11 @@ function trWhyHTML(pid,full){const x=TRWHY[pid];if(!x)return'';const k=x.kind===
 let INBOX=[];try{INBOX=JSON.parse(localStorage.getItem('tk-inbox')||'[]')}catch(e){}
 async function inboxSync(manual){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)){if(manual)toast(L('المزامنة تشتغل من رابط الأدمن الحقيقي بس','Sync works on the real admin link only'));return}
  let idx;try{const r=await fetch(inboxBase()+'index.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;idx=await r.json()}catch(e){if(manual)toast(L('ما في ملفات جديدة','No new files'));return}
- const todo=(idx.files||[]).filter(f=>f&&f.id&&(manual||!INBOX.includes(f.id)));if(!todo.length){if(manual)impSum([],L('ما في ملفات بمجلد «World»','No files in the “World” folder'));return}if(manual)impSum(null,L('جاري تنزيل '+todo.length+' ملف من «World»…','Loading '+todo.length+' file(s) from “World”…'));
- const LOG=[];window._inboxMode=1;try{for(const f of todo){const _t0=Date.now()+Math.random();window._impT=_t0;window._impErr='';const u=inboxBase()+String(f.path).split('/').map(encodeURIComponent).join('/');
+ /* manual sync re-reads only new or changed files (f.v = file hash in index.json), not all of them (Ahmed 2026-12-03: 236 files took 15 min) */const vk=f=>f.id+(f.v?'@'+f.v:'');if(!INBOX.some(x=>String(x).includes('@'))){(idx.files||[]).forEach(f=>{if(f&&f.v&&INBOX.includes(f.id))INBOX.push(vk(f))})}/* first run with hashes: files already synced count as current */const todo=(idx.files||[]).filter(f=>f&&f.id&&(manual?!INBOX.includes(vk(f)):!INBOX.includes(f.id)));if(!todo.length){if(manual)impSum([],L('ما في ملفات جديدة أو متغيرة بمجلد «World»، كل شي متزامن','No new or changed files in “World”, all synced'));return}if(manual)impSum(null,L('جاري تنزيل '+todo.length+' ملف من «World»…','Loading '+todo.length+' file(s) from “World”…'));
+ const LOG=[];window._inboxMode=1;let _k=0;try{for(const f of todo){_k++;if(manual)impSum(null,L('جاري المزامنة: ملف '+_k+' من '+todo.length+' ('+(f.country||f.path)+')…','Syncing file '+_k+' of '+todo.length+' ('+(f.country||f.path)+')…'));const _t0=Date.now()+Math.random();window._impT=_t0;window._impErr='';const u=inboxBase()+String(f.path).split('/').map(encodeURIComponent).join('/');
   await placesXls({value:'',files:[{name:(f.country?f.country+' · ':'')+(f.name||f.path),arrayBuffer:()=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('fetch');return r.arrayBuffer()})}]});
   const pi=S.pImp&&S.pImp._t===_t0?S.pImp:null;LOG.push({c:f.country||f.path,a:pi?pi.add-(pi.pend||0):0,w:pi?pi.pend||0:0,d:pi?pi.dup.length:0,dn:pi?pi.dup.slice(0,60):[],ph:pi?pi.photos:0,e:pi?'':(window._impErr||'?')});
-  INBOX.push(f.id);try{localStorage.setItem('tk-inbox',JSON.stringify(INBOX))}catch(e){}}}finally{window._inboxMode=0}
+  if(!INBOX.includes(f.id))INBOX.push(f.id);if(f.v&&!INBOX.includes(vk(f)))INBOX.push(vk(f));try{localStorage.setItem('tk-inbox',JSON.stringify(INBOX))}catch(e){}}}finally{window._inboxMode=0}
  let saved=-1;try{saved=JSON.parse(localStorage.getItem('tk-imp')||'[]').length}catch(e){}
  const A=LOG.reduce((x,o)=>x+o.a,0),D=LOG.reduce((x,o)=>x+o.d,0);S.inboxLog={t:Date.now(),L:LOG,rev:S.review.length,imp:IMPS.length,saved};try{Storage.prototype.setItem.call(localStorage,'tk-inbox-log',JSON.stringify(S.inboxLog))}catch(e){}
  render();impSum(LOG,'')}
