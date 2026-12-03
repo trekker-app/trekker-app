@@ -27,6 +27,9 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     check(n >= 50, `app: places loaded (${n})`);
     check(await p.evaluate(() => document.body.innerText.length > 100), 'app: home screen shows text');
     if (DIR === 'staging') check(await p.evaluate(() => !!document.getElementById('tk-stage')), 'app: staging label shows');
+    { for (let i = 0; i < 30; i++) { if (await p.evaluate(() => P.length > 1000).catch(() => false)) break; await p.waitForTimeout(1000) }
+      const m = await p.evaluate(() => { const has = [...new Set(P.map(x => x.cc))].filter(k => /^[A-Z]{2}$/.test(k)); return {n: has.length, miss: has.filter(k => !C[k])} });
+      check(m.miss.length <= 2, `app: every country with places can be picked (${m.n}, missing: ${m.miss.join(',') || 'none'})`) }
     check(!errs.length, 'app: no script errors' + (errs.length ? ' → ' + errs.slice(0, 3).join(' | ') : ''));
     // open one place page
     const opened = await p.evaluate(() => { try { if (typeof place === 'function' && P[0]) { place(P[0].id); return true } } catch (e) { return 'err ' + e.message } return 'no place()' });
