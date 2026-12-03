@@ -195,6 +195,18 @@ NOTES = r"""
 })();
 </script>
 """
+ZOOM = r"""
+<script>
+/* 2026-12-03 (Ahmed «خل اقدر اسوي زوم… وزوم اوت»): − / + buttons to zoom the whole admin, remembered per device. */
+(function(){const K='tk-zoom',S=[.7,.8,.9,1,1.1,1.25,1.4,1.6];let z=1;try{z=parseFloat(localStorage.getItem(K))||1}catch(e){}
+ const set=v=>{z=Math.min(1.6,Math.max(.7,Math.round(v*100)/100));document.documentElement.style.zoom=z===1?'':z;try{localStorage.setItem(K,String(z))}catch(e){}const bx=document.getElementById('tkzoom');if(bx)bx.style.zoom=z===1?'':String(1/z);const t=document.querySelector('#tkzoom .zv');if(t)t.textContent=Math.round(z*100)+'%'}; /* the control itself keeps its size */
+ const step=d=>{const i=S.findIndex(x=>x>=z-.001);set(S[Math.min(S.length-1,Math.max(0,(i<0?3:i)+d))])};
+ const st=document.createElement('style');st.textContent='#tkzoom{position:fixed;left:12px;bottom:12px;z-index:10040;display:flex;align-items:center;gap:2px;background:rgba(15,23,42,.88);color:#fff;border:1px solid #475569;border-radius:999px;padding:3px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3)}#tkzoom button{width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:19px;line-height:1;cursor:pointer}#tkzoom button:hover{background:rgba(255,255,255,.12)}#tkzoom .zv{min-width:44px;text-align:center;cursor:pointer;direction:ltr}@media(max-width:860px){#tkzoom{bottom:calc(92px + env(safe-area-inset-bottom));opacity:.85}#tkzoom button{width:30px;height:30px;font-size:17px}#tkzoom .zv{min-width:38px;font-size:12px}}';document.head.appendChild(st);
+ const b=document.createElement('div');b.id='tkzoom';b.setAttribute('dir','ltr');b.innerHTML='<button type="button" aria-label="Zoom out" title="تصغير">−</button><span class="zv" title="رجّع الحجم الطبيعي"></span><button type="button" aria-label="Zoom in" title="تكبير">+</button>';
+ const [o,v,i]=b.children;o.onclick=()=>step(-1);i.onclick=()=>step(1);v.onclick=()=>set(1);document.body.appendChild(b);set(z);
+})();
+</script>
+"""
 PUB = r"""
 <script>
 /* Publishes the app's content (the same messages the admin sends to its app preview) to docs/pub/app. */
@@ -360,6 +372,22 @@ CHPW = r"""
     const {error}=await sb.auth.updateUser({password:v('pw1')});if(error){er.textContent=T('ما قدرنا نغيّرها: ')+error.message;return}
     d.remove();try{toast(T('تم تغيير كلمة المرور'))}catch(e){}if(rec){try{history.replaceState(null,'',location.pathname)}catch(e){}document.getElementById('gate').hidden=true}
    }finally{b.disabled=false}}};
+ /* 2026-12-03: re-check the password (+ 2-step code when on) before a big delete. Resolves true/false. */
+ window.TK_REAUTH=function(title,msg){return new Promise(res=>{document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
+  d.style.cssText='position:fixed;inset:0;z-index:10060;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:16px';
+  const inp=(id,ph,ac,t)=>'<label style="display:block;font-size:13.5px;margin:10px 0 4px;color:#475569">'+T(ph)+'</label><input type="'+(t||'password')+'" id="'+id+'" dir="ltr" autocomplete="'+ac+'" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:15px system-ui">';
+  const e=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:15px/1.7 system-ui,sans-serif"><b style="font-size:18px;color:#b91c1c">'+e(title)+'</b><p style="margin:8px 0 0;font-size:14px">'+e(msg)+'</p>'+
+   inp('ra0','كلمة المرور الحالية','current-password')+'<div class="mf" hidden>'+inp('rac','الرمز من تطبيق المصادقة','one-time-code','text')+'</div>'+
+   '<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px"><button type="submit" style="flex:1;background:#dc2626;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T('تأكيد')+'</button><button type="button" class="cx" style="background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T('إلغاء')+'</button></div></form>';
+  document.body.appendChild(d);const f=d.querySelector('form'),er=d.querySelector('.er'),v=id=>(d.querySelector('#'+id)||{}).value||'';
+  const done=x=>{d.remove();res(x)};d.querySelector('.cx').onclick=()=>done(false);setTimeout(()=>d.querySelector('#ra0').focus(),50);
+  let fac=null;sb.auth.mfa.listFactors().then(({data})=>{fac=data&&data.totp&&data.totp[0];if(fac){d.querySelector('.mf').hidden=false;const x=d.querySelector('#rac');x.inputMode='numeric';x.maxLength=6}}).catch(()=>{});
+  f.onsubmit=async ev=>{ev.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');if(!v('ra0')){er.textContent=T('كلمة المرور الحالية غلط');return}b.disabled=true;try{
+    const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;if(!em){er.textContent=T('ما قدرنا: ')+'session';return}
+    const r=await sb.auth.signInWithPassword({email:em,password:v('ra0')});if(r.error){er.textContent=T('كلمة المرور الحالية غلط');return}
+    if(fac){const c=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('rac').trim()});if(c.error){er.textContent=T('الرمز غلط، حاول مرة ثانية');return}}
+    done(true)}catch(x){er.textContent=T('ما قدرنا: ')+(x&&x.message||x)}finally{b.disabled=false}}})};
  /* two-step verification with an authenticator app (TOTP) */
  const box=html=>{document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
   d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;overflow:auto';
@@ -390,7 +418,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
-         + SB + '</head>\n<body>\n' + admin + NOTES + PUB + ROWS + CHPW + '</body>\n</html>\n')
+         + SB + '</head>\n<body>\n' + admin + NOTES + ZOOM + PUB + ROWS + CHPW + '</body>\n</html>\n')
 # admin under /staging/ reads the real World inbox files of the live site (no change on the live admin)
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
