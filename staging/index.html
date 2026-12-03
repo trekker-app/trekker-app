@@ -1839,7 +1839,7 @@ async function gphFetch(id){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{})[id]
  try{await gmLoad();const {Place}=await google.maps.importLibrary('places');const g=new Place({id:m.g});await g.fetchFields({fields:['photos']});
   let L=(g.photos||[]).map(x=>({fp:gfp(x),u:x.getURI({maxWidth:1200}),by:(((x.authorAttributions||[])[0]||{}).displayName||'')}));
   if(m.pick&&m.pick.length)L=m.pick.map(fp=>L.find(x=>x.fp===fp)).filter(Boolean);
-  {const c0=L.find(x=>x.fp===(m.cover||(m.pick||[])[0]));L=c0?[c0]:[]}
+  {const c0=m.auto&&!m.cover&&!(m.pick||[]).length?L[0]:L.find(x=>x.fp===(m.cover||(m.pick||[])[0]));L=c0?[c0]:[]} /* auto = bulk-linked in admin: Google's first photo is the cover */
   GPC[id]=L;if(!L.length)return;
   if(!p._gb){p._gb=(p.gal&&p.gal.length?p.gal:[p.img||p.id]).slice();p._gc=(p.cr||[]).slice();p._gi=p.img}
   const ph=!p._gi||/^ph_/.test(p._gi);const base=ph?[]:p._gb,bc=ph?[]:p._gc;
