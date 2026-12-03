@@ -219,6 +219,74 @@ PUB = r"""
 })();
 </script>
 """
+ROWS = r"""
+<script>
+/* 2026-12-03 (Ahmed «سوه»): the review list (tk-imp) and the approved/rejected places (tk-rev) live in table review_rows, one row per place.
+   A change uploads only the rows that changed; other devices download only rows changed since their last visit.
+   Until the table exists (tools/supabase-setup-10-review.sql) the old st/rev and st/imp files keep working. */
+(function(){const sb=window.TK_SBC;if(!sb||window.TK_STAGING)return;
+ const T='review_rows',LS=localStorage,K2=['tk-rev','tk-imp'],on=()=>{try{return LS.getItem('tk-rows')==='1'}catch(e){return false}};
+ const H=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+ const en=()=>window.I18N&&I18N.lang==='en',missing=e=>/PGRST205|42P01|does not exist|schema cache/i.test(String(e&&e.code||'')+' '+String(e&&e.message||''));
+ let B={},ts='',busy=false,again=false,mine=false,pt=null;
+ const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
+ const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}};
+ function bar(t){let d=document.getElementById('tkrwb');if(!t){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkrwb';d.style.cssText='position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=t}
+ /* the local lists as rows: ok|pid, no|pid, rx|setting, imp|id */
+ function rows(){const m=new Map(),R=REVST||{};Object.keys(R.ok||{}).forEach(id=>m.set('ok|'+id,{k:'ok',id,v:R.ok[id]}));
+  (R.no||[]).forEach(id=>m.set('no|'+id,{k:'no',id:String(id),v:1}));
+  Object.keys(R).forEach(x=>{if(x!=='ok'&&x!=='no')m.set('rx|'+x,{k:'rx',id:x,v:R[x]})});
+  (IMPS||[]).forEach((it,i)=>{if(it&&it.id!=null)m.set('imp|'+it.id,{k:'imp',id:String(it.id),v:it,o:i})});return m}
+ function saveLocal(){mine=true;_stApplying=true;try{revSaveNow();impSaveNow()}finally{_stApplying=false;mine=false}}
+ function apply(list,full){
+  if(full){const R={},ok={},no=[],imp=[];B={};list.forEach(r=>{if(r.del||r.k==='meta')return;B[r.k+'|'+r.id]=r.h;
+    if(r.k==='ok')ok[r.id]=r.v;else if(r.k==='no')no.push(r.id);else if(r.k==='rx')R[r.id]=r.v;else if(r.k==='imp')imp.push(r)});
+   imp.sort((a,b)=>a.o-b.o);R.ok=ok;R.no=no;const I=imp.map(r=>r.v);
+   const ch=JSON.stringify(R)!==JSON.stringify(REVST)||JSON.stringify(I)!==JSON.stringify(IMPS);REVST=R;IMPS=I;return ch}
+  const cur=rows();let ch=0;
+  list.forEach(r=>{if(r.k==='meta')return;const key=r.k+'|'+r.id;
+   if(r.del){delete B[key];if(!cur.has(key))return;ch++;
+    if(r.k==='ok')delete REVST.ok[r.id];else if(r.k==='no')REVST.no=REVST.no.filter(x=>String(x)!==r.id);else if(r.k==='rx')delete REVST[r.id];else if(r.k==='imp')IMPS=IMPS.filter(x=>String(x.id)!==r.id);return}
+   if(B[key]===r.h)return;B[key]=r.h;const c=cur.get(key);if(c&&H(JSON.stringify(c.v))===r.h)return;ch++;
+   if(r.k==='ok')(REVST.ok=REVST.ok||{})[r.id]=r.v;else if(r.k==='no'){REVST.no=REVST.no||[];if(!REVST.no.some(x=>String(x)===r.id))REVST.no.push(r.id)}
+   else if(r.k==='rx')REVST[r.id]=r.v;else if(r.k==='imp'){const i=IMPS.findIndex(x=>String(x.id)===r.id);if(i>=0)IMPS[i]=r.v;else IMPS.push(r.v)}});
+  return ch>0}
+ async function pull(full){let a=0,list=[],mx=full?'':ts;
+  for(;;){let q=sb.from(T).select('k,id,v,h,o,del,updated_at');if(!full&&ts)q=q.gt('updated_at',new Date(Date.parse(ts)-120000).toISOString());
+   const r=await q.order('k').order('id').range(a,a+999);if(r.error)throw r.error;list=list.concat(r.data);r.data.forEach(x=>{if(!mx||x.updated_at>mx)mx=x.updated_at});
+   if(full&&list.length>1000)bar((en()?'Loading the review list ':'جاري تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
+  bar('');const ch=apply(list,full);ts=mx||ts;svB();if(ch)saveLocal();return ch}
+ async function push(){const cur=rows(),up=[],gone={};let okGone=0,okB=0,nB=0;
+  cur.forEach((r,key)=>{const h=H(JSON.stringify(r.v));if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
+  Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|')okB++;if(!cur.has(key)){const i=key.indexOf('|'),k=key.slice(0,i);(gone[k]=gone[k]||[]).push(key.slice(i+1));if(k==='ok')okGone++}});
+  if(!up.length&&!Object.keys(gone).length)return;
+  /* a page that could not load its lists must never wipe the server */
+  if(!window.TK_STOK&&(nB>20&&!cur.size||nB>100&&(cur.size<nB*0.5||okGone>50&&okGone>okB*0.3))){stWarn(en()?'This page did not load all review data, so nothing was saved. Reload the page.':'هالصفحة ما حملت كل بيانات المراجعة، فما حفظت شي. سوّ تحديث للصفحة.');return}
+  try{for(let i=0;i<up.length;i+=250){const b=up.slice(i,i+250);if(up.length>250)bar((en()?'Saving review ':'جاري حفظ المراجعة ')+Math.min(i+250,up.length)+' / '+up.length);
+    const r=await sb.from(T).upsert(b.map(x=>({k:x.k,id:x.id,v:x.v,h:x.h,o:x.o,del:false})));if(r.error)throw r.error;b.forEach(x=>{B[x.key]=x.h})}
+   for(const k in gone)for(let i=0;i<gone[k].length;i+=200){const ids=gone[k].slice(i,i+200);const r=await sb.from(T).update({del:true}).eq('k',k).in('id',ids);if(r.error)throw r.error;ids.forEach(id=>{delete B[k+'|'+id]})}}
+  finally{bar('');svB()}}
+ async function sync(){if(!on()||!_stReady['tk-rev'])return;if(busy){again=true;return}busy=true;
+  try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
+  finally{busy=false;if(again){again=false;setTimeout(sync,500)}}}
+ window.TK_ROWSYNC=sync;
+ const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,800)}}catch(e){}};
+ async function start(){ldB();
+  if(on()){const full=!ts||!Object.keys(B).length;
+   try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});if(ch){stReload();return}}
+   catch(e){console.warn('rows start',e);if(missing(e)){try{LS.removeItem('tk-rows')}catch(x){}location.reload();return}setTimeout(start,15000);return}
+   setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);addEventListener('focus',()=>sync());return}
+  /* first time on this device: once the old lists have loaded, check the table; the first device copies the lists into it */
+  const w=setInterval(async()=>{if(typeof DB==='undefined'||!DB||!K2.every(k=>_stReady[k]))return;clearInterval(w);
+   try{const pr=await sb.from(T).select('id').eq('k','meta').eq('id','mig').maybeSingle();if(pr.error){if(missing(pr.error))return;throw pr.error}
+    if(!pr.data){if(window._stBroken)return;try{svFlush()}catch(e){}B={};
+     const n=rows().size;bar((en()?'Moving the review list to the server… ':'جاري نقل المراجعة للسيرفر… ')+n);await push();
+     const r=await sb.from(T).upsert({k:'meta',id:'mig',v:{at:Date.now(),n},h:'m'});if(r.error)throw r.error}
+    LS.setItem('tk-rows','1');LS.removeItem('tk-rowsh');LS.removeItem('tk-rowsts');try{toast(en()?'Review list now syncs row by row':'المراجعة صارت تنحفظ على السيرفر مكان مكان')}catch(e){}setTimeout(()=>location.reload(),800)}
+   catch(e){console.warn('rows move',e);bar('')}},1000)}
+ start()})();
+</script>
+"""
 CHPW = r"""
 <script>
 /* Change password (signed in), or set a new one after the email reset link (recovery=true). */
@@ -281,7 +349,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
-         + SB + '</head>\n<body>\n' + admin + PUB + CHPW + '</body>\n</html>\n')
+         + SB + '</head>\n<body>\n' + admin + PUB + ROWS + CHPW + '</body>\n</html>\n')
 # admin under /staging/ reads the real World inbox files of the live site (no change on the live admin)
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
