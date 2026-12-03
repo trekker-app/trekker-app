@@ -13615,5 +13615,462 @@
 "im_mt_grandmasterspalace": {
 "n": "قصر السيد الأعظم",
 "oldn": "قصر الرئيس الأعظم"
+},
+"im_in_agrafort": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A red sandstone Mughal fortress on the Yamuna, whose windows look out across the river to the Taj Mahal.",
+"oldden": "This verified historical & cultural site is in Rakabganj, Agra, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_ahdoos": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A long-standing Srinagar restaurant known for traditional Kashmiri cooking and wazwan feasts.",
+"oldden": "This verified halal restaurant is in Residency Road, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for a halal-focused meal convenient for Gulf families.",
+"q": "Ahdoos, Residency Road, Srinagar, الهند",
+"oldq": "Ahdoos, Residency Road, Kashmir (Srinagar), الهند"
+},
+"im_in_alappuzhabackwaterhouseboat": {
+"city": "ألابوزا",
+"oldcity": "Kerala",
+"cityEn": "Alappuzha",
+"den": "Drift through Kerala's backwater canals on a traditional houseboat, past coconut palms and quiet villages.",
+"oldden": "This verified activity & experience is in Alappuzha, Kerala, with an active official or current map listing. It is a useful choice for an organized experience during the trip.",
+"n": "المياه الخلفية في ألابوزا",
+"oldn": "قارب سكني في مياه ألابوزا الخلفية",
+"en": "Alappuzha Backwaters",
+"olden": "Alappuzha Backwater Houseboat",
+"q": "Alappuzha Backwaters, Alappuzha, Kerala, الهند",
+"oldq": "Alappuzha Backwater Houseboat, Alappuzha, Kerala, الهند"
+},
+"im_in_basilicaofbomjesus": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A UNESCO-listed Baroque church in Old Goa and one of the region's best-known landmarks.",
+"oldden": "This verified religious & cultural site is in Old Goa, Goa, with an active official or current map listing. It is a useful choice for architecture, heritage and quiet reflection."
+},
+"im_in_calangutebeach": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "North Goa's biggest and liveliest beach, with water sports and plenty of places to eat.",
+"oldden": "This verified beach is in Calangute, Goa, with an active official or current map listing. It is a useful choice for a scenic coastal break."
+},
+"im_in_dachigamnationalparkdaytrip": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A green mountain reserve near Srinagar and home of the rare Kashmir stag, the hangul.",
+"oldden": "This verified day trip is in Dachigam / Srinagar outskirts, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for a structured excursion beyond the city centre.",
+"n": "متنزه داتشيغام الوطني",
+"oldn": "رحلة يومية إلى متنزه داتشيغام الوطني",
+"en": "Dachigam National Park",
+"olden": "Dachigam National Park Day Trip",
+"q": "Dachigam National Park, Srinagar, الهند",
+"oldq": "Dachigam National Park Day Trip, Dachigam / Srinagar outskirts, Kashmir (Srinagar), الهند"
+},
+"im_in_dallakeshikararide": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "Glide across Dal Lake in a wooden shikara boat, past floating gardens and houseboats.",
+"oldden": "This verified activity & experience is in Boulevard Road / Dal Lake, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for an organized experience during the trip.",
+"q": "Dal Lake Shikara Ride, Boulevard Road / Dal Lake, Srinagar, الهند",
+"oldq": "Dal Lake Shikara Ride, Boulevard Road / Dal Lake, Kashmir (Srinagar), الهند"
+},
+"im_in_dillihaatina": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "An open-air crafts market bringing together handicrafts from every Indian state, with stalls serving regional food.",
+"oldden": "This verified market is in INA, Delhi, with an active official or current map listing. It is a useful choice for local browsing and regional products."
+},
+"im_in_dudhsagarfallsdaytrip": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "Towering falls that pour like milk through the forest, with a railway line famously passing right beside them.",
+"oldden": "This verified day trip is in Mollem, Goa, with an active official or current map listing. It is a useful choice for a structured excursion beyond the city centre.",
+"n": "شلالات دودساغار",
+"oldn": "رحلة يومية إلى شلالات دودساغار",
+"en": "Dudhsagar Falls",
+"olden": "Dudhsagar Falls Day Trip",
+"q": "Dudhsagar Falls, Mollem, Goa, الهند",
+"oldq": "Dudhsagar Falls Day Trip, Mollem, Goa, الهند"
+},
+"im_in_eravikulamnationalpark": {
+"city": "مونار",
+"oldcity": "Kerala",
+"cityEn": "Munnar",
+"den": "Rolling green highlands near Munnar, home to the rare Nilgiri tahr and sweeping mountain views.",
+"oldden": "This verified park & nature is in Munnar, Kerala, with an active official or current map listing. It is a useful choice for fresh air, scenery and an unhurried walk."
+},
+"im_in_fatehpursikridaytrip": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A red sandstone Mughal city abandoned soon after it was built, now a UNESCO World Heritage Site near Agra.",
+"oldden": "This verified day trip is in Fatehpur Sikri, Agra, with an active official or current map listing. It is a useful choice for a structured excursion beyond the city centre.",
+"n": "فاتحبور سيكري",
+"oldn": "رحلة يومية إلى فاتحبور سيكري",
+"en": "Fatehpur Sikri",
+"olden": "Fatehpur Sikri Day Trip",
+"q": "Fatehpur Sikri, Fatehpur Sikri, Agra, الهند",
+"oldq": "Fatehpur Sikri Day Trip, Fatehpur Sikri, Agra, الهند"
+},
+"im_in_fontainhasheritagewalk": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "Panaji's old Latin quarter, with colourful houses and Portuguese balconies made for strolling and photos.",
+"oldden": "This verified activity & experience is in Panaji, Goa, with an active official or current map listing. It is a useful choice for an organized experience during the trip.",
+"n": "حي فونتينهاس",
+"oldn": "جولة تراثية في فونتينهاس",
+"en": "Fontainhas",
+"olden": "Fontainhas Heritage Walk",
+"q": "Fontainhas, Panaji, Goa, الهند",
+"oldq": "Fontainhas Heritage Walk, Panaji, Goa, الهند"
+},
+"im_in_fortkochiwaterfront": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "A seaside promenade famous for its giant Chinese fishing nets and its sunsets.",
+"oldden": "This verified historical & cultural site is in Fort Kochi, Kerala, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_grandhyattkochibolgatty": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "A luxury hotel on Bolgatty Island overlooking the backwaters and Kochi harbour.",
+"oldden": "This verified hotel & resort is in Bolgatty, Kochi, Kerala, with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area."
+},
+"im_in_hazratbalshrine": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A white-domed shrine on the shore of Dal Lake, one of the most revered sites for Kashmir's Muslims.",
+"oldden": "This verified religious & cultural site is in Hazratbal, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for architecture, heritage and quiet reflection.",
+"q": "Hazratbal Shrine, Hazratbal, Srinagar, الهند",
+"oldq": "Hazratbal Shrine, Hazratbal, Kashmir (Srinagar), الهند"
+},
+"im_in_humayunstomb": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A UNESCO-listed Mughal tomb with grand gardens and a majestic dome, seen as the inspiration for the Taj Mahal.",
+"oldden": "This verified historical & cultural site is in Nizamuddin, Delhi, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_indianaccent": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "An upscale restaurant serving inventive modern Indian cuisine, among Delhi's best known.",
+"oldden": "This verified restaurant is in Lodhi Road, Delhi, with an active official or current map listing. It is a useful choice for a relaxed local meal with family or friends."
+},
+"im_in_itmaduddaulahstomb": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A marble tomb inlaid with semi-precious stones, nicknamed the “Baby Taj”.",
+"oldden": "This verified historical & cultural site is in Moti Bagh, Agra, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_jamamasjiddelhi": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "One of India's largest mosques, built by Shah Jahan, with white domes, tall minarets and a vast courtyard.",
+"oldden": "This verified religious & cultural site is in Old Delhi, Delhi, with an active official or current map listing. It is a useful choice for architecture, heritage and quiet reflection."
+},
+"im_in_kalakriticulturalandconventioncenter": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A cultural centre staging a large theatre show that tells the story of how the Taj Mahal was built.",
+"oldden": "This verified family attraction is in Fatehabad Road, Agra, with an active official or current map listing. It is a useful choice for a family-friendly outing."
+},
+"im_in_karimsjamamasjid": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A legendary eatery beside Jama Masjid for over a century, famous for kebabs and Mughlai korma.",
+"oldden": "This verified halal restaurant is in Old Delhi, Delhi, with an active official or current map listing. It is a useful choice for a halal-focused meal convenient for Gulf families."
+},
+"im_in_keralafolkloremuseum": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "A museum in traditional wooden architecture holding masks, costumes and folk art of South India.",
+"oldden": "This verified museum is in Thevara, Kochi, Kerala, with an active official or current map listing. It is a useful choice for indoor culture and local stories."
+},
+"im_in_kumarakombirdsanctuarydaytrip": {
+"city": "كوماراكوم",
+"oldcity": "Kerala",
+"cityEn": "Kumarakom",
+"den": "A green lakeside sanctuary among mangroves that draws migratory birds.",
+"oldden": "This verified day trip is in Kumarakom, Kerala, with an active official or current map listing. It is a useful choice for a structured excursion beyond the city centre.",
+"n": "محمية كوماراكوم للطيور",
+"oldn": "رحلة يومية إلى محمية كوماراكوم للطيور",
+"en": "Kumarakom Bird Sanctuary",
+"olden": "Kumarakom Bird Sanctuary Day Trip",
+"q": "Kumarakom Bird Sanctuary, Kumarakom, Kerala, الهند",
+"oldq": "Kumarakom Bird Sanctuary Day Trip, Kumarakom, Kerala, الهند"
+},
+"im_in_lodhigarden": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A peaceful green park dotted with 15th-century tombs, a favourite for morning walks.",
+"oldden": "This verified park & nature is in Lodhi Estate, Delhi, with an active official or current map listing. It is a useful choice for fresh air, scenery and an unhurried walk."
+},
+"im_in_lulumallkochi": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "One of India's largest shopping malls, with brands, restaurants and family entertainment.",
+"oldden": "This verified shopping is in Edappally, Kochi, Kerala, with an active official or current map listing. It is a useful choice for shopping in a well-known visitor area."
+},
+"im_in_malldegoa": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A modern mall in Porvorim with shops, restaurants and a cinema.",
+"oldden": "This verified shopping is in Porvorim, Goa, with an active official or current map listing. It is a useful choice for shopping in a well-known visitor area."
+},
+"im_in_mapusamarket": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A lively local market at its busiest on Fridays, selling fruit, spices and local crafts.",
+"oldden": "This verified market is in Mapusa, Goa, with an active official or current map listing. It is a useful choice for local browsing and regional products."
+},
+"im_in_marinedrivekochi": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "A waterfront promenade in Ernakulam, ideal for an evening stroll and the sunset.",
+"oldden": "This verified viewpoint is in Ernakulam, Kerala, with an active official or current map listing. It is a useful choice for wide views and memorable photographs."
+},
+"im_in_mattancherrypalace": {
+"city": "كوتشي",
+"oldcity": "Kerala",
+"cityEn": "Kochi",
+"den": "A historic palace also known as the Dutch Palace, with fine murals depicting Indian epics.",
+"oldden": "This verified museum is in Mattancherry, Kochi, Kerala, with an active official or current map listing. It is a useful choice for indoor culture and local stories."
+},
+"im_in_mehtabbagh": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A garden on the riverbank opposite the Taj Mahal and the best spot to take it in at sunset.",
+"oldden": "This verified viewpoint is in Yamuna north bank, Agra, with an active official or current map listing. It is a useful choice for wide views and memorable photographs."
+},
+"im_in_munnarteamuseum": {
+"city": "مونار",
+"oldcity": "Kerala",
+"cityEn": "Munnar",
+"den": "A museum set among tea estates that tells the story of tea and how it is made, with a tasting.",
+"oldden": "This verified museum is in Munnar, Kerala, with an active official or current map listing. It is a useful choice for indoor culture and local stories."
+},
+"im_in_nationalmuseumnewdelhi": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "One of India's largest museums, showing treasures of Indian civilisations spanning thousands of years.",
+"oldden": "This verified museum is in Janpath, Delhi, with an active official or current map listing. It is a useful choice for indoor culture and local stories."
+},
+"im_in_nationalzoologicalpark": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A large zoo near Delhi's Old Fort, a green family outing.",
+"oldden": "This verified family attraction is in Mathura Road, Delhi, with an active official or current map listing. It is a useful choice for a family-friendly outing."
+},
+"im_in_nishatbagh": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A terraced Mughal garden stepping down to Dal Lake, with water channels and giant chinar trees.",
+"oldden": "This verified park & nature is in Nishat, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for fresh air, scenery and an unhurried walk.",
+"q": "Nishat Bagh, Nishat, Srinagar, الهند",
+"oldq": "Nishat Bagh, Nishat, Kashmir (Srinagar), الهند"
+},
+"im_in_palolembeach": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A quiet crescent bay lined with coconut palms, one of South Goa's most beautiful beaches.",
+"oldden": "This verified beach is in Canacona, Goa, with an active official or current map listing. It is a useful choice for a scenic coastal break."
+},
+"im_in_paragonrestaurant": {
+"city": "كوزيكود",
+"oldcity": "Kerala",
+"cityEn": "Kozhikode",
+"den": "A Kozhikode restaurant famous for decades for its Malabar biryani and seafood.",
+"oldden": "This verified halal restaurant is in Kozhikode, Kerala, with an active official or current map listing. It is a useful choice for a halal-focused meal convenient for Gulf families."
+},
+"im_in_parimahal": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A terraced Mughal palace on the hillside with sweeping views over Dal Lake and the city.",
+"oldden": "This verified viewpoint is in Zabarwan Hills, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for wide views and memorable photographs.",
+"q": "Pari Mahal, Zabarwan Hills, Srinagar, الهند",
+"oldq": "Pari Mahal, Zabarwan Hills, Kashmir (Srinagar), الهند"
+},
+"im_in_pinchofspice": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A well-known Agra restaurant serving richly flavoured North Indian dishes.",
+"oldden": "This verified restaurant is in Fatehabad Road, Agra, with an active official or current map listing. It is a useful choice for a relaxed local meal with family or friends."
+},
+"im_in_poloviewmarket": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "An old Srinagar market for shawls, Kashmiri crafts and dried fruit and nuts.",
+"oldden": "This verified shopping is in Residency Road, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for shopping in a well-known visitor area.",
+"q": "Polo View Market, Residency Road, Srinagar, الهند",
+"oldq": "Polo View Market, Residency Road, Kashmir (Srinagar), الهند"
+},
+"im_in_qutubminar": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A soaring 12th-century stone minaret with intricate carvings and a UNESCO World Heritage Site.",
+"oldden": "This verified historical & cultural site is in Mehrauli, Delhi, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_reismagosfort": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A restored Portuguese fort at the river mouth with lovely views of the sea and Panaji.",
+"oldden": "This verified historical & cultural site is in Reis Magos, Goa, with an active official or current map listing. It is a useful choice for local history and architecture."
+},
+"im_in_ritzclassic": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A popular Panaji restaurant known for Goan-style fish and curry.",
+"oldden": "This verified restaurant is in Panaji, Goa, with an active official or current map listing. It is a useful choice for a relaxed local meal with family or friends."
+},
+"im_in_sadarbazaaragra": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A busy local market for leather goods, textiles and local sweets.",
+"oldden": "This verified market is in Sadar Bazaar, Agra, with an active official or current map listing. It is a useful choice for local browsing and regional products."
+},
+"im_in_sahakarispicefarm": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "Tour a spice farm and discover pepper, cardamom and cinnamon, with a local lunch.",
+"oldden": "This verified family attraction is in Ponda, Goa, with an active official or current map listing. It is a useful choice for a family-friendly outing."
+},
+"im_in_selectcitywalk": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A large mall in Saket with international brands, restaurants and open-air spaces.",
+"oldden": "This verified shopping is in Saket, Delhi, with an active official or current map listing. It is a useful choice for shopping in a well-known visitor area."
+},
+"im_in_shalimarbagh": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A historic Mughal garden with cascades and tiered fountains, among the most beautiful in Kashmir.",
+"oldden": "This verified park & nature is in Shalimar, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for fresh air, scenery and an unhurried walk.",
+"q": "Shalimar Bagh, Shalimar, Srinagar, الهند",
+"oldq": "Shalimar Bagh, Shalimar, Kashmir (Srinagar), الهند"
+},
+"im_in_sheroeshangout": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "An inspiring café run by acid attack survivors, a moving human experience in Agra.",
+"oldden": "This verified cafe is in Fatehabad Road, Agra, with an active official or current map listing. It is a useful choice for coffee, breakfast or a light break."
+},
+"im_in_spsmuseum": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A long-established Srinagar museum showing manuscripts, crafts, carpets and Kashmiri heritage.",
+"oldden": "This verified museum is in Lal Mandi, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for indoor culture and local stories.",
+"q": "SPS Museum, Lal Mandi, Srinagar, الهند",
+"oldq": "SPS Museum, Lal Mandi, Kashmir (Srinagar), الهند"
+},
+"im_in_sukoonhouseboat": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A luxury houseboat on Dal Lake, a calm Kashmiri stay with mountain views.",
+"oldden": "This verified hotel & resort is in Srinagar tourist area, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area.",
+"q": "Sukoon Houseboat, Srinagar tourist area, Srinagar, الهند",
+"oldq": "Sukoon Houseboat, Srinagar tourist area, Kashmir (Srinagar), الهند"
+},
+"im_in_tajexoticaresortspagoa": {
+"city": "غوا",
+"oldcity": "Goa",
+"cityEn": "Goa",
+"den": "A luxury resort on Benaulim beach with wide gardens, pools and a spa.",
+"oldden": "This verified hotel & resort is in Benaulim, Goa, with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area."
+},
+"im_in_tajnaturewalk": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A quiet green trail among the trees that reveals the Taj Mahal from different angles.",
+"oldden": "This verified park & nature is in East Gate, Agra, with an active official or current map listing. It is a useful choice for fresh air, scenery and an unhurried walk."
+},
+"im_in_tdimallagra": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A small mall on Fatehabad Road, close to the Taj Mahal hotels.",
+"oldden": "This verified shopping is in Fatehabad Road, Agra, with an active official or current map listing. It is a useful choice for shopping in a well-known visitor area."
+},
+"im_in_thelalitgrandpalacesrinagar": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A former royal palace turned luxury hotel, set in wide gardens overlooking Dal Lake.",
+"oldden": "This verified hotel & resort is in Gupkar Road, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area.",
+"q": "The Lalit Grand Palace Srinagar, Gupkar Road, Srinagar, الهند",
+"oldq": "The Lalit Grand Palace Srinagar, Gupkar Road, Kashmir (Srinagar), الهند"
+},
+"im_in_theoberoiamarvilas": {
+"city": "أغرا",
+"oldcity": "Agra",
+"cityEn": "Agra",
+"den": "A luxury hotel steps from the Taj Mahal, where every room looks out on the white mausoleum.",
+"oldden": "This verified hotel & resort is in Taj East Gate, Agra, with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area."
+},
+"im_in_theoberoinewdelhi": {
+"city": "دلهي",
+"oldcity": "Delhi",
+"cityEn": "Delhi",
+"den": "A long-established luxury hotel overlooking Humayun's Tomb and the golf course, in the heart of the capital.",
+"oldden": "This verified hotel & resort is in Dr Zakir Hussain Marg, Delhi, with an active official or current map listing. It is a useful choice for a practical base in a visitor-friendly area."
+},
+"im_in_winterfellcafe": {
+"city": "سريناغار",
+"oldcity": "Kashmir (Srinagar)",
+"cityEn": "Srinagar",
+"den": "A cosy Srinagar café with a relaxed feel, desserts and hot drinks.",
+"oldden": "This verified cafe is in Boulevard Road, Kashmir (Srinagar), with an active official or current map listing. It is a useful choice for coffee, breakfast or a light break.",
+"q": "Winterfell Café, Boulevard Road, Srinagar, الهند",
+"oldq": "Winterfell Café, Boulevard Road, Kashmir (Srinagar), الهند"
+},
+"im_in_kovalambeach": {
+"city": "كوفالام",
+"oldcity": "Kerala",
+"cityEn": "Kovalam",
+"den": "A crescent beach with a red-and-white lighthouse, one of South India's best known.",
+"oldden": "This verified beach is in Kovalam, Kerala, with an active official or current map listing. It is a useful choice for a scenic coastal break."
 }
 }

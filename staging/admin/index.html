@@ -2127,10 +2127,10 @@ function migAllToReview(){if(REVST.mig===MIG_ALL)return;const f=document.getElem
 async function descFix(){if(!/^https:$/.test(location.protocol)||window.TK_STAGING)return;try{if(localStorage.getItem('tk-rev')!==JSON.stringify(REVST)||localStorage.getItem('tk-imp')!==JSON.stringify(IMPS))return}catch(e){return}
  let M;try{const r=await fetch(inboxBase()+'descfix.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;M=await r.json()}catch(e){return}if(!M||typeof M!=='object')return;
  const same=(a,b)=>String(a||'').trim()===String(b||'').trim();let nr=0,ni=0;const ps=[];
- Object.keys(M).forEach(pid=>{const x=M[pid];if(!x||!(x.ar||x.n||x.q||x.en||x.del))return;const o=REVST.ok[pid];
+ Object.keys(M).forEach(pid=>{const x=M[pid];if(!x||!(x.ar||x.n||x.q||x.en||x.del||x.city||x.den))return;const o=REVST.ok[pid];
   /* 2026-12-03 (Ahmed «عدلها»): also English name (en/olden), map search text (q/oldq), and removing a duplicate (del) */
   if(x.del){if(o){delete REVST.ok[pid];REVST.no.includes(pid)||REVST.no.push(pid);DELP.includes(pid)||DELP.push(pid);delSave();S.places=S.places.filter(p=>p.id!==pid);toAppSend({t:'del',id:pid,q:1});nr++}return}
-  const fixQ=a=>{let c=0;if(x.q&&a&&same(a.q,x.oldq)&&!same(a.q,x.q)){a.q=x.q;c=1}if(x.en&&a&&same(a.en,x.olden)&&!same(a.en,x.en)){a.en=x.en;c=1}return c};
+  const fixQ=a=>{let c=0;if(x.q&&a&&same(a.q,x.oldq)&&!same(a.q,x.q)){a.q=x.q;c=1}if(x.en&&a&&same(a.en,x.olden)&&!same(a.en,x.en)){a.en=x.en;c=1}if(x.city&&a&&same(a.city,x.oldcity)&&!same(a.city,x.city)){a.city=x.city;if(x.cityEn)a.cityEn=x.cityEn;c=1}if(x.den&&a&&same((a.dtr||{}).en,x.oldden)&&!same((a.dtr||{}).en,x.den)){a.dtr=Object.assign({},a.dtr,{en:x.den});c=1}return c}; /* 2026-12-03 India: Arabic city (city/oldcity + cityEn) and English description (den/oldden) */
   const fixN=a=>{if(x.n&&a&&same(a.n,x.oldn)&&!same(a.n,x.n)){if(a.n&&!a.en&&!/[\u0600-\u06FF]/.test(a.n))a.en=a.n;a.n=x.n;return 1}return 0}; /* Arabic name too, when the file had a local/English name in the Arabic column */
   if(o&&o.p){let ch=0;if(x.ar&&!same(o.p.desc,x.ar)&&same(o.p.desc,x.old)&&!(EDITS[pid]&&EDITS[pid].desc)){o.p.desc=x.ar;ch=1}if(fixQ(o.p))ch=1;if(!(EDITS[pid]&&EDITS[pid].n)&&fixN(o.p)){o.n=x.n;ch=1}if(ch){ps.push(o.p);nr++}}
   IMPS.forEach(r=>{if(r.pid===pid&&r.app){let ch=0;if(x.ar&&!same(r.app.desc,x.ar)&&same(r.app.desc,x.old)){r.app.desc=x.ar;ch=1}if(fixQ(r.app))ch=1;if(fixN(r.app)){if(r.f&&r.f.name)r.f.name[0]=x.n;ch=1}ni+=ch}});
