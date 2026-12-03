@@ -2428,6 +2428,14 @@
    "name": "2026-12-04.xlsx",
    "country": "Kenya",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-04-souqs.xlsx",
+   "path": "kuwait-2026-12-04-91b6c5c1.xlsx",
+   "name": "2026-12-04-souqs.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-04",
+   "v": "91b6c5c1"
   }
  ]
 }
