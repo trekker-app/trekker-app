@@ -797,6 +797,69 @@
    "name": "2026-12-03-all.xlsx",
    "country": "Vietnam",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-03-all-1.xlsx",
+   "path": "azerbaijan-2026-12-03-e98626b0.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Egypt/2026-12-03-all-1.xlsx",
+   "path": "egypt-2026-12-03-cdee0875.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Egypt",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:France/2026-12-03-all-1.xlsx",
+   "path": "france-2026-12-03-248f908b.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "France",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Italy/2026-12-03-all-1.xlsx",
+   "path": "italy-2026-12-03-aa91bfe8.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Italy",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Japan/2026-12-03-all-1.xlsx",
+   "path": "japan-2026-12-03-7dad851b.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Japan",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Morocco/2026-12-03-all-1.xlsx",
+   "path": "morocco-2026-12-03-674dd0bc.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Morocco",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Philippines/2026-12-03-all-1.xlsx",
+   "path": "philippines-2026-12-03-208e855f.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Philippines",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Sri Lanka/2026-12-03-all-1.xlsx",
+   "path": "sri-lanka-2026-12-03-d000b616.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Sri Lanka",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Switzerland/2026-12-03-all-1.xlsx",
+   "path": "switzerland-2026-12-03-a0ef4627.xlsx",
+   "name": "2026-12-03-all-1.xlsx",
+   "country": "Switzerland",
+   "date": "2026-12-03"
   }
  ]
 }
