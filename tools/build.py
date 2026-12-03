@@ -219,13 +219,20 @@ table tr:hover td{background:rgba(127,127,127,.06)}
 
 ZOOM = r"""
 <script>
-/* 2026-12-03 (Ahmed «خل اقدر اسوي زوم… وزوم اوت»): − / + buttons to zoom the whole admin, remembered per device. */
+/* 2026-12-03 (Ahmed «خل اقدر اسوي زوم… وزوم اوت»): − / + to zoom the admin, remembered per device.
+   2026-12-04 (Ahmed «الزوم خله بالقائمة… ليش لما اسوي زوم اوت تختفي الازرار»): the control lives in the menu (phone: «القائمة» sheet, desktop: sidebar foot),
+   and only the page content (.main + popups) is zoomed. The bottom bar, menu and sidebar keep their size, so nothing disappears. */
 (function(){const K='tk-zoom',S=[.7,.8,.9,1,1.1,1.25,1.4,1.6];let z=1;try{z=parseFloat(localStorage.getItem(K))||1}catch(e){}
- const set=v=>{z=Math.min(1.6,Math.max(.7,Math.round(v*100)/100));document.documentElement.style.zoom=z===1?'':z;try{localStorage.setItem(K,String(z))}catch(e){}let zs=document.getElementById('tkzoomcss');if(!zs){zs=document.createElement('style');zs.id='tkzoomcss';document.head.appendChild(zs)}zs.textContent=z===1?'':'html .app{min-height:calc(100vh / '+z+')!important}html .side,html .phone-col{height:calc(100vh / '+z+')!important}html body.m-app .phone-col{height:calc(100dvh / '+z+')!important}html #tknotes{width:min(560px,calc(100vw / '+z+' - 24px));max-height:calc(60vh / '+z+')}'; /* full-screen layout at any zoom (100vh is not zoomed) */const bx=document.getElementById('tkzoom');if(bx)bx.style.zoom=z===1?'':String(1/z);const t=document.querySelector('#tkzoom .zv');if(t)t.textContent=Math.round(z*100)+'%'}; /* the control itself keeps its size */
+ const css=document.createElement('style');document.head.appendChild(css);
+ const paint=()=>document.querySelectorAll('.tkz .zv').forEach(t=>t.textContent=Math.round(z*100)+'%');
+ const set=v=>{z=Math.min(1.6,Math.max(.7,Math.round(v*100)/100));try{localStorage.setItem(K,String(z))}catch(e){}css.textContent=z===1?'':'.main,#modal>*{zoom:'+z+'}';paint()};
  const step=d=>{const i=S.findIndex(x=>x>=z-.001);set(S[Math.min(S.length-1,Math.max(0,(i<0?3:i)+d))])};
- const st=document.createElement('style');st.textContent='#tkzoom{position:fixed;left:12px;bottom:12px;z-index:10040;display:flex;align-items:center;gap:2px;background:rgba(15,23,42,.88);color:#fff;border:1px solid #475569;border-radius:999px;padding:3px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3)}#tkzoom button{width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:19px;line-height:1;cursor:pointer}#tkzoom button:hover{background:rgba(255,255,255,.12)}#tkzoom .zv{min-width:44px;text-align:center;cursor:pointer;direction:ltr}@media(max-width:860px){#tkzoom{bottom:calc(92px + env(safe-area-inset-bottom));opacity:.85}#tkzoom button{width:30px;height:30px;font-size:17px}#tkzoom .zv{min-width:38px;font-size:12px}}';document.head.appendChild(st);
- const b=document.createElement('div');b.id='tkzoom';b.setAttribute('dir','ltr');b.innerHTML='<button type="button" aria-label="Zoom out" title="تصغير">−</button><span class="zv" title="رجّع الحجم الطبيعي"></span><button type="button" aria-label="Zoom in" title="تكبير">+</button>';
- const [o,v,i]=b.children;o.onclick=()=>step(-1);i.onclick=()=>step(1);v.onclick=()=>set(1);document.body.appendChild(b);set(z);
+ window.tkZoom=d=>d===0?set(1):step(d);
+ const st=document.createElement('style');st.textContent='.tkz{display:flex;align-items:center;justify-content:space-between;gap:6px;direction:ltr;border-radius:14px;padding:4px;margin-top:8px;border:1px solid var(--line,#475569);background:var(--panel,rgba(255,255,255,.06))}.tkz button{width:40px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}.tkz button:hover{background:rgba(127,127,127,.15)}.tkz .zv{flex:1;text-align:center;font:600 13px system-ui,sans-serif;cursor:pointer}.side-foot .tkz{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}';document.head.appendChild(st);
+ const box=()=>{const d=document.createElement('div');d.className='tkz';d.innerHTML='<button type="button" aria-label="Zoom out" title="تصغير" onclick="tkZoom(-1)">−</button><span class="zv" title="رجّع الحجم الطبيعي" onclick="tkZoom(0)"></span><button type="button" aria-label="Zoom in" title="تكبير" onclick="tkZoom(1)">+</button>';return d};
+ const sf=document.querySelector('.side-foot');if(sf)sf.insertBefore(box(),sf.firstChild);
+ if(typeof mmOpen==='function'){const o=mmOpen;window.mmOpen=function(){o.apply(this,arguments);const mm=document.querySelector('#mmenu .mm');if(mm&&!mm.querySelector('.tkz')){const b=box();b.style.margin='0 0 10px';const h=mm.querySelector('h3');h?h.after(b):mm.prepend(b)}paint()}}
+ set(z);
 })();
 </script>
 """
