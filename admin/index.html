@@ -935,7 +935,7 @@ const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="�
 let _gvRun=false;
 async function gvRun(){if(_gvRun||!window.TK_GM_KEY||window.TK_GM_FAIL)return;_gvRun=true;let n=0;
  try{const {Place}=await (gmLoadA().then(()=>google.maps.importLibrary('places')));
-  for(;;){const r=S.review.find(x=>!x._gvT&&(gvSt(x)==='wait'||(x.app&&x.app.gv==='one'&&!x.app.gv2&&!x.app.gvMan)));if(!r)break;r._gvT=1;const q=gvQ(r);
+  for(;;){const need=x=>!x._gvT&&(gvSt(x)==='wait'||(x.app&&x.app.gv==='one'&&!x.app.gv2&&!x.app.gvMan));/* 2026-12-03: the place open on screen first, then its city, then the rest */const r=(S.rSel&&S.review.find(x=>x.id===S.rSel&&need(x)))||(S.rCity&&S.review.find(x=>need(x)&&rvCC(x)+'|'+rvCity(x)===S.rCity))||S.review.find(need);if(!r)break;r._gvT=1;const q=gvQ(r);
    try{let ids;if(r.app.gv==='one'&&r.app.ml&&/query_place_id=/.test(r.app.ml))ids=[decodeURIComponent(r.app.ml.split('query_place_id=')[1].split('&')[0])];
     else{const res=await Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3});ids=(res.places||[]).map(x=>x.id)}
     if(ids.length===1){r.app.ml=gvLink(q,ids[0]);r.app.gv='one';
@@ -943,7 +943,7 @@ async function gvRun(){if(_gvRun||!window.TK_GM_KEY||window.TK_GM_FAIL)return;_g
      const q2=(r.app.nl?[r.app.nl,r.app.cityEn||r.app.city]:[r.app.n||r.f.name[0],r.app.city,r.app.cc?ccName(r.app.cc):'']).filter(Boolean).join(' ');r.app.gv2=1;
      if(q2&&q2.trim().toLowerCase()!==q.trim().toLowerCase()){await new Promise(z=>setTimeout(z,350));try{const r2=await Place.searchByText({textQuery:q2,fields:['id'],maxResultCount:3});const i2=(r2.places||[]).map(x=>x.id);if(i2.includes(ids[0]))r.app.gv='ok'}catch(e){}}}
     else{r.app.gv=ids.length?'multi':'none';r.app.gids=ids;r.app.gq=q}
-    n++;if(n%10===0)impSave()}catch(e){console.warn('gv',e);if(window.TK_GM_FAIL||/API_KEY|not authorized|activated|PERMISSION|billing/i.test(String(e&&e.message)))break}
+    n++;if(n%10===0)impSave();/* show the new ✓/🟡/⚠️ as they come, not only when the whole queue is done */if((n%5===0||r.id===S.rSel)&&cur()==='review'&&!S.editing&&!(document.getElementById('modal')||{}).innerHTML)render(true)}catch(e){console.warn('gv',e);if(window.TK_GM_FAIL||/API_KEY|not authorized|activated|PERMISSION|billing/i.test(String(e&&e.message)))break}
    await new Promise(z=>setTimeout(z,350))}}catch(e){console.warn('gv load',e)}
  if(n){impSave();if(cur()==='review')render(true)}_gvRun=false}
 function gvYes(id){const r=S.review.find(x=>x.id===id);if(!r)return;r.app.gv='ok';impSave();toast('تثبّت الموقع ✓');render(true)}
