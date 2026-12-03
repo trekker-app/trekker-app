@@ -195,6 +195,28 @@ NOTES = r"""
 })();
 </script>
 """
+GLASS = r"""
+<style id="tkglass">
+/* 2026-12-03 (Ahmed «سو الويب قلاس ستايل»): frosted-glass look for the whole admin, light + dark. */
+:root{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.66);--glb:rgba(255,255,255,.78);--glh:rgba(255,255,255,.95);--gls:0 10px 34px rgba(15,23,42,.08);--glside:rgba(15,23,42,.86);
+ --glbg:radial-gradient(900px 600px at 100% -10%,rgba(29,95,180,.20),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(201,180,138,.22),transparent 60%),radial-gradient(900px 700px at 60% 110%,rgba(124,58,237,.12),transparent 60%),#eef1f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:rgba(23,27,38,.55);--gl2:rgba(255,255,255,.05);--glb:rgba(255,255,255,.09);--glh:rgba(255,255,255,.07);--gls:0 10px 34px rgba(0,0,0,.35);--glside:rgba(8,10,15,.62);
+ --glbg:radial-gradient(900px 600px at 100% -10%,rgba(201,180,138,.16),transparent 60%),radial-gradient(800px 600px at -10% 40%,rgba(29,95,180,.18),transparent 60%),radial-gradient(900px 700px at 60% 110%,rgba(124,58,237,.10),transparent 60%),#07090d}}}
+:root[data-theme="dark"]{--gl:rgba(23,27,38,.55);--gl2:rgba(255,255,255,.05);--glb:rgba(255,255,255,.09);--glh:rgba(255,255,255,.07);--gls:0 10px 34px rgba(0,0,0,.35);--glside:rgba(8,10,15,.62);
+ --glbg:radial-gradient(900px 600px at 100% -10%,rgba(201,180,138,.16),transparent 60%),radial-gradient(800px 600px at -10% 40%,rgba(29,95,180,.18),transparent 60%),radial-gradient(900px 700px at 60% 110%,rgba(124,58,237,.10),transparent 60%),#07090d}
+html,body{background:var(--glbg)!important;background-attachment:fixed!important}
+.card,.gcard,.qdd,.lgdd{background:var(--gl)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh),var(--gls)!important;border-radius:18px}
+.qi,.upht,.pc{background:var(--gl2)!important;border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh)}
+.btn,.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp{background:var(--gl2)!important;border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh)}
+.seg{background:var(--gl2)!important}
+.side{background:var(--glside)!important;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border-inline-end:1px solid rgba(255,255,255,.08)!important}
+.modal{background:rgba(10,12,18,.32)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gate{background:var(--glbg)!important}
+.modal .card{background:var(--gl)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+table tr:hover td{background:rgba(127,127,127,.06)}
+</style>
+"""
+
 ZOOM = r"""
 <script>
 /* 2026-12-03 (Ahmed «خل اقدر اسوي زوم… وزوم اوت»): − / + buttons to zoom the whole admin, remembered per device. */
@@ -418,7 +440,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
-         + SB + '</head>\n<body>\n' + admin + NOTES + ZOOM + PUB + ROWS + CHPW + '</body>\n</html>\n')
+         + SB + '</head>\n<body>\n' + admin + NOTES + ZOOM + GLASS + PUB + ROWS + CHPW + '</body>\n</html>\n')
 # admin under /staging/ reads the real World inbox files of the live site (no change on the live admin)
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
