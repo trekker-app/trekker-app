@@ -935,22 +935,15 @@ const gvBadge=r=>{const s=gvSt(r);return s==='ok'?'<span class="gvb ok" title="�
 let _gvRun=false;
 /* 2026-12-03: the check stopped silently on Ahmed's phone. Keep the reason (shown on the bar), time out hung calls, and never stay locked. */
 let _gvAt=0;window._gvErr='';const gvTO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
-/* free OpenStreetMap check (Nominatim, max 1 request/second per its policy) */
-let _osmAt=0;async function gvOsm(r,lat,lng){const qs=[];const city=r.app.cityEn||r.app.city||'';if(r.app.nl)qs.push(r.app.nl+(city?', '+city:''));const en=r.f&&r.f.name&&r.f.name[0];if(en)qs.push(en+(city?', '+city:''));
- for(const q of qs){const w=1100-(Date.now()-_osmAt);if(w>0)await new Promise(z=>setTimeout(z,w));_osmAt=Date.now();
-  try{const j=await gvTO(fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(q)).then(x=>x.json()),10000);
-   for(const h of j||[]){const d=gvDist(lat,lng,+h.lat,+h.lon);if(d<400)return true}}catch(e){}}
- return false}
-const gvDist=(a,b,c,d)=>{const R=6371000,t=Math.PI/180,x=(d-b)*t*Math.cos((a+c)/2*t),y=(c-a)*t;return Math.sqrt(x*x+y*y)*R};
 async function gvRun(){if(_gvRun&&Date.now()-_gvAt>45000)_gvRun=false;if(_gvRun)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL){window._gvErr=!window.TK_GM_KEY?'nokey':'auth';return}_gvRun=true;_gvAt=Date.now();let n=0;
  try{const {Place}=await gvTO(gmLoadA().then(()=>google.maps.importLibrary('places')),20000);window._gvErr='';
   for(;;){_gvAt=Date.now();const need=x=>!x._gvT&&(gvSt(x)==='wait'||(x.app&&x.app.gv==='one'&&!x.app.gv2&&!x.app.gvMan));/* 2026-12-03: the place open on screen first, then its city, then the rest */const r=(S.rSel&&S.review.find(x=>x.id===S.rSel&&need(x)))||(S.rCity&&S.review.find(x=>need(x)&&rvCC(x)+'|'+rvCity(x)===S.rCity))||S.review.find(need);if(!r)break;r._gvT=1;const q=gvQ(r);
    try{let ids;if(r.app.gv==='one'&&r.app.ml&&/query_place_id=/.test(r.app.ml))ids=[decodeURIComponent(r.app.ml.split('query_place_id=')[1].split('&')[0])];
-    else{const res=await gvTO(Place.searchByText({textQuery:q,fields:['id','location'],maxResultCount:3}),15000);ids=(res.places||[]).map(x=>x.id);r._gvLoc=res.places&&res.places.length===1&&res.places[0].location?res.places[0].location:null}
+    else{const res=await gvTO(Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3}),15000);ids=(res.places||[]).map(x=>x.id)}
     if(ids.length===1){r.app.ml=gvLink(q,ids[0]);r.app.gv='one';
-     /* 2026-12-03: Google allows only 100 searches/day on this project, so the second, independent check now uses free OpenStreetMap (local name + city): an OSM hit within ~400 m of Google's place → ✓, else 🟡. One Google search per place instead of two. */
-     r.app.gv2=1;try{let L=r._gvLoc;if(!L){const pl=new Place({id:ids[0]});await gvTO(pl.fetchFields({fields:['location']}),15000);L=pl.location}
-      if(L&&await gvOsm(r,L.lat(),L.lng()))r.app.gv='ok'}catch(e){}delete r._gvLoc}
+     /* second, independent search (Arabic name + city + country, also free IDs-only): if Google lands on the SAME place → ✓; if not → 🟡 (like Snoopy Island). Ahmed 2026-12-02 */
+     const q2=(r.app.nl?[r.app.nl,r.app.cityEn||r.app.city]:[r.app.n||r.f.name[0],r.app.city,r.app.cc?ccName(r.app.cc):'']).filter(Boolean).join(' ');r.app.gv2=1;
+     if(q2&&q2.trim().toLowerCase()!==q.trim().toLowerCase()){await new Promise(z=>setTimeout(z,350));try{const r2=await Place.searchByText({textQuery:q2,fields:['id'],maxResultCount:3});const i2=(r2.places||[]).map(x=>x.id);if(i2.includes(ids[0]))r.app.gv='ok'}catch(e){}}}
     else{r.app.gv=ids.length?'multi':'none';r.app.gids=ids;r.app.gq=q}
     n++;if(n%10===0)impSave();/* show the new ✓/🟡/⚠️ as they come, not only when the whole queue is done */if((n%5===0||r.id===S.rSel)&&cur()==='review'&&!S.editing&&!(document.getElementById('modal')||{}).innerHTML)render(true)}catch(e){console.warn('gv',e);window._gvErr=String((e&&e.message)||e);if(cur()==='review')render(true);if(/timeout/.test(window._gvErr)){delete r._gvT;await new Promise(z=>setTimeout(z,5000));continue}if(/RESOURCE_EXHAUSTED|quota|exceeded/i.test(window._gvErr)){delete r._gvT;window._gvErr='quota';break}if(window.TK_GM_FAIL||/API_KEY|not authorized|activated|PERMISSION|billing/i.test(String(e&&e.message)))break}
    await new Promise(z=>setTimeout(z,350))}}catch(e){console.warn('gv load',e);window._gvErr=String((e&&e.message)||e)||'load';if(cur()==='review')render(true)}
