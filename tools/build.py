@@ -282,11 +282,11 @@ ROWS = r"""
   /* first time on this device: once the old lists have loaded, check the table; the first device copies the lists into it */
   const w=setInterval(async()=>{if(typeof DB==='undefined'||!DB||!K2.every(k=>_stReady[k]))return;clearInterval(w);
    try{const pr=await sb.from(T).select('id').eq('k','meta').eq('id','mig').maybeSingle();if(pr.error){if(missing(pr.error))return;throw pr.error}
-    if(!pr.data){if(window._stBroken)return;try{svFlush()}catch(e){}B={};
+    if(!pr.data){if(window._stBroken){bar(en()?'Browser storage is full; reload the page to move the review list':'ذاكرة المتصفح امتلت، سوّ تحديث عشان أنقل المراجعة');return}try{svFlush()}catch(e){}B={};
      const n=rows().size;bar((en()?'Moving the review list to the server… ':'جاري نقل المراجعة للسيرفر… ')+n);await push();
      const r=await sb.from(T).upsert({k:'meta',id:'mig',v:{at:Date.now(),n},h:'m'});if(r.error)throw r.error}
     LS.setItem('tk-rows','1');LS.removeItem('tk-rowsh');LS.removeItem('tk-rowsts');try{toast(en()?'Review list now syncs row by row':'المراجعة صارت تنحفظ على السيرفر مكان مكان')}catch(e){}setTimeout(()=>location.reload(),800)}
-   catch(e){console.warn('rows move',e);bar('')}},1000)}
+   catch(e){console.warn('rows move',e);bar((en()?'Could not move the review list, retrying in a minute: ':'ما قدرت أنقل المراجعة، بحاول بعد دقيقة: ')+String(e&&(e.message||e.code)||e).slice(0,80));setTimeout(()=>{bar('');start()},60000)}},1000)}
  start()})();
 </script>
 """
