@@ -168,7 +168,7 @@ PUB = r"""
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
  async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(m); /* 2026-12-03: no deep copy of every message (7,800 places) — lighter on phones */
   /* 2026-12-03: a device with stale local state published 22 places over 2,168. Publish only once the synced state has loaded. */
-  if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){clearTimeout(t);t=setTimeout(pub,3000);return}
+  if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){_wait=_wait||Date.now();if(Date.now()-_wait>8000)pubSt(4,['tk-rev','tk-man','tk-del','tk-imp'].filter(k=>!_stReady[k]).join(', '));clearTimeout(t);t=setTimeout(pub,3000);return}_wait=0;
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
@@ -184,9 +184,9 @@ PUB = r"""
    if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
   try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;if(document.getElementById('tkpst')&&document.getElementById('tkpst').dataset.s==='1')pubSt(0)}}
  /* 2026-12-03 (Ahmed: an edit never reached the app and nothing said so): small status pill 1 = publishing, 2 = published ✓, 3 = failed (retrying), 0 = hide */
- function pubSt(k){let d=document.getElementById('tkpst');if(!k){if(d)d.remove();return}const en=window.I18N&&I18N.lang==='en';if(!d){d=document.createElement('div');d.id='tkpst';d.style.cssText='position:fixed;inset-inline-start:12px;bottom:96px;z-index:9998;padding:6px 12px;border-radius:999px;font:12.5px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px #0004;pointer-events:none';document.body.appendChild(d)}
-  d.dataset.s=k;d.style.background=k===2?'#15803d':k===3?'#b45309':'#0f172a';d.textContent=k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…');clearTimeout(d._t);if(k===2)d._t=setTimeout(()=>d.remove(),4000)}
- let _busy=0;
+ function pubSt(k,why){let d=document.getElementById('tkpst');if(!k){if(d)d.remove();return}const en=window.I18N&&I18N.lang==='en';if(!d){d=document.createElement('div');d.id='tkpst';d.style.cssText='position:fixed;inset-inline-start:12px;bottom:96px;z-index:9998;padding:6px 12px;border-radius:999px;font:12.5px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px #0004;pointer-events:none';document.body.appendChild(d)}
+  d.dataset.s=k;d.style.background=k===2?'#15803d':k===3||k===4?'#b45309':'#0f172a';d.textContent=k===4?(en?'Waiting for data to load before publishing… ':'ينتظر البيانات تحمل قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…');clearTimeout(d._t);if(k===2)d._t=setTimeout(()=>d.remove(),4000)}
+ let _busy=0,_wait=0;
  const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
  function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
@@ -278,8 +278,11 @@ ROWS = r"""
  const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,800)}}catch(e){}};
  async function start(){ldB();
   if(on()){const full=!ts||!Object.keys(B).length;
-   try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});if(ch){stReload();return}}
-   catch(e){console.warn('rows start',e);if(missing(e)){try{LS.removeItem('tk-rows')}catch(x){}location.reload();return}setTimeout(start,15000);return}
+   /* 2026-12-03: this device's lists were synced before, so the page (and publishing) can work at once; uploading/downloading changes runs behind */
+   if(!full)K2.forEach(k=>{_stReady[k]=true});
+   try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});bar('');if(ch){stReload();return}}
+   catch(e){console.warn('rows start',e);if(missing(e)){try{LS.removeItem('tk-rows')}catch(x){}location.reload();return}
+    bar((en()?'Review sync failed, retrying: ':'تزامن المراجعة ما نجح، بحاول مرة ثانية: ')+String(e&&(e.message||e.code)||e).slice(0,90));setTimeout(start,20000);return}
    setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);addEventListener('focus',()=>sync());return}
   /* first time on this device: once the old lists have loaded, check the table; the first device copies the lists into it */
   const w=setInterval(async()=>{if(typeof DB==='undefined'||!DB||!K2.every(k=>_stReady[k]))return;clearInterval(w);
