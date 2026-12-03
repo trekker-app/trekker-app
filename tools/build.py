@@ -164,20 +164,34 @@ admin = admin.replace(LOGOUT, '<button class="logout" onclick="TK_CHPW()">تغي
 NOTES = r"""
 <script>
 /* 2026-12-03 (Ahmed «التنبيهات… لونها نفس لون الخلفية السودا و صغيرة»): every admin notice now shows at the TOP, large and in a clear colour,
-   newest first, and stays until its ✕ is pressed. Notices with an id (publishing, saving…) update in place instead of piling up. */
-(function(){const C={info:['#C9B48A','#111'],ok:['#16a34a','#fff'],warn:['#f59e0b','#111'],err:['#dc2626','#fff']};
- function box(){let b=document.getElementById('tknotes');if(!b){b=document.createElement('div');b.id='tknotes';b.setAttribute('role','status');b.setAttribute('aria-live','polite');
-  b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10050;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100vw - 24px));max-height:70vh;overflow:auto;pointer-events:none';document.body.appendChild(b)}return b}
- function clearBtn(){const b=box(),n=b.querySelectorAll('.tkn').length;let c=b.querySelector('.tkclr');if(n>=3){if(!c){c=document.createElement('button');c.className='tkclr';c.textContent=(window.I18N&&I18N.lang==='en')?'Clear all':'امسح الكل';c.style.cssText='pointer-events:auto;align-self:center;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:999px;padding:5px 14px;font:13px system-ui,sans-serif;cursor:pointer';c.onclick=()=>{b.querySelectorAll('.tkn').forEach(x=>x.remove());c.remove()};b.appendChild(c)}}else if(c)c.remove()}
+   newest first, and stays until its ✕ is pressed. Notices with an id (publishing, saving…) update in place instead of piling up.
+   Ahmed «اذا صار اكثر من تنبيه بيغطي الشاشه كلها؟»: only the newest 2 show; the rest fold into «+N تنبيهات» (tap to open). Phone sizes too. */
+(function(){const C={info:['#C9B48A','#111'],ok:['#16a34a','#fff'],warn:['#f59e0b','#111'],err:['#dc2626','#fff']},SHOW=2;let open=false;
+ const en=()=>window.I18N&&I18N.lang==='en';
+ try{const st=document.createElement('style');st.textContent='#toast{display:none!important}'+
+  '#tknotes{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10050;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100vw - 24px));max-height:60vh;overflow:auto;pointer-events:none;overscroll-behavior:contain}'+
+  '#tknotes .tkn{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;word-break:break-word}'+
+  '#tknotes .tkn.hid{display:none}#tknotes .tkt{flex:1;min-width:0}'+
+  '#tknotes .tkx{flex:none;background:rgba(0,0,0,.18);color:inherit;border:0;border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer}'+
+  '#tknotes .tkbar{pointer-events:auto;align-self:center;display:flex;gap:8px}'+
+  '#tknotes .tkbar button{background:#0f172a;color:#fff;border:1px solid #475569;border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}'+
+  '@media(max-width:600px){#tknotes{top:calc(6px + env(safe-area-inset-top));width:calc(100vw - 16px);max-height:45vh;gap:6px}#tknotes .tkn{font-size:14px;padding:10px 12px;border-radius:12px}#tknotes .tkx{width:34px;height:34px}}';
+  document.head.appendChild(st)}catch(e){}
+ function box(){let b=document.getElementById('tknotes');if(!b){b=document.createElement('div');b.id='tknotes';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b)}return b}
+ function lay(){const b=box(),ns=[...b.querySelectorAll('.tkn')],n=ns.length;if(n<=SHOW)open=false;
+  ns.forEach((d,i)=>d.classList.toggle('hid',!open&&i>=SHOW));
+  let bar=b.querySelector('.tkbar');if(n>SHOW){if(!bar){bar=document.createElement('div');bar.className='tkbar';b.appendChild(bar)}
+   bar.innerHTML='';const more=document.createElement('button');more.textContent=open?(en()?'Show less':'إخفاء القديمة'):(en()?'+'+(n-SHOW)+' more':'+'+(n-SHOW)+' تنبيهات');more.onclick=()=>{open=!open;lay()};
+   const clr=document.createElement('button');clr.textContent=en()?'Clear all':'امسح الكل';clr.onclick=()=>{ns.forEach(x=>x.remove());open=false;lay()};bar.append(more,clr);b.appendChild(bar)}
+  else if(bar)bar.remove()}
  window.tkNote=function(id,text,kind,busy){const b=box();let d=id?b.querySelector('.tkn[data-id="'+id+'"]'):null;
-  if(!text){if(d)d.remove();clearBtn();return}
-  if(!d){d=document.createElement('div');d.className='tkn';if(id)d.dataset.id=id;d.style.cssText='pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif';
-   const t=document.createElement('span');t.className='tkt';t.style.flex='1';const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','close');x.style.cssText='flex:none;background:rgba(0,0,0,.18);color:inherit;border:0;border-radius:999px;width:30px;height:30px;font-size:15px;cursor:pointer';x.onclick=()=>{d.remove();clearBtn()};d.append(t,x);b.prepend(d)}
+  if(!text){if(d)d.remove();lay();return}
+  if(!d){d=document.createElement('div');d.className='tkn';if(id)d.dataset.id=id;
+   const t=document.createElement('span');t.className='tkt';const x=document.createElement('button');x.className='tkx';x.textContent='✕';x.setAttribute('aria-label','close');x.onclick=()=>{d.remove();lay()};d.append(t,x);b.prepend(d)}
   else if(d!==b.firstChild)b.prepend(d);
-  const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';clearBtn()};
+  const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';lay()};
  if(typeof toast==='function'){toast=function(m){if(!m)return;const ok=/✓|✅|تم |انحفظ|انشر|انتشر|نجح|Done|Saved|Published/.test(m),bad=/ما قدر|خطأ|غلط|فشل|error|failed|could not/i.test(m);tkNote(null,m,bad?'err':ok?'ok':'info')};window.toast=toast}
  if(typeof stWarn==='function'){stWarn=function(t){tkNote('stw',t,'err')};window.stWarn=stWarn}
- try{const st=document.createElement('style');st.textContent='#toast{display:none!important}';document.head.appendChild(st)}catch(e){}
 })();
 </script>
 """
