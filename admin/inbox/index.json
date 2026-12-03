@@ -664,6 +664,139 @@
    "name": "2026-12-03.xlsx",
    "country": "Bosnia and Herzegovina",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Argentina/2026-12-03-all.xlsx",
+   "path": "argentina-2026-12-03-fbe91ebe.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Argentina",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Australia/2026-12-03-all.xlsx",
+   "path": "australia-2026-12-03-8e166cec.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Australia",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Brazil/2026-12-03-all.xlsx",
+   "path": "brazil-2026-12-03-34708275.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Brazil",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Canada/2026-12-03-all.xlsx",
+   "path": "canada-2026-12-03-4d2b3568.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Canada",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:China/2026-12-03-all.xlsx",
+   "path": "china-2026-12-03-623bff9e.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "China",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Croatia/2026-12-03-all.xlsx",
+   "path": "croatia-2026-12-03-2f65f61f.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Croatia",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Denmark/2026-12-03-all.xlsx",
+   "path": "denmark-2026-12-03-867b5d2d.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Denmark",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Finland/2026-12-03-all.xlsx",
+   "path": "finland-2026-12-03-f9ed3c3e.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Finland",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Iceland/2026-12-03-all.xlsx",
+   "path": "iceland-2026-12-03-51de2093.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Iceland",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:India/2026-12-03-all.xlsx",
+   "path": "india-2026-12-03-8b7d60e8.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "India",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Ireland/2026-12-03-all.xlsx",
+   "path": "ireland-2026-12-03-75834c11.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Ireland",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Kyrgyzstan/2026-12-03-all.xlsx",
+   "path": "kyrgyzstan-2026-12-03-1d4ed2d8.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Kyrgyzstan",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Nepal/2026-12-03-all.xlsx",
+   "path": "nepal-2026-12-03-cce0d195.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Nepal",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:New Zealand/2026-12-03-all.xlsx",
+   "path": "new-zealand-2026-12-03-e5cf82f9.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "New Zealand",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Norway/2026-12-03-all.xlsx",
+   "path": "norway-2026-12-03-7e1078aa.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Norway",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Slovenia/2026-12-03-all.xlsx",
+   "path": "slovenia-2026-12-03-e2524e50.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Slovenia",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:South Africa/2026-12-03-all.xlsx",
+   "path": "south-africa-2026-12-03-c0181a8e.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "South Africa",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Sweden/2026-12-03-all.xlsx",
+   "path": "sweden-2026-12-03-74b963d6.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Sweden",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Vietnam/2026-12-03-all.xlsx",
+   "path": "vietnam-2026-12-03-d4c7829e.xlsx",
+   "name": "2026-12-03-all.xlsx",
+   "country": "Vietnam",
+   "date": "2026-12-03"
   }
  ]
 }
