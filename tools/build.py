@@ -166,24 +166,27 @@ PUB = r"""
 /* Publishes the app's content (the same messages the admin sends to its app preview) to docs/pub/app. */
 (function(){if(!window.TK_SBC||typeof toAppSend!=='function')return;let t=null;const orig=toAppSend;
  window.toAppSend=function(m){orig(m);clearTimeout(t);t=setTimeout(pub,2500)};
- async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(JSON.parse(JSON.stringify(m)));
+ async function pub(){if(typeof DB==='undefined'||!DB)return;const out=[];const keep=window.toAppSend;window.toAppSend=m=>out.push(m); /* 2026-12-03: no deep copy of every message (7,800 places) — lighter on phones */
   /* 2026-12-03: a device with stale local state published 22 places over 2,168. Publish only once the synced state has loaded. */
   if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){clearTimeout(t);t=setTimeout(pub,3000);return}
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
   let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
-  if(_busy){clearTimeout(t);t=setTimeout(pub,5000);return}_busy=true;try{
+  if(_busy&&Date.now()-_busy<90000){clearTimeout(t);t=setTimeout(pub,5000);return}_busy=Date.now();pubSt(1);try{
   /* 2026-12-03 (Ahmed «ابدأ الحين»): places live in their own table, one row per place; only new/changed places are uploaded. pub/app keeps the rest (small). Falls back to the old single file until the table exists. */
-  let msgs=out,pl=null;try{pl=await plSync(out)}catch(e){console.warn('places',e);plBar('');clearTimeout(t);t=setTimeout(pub,30000);return}
-  if(pl==='blocked')return;
+  let msgs=out,pl=null;try{pl=await Promise.race([plSync(out),new Promise((_,j)=>setTimeout(()=>j('timeout'),80000))])}catch(e){console.warn('places',e);plBar('');pubSt(3);clearTimeout(t);t=setTimeout(pub,30000);return}
+  if(pl==='blocked'){pubSt(0);return}
   if(pl)msgs=pl.msgs;else{if(same)return;
   /* and never shrink the app by a lot without Ahmed saying so */
   const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
   if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
    if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
-  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false}}
- let _busy=false;
+  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;if(document.getElementById('tkpst')&&document.getElementById('tkpst').dataset.s==='1')pubSt(0)}}
+ /* 2026-12-03 (Ahmed: an edit never reached the app and nothing said so): small status pill 1 = publishing, 2 = published ✓, 3 = failed (retrying), 0 = hide */
+ function pubSt(k){let d=document.getElementById('tkpst');if(!k){if(d)d.remove();return}const en=window.I18N&&I18N.lang==='en';if(!d){d=document.createElement('div');d.id='tkpst';d.style.cssText='position:fixed;inset-inline-start:12px;bottom:96px;z-index:9998;padding:6px 12px;border-radius:999px;font:12.5px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px #0004;pointer-events:none';document.body.appendChild(d)}
+  d.dataset.s=k;d.style.background=k===2?'#15803d':k===3?'#b45309':'#0f172a';d.textContent=k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…');clearTimeout(d._t);if(k===2)d._t=setTimeout(()=>d.remove(),4000)}
+ let _busy=0;
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
  function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
  async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
