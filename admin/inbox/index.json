@@ -1637,6 +1637,13 @@
    "name": "2026-12-03-gulf.xlsx",
    "country": "Oman",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Maldives/2026-12-03.xlsx",
+   "path": "maldives-2026-12-03-70f94a1a.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-03"
   }
  ]
 }
