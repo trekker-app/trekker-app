@@ -1974,6 +1974,20 @@
    "country": "Saudi Arabia",
    "date": "2026-12-03",
    "v": "5241cc14"
+  },
+  {
+   "id": "pf:Mauritius/2026-12-03.xlsx",
+   "path": "mauritius-2026-12-03-bffa80dc.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Mauritius",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-03-gulf.xlsx",
+   "path": "saudi-arabia-2026-12-03-a1c104b6.xlsx",
+   "name": "2026-12-03-gulf.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-03"
   }
  ]
 }
