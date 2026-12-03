@@ -867,6 +867,97 @@
    "name": "2026-12-03.xlsx",
    "country": "Greece",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Albania/2026-12-03-claude.xlsx",
+   "path": "albania-2026-12-03-5d242277.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Albania",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Armenia/2026-12-03-claude.xlsx",
+   "path": "armenia-2026-12-03-aee61748.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Armenia",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Kazakhstan/2026-12-03-claude.xlsx",
+   "path": "kazakhstan-2026-12-03-48b0cf83.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Kazakhstan",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Lebanon/2026-12-03-claude.xlsx",
+   "path": "lebanon-2026-12-03-3367a646.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Lebanon",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Maldives/2026-12-03-claude.xlsx",
+   "path": "maldives-2026-12-03-581bb691.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Mauritius/2026-12-03-claude.xlsx",
+   "path": "mauritius-2026-12-03-869b6d11.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Mauritius",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Montenegro/2026-12-03-claude.xlsx",
+   "path": "montenegro-2026-12-03-fcadd40b.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Montenegro",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Portugal/2026-12-03-claude.xlsx",
+   "path": "portugal-2026-12-03-23b10d57.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Portugal",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Seychelles/2026-12-03-claude.xlsx",
+   "path": "seychelles-2026-12-03-194333a2.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Seychelles",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Singapore/2026-12-03-claude.xlsx",
+   "path": "singapore-2026-12-03-1472bbcd.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:South Korea/2026-12-03-claude.xlsx",
+   "path": "south-korea-2026-12-03-984082f9.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Tanzania/2026-12-03-claude.xlsx",
+   "path": "tanzania-2026-12-03-e8b9cfaa.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Tanzania",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Uzbekistan/2026-12-03-claude.xlsx",
+   "path": "uzbekistan-2026-12-03-295d7ed5.xlsx",
+   "name": "2026-12-03-claude.xlsx",
+   "country": "Uzbekistan",
+   "date": "2026-12-03"
   }
  ]
 }
