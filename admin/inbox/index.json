@@ -1623,6 +1623,20 @@
    "name": "2026-12-03-claude.xlsx",
    "country": "Zimbabwe",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Lebanon/2026-12-03.xlsx",
+   "path": "lebanon-2026-12-03-bf9b669e.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Lebanon",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Oman/2026-12-03-gulf.xlsx",
+   "path": "oman-2026-12-03-8a5c76e4.xlsx",
+   "name": "2026-12-03-gulf.xlsx",
+   "country": "Oman",
+   "date": "2026-12-03"
   }
  ]
 }
