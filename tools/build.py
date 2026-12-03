@@ -60,12 +60,19 @@ APP_LOADER = r"""
 /* Published content from the admin (Supabase table docs, row pub/app), applied with the same messages the admin uses. */
 (function(){if(typeof REAL==='undefined'||!REAL)return;const C=window.TK_SB||{};if(!C.url||!C.key)return;
  let last=0;const apply=ms=>(ms||[]).forEach(m=>{try{window.postMessage(Object.assign({},m,{src:'trekker-admin'}),'*')}catch(e){}});
- try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(c.msgs)}}catch(e){}
+ /* 2026-12-03: places come from their own table (one row each); pub/app holds a {t:'pl'} marker where they go. Only places changed since the last visit are downloaded. */
+ const plGet=()=>{try{const c=JSON.parse(localStorage.getItem('tk-pl')||'null');if(c&&c.r)return c}catch(e){}return {s:'',r:{}}};
+ const plExp=(ms,c)=>(ms||[]).map(m=>m&&m.t==='pl'?{t:'addq',ps:Object.values(c.r).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}:m);
+ async function plLoad(H){const c=plGet();const since=c.s?new Date(new Date(c.s).getTime()-120000).toISOString():'';
+  for(let off=0;;off+=1000){const r=await fetch(C.url+'/rest/v1/places?select=id,data,o,del,updated_at&order=updated_at.asc,id.asc&limit=1000&offset='+off+(since?'&updated_at=gt.'+encodeURIComponent(since):''),H);if(!r.ok)throw new Error('places '+r.status);const a=await r.json();
+   a.forEach(x=>{if(x.del)delete c.r[x.id];else c.r[x.id]=[x.o,x.data];if(!c.s||x.updated_at>c.s)c.s=x.updated_at});if(a.length<1000)break}
+  try{localStorage.setItem('tk-pl',JSON.stringify(c))}catch(e){}return c}
+ try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(plExp(c.msgs,plGet()))}}catch(e){}
  async function load(){try{const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
   /* cheap check first (Disk IO, 2026-12-01): download the big content only when the admin published something new */
   try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu'))return;if(ua)window._tkPubU=ua}}catch(e){}
   const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',H);if(!r.ok)return;
-  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(d.msgs)}catch(e){}}
+  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}let ms=d.msgs;if((ms||[]).some(m=>m&&m.t==='pl'))ms=plExp(ms,await plLoad(H));last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(ms)}catch(e){}}
  load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},300000);
  /* pull down at the top of a screen to refresh */
  const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';
@@ -165,17 +172,38 @@ PUB = r"""
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
-  try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
+  if(_busy){clearTimeout(t);t=setTimeout(pub,5000);return}_busy=true;try{
+  /* 2026-12-03 (Ahmed «ابدأ الحين»): places live in their own table, one row per place; only new/changed places are uploaded. pub/app keeps the rest (small). Falls back to the old single file until the table exists. */
+  let msgs=out,pl=null;try{pl=await plSync(out)}catch(e){console.warn('places',e);plBar('');clearTimeout(t);t=setTimeout(pub,30000);return}
+  if(pl==='blocked')return;
+  if(pl)msgs=pl.msgs;else{if(same)return;
   /* and never shrink the app by a lot without Ahmed saying so */
   const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
   if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
-   if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
+   if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
+  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false}}
+ let _busy=false;
+ const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+ function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
+ async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
+  const pr=await sb.from('places').select('id').limit(1);if(pr.error){if(/PGRST205|42P01|does not exist|schema cache/i.test(String(pr.error.code||'')+' '+String(pr.error.message||'')))return null;throw pr.error}
+  const seen=new Set(),L=[];out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps.forEach(p=>{if(p&&p.id&&!seen.has(p.id)){seen.add(p.id);L.push(p)}})});
+  const srv=new Map();let mx=-1;for(let a=0;;a+=1000){const r=await sb.from('places').select('id,h,del,o').order('id').range(a,a+999);if(r.error)throw r.error;r.data.forEach(x=>{srv.set(x.id,x);if(x.o>mx)mx=x.o});if(r.data.length<1000)break}
+  const live=[...srv.values()].filter(x=>!x.del).length;
+  if(!window.TK_PUBOK&&live>50&&L.length<live*0.8){pubBlock(live,L.length);return 'blocked'}
+  const up=[];L.forEach((p,i)=>{const h=plH(JSON.stringify(p)),x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
+  const gone=[...srv.values()].filter(x=>!x.del&&!seen.has(x.id)).map(x=>x.id);
+  const en=window.I18N&&I18N.lang==='en';
+  for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جاري نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
+  for(let i=0;i<gone.length;i+=200){const r=await sb.from('places').update({del:true}).in('id',gone.slice(i,i+200));if(r.error)throw r.error}
+  plBar('');const msgs=[];let put=false;out.forEach(m=>{if(m&&m.t==='addq'){if(!put){msgs.push({t:'pl',n:L.length});put=true}}else msgs.push(m)});if(!put)msgs.unshift({t:'pl',n:L.length});
+  return {msgs,n:L.length,up:up.length,gone:gone.length}}
  function pubBlock(n0,n1){if(document.getElementById('tkpubb'))return;const en=I18N.lang==='en',d=document.createElement('div');d.id='tkpubb';
   d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px #0006';
   d.innerHTML=(en?'Not published: the app has '+n0+' places and this page would leave '+n1+'. Reload the page first.':'ما نشرت: التطبيق فيه '+n0+' مكان وهالصفحة بتخليهم '+n1+'. سوّ تحديث للصفحة أول.')+' <button style="margin-inline-start:8px">'+(en?'Publish anyway':'انشر رغم كذا')+'</button> <button>✕</button>';
   const b=d.querySelectorAll('button');b[0].onclick=()=>{window.TK_PUBOK=1;d.remove();pub()};b[1].onclick=()=>d.remove();document.body.appendChild(d)}
- window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
+ window.TK_PUB=pub;window.TK_PLSYNC=plSync;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
   const en=I18N.lang==='en',d=document.createElement('div');d.id='tkimp';

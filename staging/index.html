@@ -6,7 +6,7 @@
 /* 2026-12-03: browser storage (about 5 MB per site, shared by the app and the admin) filled up on Ahmed's phone:
    the admin showed 0 pending and could not save. The big keys are now stored compressed (lz-string, about 4-6x smaller).
    Reads and writes stay plain JSON for every other piece of code. */
-(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
+(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-pl':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
  P.getItem=function(k){const v=g.call(this,k);if(this!==window.localStorage||!Z[k]||v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
  P.setItem=function(k,v){if(this!==window.localStorage||!Z[k]||typeof v!=='string'||v.length<2048)return s.call(this,k,v);const c=M+LZString.compressToUTF16(v);memo[k]=[c,v];try{s.call(this,k,c)}catch(e){try{localStorage.removeItem(k);s.call(this,k,c)}catch(e2){throw e2}}};
  /* shrink what is already there, biggest first */
@@ -2236,12 +2236,19 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.src!=='trekker-admin')ret
 /* Published content from the admin (Supabase table docs, row pub/app), applied with the same messages the admin uses. */
 (function(){if(typeof REAL==='undefined'||!REAL)return;const C=window.TK_SB||{};if(!C.url||!C.key)return;
  let last=0;const apply=ms=>(ms||[]).forEach(m=>{try{window.postMessage(Object.assign({},m,{src:'trekker-admin'}),'*')}catch(e){}});
- try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(c.msgs)}}catch(e){}
+ /* 2026-12-03: places come from their own table (one row each); pub/app holds a {t:'pl'} marker where they go. Only places changed since the last visit are downloaded. */
+ const plGet=()=>{try{const c=JSON.parse(localStorage.getItem('tk-pl')||'null');if(c&&c.r)return c}catch(e){}return {s:'',r:{}}};
+ const plExp=(ms,c)=>(ms||[]).map(m=>m&&m.t==='pl'?{t:'addq',ps:Object.values(c.r).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}:m);
+ async function plLoad(H){const c=plGet();const since=c.s?new Date(new Date(c.s).getTime()-120000).toISOString():'';
+  for(let off=0;;off+=1000){const r=await fetch(C.url+'/rest/v1/places?select=id,data,o,del,updated_at&order=updated_at.asc,id.asc&limit=1000&offset='+off+(since?'&updated_at=gt.'+encodeURIComponent(since):''),H);if(!r.ok)throw new Error('places '+r.status);const a=await r.json();
+   a.forEach(x=>{if(x.del)delete c.r[x.id];else c.r[x.id]=[x.o,x.data];if(!c.s||x.updated_at>c.s)c.s=x.updated_at});if(a.length<1000)break}
+  try{localStorage.setItem('tk-pl',JSON.stringify(c))}catch(e){}return c}
+ try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(plExp(c.msgs,plGet()))}}catch(e){}
  async function load(){try{const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
   /* cheap check first (Disk IO, 2026-12-01): download the big content only when the admin published something new */
   try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu'))return;if(ua)window._tkPubU=ua}}catch(e){}
   const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',H);if(!r.ok)return;
-  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(d.msgs)}catch(e){}}
+  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}let ms=d.msgs;if((ms||[]).some(m=>m&&m.t==='pl'))ms=plExp(ms,await plLoad(H));last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(ms)}catch(e){}}
  load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},300000);
  /* pull down at the top of a screen to refresh */
  const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';

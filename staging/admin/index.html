@@ -6,7 +6,7 @@
 /* 2026-12-03: browser storage (about 5 MB per site, shared by the app and the admin) filled up on Ahmed's phone:
    the admin showed 0 pending and could not save. The big keys are now stored compressed (lz-string, about 4-6x smaller).
    Reads and writes stay plain JSON for every other piece of code. */
-(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
+(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-pl':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
  P.getItem=function(k){const v=g.call(this,k);if(this!==window.localStorage||!Z[k]||v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
  P.setItem=function(k,v){if(this!==window.localStorage||!Z[k]||typeof v!=='string'||v.length<2048)return s.call(this,k,v);const c=M+LZString.compressToUTF16(v);memo[k]=[c,v];try{s.call(this,k,c)}catch(e){try{localStorage.removeItem(k);s.call(this,k,c)}catch(e2){throw e2}}};
  /* shrink what is already there, biggest first */
@@ -2566,17 +2566,38 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
-  try{if(localStorage.getItem('tk-pubh')===h)return}catch(e){}
+  let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
+  if(_busy){clearTimeout(t);t=setTimeout(pub,5000);return}_busy=true;try{
+  /* 2026-12-03 (Ahmed «ابدأ الحين»): places live in their own table, one row per place; only new/changed places are uploaded. pub/app keeps the rest (small). Falls back to the old single file until the table exists. */
+  let msgs=out,pl=null;try{pl=await plSync(out)}catch(e){console.warn('places',e);plBar('');clearTimeout(t);t=setTimeout(pub,30000);return}
+  if(pl==='blocked')return;
+  if(pl)msgs=pl.msgs;else{if(same)return;
   /* and never shrink the app by a lot without Ahmed saying so */
   const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
   if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
-   if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}
-  try{await DB.doc('pub/app').set({msgs:out,ts:Date.now()});try{localStorage.setItem('tk-pubh',h)}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}
+   if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
+  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false}}
+ let _busy=false;
+ const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+ function plBar(txt){let d=document.getElementById('tkplb');if(!txt){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='tkplb';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px #0005';document.body.appendChild(d)}d.textContent=txt}
+ async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
+  const pr=await sb.from('places').select('id').limit(1);if(pr.error){if(/PGRST205|42P01|does not exist|schema cache/i.test(String(pr.error.code||'')+' '+String(pr.error.message||'')))return null;throw pr.error}
+  const seen=new Set(),L=[];out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps.forEach(p=>{if(p&&p.id&&!seen.has(p.id)){seen.add(p.id);L.push(p)}})});
+  const srv=new Map();let mx=-1;for(let a=0;;a+=1000){const r=await sb.from('places').select('id,h,del,o').order('id').range(a,a+999);if(r.error)throw r.error;r.data.forEach(x=>{srv.set(x.id,x);if(x.o>mx)mx=x.o});if(r.data.length<1000)break}
+  const live=[...srv.values()].filter(x=>!x.del).length;
+  if(!window.TK_PUBOK&&live>50&&L.length<live*0.8){pubBlock(live,L.length);return 'blocked'}
+  const up=[];L.forEach((p,i)=>{const h=plH(JSON.stringify(p)),x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
+  const gone=[...srv.values()].filter(x=>!x.del&&!seen.has(x.id)).map(x=>x.id);
+  const en=window.I18N&&I18N.lang==='en';
+  for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جاري نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
+  for(let i=0;i<gone.length;i+=200){const r=await sb.from('places').update({del:true}).in('id',gone.slice(i,i+200));if(r.error)throw r.error}
+  plBar('');const msgs=[];let put=false;out.forEach(m=>{if(m&&m.t==='addq'){if(!put){msgs.push({t:'pl',n:L.length});put=true}}else msgs.push(m)});if(!put)msgs.unshift({t:'pl',n:L.length});
+  return {msgs,n:L.length,up:up.length,gone:gone.length}}
  function pubBlock(n0,n1){if(document.getElementById('tkpubb'))return;const en=I18N.lang==='en',d=document.createElement('div');d.id='tkpubb';
   d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px #0006';
   d.innerHTML=(en?'Not published: the app has '+n0+' places and this page would leave '+n1+'. Reload the page first.':'ما نشرت: التطبيق فيه '+n0+' مكان وهالصفحة بتخليهم '+n1+'. سوّ تحديث للصفحة أول.')+' <button style="margin-inline-start:8px">'+(en?'Publish anyway':'انشر رغم كذا')+'</button> <button>✕</button>';
   const b=d.querySelectorAll('button');b[0].onclick=()=>{window.TK_PUBOK=1;d.remove();pub()};b[1].onclick=()=>d.remove();document.body.appendChild(d)}
- window.TK_PUB=pub;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
+ window.TK_PUB=pub;window.TK_PLSYNC=plSync;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
  async function offerImport(){try{const a=await DB.doc('promo/state').get(),b=await DB.doc('st/rev').get();if(a.exists||b.exists)return}catch(e){return}
   const en=I18N.lang==='en',d=document.createElement('div');d.id='tkimp';
