@@ -2109,9 +2109,10 @@ async function descFix(){if(!/^https:$/.test(location.protocol)||window.TK_STAGI
  let M;try{const r=await fetch(inboxBase()+'descfix.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;M=await r.json()}catch(e){return}if(!M||typeof M!=='object')return;
  const same=(a,b)=>String(a||'').trim()===String(b||'').trim();let nr=0,ni=0;const ps=[];
  Object.keys(M).forEach(pid=>{const x=M[pid];if(!x||!x.ar)return;const o=REVST.ok[pid];
-  if(o&&o.p&&!same(o.p.desc,x.ar)&&same(o.p.desc,x.old)&&!(EDITS[pid]&&EDITS[pid].desc)){o.p.desc=x.ar;ps.push(o.p);nr++}
-  IMPS.forEach(r=>{if(r.pid===pid&&r.app&&!same(r.app.desc,x.ar)&&same(r.app.desc,x.old)){r.app.desc=x.ar;ni++}});
-  S.review.forEach(r=>{if(r.pid===pid&&r.app&&same(r.app.desc,x.old))r.app.desc=x.ar})});
+  const fixN=a=>{if(x.n&&a&&same(a.n,x.oldn)&&!same(a.n,x.n)){if(a.n&&!a.en&&!/[\u0600-\u06FF]/.test(a.n))a.en=a.n;a.n=x.n;return 1}return 0}; /* Arabic name too, when the file had a local/English name in the Arabic column */
+  if(o&&o.p){let ch=0;if(!same(o.p.desc,x.ar)&&same(o.p.desc,x.old)&&!(EDITS[pid]&&EDITS[pid].desc)){o.p.desc=x.ar;ch=1}if(!(EDITS[pid]&&EDITS[pid].n)&&fixN(o.p)){o.n=x.n;ch=1}if(ch){ps.push(o.p);nr++}}
+  IMPS.forEach(r=>{if(r.pid===pid&&r.app){let ch=0;if(!same(r.app.desc,x.ar)&&same(r.app.desc,x.old)){r.app.desc=x.ar;ch=1}if(fixN(r.app)){if(r.f&&r.f.name)r.f.name[0]=x.n;ch=1}ni+=ch}});
+  S.review.forEach(r=>{if(r.pid===pid&&r.app){if(same(r.app.desc,x.old))r.app.desc=x.ar;if(fixN(r.app)&&r.f&&r.f.name)r.f.name[0]=x.n}})});
  if(nr){revSave();toAppSend({t:'addq',ps:JSON.parse(JSON.stringify(ps))})}if(ni)impSave();if(nr||ni){console.log('descfix',nr,ni);if(['review','content'].includes(cur()))render(true)}}
 (function(){let k=0;const w=setInterval(()=>{k++;if(k>240){clearInterval(w);return}if(typeof DB==='undefined'||!DB)return;if(!['tk-rev','tk-imp','tk-del','tk-man','tk-edits'].every(x=>_stReady[x]))return;clearInterval(w);setTimeout(()=>{descFix().catch(e=>console.warn('descfix',e))},9000)},1000)})();
 /* «المدينة المنورة» was given to Moroccan/Tunisian/Libyan medinas (old towns). Fix only those rows, and only when this tab holds the latest saved state. */

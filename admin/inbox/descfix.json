@@ -218,5 +218,917 @@
 "im_dz_tiddisromanruins": {
 "ar": "موقع أثري قديم خارج قسنطينة، رحلة إلى الماضي بين أطلال تحكي التاريخ.",
 "old": "استكشف موقعًا أثريًا قديمًا خارج قسنطينة."
+},
+"im_az_oldcityicherisheher": {
+"ar": "أسوار عتيقة تحتضن أزقّة حجرية وقصورًا ومساجد، قلب باكو التاريخي الذي يأسرك عند كل منعطف.",
+"old": "استكشف Old City (Icherisheher) في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "المدينة القديمة (إيتشري شهر)",
+"oldn": "İçərişəhər"
+},
+"im_az_flametowers": {
+"ar": "ثلاثة أبراج على هيئة ألسنة لهب تزيّن أفق باكو، وتتوهّج ليلًا بأضواء تخطف الأنظار.",
+"old": "استكشف Flame Towers في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "أبراج اللهب",
+"oldn": "Flame Towers"
+},
+"im_az_palaceofhappiness": {
+"ar": "قصر أنيق بطراز أوروبي في قلب باكو، تحفة معمارية تستحق التوقّف والتأمّل.",
+"old": "استكشف Palace of Happiness في منطقة Nizami Street، وهي وجهة مميزة لزوار Baku.",
+"n": "قصر السعادة",
+"oldn": "Palace of Happiness"
+},
+"im_az_flagsquare": {
+"ar": "ساحة واسعة على شاطئ بحر قزوين يرفرف فوقها علم ضخم، مكان رحب للنزهة والتصوير.",
+"old": "استكشف Flag Square في منطقة Bayil، وهي وجهة مميزة لزوار Baku.",
+"n": "ساحة العلم",
+"oldn": "Flag Square"
+},
+"im_az_martyrslane": {
+"ar": "ممرّ مهيب على مرتفع يطلّ على الخليج، يجمع بين لحظة الوفاء وإطلالة آسرة على المدينة.",
+"old": "استكشف Martyrs’ Lane في منطقة Highland Park، وهي وجهة مميزة لزوار Baku.",
+"n": "ممرّ الشهداء",
+"oldn": "Şəhidlər Xiyabanı"
+},
+"im_az_nationalmuseumofhistoryofazerbaijan": {
+"ar": "متحف يروي حكاية أذربيجان عبر العصور، رحلة غنية في ذاكرة البلاد.",
+"old": "استكشف National Museum of History of Azerbaijan في منطقة Downtown، وهي وجهة مميزة لزوار Baku.",
+"n": "المتحف الوطني لتاريخ أذربيجان",
+"oldn": "National Museum of History of Azerbaijan"
+},
+"im_az_ismailiyyapalace": {
+"ar": "مبنى بواجهة قوطية مزخرفة يستوقف المارّة، من أجمل مباني باكو التاريخية.",
+"old": "استكشف Ismailiyya Palace في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "قصر الإسماعيلية",
+"oldn": "Ismailiyya Palace"
+},
+"im_az_ateshgahfiretemple": {
+"ar": "معبد قديم ارتبط بالنار الأبدية، تجربة فريدة تأخذك إلى أسرار الماضي.",
+"old": "استكشف Ateshgah Fire Temple في منطقة Surakhani، وهي وجهة مميزة لزوار Baku.",
+"n": "معبد النار آتشكاه",
+"oldn": "Atəşgah"
+},
+"im_az_yanardag": {
+"ar": "لهب طبيعي يشتعل من باطن الأرض بلا انقطاع، مشهد مدهش يتجلّى أكثر عند الغروب.",
+"old": "استكشف Yanardag في منطقة Mammadli، وهي وجهة مميزة لزوار Baku.",
+"n": "جبل النار يانار داغ",
+"oldn": "Yanar Dağ"
+},
+"im_az_gobustanrockartculturallandscape": {
+"ar": "نقوش صخرية تعود لآلاف السنين في موقع تراث عالمي، رحلة يوم إلى فجر التاريخ.",
+"old": "استكشف Gobustan Rock Art Cultural Landscape في منطقة Gobustan، وهي وجهة مميزة لزوار Baku.",
+"n": "محمية قوبستان للنقوش الصخرية",
+"oldn": "Gobustan Rock Art Cultural Landscape"
+},
+"im_az_villapetrolea": {
+"ar": "دار تاريخية تروي قصة طفرة النفط الأولى في باكو، محطة شيّقة لمحبّي التاريخ.",
+"old": "استكشف Villa Petrolea في منطقة Black City، وهي وجهة مميزة لزوار Baku.",
+"n": "فيلا بتروليا",
+"oldn": "Villa Petrolea"
+},
+"im_az_victorypark": {
+"ar": "حديقة خضراء هادئة في قلب المدينة، مكان لطيف للمشي والاسترخاء.",
+"old": "استكشف Victory Park في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "حديقة النصر",
+"oldn": "Victory Park"
+},
+"im_az_bakuboulevard": {
+"ar": "ممشى طويل على بحر قزوين تظلّله الأشجار، أجمل مكان لنزهة مسائية في باكو.",
+"old": "استكشف Baku Boulevard في منطقة Seaside Boulevard، وهي وجهة مميزة لزوار Baku.",
+"n": "كورنيش باكو",
+"oldn": "Dənizkənarı Milli Park"
+},
+"im_az_highlandpark": {
+"ar": "منتزه على تلّة يمنحك إطلالة بانورامية على الخليج وأبراج اللهب، منظر لا يُنسى.",
+"old": "استكشف Highland Park في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "المنتزه المرتفع",
+"oldn": "Dağüstü Park"
+},
+"im_az_centralpark": {
+"ar": "حديقة واسعة في المدينة، متنفّس أخضر للعائلات ومحبّي الهدوء.",
+"old": "استكشف Central Park في منطقة Yasamal، وهي وجهة مميزة لزوار Baku.",
+"n": "الحديقة المركزية",
+"oldn": "Central Park"
+},
+"im_az_chambarakandpark": {
+"ar": "حديقة على سفح التل بممرّات خضراء، استراحة لطيفة بعيدًا عن صخب المدينة.",
+"old": "استكشف Chambarakand Park في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "حديقة تشامباراكند",
+"oldn": "Chambarakand Park"
+},
+"im_az_philharmonicgarden": {
+"ar": "حديقة أنيقة بجوار المدينة القديمة، تحيط بها مبانٍ تاريخية ونوافير هادئة.",
+"old": "استكشف Philharmonic Garden في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "حديقة الفيلهارمونيك",
+"oldn": "Philharmonic Garden"
+},
+"im_az_centralbotanicalgarden": {
+"ar": "تشكيلة واسعة من النباتات والأشجار، نزهة هادئة لعشّاق الطبيعة.",
+"old": "استكشف Central Botanical Garden في منطقة Badamdar، وهي وجهة مميزة لزوار Baku.",
+"n": "الحديقة النباتية المركزية",
+"oldn": "Central Botanical Garden"
+},
+"im_az_aquaticspalace": {
+"ar": "مجمّع مائي حديث على شاطئ قزوين، وجهة ممتعة للعائلات.",
+"old": "استكشف Aquatics Palace في منطقة Bayil، وهي وجهة مميزة لزوار Baku.",
+"n": "قصر الألعاب المائية",
+"oldn": "Aquatics Palace"
+},
+"im_az_aghamikayilhammam": {
+"ar": "حمّام تقليدي عريق في المدينة القديمة، تجربة استرخاء على الطريقة الأصيلة.",
+"old": "استكشف Agha Mikayil Hammam في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "حمّام آغا ميكائيل",
+"oldn": "Agha Mikayil Hammam"
+},
+"im_az_tezebayhammam": {
+"ar": "حمّام بطابع شرقي فاخر، لحظات من الراحة والانتعاش.",
+"old": "استكشف Tezebay Hammam في منطقة Yasamal، وهي وجهة مميزة لزوار Baku.",
+"n": "حمّام تزه باي",
+"oldn": "Tezebay Hammam"
+},
+"im_az_mudvolcanoestourismcomplex": {
+"ar": "براكين طينية تفور ببطء في مشهد غريب ومدهش، تجربة طبيعية نادرة قرب باكو.",
+"old": "استكشف Mud Volcanoes Tourism Complex في منطقة Gobustan، وهي وجهة مميزة لزوار Baku.",
+"n": "البراكين الطينية",
+"oldn": "Mud Volcanoes Tourism Complex"
+},
+"im_az_yashilbazaar": {
+"ar": "سوق نابض بالألوان يزخر بالفواكه والتوابل والمنتجات المحلية، تجربة تسوّق أصيلة.",
+"old": "استكشف Yashil Bazaar في منطقة Khatai، وهي وجهة مميزة لزوار Baku.",
+"n": "السوق الأخضر",
+"oldn": "Yaşıl Bazar"
+},
+"im_az_shargbazaar": {
+"ar": "سوق شعبي عامر بالخضار والفواكه والمكسّرات، مكان لتذوّق نكهة الحياة اليومية.",
+"old": "استكشف Sharg Bazaar في منطقة Khatai، وهي وجهة مميزة لزوار Baku.",
+"n": "سوق الشرق",
+"oldn": "Şərq Bazarı"
+},
+"im_az_abadcentre": {
+"ar": "متجر للحرف والمنتجات المحلية بقلب المدينة القديمة، مكان مثالي لاختيار هدايا تذكارية.",
+"old": "استكشف ABAD Centre في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "مركز آباد",
+"oldn": "ABAD Centre"
+},
+"im_az_portbakumall": {
+"ar": "مركز تسوّق راقٍ قرب الواجهة البحرية، يجمع العلامات العالمية والمطاعم.",
+"old": "استكشف Port Baku Mall في منطقة Port Baku، وهي وجهة مميزة لزوار Baku.",
+"n": "بورت باكو مول",
+"oldn": "Port Baku Mall"
+},
+"im_az_ganjlikmall": {
+"ar": "مركز تسوّق كبير يضم متاجر ومطاعم وترفيهًا للعائلة.",
+"old": "استكشف Ganjlik Mall في منطقة Ganjlik، وهي وجهة مميزة لزوار Baku.",
+"n": "كنجليك مول",
+"oldn": "Gənclik Mall"
+},
+"im_az_parkbulvarmall": {
+"ar": "مركز تسوّق على الكورنيش، تسوّق ونزهة بحرية في مكان واحد.",
+"old": "استكشف Park Bulvar Mall في منطقة Seaside Boulevard، وهي وجهة مميزة لزوار Baku.",
+"n": "بارك بولفار مول",
+"oldn": "Park Bulvar Mall"
+},
+"im_az_denizmall": {
+"ar": "مركز تسوّق بتصميم لافت على شاطئ قزوين، وجهة للتسوّق والإطلالة معًا.",
+"old": "استكشف Deniz Mall في منطقة Bayil، وهي وجهة مميزة لزوار Baku.",
+"n": "دنيز مول",
+"oldn": "Dəniz Mall"
+},
+"im_az_crescentmall": {
+"ar": "مركز تسوّق حديث بإطلالة على الخليج، تجربة تسوّق مريحة وأنيقة.",
+"old": "استكشف Crescent Mall في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "كريسنت مول",
+"oldn": "Crescent Mall"
+},
+"im_az_chelebistore": {
+"ar": "متجر للهدايا والمنتجات المحلية، مكان لطيف لاقتناء تذكار من باكو.",
+"old": "استكشف CHELEBI Store في منطقة Port Baku، وهي وجهة مميزة لزوار Baku.",
+"n": "متجر تشلبي",
+"oldn": "CHELEBI Store"
+},
+"im_az_statepuppettheatre": {
+"ar": "مسرح للدمى في مبنى تاريخي على الكورنيش، تجربة مبهجة للصغار والكبار.",
+"old": "استكشف State Puppet Theatre في منطقة Seaside Boulevard، وهي وجهة مميزة لزوار Baku.",
+"n": "مسرح الدمى",
+"oldn": "State Puppet Theatre"
+},
+"im_az_bakufunicular": {
+"ar": "قطار جبلي قصير يصعد بك إلى المنتزه المرتفع، رحلة صغيرة بإطلالة رائعة.",
+"old": "استكشف Baku Funicular في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "قطار باكو المعلّق",
+"oldn": "Baku Funicular"
+},
+"im_az_bakuferriswheel": {
+"ar": "عجلة دوّارة على الكورنيش تمنحك منظرًا واسعًا على الخليج والمدينة.",
+"old": "استكشف Baku Ferris Wheel في منطقة Seaside Boulevard، وهي وجهة مميزة لزوار Baku.",
+"n": "عجلة باكو الدوّارة",
+"oldn": "Baku Ferris Wheel"
+},
+"im_az_mirvaricruise": {
+"ar": "جولة بالقارب في خليج باكو، ترى فيها المدينة من البحر بزاوية مختلفة.",
+"old": "استكشف Mirvari Cruise في منطقة Baku Bay، وهي وجهة مميزة لزوار Baku.",
+"n": "رحلة ميرفاري البحرية",
+"oldn": "Mirvari Cruise"
+},
+"im_az_dedegorgudpark": {
+"ar": "حديقة واسعة تحمل اسم بطل الملاحم الشعبية، مكان هادئ للعائلات.",
+"old": "استكشف Dede Gorgud Park في منطقة Narimanov، وهي وجهة مميزة لزوار Baku.",
+"n": "حديقة دده قورقود",
+"oldn": "Dədə Qorqud Parkı"
+},
+"im_az_winterpark": {
+"ar": "حديقة خضراء في قلب المدينة، استراحة جميلة بين جولاتك.",
+"old": "استكشف Winter Park في منطقة Nasimi، وهي وجهة مميزة لزوار Baku.",
+"n": "الحديقة الشتوية",
+"oldn": "Qış Parkı"
+},
+"im_az_azerbaijancarpetmuseum": {
+"ar": "مبنى على هيئة سجادة ملفوفة يحتضن روائع السجاد الأذربيجاني، فن عريق يروي هوية البلاد.",
+"old": "استكشف Azerbaijan Carpet Museum في منطقة Seaside Boulevard، وهي وجهة مميزة لزوار Baku.",
+"n": "متحف السجاد الأذربيجاني",
+"oldn": "Azərbaycan Milli Xalça Muzeyi"
+},
+"im_az_heydaraliyevcenter": {
+"ar": "تحفة معمارية بانحناءات انسيابية بلا زوايا، من أشهر معالم باكو الحديثة.",
+"old": "استكشف Heydar Aliyev Center في منطقة Narimanov، وهي وجهة مميزة لزوار Baku.",
+"n": "مركز حيدر علييف",
+"oldn": "Heydər Əliyev Mərkəzi"
+},
+"im_az_azerbaijannationalmuseumofart": {
+"ar": "لوحات وأعمال فنية محلية وعالمية في قصرين تاريخيين، محطة لعشّاق الفن.",
+"old": "استكشف Azerbaijan National Museum of Art في منطقة Sabayil، وهي وجهة مميزة لزوار Baku.",
+"n": "المتحف الوطني للفنون",
+"oldn": "Azerbaijan National Museum of Art"
+},
+"im_az_museumofminiaturebooks": {
+"ar": "آلاف الكتب الصغيرة جدًا من حول العالم، متحف طريف وفريد في المدينة القديمة.",
+"old": "استكشف Museum of Miniature Books في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "متحف الكتب المصغّرة",
+"oldn": "Museum of Miniature Books"
+},
+"im_az_galastatehistoricalandethnographicreserv": {
+"ar": "قرية تعيدك إلى حياة الأجداد ببيوتها وأدواتها التقليدية، رحلة يوم في التراث.",
+"old": "استكشف Gala State Historical and Ethnographic Reserve في منطقة Gala Village، وهي وجهة مميزة لزوار Baku.",
+"n": "محمية قالا التاريخية",
+"oldn": "Gala State Historical and Ethnographic Reserve"
+},
+"im_az_bakuolympicstadium": {
+"ar": "ملعب ضخم بتصميم عصري، محطة لمحبّي الرياضة.",
+"old": "استكشف Baku Olympic Stadium في منطقة Boyukshor، وهي وجهة مميزة لزوار Baku.",
+"n": "ملعب باكو الأولمبي",
+"oldn": "Baku Olympic Stadium"
+},
+"im_az_bakustatecircus": {
+"ar": "عروض سيرك مبهرة تناسب العائلة، أمسية ممتعة للصغار والكبار.",
+"old": "استكشف Baku State Circus في منطقة Nasimi، وهي وجهة مميزة لزوار Baku.",
+"n": "سيرك باكو",
+"oldn": "Baku State Circus"
+},
+"im_az_zireecopark": {
+"ar": "حديقة واسعة بأجواء طبيعية وأنشطة عائلية، يوم مريح بعيدًا عن المدينة.",
+"old": "استكشف Zire Ecopark في منطقة Zire، وهي وجهة مميزة لزوار Baku.",
+"n": "حديقة زيرة البيئية",
+"oldn": "Zirə Eko Park"
+},
+"im_az_maidentower": {
+"ar": "برج أسطواني غامض في قلب المدينة القديمة، رمز باكو وحكاياتها المتوارثة.",
+"old": "استكشف Maiden Tower في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "برج العذراء",
+"oldn": "Qız Qalası"
+},
+"im_az_palaceoftheshirvanshahs": {
+"ar": "مجمّع ملكي من الحجر يضم قصرًا ومسجدًا وأضرحة، جوهرة المدينة القديمة.",
+"old": "استكشف Palace of the Shirvanshahs في منطقة Icherisheher، وهي وجهة مميزة لزوار Baku.",
+"n": "قصر الشروانشاهيين",
+"oldn": "Şirvanşahlar Sarayı"
+},
+"im_az_nohurlake": {
+"ar": "بحيرة صافية تحيط بها الجبال الخضراء، مشهد هادئ يبعث السكينة.",
+"old": "استكشف Nohur Lake في منطقة Nohurqishlaq، وهي وجهة مميزة لزوار Gabala.",
+"n": "بحيرة نوهور",
+"oldn": "Nohur Gölü"
+},
+"im_az_tufandagmountainresort": {
+"ar": "منتجع جبلي بتلفريك وإطلالات خلّابة، وجهة للتزلّج شتاءً وللنزهات صيفًا.",
+"old": "استكشف Tufandag Mountain Resort في منطقة Duruca، وهي وجهة مميزة لزوار Gabala.",
+"n": "منتجع توفان داغ الجبلي",
+"oldn": "Tufandağ"
+},
+"im_az_durujavillage": {
+"ar": "قرية جبلية هادئة وسط الطبيعة، رحلة يوم إلى الريف الأذربيجاني الأصيل.",
+"old": "استكشف Duruja Village في منطقة Duruja، وهي وجهة مميزة لزوار Gabala.",
+"n": "قرية دوروجا",
+"oldn": "Duruja Village"
+},
+"im_az_nijvillage": {
+"ar": "قرية عريقة بتقاليدها الخاصة، تجربة ريفية تكشف تنوّع أذربيجان.",
+"old": "استكشف Nij Village في منطقة Nij، وهي وجهة مميزة لزوار Gabala.",
+"n": "قرية نيج",
+"oldn": "Nij Village"
+},
+"im_az_gabalashootingclub": {
+"ar": "نادٍ للرماية وسط الطبيعة، نشاط مثير يناسب العائلة.",
+"old": "استكشف Gabala Shooting Club في منطقة Gabala outskirts، وهي وجهة مميزة لزوار Gabala.",
+"n": "نادي قبالة للرماية",
+"oldn": "Gabala Shooting Club"
+},
+"im_az_chukhurgabala": {
+"ar": "أطلال مدينة عريقة كانت عاصمة لمملكة قديمة، موقع يحكي آلاف السنين من التاريخ.",
+"old": "استكشف Chukhur Gabala في منطقة Chukhur Gabala، وهي وجهة مميزة لزوار Gabala.",
+"n": "قبالة القديمة",
+"oldn": "Çuxur Qəbələ"
+},
+"im_az_yengicethermalresorthotel": {
+"ar": "منتجع للمياه الحرارية وسط الطبيعة، إقامة للاسترخاء والاستجمام.",
+"old": "يمكنك اختيار Yengice Thermal Resort Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "فندق ينغيجه الحراري",
+"oldn": "Yengicə"
+},
+"im_az_chenotpalacegabala": {
+"ar": "منتجع صحي فاخر بين الجبال، إقامة هادئة للراحة والعناية.",
+"old": "يمكنك اختيار Chenot Palace Gabala للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "شينو بالاس قبالة",
+"oldn": "Chenot Palace Gabala"
+},
+"im_az_tufandagmountainswing": {
+"ar": "أرجوحة على حافة الجبل تمنحك إطلالة مذهلة، تجربة مليئة بالحماس.",
+"old": "استكشف Tufandag Mountain Swing في منطقة Tufandag، وهي وجهة مميزة لزوار Gabala.",
+"n": "أرجوحة توفان داغ",
+"oldn": "Tufandag Mountain Swing"
+},
+"im_az_gabalalavenderfields": {
+"ar": "حقول بنفسجية تفوح بعبير اللافندر، مشهد ساحر وموسم يستحق الانتظار.",
+"old": "استكشف Gabala Lavender Fields في منطقة Gabala countryside، وهي وجهة مميزة لزوار Gabala.",
+"n": "حقول اللافندر في قبالة",
+"oldn": "Gabala Lavender Fields"
+},
+"im_az_yeddigozelwaterfall": {
+"ar": "شلال من سبع درجات بين الغابات، نزهة طبيعية منعشة.",
+"old": "استكشف Yeddi Gozel Waterfall في منطقة Vandam، وهي وجهة مميزة لزوار Gabala.",
+"n": "شلال يدي غوزل",
+"oldn": "Yeddi Gözəl"
+},
+"im_az_gabalacitynewmosque": {
+"ar": "مسجد بتصميم لافت في وسط المدينة، معلم جميل يستحق الزيارة.",
+"old": "استكشف Gabala City New Mosque في منطقة Gabala Centre، وهي وجهة مميزة لزوار Gabala.",
+"n": "المسجد الجديد في قبالة",
+"oldn": "Gabala City New Mosque"
+},
+"im_az_qabalaarchaeologicalcenter": {
+"ar": "متحف يعرض كنوز قبالة القديمة، نافذة على حضارة عريقة.",
+"old": "استكشف Qabala Archaeological Center في منطقة Chukhur Gabala، وهي وجهة مميزة لزوار Gabala.",
+"n": "مركز قبالة الأثري",
+"oldn": "Qabala Archaeological Center"
+},
+"im_az_gabalandamusementpark": {
+"ar": "مدينة ألعاب ممتعة للعائلة، يوم مليء بالمرح للصغار.",
+"old": "استكشف Gabaland Amusement Park في منطقة Gabala Centre، وهي وجهة مميزة لزوار Gabala.",
+"n": "مدينة ألعاب قبالاند",
+"oldn": "Gabaland Amusement Park"
+},
+"im_az_essensolavenderfield": {
+"ar": "حقل لافندر عطري في ريف قبالة، مكان رائع للتصوير والاسترخاء.",
+"old": "استكشف Essenso Lavender Field في منطقة Gabala countryside، وهي وجهة مميزة لزوار Gabala.",
+"n": "حقل إيسنسو للافندر",
+"oldn": "Essenso Lavender Field"
+},
+"im_az_qafqazriversideresorthotel": {
+"ar": "منتجع على ضفة النهر وسط الطبيعة، إقامة مريحة لاستكشاف قبالة.",
+"old": "يمكنك اختيار Qafqaz Riverside Resort Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "منتجع قفقاز ريفرسايد",
+"oldn": "Qafqaz Riverside Resort Hotel"
+},
+"im_az_gabalagardenhotel": {
+"ar": "فندق تحيطه الحدائق، قاعدة هادئة لاستكشاف المنطقة.",
+"old": "يمكنك اختيار Gabala Garden Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "فندق قبالة غاردن",
+"oldn": "Gabala Garden Hotel"
+},
+"im_az_gabalakarvansarayhotel": {
+"ar": "فندق بطابع الخانات القديمة، إقامة تجمع الراحة والأجواء التقليدية.",
+"old": "يمكنك اختيار Gabala Karvansaray Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "فندق قبالة كارفانساراي",
+"oldn": "Gabala Karvansaray Hotel"
+},
+"im_az_qafqazthermalspahotel": {
+"ar": "منتجع حراري وسبا، إقامة للاسترخاء بعد يوم من الجولات.",
+"old": "يمكنك اختيار Qafqaz Thermal & Spa Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "فندق قفقاز للمياه الحرارية",
+"oldn": "Qafqaz Thermal & Spa Hotel"
+},
+"im_az_gabalatufandagcityhotel": {
+"ar": "فندق قريب من المنتجع الجبلي، قاعدة مريحة لعشّاق الجبال.",
+"old": "يمكنك اختيار Gabala Tufandag City Hotel للإقامة أثناء استكشاف Gabala والمناطق المحيطة بها.",
+"n": "فندق توفان داغ سيتي",
+"oldn": "Gabala Tufandag City Hotel"
+},
+"im_az_fontanrestaurantgebele": {
+"ar": "مطعم في وسط قبالة، محطة لذيذة بعد يوم من الجولات.",
+"old": "استمتع بتجربة طعام في Fontan Restaurant Gebele بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم فونتان",
+"oldn": "Fontan Restaurant Gebele"
+},
+"im_az_rajaindianazerbaijanicuisine": {
+"ar": "نكهات هندية وأذربيجانية في مكان واحد، خيار متنوّع لكل الأذواق.",
+"old": "استمتع بتجربة طعام في RaJa Indian & Azerbaijani Cuisine بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم راجا الهندي الأذربيجاني",
+"oldn": "RaJa Indian & Azerbaijani Cuisine"
+},
+"im_az_asgard": {
+"ar": "مطعم في وسط قبالة، استراحة طعام مريحة.",
+"old": "استمتع بتجربة طعام في Asgard بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم أسغارد",
+"oldn": "Asgard"
+},
+"im_az_caspianfishseafoodgabala": {
+"ar": "أطباق بحرية وأسماك، تجربة لعشّاق المأكولات البحرية.",
+"old": "استمتع بتجربة طعام في Caspian Fish & Seafood Gabala بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم كاسبيان للأسماك",
+"oldn": "Caspian Fish & Seafood Gabala"
+},
+"im_az_nohurcayrestoran": {
+"ar": "مطعم قرب بحيرة نوهور، وجبة مع إطلالة طبيعية هادئة.",
+"old": "استمتع بتجربة طعام في Nohurçay Restoran بمنطقة Nohur Lake في Gabala.",
+"n": "مطعم نوهورتشاي",
+"oldn": "Nohurçay Restoran"
+},
+"im_az_delhikarachidarbar": {
+"ar": "نكهات هندية وباكستانية، خيار مألوف لمحبّي المطبخ الآسيوي.",
+"old": "استمتع بتجربة طعام في Delhi-Karachi Darbar بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم دلهي كراتشي دربار",
+"oldn": "Delhi-Karachi Darbar"
+},
+"im_az_gabalacafetufandag": {
+"ar": "مقهى قرب المنتجع الجبلي، استراحة دافئة بين الأنشطة.",
+"old": "استمتع بتجربة طعام في Gabala Cafe Tufandag بمنطقة Tufandag في Gabala.",
+"n": "مقهى قبالة توفان داغ",
+"oldn": "Gabala Cafe Tufandag"
+},
+"im_az_taras": {
+"ar": "مطعم في وسط قبالة، محطة طعام في قلب المدينة.",
+"old": "استمتع بتجربة طعام في Taras بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم تاراس",
+"oldn": "Taras"
+},
+"im_az_soyuqbulaqqbl": {
+"ar": "مطعم في قبالة، وجبة لطيفة خلال جولتك.",
+"old": "استمتع بتجربة طعام في Soyuq Bulaq Qəbələ بمنطقة Gabala Centre في Gabala.",
+"n": "مطعم سويوق بولاق",
+"oldn": "Soyuq Bulaq Qəbələ"
+},
+"im_az_palaceofshakikhans": {
+"ar": "قصر مزخرف بنوافذ زجاجية ملوّنة ورسوم بديعة، تحفة شكي الأشهر.",
+"old": "استكشف Palace of Shaki Khans في منطقة Upper Sheki، وهي وجهة مميزة لزوار Sheki.",
+"n": "قصر خانات شكي",
+"oldn": "Şəki Xan Sarayı"
+},
+"im_az_churchofkish": {
+"ar": "كنيسة ألبانية قديمة في قرية كيش، من أقدم المعالم الدينية في القوقاز.",
+"old": "استكشف Church of Kish في منطقة Kish، وهي وجهة مميزة لزوار Sheki.",
+"n": "كنيسة كيش",
+"oldn": "Kiş Alban Məbədi"
+},
+"im_az_shekifortress": {
+"ar": "أسوار حجرية تحيط بالمدينة العليا، تحكي تاريخ شكي العريق.",
+"old": "استكشف Sheki Fortress في منطقة Upper Sheki، وهي وجهة مميزة لزوار Sheki.",
+"n": "قلعة شكي",
+"oldn": "Şəki Qalası"
+},
+"im_az_shekikarvansaray": {
+"ar": "خان تاريخي كان محطة للقوافل على طريق الحرير، تجربة تعيدك إلى زمن التجّار.",
+"old": "استكشف Sheki Karvansaray في منطقة Upper Sheki، وهي وجهة مميزة لزوار Sheki.",
+"n": "خان شكي",
+"oldn": "Şəki Karvansarayı"
+},
+"im_az_biogarden": {
+"ar": "حديقة عائلية بحيوانات ومساحات خضراء على أطراف شكي، يوم مرح للأطفال.",
+"old": "استكشف Bio Garden في منطقة Sheki outskirts، وهي وجهة مميزة لزوار Sheki.",
+"n": "الحديقة البيولوجية",
+"oldn": "Bio Garden"
+},
+"im_az_shekijumamosque": {
+"ar": "مسجد تاريخي في وسط المدينة، يعكس روح شكي وأصالتها.",
+"old": "استكشف Sheki Juma Mosque في منطقة City Centre، وهي وجهة مميزة لزوار Sheki.",
+"n": "جامع شكي الكبير",
+"oldn": "Şəki Cümə Məscidi"
+},
+"im_az_marxalresortspa": {
+"ar": "منتجع وسبا وسط الطبيعة الجبلية، إقامة مريحة لاستكشاف شكي.",
+"old": "يمكنك اختيار Marxal Resort & Spa للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "منتجع مارخال",
+"oldn": "Marxal Resort & Spa"
+},
+"im_az_macarashekicityhotel": {
+"ar": "فندق في المدينة، قاعدة عملية لجولاتك في شكي.",
+"old": "يمكنك اختيار Macara Sheki City Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق ماكارا شكي سيتي",
+"oldn": "Macara Sheki City Hotel"
+},
+"im_az_shekisarayhotel": {
+"ar": "فندق مريح في شكي، إقامة قريبة من معالم المدينة.",
+"old": "يمكنك اختيار Sheki Saray Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق شكي سراي",
+"oldn": "Sheki Saray Hotel"
+},
+"im_az_minaliboutiquehotel": {
+"ar": "فندق بوتيك بأجواء دافئة، إقامة مميّزة في شكي.",
+"old": "يمكنك اختيار MinAli Boutique Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق مين علي البوتيك",
+"oldn": "MinAli Boutique Hotel"
+},
+"im_az_yaffleinnboutiquehotel": {
+"ar": "فندق بوتيك صغير بطابع هادئ، قاعدة لطيفة لاستكشاف المدينة.",
+"old": "يمكنك اختيار Yaffle Inn Boutique Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق يافل إن البوتيك",
+"oldn": "Yaffle Inn Boutique Hotel"
+},
+"im_az_yukarikaravansaraihotel": {
+"ar": "إقامة داخل خان تاريخي من زمن القوافل، تجربة تنقلك إلى طريق الحرير.",
+"old": "يمكنك اختيار Yukari Karavansarai Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق الخان العلوي",
+"oldn": "Yukari Karavansarai Hotel"
+},
+"im_az_serin": {
+"ar": "مطعم في وسط شكي، محطة طعام خلال جولتك.",
+"old": "استمتع بتجربة طعام في Serin بمنطقة City Centre في Sheki.",
+"n": "مطعم سرين",
+"oldn": "Sərin"
+},
+"im_az_gagarin": {
+"ar": "مطعم في وسط المدينة، استراحة لذيذة بين المعالم.",
+"old": "استمتع بتجربة طعام في Gagarin بمنطقة City Centre في Sheki.",
+"n": "مطعم غاغارين",
+"oldn": "Gagarin"
+},
+"im_az_sultanhouserestaurant": {
+"ar": "مطعم في قلب شكي، وجبة مريحة بعد يوم من الاستكشاف.",
+"old": "استمتع بتجربة طعام في Sultan House Restaurant بمنطقة City Centre في Sheki.",
+"n": "مطعم سلطان هاوس",
+"oldn": "Sultan House Restaurant"
+},
+"im_az_espressohouse": {
+"ar": "مقهى في وسط المدينة، فنجان قهوة يعيد لك النشاط.",
+"old": "استمتع بتجربة طعام في Espresso House بمنطقة City Centre في Sheki.",
+"n": "مقهى إسبريسو هاوس",
+"oldn": "Espresso House"
+},
+"im_az_oldtownshekirestaurant": {
+"ar": "مطعم في شكي العليا قرب المعالم التاريخية، وجبة في أجواء عريقة.",
+"old": "استمتع بتجربة طعام في Old Town Sheki Restaurant بمنطقة Upper Sheki في Sheki.",
+"n": "مطعم المدينة القديمة",
+"oldn": "Old Town Sheki Restaurant"
+},
+"im_az_issamhotelspa": {
+"ar": "فندق مع سبا، إقامة للراحة بعد الجولات.",
+"old": "يمكنك اختيار Issam Hotel & Spa للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق عصام وسبا",
+"oldn": "Issam Hotel & Spa"
+},
+"im_az_shekiparkhotel": {
+"ar": "فندق في شكي، قاعدة مريحة لاستكشاف المنطقة.",
+"old": "يمكنك اختيار Sheki Park Hotel للإقامة أثناء استكشاف Sheki والمناطق المحيطة بها.",
+"n": "فندق شكي بارك",
+"oldn": "Sheki Park Hotel"
+},
+"im_az_nurancafe": {
+"ar": "مقهى في وسط المدينة، استراحة لطيفة بين جولاتك.",
+"old": "استمتع بتجربة طعام في Nuran Cafe بمنطقة City Centre في Sheki.",
+"n": "مقهى نوران",
+"oldn": "Nuran Cafe"
+},
+"im_az_ovuclarmekani": {
+"ar": "مطعم في وسط شكي، محطة طعام محلية.",
+"old": "استمتع بتجربة طعام في Ovuclar Mekani بمنطقة City Centre في Sheki.",
+"n": "مطعم أوفتشولار",
+"oldn": "Ovçular Məkanı"
+},
+"im_az_shekipalaceshebekeerestaurant": {
+"ar": "مطعم في شكي العليا يحمل اسم فن الشبكة الشهير، وجبة قرب المعالم.",
+"old": "استمتع بتجربة طعام في Sheki Palace Shebekee Restaurant بمنطقة Upper Sheki في Sheki.",
+"n": "مطعم شبكة شكي بالاس",
+"oldn": "Sheki Palace Shebekee Restaurant"
+},
+"im_az_minalirestaurant": {
+"ar": "مطعم في وسط المدينة، خيار مريح لوجبة هادئة.",
+"old": "استمتع بتجربة طعام في MinAli Restaurant بمنطقة City Centre في Sheki.",
+"n": "مطعم مين علي",
+"oldn": "MinAli Restaurant"
+},
+"im_az_tezebazar": {
+"ar": "سوق محلي نابض بالحياة، مكان لاكتشاف المنتجات والحلويات المحلية.",
+"old": "استكشف Teze Bazar في منطقة City Centre، وهي وجهة مميزة لزوار Sheki.",
+"n": "السوق الجديد",
+"oldn": "Təzə Bazar"
+},
+"im_az_gurjanawaterfall": {
+"ar": "شلال وسط الغابات على أطراف شكي، نزهة طبيعية منعشة.",
+"old": "استكشف Gurjana Waterfall في منطقة Sheki outskirts، وهي وجهة مميزة لزوار Sheki.",
+"n": "شلال غورجانا",
+"oldn": "Gurjana Waterfall"
+},
+"im_az_kishadasi": {
+"ar": "مكان عائلي للنزهة في قرية كيش، يوم هادئ وسط الطبيعة.",
+"old": "استكشف Kish Adasi في منطقة Kish، وهي وجهة مميزة لزوار Sheki.",
+"n": "جزيرة كيش",
+"oldn": "Kiş Adası"
+},
+"im_az_khanmosquecomplex": {
+"ar": "مجمّع مسجد تاريخي في شكي العليا، يحمل عبق الماضي.",
+"old": "استكشف Khan Mosque Complex في منطقة Upper Sheki، وهي وجهة مميزة لزوار Sheki.",
+"n": "مسجد الخان",
+"oldn": "Xan Məscidi"
+},
+"im_az_bashgoynuktokishhikingtrail": {
+"ar": "مسار مشي جبلي بين القرى والغابات، مغامرة لعشّاق الطبيعة.",
+"old": "استكشف Bash Goynuk to Kish Hiking Trail في منطقة Bash Goynuk، وهي وجهة مميزة لزوار Sheki.",
+"n": "مسار باش غوينوك إلى كيش",
+"oldn": "Baş Göynük"
+},
+"im_az_gumukhtogashgachayhikingtrail": {
+"ar": "مسار مشي جبلي بمناظر خلّابة، تجربة للمغامرين ومحبّي المشي.",
+"old": "استكشف Gumukh to Gashgachay Hiking Trail في منطقة Gumukh، وهي وجهة مميزة لزوار Sheki.",
+"n": "مسار غوموخ إلى قاشقاتشاي",
+"oldn": "Gumukh to Gashgachay Hiking Trail"
+},
+"im_az_gubaarchedbridge": {
+"ar": "جسر حجري بأقواس جميلة في وسط قوبا، معلم تاريخي يستحق الصورة.",
+"old": "استكشف Guba Arched Bridge في منطقة Guba Centre، وهي وجهة مميزة لزوار Guba.",
+"n": "جسر قوبا المقوّس",
+"oldn": "Guba Arched Bridge"
+},
+"im_az_gurgurwaterfall": {
+"ar": "شلال بين جبال قوبا، مشهد طبيعي يأسرك بهدوئه.",
+"old": "استكشف Gurgur Waterfall في منطقة Guba mountains، وهي وجهة مميزة لزوار Guba.",
+"n": "شلال غورغور",
+"oldn": "Gurgur Waterfall"
+},
+"im_az_nationalgolfclub": {
+"ar": "ملعب غولف وسط الطبيعة الخضراء، نشاط ممتع بإطلالة جبلية.",
+"old": "استكشف National Golf Club في منطقة Quba Palace Hotel، وهي وجهة مميزة لزوار Guba.",
+"n": "النادي الوطني للغولف",
+"oldn": "National Golf Club"
+},
+"im_az_khinaligvillage": {
+"ar": "من أعلى القرى المأهولة في القوقاز، تتربّع بين الجبال بلغة وتقاليد فريدة.",
+"old": "استكشف Khinalig Village في منطقة Khinalig، وهي وجهة مميزة لزوار Guba.",
+"n": "قرية خينالوغ",
+"oldn": "Xınalıq"
+},
+"im_az_redsettlement": {
+"ar": "بلدة تاريخية فريدة بأجوائها وطابعها الخاص، تجربة ثقافية مختلفة.",
+"old": "استكشف Red Settlement في منطقة Qirmizi Qasaba، وهي وجهة مميزة لزوار Guba.",
+"n": "البلدة الحمراء",
+"oldn": "Qırmızı Qəsəbə"
+},
+"im_az_chanlibellake": {
+"ar": "بحيرة هادئة في ريف قوبا، مكان مثالي للاسترخاء والتأمّل.",
+"old": "استكشف Chanlibel Lake في منطقة Guba countryside، وهي وجهة مميزة لزوار Guba.",
+"n": "بحيرة تشنليبل",
+"oldn": "Çənlibel Gölü"
+},
+"im_az_khinaligtogalakhudathikingtrail": {
+"ar": "مسار جبلي بين القرى العالية، رحلة مشي بإطلالات مهيبة.",
+"old": "استكشف Khinalig to Galakhudat Hiking Trail في منطقة Khinalig، وهي وجهة مميزة لزوار Guba.",
+"n": "مسار خينالوغ إلى قالاخودات",
+"oldn": "Xınalıq"
+},
+"im_az_galakhudattogrizhikingtrail": {
+"ar": "مسار مشي بين القرى الجبلية، مغامرة وسط مناظر خلّابة.",
+"old": "استكشف Galakhudat to Griz Hiking Trail في منطقة Galakhudat، وهي وجهة مميزة لزوار Guba.",
+"n": "مسار قالاخودات إلى غريز",
+"oldn": "Galakhudat to Griz Hiking Trail"
+},
+"im_az_gubagenocidememorialcomplex": {
+"ar": "مجمّع تذكاري ومتحف في وسط قوبا، محطة تحكي فصلًا مؤلمًا من التاريخ.",
+"old": "استكشف Guba Genocide Memorial Complex في منطقة Guba Centre، وهي وجهة مميزة لزوار Guba.",
+"n": "مجمّع قوبا التذكاري",
+"oldn": "Quba Soyqırımı Memorial Kompleksi"
+},
+"im_az_afurdzhifalls": {
+"ar": "شلالات بين الصخور الخضراء، نزهة طبيعية تنعش الروح.",
+"old": "استكشف Afurdzhi Falls في منطقة Afurdzhi، وهي وجهة مميزة لزوار Guba.",
+"n": "شلالات أفورجا",
+"oldn": "Afurdzhi Falls"
+},
+"im_az_sakinakhanimmosque": {
+"ar": "مسجد تاريخي في وسط قوبا، بعمارة أنيقة لافتة.",
+"old": "استكشف Sakinakhanim Mosque في منطقة Guba Centre، وهي وجهة مميزة لزوار Guba.",
+"n": "مسجد سكينة خانم",
+"oldn": "Səkinəxanım Məscidi"
+},
+"im_az_hajijafarmosque": {
+"ar": "مسجد تاريخي في قلب قوبا، معلم يعكس تراث المدينة.",
+"old": "استكشف Haji Jafar Mosque في منطقة Guba Centre، وهي وجهة مميزة لزوار Guba.",
+"n": "مسجد الحاج جعفر",
+"oldn": "Hacı Cəfər Məscidi"
+},
+"im_az_kechresh": {
+"ar": "منطقة غابات خضراء، ملاذ هادئ للنزهة وسط الطبيعة.",
+"old": "استكشف Kechresh في منطقة Kechresh، وهي وجهة مميزة لزوار Guba.",
+"n": "قتشرش",
+"oldn": "Qəçrəş"
+},
+"im_az_kendinn": {
+"ar": "مكان عائلي في ريف قوبا، يوم مريح وسط الطبيعة.",
+"old": "استكشف Kend Inn في منطقة Guba countryside، وهي وجهة مميزة لزوار Guba.",
+"n": "كند إن",
+"oldn": "Kend Inn"
+},
+"im_az_qubapalacehotel": {
+"ar": "فندق فاخر وسط الطبيعة، إقامة راقية لاستكشاف قوبا.",
+"old": "يمكنك اختيار Quba Palace Hotel للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "فندق قوبا بالاس",
+"oldn": "Quba Palace Hotel"
+},
+"im_az_holidayvillageguba": {
+"ar": "منتجع عائلي وسط الخضرة، إقامة مناسبة للعائلات.",
+"old": "يمكنك اختيار Holiday Village Guba للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "هوليداي فيليج قوبا",
+"oldn": "Holiday Village Guba"
+},
+"im_az_sahdaghotelquba": {
+"ar": "فندق قريب من الجبال، قاعدة مريحة لاستكشاف المنطقة.",
+"old": "يمكنك اختيار Sahdag Hotel Quba للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "فندق شاه داغ قوبا",
+"oldn": "Sahdag Hotel Quba"
+},
+"im_az_retrohotelquba": {
+"ar": "فندق في قوبا، إقامة عملية لجولاتك.",
+"old": "يمكنك اختيار Retro Hotel Quba للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "فندق ريترو قوبا",
+"oldn": "Retro Hotel Quba"
+},
+"im_az_almabagihotelvillas": {
+"ar": "فندق وفلل بين بساتين التفاح، إقامة هادئة وسط الطبيعة.",
+"old": "يمكنك اختيار Alma Bagi Hotel & Villas للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "فندق ألما باغي وفلل",
+"oldn": "Alma Bagi Hotel & Villas"
+},
+"im_az_ekranecoforestresort": {
+"ar": "منتجع بين الغابات، إقامة تمنحك هدوء الطبيعة.",
+"old": "يمكنك اختيار Ekran Eco Forest Resort للإقامة أثناء استكشاف Guba والمناطق المحيطة بها.",
+"n": "منتجع إكران البيئي",
+"oldn": "Ekran Eco Forest Resort"
+},
+"im_az_chennaiexpressindianarabicrestaurant": {
+"ar": "نكهات هندية وعربية في قوبا، خيار مألوف لكل الأذواق.",
+"old": "استمتع بتجربة طعام في Chennai Express Indian & Arabic Restaurant بمنطقة Guba Centre في Guba.",
+"n": "مطعم تشيناي إكسبريس",
+"oldn": "Chennai Express Indian & Arabic Restaurant"
+},
+"im_az_thechallettesteakhouse": {
+"ar": "مطعم للمشويات على أطراف قوبا، وجبة دسمة بعد يوم طويل.",
+"old": "استمتع بتجربة طعام في The Challette Steakhouse بمنطقة Guba outskirts في Guba.",
+"n": "مطعم تشاليت ستيك هاوس",
+"oldn": "The Challette Steakhouse"
+},
+"im_az_chinarrestaurant": {
+"ar": "مطعم في وسط قوبا، محطة طعام خلال جولتك.",
+"old": "استمتع بتجربة طعام في Chinar Restaurant بمنطقة Guba Centre في Guba.",
+"n": "مطعم تشينار",
+"oldn": "Çinar"
+},
+"im_az_nobelbrothershousemuseum": {
+"ar": "متحف يروي قصة الإخوة نوبل وطفرة النفط في باكو، حكاية شيّقة من الماضي.",
+"old": "استكشف المجموعات والقصص المحلية في Nobel Brothers House-Museum.",
+"n": "بيت متحف الإخوة نوبل",
+"oldn": "Nobel Brothers House-Museum"
+},
+"im_az_aghazeynalhammam": {
+"ar": "حمّام تقليدي عريق، تجربة استرخاء على الطريقة الأصيلة.",
+"old": "اكتشف تجربة تقليدية للاسترخاء في Ağa Zeynal hamamı.",
+"n": "حمّام آغا زينال",
+"oldn": "Ağa Zeynal hamamı"
+},
+"im_az_dreamlandgolfclub": {
+"ar": "ملعب غولف أخضر قرب باكو، نشاط ممتع في أجواء مفتوحة.",
+"old": "جرب نشاطاً عملياً أو خارجياً مميزاً في Dreamland Golf Club.",
+"n": "نادي دريم لاند للغولف",
+"oldn": "Dreamland Golf Club"
+},
+"im_az_gilabiceramics": {
+"ar": "ورشة خزف تتعلّم فيها التشكيل بيديك، تجربة إبداعية مميّزة.",
+"old": "جرب نشاطاً عملياً أو خارجياً مميزاً في Gilabi Ceramics.",
+"n": "خزف غيلابي",
+"oldn": "Gilabi Ceramics"
+},
+"im_az_bakuoiltankermuseum": {
+"ar": "متحف يحكي تاريخ نقل النفط في باكو، محطة فريدة لمحبّي التاريخ الصناعي.",
+"old": "استكشف المجموعات والقصص المحلية في Baku Oil Tanker Museum.",
+"n": "متحف ناقلة النفط",
+"oldn": "Baku Oil Tanker Museum"
+},
+"im_az_tahirsalahovhousemuseum": {
+"ar": "بيت الفنان طاهر صالحوف وأعماله، نافذة على الفن الأذربيجاني.",
+"old": "استكشف المجموعات والقصص المحلية في Tahir Salahov House-Museum.",
+"n": "بيت متحف طاهر صالحوف",
+"oldn": "Tahir Salahov House-Museum"
+},
+"im_az_rostropovichhousemuseum": {
+"ar": "بيت الموسيقار روستروبوفيتش، محطة لعشّاق الموسيقى.",
+"old": "استكشف المجموعات والقصص المحلية في Rostropovich House-Museum.",
+"n": "بيت متحف روستروبوفيتش",
+"oldn": "Rostropovich House-Museum"
+},
+"im_az_oldgabalaarchaeologicalarea": {
+"ar": "أطلال عاصمة قديمة تكشف آلاف السنين من التاريخ، رحلة إلى جذور المنطقة.",
+"old": "اكتشف تاريخ Çuxur Qəbələ وعمارته المميزة.",
+"n": "المنطقة الأثرية في قبالة القديمة",
+"oldn": "Çuxur Qəbələ"
+},
+"im_az_oguzheritagesites": {
+"ar": "رحلة إلى معالم أوغوز التراثية وطبيعتها الخضراء، يوم غني بالاكتشاف.",
+"old": "خطط لرحلة ممتعة إلى Oğuz واستكشف المنطقة المحيطة.",
+"n": "مواقع أوغوز التراثية",
+"oldn": "Oğuz"
+},
+"im_az_shekikhanpalace": {
+"ar": "قصر بنوافذ الشبكة الملوّنة ورسوم جدارية بديعة، أيقونة شكي الأولى.",
+"old": "اكتشف تاريخ Şəki Xan Sarayı وعمارته المميزة.",
+"n": "قصر خان شكي",
+"oldn": "Şəki Xan Sarayı"
+},
+"im_az_shekihistoriccentre": {
+"ar": "بيوت قديمة وأزقّة حجرية بين الجبال، قلب المدينة المسجّل في التراث العالمي.",
+"old": "اكتشف تاريخ Şəkinin tarixi mərkəzi وعمارته المميزة.",
+"n": "مركز شكي التاريخي",
+"oldn": "Şəkinin tarixi mərkəzi"
+},
+"im_az_shekishebekecraftworkshops": {
+"ar": "ورش تصنع النوافذ الزجاجية الملوّنة بلا مسامير ولا غراء، فن دقيق يدهشك.",
+"old": "جرب نشاطاً عملياً أو خارجياً مميزاً في Şəbəkə.",
+"n": "ورش الشبكة في شكي",
+"oldn": "Şəbəkə"
+},
+"im_az_shekihalvaworkshops": {
+"ar": "حلاوة شكي الشهيرة تُحضّر أمامك بطبقاتها الرقيقة، مذاق لا يُنسى.",
+"old": "اكتشف الحلويات المحلية وفنون إعدادها في Şəki halvası.",
+"n": "ورش حلاوة شكي",
+"oldn": "Şəki halvası"
+},
+"im_az_shekisilkcraftshops": {
+"ar": "حرير شكي العريق في محلات تقليدية، مكان مثالي لاقتناء هدية أصيلة.",
+"old": "اكتشف تقاليد التسوق والمنتجات المحلية في Sheki Silk Craft Shops.",
+"n": "محلات الحرير في شكي",
+"oldn": "Sheki Silk Craft Shops"
+},
+"im_az_shekitraditionalhammam": {
+"ar": "حمّام تقليدي بطابع عريق، لحظات من الراحة والانتعاش.",
+"old": "اكتشف تجربة تقليدية للاسترخاء في Sheki Traditional Hammam.",
+"n": "حمّام شكي التقليدي",
+"oldn": "Sheki Traditional Hammam"
+},
+"im_az_shekihorseriding": {
+"ar": "جولة على ظهور الخيل بين الطبيعة الجبلية، تجربة ممتعة لا تُنسى.",
+"old": "جرب نشاطاً عملياً أو خارجياً مميزاً في Sheki Horse Riding.",
+"n": "ركوب الخيل في شكي",
+"oldn": "Sheki Horse Riding"
+},
+"im_az_mountainjewsmuseum": {
+"ar": "متحف يروي تاريخ وثقافة يهود الجبال في قوبا، نافذة على تنوّع المنطقة.",
+"old": "استكشف المجموعات والقصص المحلية في Mountain Jews Museum.",
+"n": "متحف يهود الجبال",
+"oldn": "Mountain Jews Museum"
+},
+"im_az_galakhudatvillage": {
+"ar": "قرية جبلية عالية بين القمم، رحلة يوم إلى الطبيعة البكر.",
+"old": "خطط لرحلة ممتعة إلى Qalaxudat واستكشف المنطقة المحيطة.",
+"n": "قرية قالاخودات",
+"oldn": "Qalaxudat"
+},
+"im_az_grizvillage": {
+"ar": "قرية جبلية نائية بمناظر مهيبة، مغامرة لعشّاق الجبال.",
+"old": "خطط لرحلة ممتعة إلى Qrız واستكشف المنطقة المحيطة.",
+"n": "قرية غريز",
+"oldn": "Qrız"
+},
+"im_az_lazavillage": {
+"ar": "قرية تحيطها الجبال والشلالات، من أجمل وجهات الطبيعة في الشمال.",
+"old": "خطط لرحلة ممتعة إلى Laza واستكشف المنطقة المحيطة.",
+"n": "قرية لازا",
+"oldn": "Laza"
+},
+"im_az_grizgrizdahnatrail": {
+"ar": "مسار جبلي بين القرى العالية، تأكّد من حالة الطريق قبل الانطلاق.",
+"old": "استكشف المشاهد الجبلية على مسار Griz–Grizdahna Trail وتحقق من ظروفه قبل الانطلاق.",
+"n": "مسار غريز إلى غريزداهنا",
+"oldn": "Griz–Grizdahna Trail"
+},
+"im_az_gubacarpetweavingworkshops": {
+"ar": "ورش يُنسج فيها السجاد القوبي الشهير، تجربة تكتشف فيها سرّ هذا الفن.",
+"old": "جرب نشاطاً عملياً أو خارجياً مميزاً في Guba Carpet Weaving Workshops.",
+"n": "ورش السجاد في قوبا",
+"oldn": "Guba Carpet Weaving Workshops"
+},
+"im_az_gubapakhlavamasterclasses": {
+"ar": "تعلّم تحضير البقلاوة المحلية بيديك، تجربة حلوة ولذيذة.",
+"old": "اكتشف الحلويات المحلية وفنون إعدادها في Guba Pakhlava Masterclasses.",
+"n": "دروس البقلاوة في قوبا",
+"oldn": "Guba Pakhlava Masterclasses"
+},
+"im_az_shahdaggubatruskavetssanatorium": {
+"ar": "منتجع صحي هادئ، إقامة للراحة والاستشفاء.",
+"old": "فكر في الإقامة في Shahdag Guba Truskavets Sanatorium لاستكشاف المنطقة.",
+"n": "مصحّة شاه داغ قوبا",
+"oldn": "Shahdag Guba Truskavets Sanatorium"
 }
 }
