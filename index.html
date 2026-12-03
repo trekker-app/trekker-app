@@ -1099,7 +1099,7 @@ function place(id){
   const maps=mapsUrl(p);
   return `<div class="page" id="pg"><div class="ph" style="background-image:url(${IMG[pl(id).img||id]})" onclick="if(event.target===this)tkView('${id}',0)">${p.cr&&p.cr[0]?`<span class="phcr">© ${String(p.cr[0]).replace(/^©\s*/,'')}</span>`:''}<div class="bar"><button class="glass" onclick="A.close()" aria-label="رجوع">${ic('chevron-right',22)}</button><div><button class="glass" onclick="A.share('${id}')" aria-label="مشاركة">${ic('share-2',19)}</button><button class="glass heart ${saved?'on':''}" style="position:static" onclick="A.save('${id}',1)" aria-label="حفظ">${ic('heart',19)}</button></div></div></div>
   <div class="pbody pad">
-   <div class="tagl"><span class="k">${CN[p.cat]}</span>${p.cat==='home'?`<span class="hb">${ic('house',12)} منزلي</span>`:''}${p.feat?`<span class="hb">${ic('sparkles',12)} مميز</span>`:''}<span>${loc(p)}</span></div>
+   <div class="tagl"><span class="k">${CN[p.cat]}</span>${p.cat==='home'?`<span class="hb">${ic('house',12)} منزلي</span>`:''}${p.feat?`<span class="hb">${ic('sparkles',12)} مميز</span>`:''}${p.halal&&/^(food|cafe)$/.test(p.cat)?`<span class="hb" data-noi18n>${ic('check',12)} ${((window.I18N&&I18N.lang)||'ar')==='ar'?'حلال':'Halal'}</span>`:''}<span>${loc(p)}</span></div>
    <h1 class="pname">${lgB(p,34)}${p.n}</h1>
    <div class="meta">${rt(p)}${p.d?`<span>${ic('navigation',14)} ${p.d}</span>`:''}${p.hrs?`<span class="open">مفتوح الحين</span>`:''}</div>
    <div class="desc">${pDesc(p)}</div>${aiOn()?`<button class="aib" onclick="A.ai('${id}')" data-noi18n>${aiSpark(17)} ${aiT('اسأل Trekker عن هالمكان','Ask Trekker about this place')}</button>`:''}${p.logo?'<div class="lgnote">الشعار علامة تجارية مملوكة لأصحابها، ويُعرض لغرض التعريف فقط.</div>':''}${p.gal&&p.gal.length>1?`<div class="gal">${p.gal.map((u,k)=>`<figure><img src="${IMG[u]||u}" alt="" loading="lazy" onclick="tkView('${id}',${k})">${p.cr&&p.cr[k]?`<figcaption title="© ${String(p.cr[k]).replace(/^©\s*/,'')}">© ${String(p.cr[k]).replace(/^©\s*/,'')}</figcaption>`:''}</figure>`).join('')}</div>`:''}
@@ -1839,7 +1839,7 @@ async function gphFetch(id){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{})[id]
  try{await gmLoad();const {Place}=await google.maps.importLibrary('places');const g=new Place({id:m.g});await g.fetchFields({fields:['photos']});
   let L=(g.photos||[]).map(x=>({fp:gfp(x),u:x.getURI({maxWidth:1200}),by:(((x.authorAttributions||[])[0]||{}).displayName||'')}));
   if(m.pick&&m.pick.length)L=m.pick.map(fp=>L.find(x=>x.fp===fp)).filter(Boolean);
-  {const c0=L.find(x=>x.fp===(m.cover||(m.pick||[])[0]));L=c0?[c0]:[]}
+  {const c0=m.auto&&!m.cover&&!(m.pick||[]).length?L[0]:L.find(x=>x.fp===(m.cover||(m.pick||[])[0]));L=c0?[c0]:[]} /* auto = bulk-linked in admin: Google's first photo is the cover */
   GPC[id]=L;if(!L.length)return;
   if(!p._gb){p._gb=(p.gal&&p.gal.length?p.gal:[p.img||p.id]).slice();p._gc=(p.cr||[]).slice();p._gi=p.img}
   const ph=!p._gi||/^ph_/.test(p._gi);const base=ph?[]:p._gb,bc=ph?[]:p._gc;
