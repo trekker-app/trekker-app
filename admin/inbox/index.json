@@ -461,6 +461,20 @@
    "name": "2026-12-03.xlsx",
    "country": "United States",
    "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Qatar/2026-12-03-gulf.xlsx",
+   "path": "qatar-2026-12-03-d7b7b235.xlsx",
+   "name": "2026-12-03-gulf.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "pf:Thailand/2026-12-03.xlsx",
+   "path": "thailand-2026-12-03-6ddebd4a.xlsx",
+   "name": "2026-12-03.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-03"
   }
  ]
 }
