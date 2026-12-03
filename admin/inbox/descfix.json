@@ -3294,5 +3294,1779 @@
 "im_fi_rovaniemicafe": {
 "ar": "مقهى في روفانييمي، استراحة دافئة في يوم بارد.",
 "old": "زُر مقهى روفانييمي في منطقة Rovaniemi Airport لاكتشاف القهوة والمخبوزات. إنها محطة تستحق الزيارة أثناء استكشاف روفانييمي."
+},
+"im_fr_eiffeltower": {
+"ar": "رمز باريس الحديدي منذ عام ١٨٨٩، اصعد إلى طوابقه لترى المدينة كلها، ويتلألأ بالأضواء كل ساعة بعد الغروب.",
+"old": "استمتع بإطلالات لا تُنسى من Eiffel Tower.",
+"n": "برج إيفل",
+"oldn": "Eiffel Tower"
+},
+"im_fr_louvremuseum": {
+"ar": "أكبر متحف فني في العالم، يحتضن الموناليزا وآلاف التحف تحت هرمه الزجاجي الشهير.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Louvre Museum.",
+"n": "متحف اللوفر",
+"oldn": "Louvre Museum"
+},
+"im_fr_museedorsay": {
+"ar": "محطة قطار قديمة تحوّلت إلى متحف، يضمّ أروع لوحات الانطباعيين مثل مونيه وفان غوخ.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Musée d'Orsay.",
+"n": "متحف أورسيه",
+"oldn": "Musée d'Orsay"
+},
+"im_fr_museedelorangerie": {
+"ar": "متحف صغير في حديقة التويلري، قاعتاه البيضاوان تحتضنان لوحات زنابق الماء الضخمة لمونيه.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Musée de l'Orangerie.",
+"n": "متحف الأورانجري",
+"oldn": "Musée de l'Orangerie"
+},
+"im_fr_fondationlouisvuitton": {
+"ar": "متحف للفن المعاصر بمبنى زجاجي كأشرعة سفينة من تصميم فرانك غيري، في غابة بولونيا.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Fondation Louis Vuitton.",
+"n": "مؤسسة لويس فويتون",
+"oldn": "Fondation Louis Vuitton"
+},
+"im_fr_atelierdeslumieres": {
+"ar": "مصنع قديم تحوّل إلى معارض رقمية غامرة، تتحرّك فيها لوحات كبار الفنانين على الجدران من حولك.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Atelier des Lumières.",
+"n": "أتيلييه دي لوميير",
+"oldn": "Atelier des Lumières"
+},
+"im_fr_grandpalais": {
+"ar": "قصر بسقف زجاجي وحديدي هائل بُني لمعرض عام ١٩٠٠، تُقام فيه معارض وفعاليات كبرى.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Grand Palais.",
+"n": "القصر الكبير",
+"oldn": "Grand Palais"
+},
+"im_fr_petitpalais": {
+"ar": "متحف الفنون الجميلة لمدينة باريس، الدخول إلى مجموعته الدائمة مجاني وحديقته الداخلية ساحرة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Petit Palais.",
+"n": "القصر الصغير",
+"oldn": "Petit Palais"
+},
+"im_fr_jardindesplantes": {
+"ar": "حديقة نباتية تاريخية تضمّ بيوتًا زجاجية ومتحف التاريخ الطبيعي وحديقة حيوان صغيرة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Jardin des Plantes.",
+"n": "حديقة النباتات",
+"oldn": "Jardin des Plantes"
+},
+"im_fr_jardinduluxembourg": {
+"ar": "حديقة القصر الأنيقة بنوافيرها وكراسيها الخضراء، المكان المفضّل للباريسيين للاسترخاء.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Jardin du Luxembourg.",
+"n": "حديقة لوكسمبورغ",
+"oldn": "Jardin du Luxembourg"
+},
+"im_fr_tuileriesgarden": {
+"ar": "حديقة ملكية بين اللوفر وساحة الكونكورد، ممرات واسعة وتماثيل وأحواض للجلوس.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Tuileries Garden.",
+"n": "حديقة التويلري",
+"oldn": "Tuileries Garden"
+},
+"im_fr_montmartre": {
+"ar": "تلّة الفنانين بأزقتها المرصوفة وساحة الرسامين، وإطلالتها على باريس من الأجمل.",
+"old": "اكتشف تاريخ Montmartre وموقعه المميز.",
+"n": "مونمارتر",
+"oldn": "Montmartre"
+},
+"im_fr_sacrecurbasilica": {
+"ar": "كنيسة بيضاء بقباب على قمة مونمارتر، ودرجها يمنحك إطلالة بانورامية على المدينة.",
+"old": "استكشف التراث الثقافي والعمارة في Sacré-Cœur Basilica.",
+"n": "كاتدرائية القلب المقدس",
+"oldn": "Sacré-Cœur Basilica"
+},
+"im_fr_seinerivercruise": {
+"ar": "رحلة بالقارب على نهر السين، ترى منها برج إيفل ونوتردام واللوفر من زاوية مختلفة.",
+"old": "خصص وقتاً لتجربة مميزة في Seine River Cruise.",
+"n": "رحلة نهر السين",
+"oldn": "Seine River Cruise"
+},
+"im_fr_arcdetriomphe": {
+"ar": "قوس ضخم على رأس الشانزليزيه، اصعد إلى سطحه لترى الشوارع الاثني عشر تتفرّع منه كالنجمة.",
+"old": "اكتشف تاريخ Arc de Triomphe وموقعه المميز.",
+"n": "قوس النصر",
+"oldn": "Arc de Triomphe"
+},
+"im_fr_coveredpassagesofparis": {
+"ar": "ممرات تسوّق مسقوفة من القرن التاسع عشر بأسقف زجاجية، محلات قديمة ومقاهٍ هادئة.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Covered Passages of Paris.",
+"n": "الممرات المسقوفة في باريس",
+"oldn": "Covered Passages of Paris"
+},
+"im_fr_parcdelavillette": {
+"ar": "منتزه حديث شاسع يضمّ مدينة العلوم وقاعة الموسيقى ومساحات للعائلات.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Parc de la Villette.",
+"n": "حديقة لا فيليت",
+"oldn": "Parc de la Villette"
+},
+"im_fr_champselysees": {
+"ar": "أشهر شوارع باريس، متاجر عالمية ومقاهٍ تمتد من الكونكورد إلى قوس النصر.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Champs-Élysées.",
+"n": "الشانزليزيه",
+"oldn": "Champs-Élysées"
+},
+"im_fr_promenadedesanglais": {
+"ar": "ممشى نيس الشهير على البحر، كراسيه الزرقاء وإطلالته على خليج الملائكة.",
+"old": "استمتع بنزهة هادئة عبر Promenade des Anglais.",
+"n": "ممشى الإنجليز",
+"oldn": "Promenade des Anglais"
+},
+"im_fr_lenegresco": {
+"ar": "فندق تاريخي فاخر بقبّته الوردية على ممشى الإنجليز، من رموز نيس.",
+"old": "فكر في الإقامة في Le Negresco لاستكشاف الوجهة.",
+"n": "فندق نيغريسكو",
+"oldn": "Le Negresco"
+},
+"im_fr_quairaubacapeu": {
+"ar": "منعطف على الساحل عند تلة القلعة، يمنحك إطلالة رائعة على خليج نيس.",
+"old": "استمتع بإطلالات لا تُنسى من Quai Rauba Capeu.",
+"n": "رصيف راوبا كابو",
+"oldn": "Quai Rauba Capeu"
+},
+"im_fr_portlympia": {
+"ar": "ميناء نيس القديم ببيوته الملوّنة ومطاعمه على الماء.",
+"old": "استمتع بنزهة هادئة عبر Port Lympia.",
+"n": "ميناء ليمبيا",
+"oldn": "Port Lympia"
+},
+"im_fr_castlehillpark": {
+"ar": "تلة تطلّ على نيس والبحر، وشلال صناعي ومنصات تصوير بإطلالة بانورامية.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Castle Hill Park.",
+"n": "حديقة تلة القلعة",
+"oldn": "Castle Hill Park"
+},
+"im_fr_courssaleyamarket": {
+"ar": "سوق الزهور والخضار في نيس القديمة، ألوان وروائح الريفييرا كل صباح.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Cours Saleya Market.",
+"n": "سوق كور ساليا",
+"oldn": "Cours Saleya Market"
+},
+"im_fr_oldnice": {
+"ar": "أزقة ضيّقة ببيوت ملوّنة ومخابز وساحات صغيرة، روح نيس الأصيلة.",
+"old": "اكتشف تاريخ Old Nice وموقعه المميز.",
+"n": "نيس القديمة",
+"oldn": "Old Nice"
+},
+"im_fr_placerossetti": {
+"ar": "ساحة صغيرة في نيس القديمة أمام الكاتدرائية، محلات آيس كريم ومقاهٍ.",
+"old": "اكتشف تاريخ Place Rossetti وموقعه المميز.",
+"n": "ساحة روسيتي",
+"oldn": "Place Rossetti"
+},
+"im_fr_nicecathedral": {
+"ar": "كاتدرائية القديسة ريباراتا بقبّتها الملوّنة في قلب نيس القديمة.",
+"old": "استكشف التراث الثقافي والعمارة في Nice Cathedral.",
+"n": "كاتدرائية نيس",
+"oldn": "Nice Cathedral"
+},
+"im_fr_placegaribaldi": {
+"ar": "ساحة واسعة بأروقة باروكية بلون أصفر دافئ، من أجمل ساحات نيس.",
+"old": "اكتشف تاريخ Place Garibaldi وموقعه المميز.",
+"n": "ساحة غاريبالدي",
+"oldn": "Place Garibaldi"
+},
+"im_fr_placemassena": {
+"ar": "الساحة الرئيسية في نيس ببلاطها الأبيض والأسود ونافورة الشمس.",
+"old": "اكتشف تاريخ Place Masséna وموقعه المميز.",
+"n": "ساحة ماسينا",
+"oldn": "Place Masséna"
+},
+"im_fr_promenadedupaillon": {
+"ar": "حديقة طويلة وسط نيس بنوافير أرضية يلعب فيها الأطفال.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Promenade du Paillon.",
+"n": "ممشى بايون",
+"oldn": "Promenade du Paillon"
+},
+"im_fr_matissemuseum": {
+"ar": "فيلا حمراء في حي سيمييه تضمّ أعمال الفنان ماتيس الذي عاش في نيس.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Matisse Museum.",
+"n": "متحف ماتيس",
+"oldn": "Matisse Museum"
+},
+"im_fr_museumofmodernandcontemporaryart": {
+"ar": "متحف في نيس بأعمال فنية معاصرة وسطح يطلّ على المدينة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Museum of Modern and Contemporary Art.",
+"n": "متحف الفن الحديث والمعاصر",
+"oldn": "Museum of Modern and Contemporary Art"
+},
+"im_fr_russianorthodoxcathedral": {
+"ar": "كاتدرائية بقباب ملوّنة كأنها من موسكو، من أجمل كنائس نيس.",
+"old": "استكشف التراث الثقافي والعمارة في Russian Orthodox Cathedral.",
+"n": "الكاتدرائية الروسية الأرثوذكسية",
+"oldn": "Russian Orthodox Cathedral"
+},
+"im_fr_operanicecotedazur": {
+"ar": "دار أوبرا عريقة قرب البحر في نيس القديمة.",
+"old": "استكشف التراث الثقافي والعمارة في Opéra Nice Côte d'Azur.",
+"n": "أوبرا نيس",
+"oldn": "Opéra Nice Côte d'Azur"
+},
+"im_fr_theatredeverdure": {
+"ar": "مسرح مفتوح وسط الحدائق في نيس، تُقام فيه حفلات صيفية.",
+"old": "استكشف التراث الثقافي والعمارة في Théâtre de Verdure.",
+"n": "مسرح فردور",
+"oldn": "Théâtre de Verdure"
+},
+"im_fr_palaisdesfestivals": {
+"ar": "مقرّ مهرجان كان السينمائي، التقط صورتك على درجه الشهير.",
+"old": "استكشف التراث الثقافي والعمارة في Palais des Festivals.",
+"n": "قصر المهرجانات",
+"oldn": "Palais des Festivals"
+},
+"im_fr_marcheforville": {
+"ar": "سوق مسقوف في كان، خضار وأسماك وأجبان محلية طازجة.",
+"old": "اكتشف المنتجات المحلية والأكشاك الحيوية في Marché Forville.",
+"n": "سوق فورفيل",
+"oldn": "Marché Forville"
+},
+"im_fr_lacroisette": {
+"ar": "ممشى كان الشهير على البحر، فنادق فاخرة ونخيل وشواطئ خاصة.",
+"old": "استمتع بنزهة هادئة عبر La Croisette.",
+"n": "لا كروازيت",
+"oldn": "La Croisette"
+},
+"im_fr_lesuquet": {
+"ar": "الحي القديم في كان على تلّة، أزقة متعرجة وإطلالة على الميناء.",
+"old": "اكتشف تاريخ Le Suquet وموقعه المميز.",
+"n": "لو سوكيه",
+"oldn": "Le Suquet"
+},
+"im_fr_ilesaintemarguerite": {
+"ar": "جزيرة قرب كان، غابات صنوبر وقلعة سُجن فيها الرجل ذو القناع الحديدي.",
+"old": "خطط لرحلة إلى Île Sainte-Marguerite واستمتع بالمنطقة المحيطة.",
+"n": "جزيرة سانت مارغريت",
+"oldn": "Île Sainte-Marguerite"
+},
+"im_fr_ilesainthonorat": {
+"ar": "جزيرة هادئة يسكنها رهبان يزرعون الكروم، رحلة قصيرة بالقارب من كان.",
+"old": "خطط لرحلة إلى Île Saint-Honorat واستمتع بالمنطقة المحيطة.",
+"n": "جزيرة سانت أونورا",
+"oldn": "Île Saint-Honorat"
+},
+"im_fr_croixdesgardespark": {
+"ar": "غابة على تلة غرب كان، مسارات مشي وإطلالة على البحر والجزر.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Croix des Gardes Park.",
+"n": "حديقة كروا دي غارد",
+"oldn": "Croix des Gardes Park"
+},
+"im_fr_vieuxport": {
+"ar": "ميناء كان التاريخي بقواربه وأسواقه عند سفح لو سوكيه.",
+"old": "استمتع بنزهة هادئة عبر Vieux Port.",
+"n": "الميناء القديم في كان",
+"oldn": "Vieux Port"
+},
+"im_fr_portcanto": {
+"ar": "ميناء يخوت في طرف لا كروازيت، ممشى هادئ على البحر.",
+"old": "استمتع بنزهة هادئة عبر Port Canto.",
+"n": "ميناء كانتو",
+"oldn": "Port Canto"
+},
+"im_fr_cineumcannes": {
+"ar": "مجمّع سينما حديث بشاشات ضخمة، خيار عائلي ممتع.",
+"old": "استمتع بنزهة عائلية في Cineum Cannes.",
+"n": "سينيوم كان",
+"oldn": "Cineum Cannes"
+},
+"im_fr_cannesunderwaterecomuseum": {
+"ar": "منحوتات مغمورة قرب جزيرة سانت مارغريت، تكتشفها بالسنوركل.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Cannes Underwater Ecomuseum.",
+"n": "متحف كان البيئي تحت الماء",
+"oldn": "Cannes Underwater Ecomuseum"
+},
+"im_fr_plagedumidi": {
+"ar": "شاطئ عام رملي غرب كان، أجواء أقل زحامًا من الكروازيت.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Plage du Midi.",
+"n": "شاطئ ميدي",
+"oldn": "Plage du Midi"
+},
+"im_fr_plagedelacroisette": {
+"ar": "شواطئ رملية على ممشى كان الشهير.",
+"old": "استرخ بجوار المياه واستمتع بالمشاهد الساحلية في Plage de la Croisette.",
+"n": "شاطئ لا كروازيت",
+"oldn": "Plage de la Croisette"
+},
+"im_fr_ruedantibes": {
+"ar": "شارع التسوّق الرئيسي في كان بمتاجر متنوعة.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Rue d'Antibes.",
+"n": "شارع أنتيب",
+"oldn": "Rue d'Antibes"
+},
+"im_fr_ruemeynadier": {
+"ar": "شارع مشاة قديم في كان، محلات أطعمة ومتاجر محلية.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Rue Meynadier.",
+"n": "شارع منادييه",
+"oldn": "Rue Meynadier"
+},
+"im_fr_museedesconfluences": {
+"ar": "متحف علوم وإنسانيات بتصميم معدني كالسحابة عند ملتقى نهري الرون والسون.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Musée des Confluences.",
+"n": "متحف الكونفلوانس",
+"oldn": "Musée des Confluences"
+},
+"im_fr_museumoffineartslyon": {
+"ar": "من أكبر متاحف الفن في فرنسا، داخل دير قديم بحديقة هادئة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Museum of Fine Arts Lyon.",
+"n": "متحف الفنون الجميلة في ليون",
+"oldn": "Museum of Fine Arts Lyon"
+},
+"im_fr_lugdunummuseumandromantheatres": {
+"ar": "مسرحان رومانيان على تلة فورفيير ومتحف يحكي ليون الرومانية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Lugdunum Museum and Roman Theatres.",
+"n": "متحف لوغدونوم والمسارح الرومانية",
+"oldn": "Lugdunum Museum and Roman Theatres"
+},
+"im_fr_museelumiere": {
+"ar": "قصر عائلة لوميير، حيث وُلدت السينما، متحف يروي قصة أول فيلم.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Musée Lumière.",
+"n": "متحف لوميير",
+"oldn": "Musée Lumière"
+},
+"im_fr_cinemaandminiaturemuseum": {
+"ar": "متحف في ليون القديمة بمجسمات دقيقة وقطع من أفلام شهيرة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Cinema and Miniature Museum.",
+"n": "متحف السينما والمنمنمات",
+"oldn": "Cinema and Miniature Museum"
+},
+"im_fr_modernartmuseumlyon": {
+"ar": "متحف للفن المعاصر قرب حديقة تيت دور.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Modern Art Museum Lyon.",
+"n": "متحف الفن المعاصر في ليون",
+"oldn": "Modern Art Museum Lyon"
+},
+"im_fr_printingandgraphiccommunicationmuseum": {
+"ar": "متحف في ليون يحكي تاريخ الطباعة والتصميم الجرافيكي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Printing and Graphic Communication Museum.",
+"n": "متحف الطباعة",
+"oldn": "Printing and Graphic Communication Museum"
+},
+"im_fr_gadagnepuppetrymuseum": {
+"ar": "متحف في ليون القديمة يعرض دمى من أنحاء العالم.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Gadagne Puppetry Museum.",
+"n": "متحف غاداني للدمى",
+"oldn": "Gadagne Puppetry Museum"
+},
+"im_fr_gadagnelyonhistorymuseum": {
+"ar": "متحف في قصر عصر النهضة بليون القديمة يروي قصة المدينة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Gadagne Lyon History Museum.",
+"n": "متحف غاداني لتاريخ ليون",
+"oldn": "Gadagne Lyon History Museum"
+},
+"im_fr_fourvieremuseumofreligiousart": {
+"ar": "متحف بجوار كاتدرائية فورفيير، كنوز فنية دينية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Fourvière Museum of Religious Art.",
+"n": "متحف فورفيير للفن الديني",
+"oldn": "Fourvière Museum of Religious Art"
+},
+"im_fr_lantiquaille": {
+"ar": "متحف على تلة فورفيير يحكي تاريخ ليون المسيحي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في L'Antiquaille.",
+"n": "لانتيكاي",
+"oldn": "L'Antiquaille"
+},
+"im_fr_guignollittlemuseum": {
+"ar": "متحف صغير لدمية غينيول الشهيرة رمز ليون.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Guignol Little Museum.",
+"n": "متحف غينيول الصغير",
+"oldn": "Guignol Little Museum"
+},
+"im_fr_resistanceanddeportationhistorycentre": {
+"ar": "مركز يوثّق تاريخ المقاومة الفرنسية في الحرب العالمية الثانية.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Resistance and Deportation History Centre.",
+"n": "مركز تاريخ المقاومة والترحيل",
+"oldn": "Resistance and Deportation History Centre"
+},
+"im_fr_basilicaofnotredamedefourviere": {
+"ar": "كاتدرائية بيضاء على تلة تحرس ليون، داخلها فسيفساء ذهبية وإطلالتها بانورامية.",
+"old": "استكشف التراث الثقافي والعمارة في Basilica of Notre-Dame de Fourvière.",
+"n": "كاتدرائية نوتردام دو فورفيير",
+"oldn": "Basilica of Notre-Dame de Fourvière"
+},
+"im_fr_placebellecour": {
+"ar": "من أكبر الساحات في أوروبا، قلب ليون ويتوسطها تمثال لويس الرابع عشر.",
+"old": "اكتشف تاريخ Place Bellecour وموقعه المميز.",
+"n": "ساحة بيلكور",
+"oldn": "Place Bellecour"
+},
+"im_fr_parcdelatetedor": {
+"ar": "من أكبر الحدائق الحضرية في فرنسا، بحيرة وحديقة حيوان مجانية وبيوت زجاجية.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Parc de la Tête d'Or.",
+"n": "حديقة تيت دور",
+"oldn": "Parc de la Tête d'Or"
+},
+"im_fr_lakeannecy": {
+"ar": "من أنقى بحيرات أوروبا، مياه فيروزية بين جبال الألب للسباحة والتجديف.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Lake Annecy.",
+"n": "بحيرة آنسي",
+"oldn": "Lake Annecy"
+},
+"im_fr_annecyoldtown": {
+"ar": "بلدة بقنوات وجسور وبيوت ملوّنة، تُلقّب بفينيسيا الألب.",
+"old": "اكتشف تاريخ Annecy Old Town وموقعه المميز.",
+"n": "آنسي القديمة",
+"oldn": "Annecy Old Town"
+},
+"im_fr_palaisdelile": {
+"ar": "سجن قديم على شكل سفينة وسط القناة، أشهر صورة في آنسي.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Palais de l'Île.",
+"n": "قصر الجزيرة",
+"oldn": "Palais de l'Île"
+},
+"im_fr_annecycastle": {
+"ar": "قلعة على تلّة فوق البلدة القديمة، متحف وإطلالة على البحيرة.",
+"old": "استكشف الفن أو التاريخ أو المجموعات المحلية في Annecy Castle.",
+"n": "قلعة آنسي",
+"oldn": "Annecy Castle"
+},
+"im_fr_jardinsdeleurope": {
+"ar": "حديقة على ضفة البحيرة بأشجار عملاقة، مكان مثالي للنزهة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Jardins de l'Europe.",
+"n": "حدائق أوروبا",
+"oldn": "Jardins de l'Europe"
+},
+"im_fr_pontdesamours": {
+"ar": "جسر حديدي صغير فوق قناة فاسيه، إطلالة رومانسية على البحيرة.",
+"old": "استمتع بإطلالات لا تُنسى من Pont des Amours.",
+"n": "جسر العشاق",
+"oldn": "Pont des Amours"
+},
+"im_fr_rocdecherenaturereserve": {
+"ar": "محمية طبيعية على البحيرة، غابات ومنحدرات بإطلالات رائعة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Roc de Chère Nature Reserve.",
+"n": "محمية روك دو شير",
+"oldn": "Roc de Chère Nature Reserve"
+},
+"im_fr_boutdulacnaturereserve": {
+"ar": "محمية مستنقعات في طرف البحيرة الجنوبي، طيور وطبيعة هادئة.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Bout-du-Lac Nature Reserve.",
+"n": "محمية بو دو لاك",
+"oldn": "Bout-du-Lac Nature Reserve"
+},
+"im_fr_angonwaterfall": {
+"ar": "شلال قرب البحيرة تصله بمسار قصير.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Angon Waterfall.",
+"n": "شلال أنغون",
+"oldn": "Angon Waterfall"
+},
+"im_fr_gorgesdufier": {
+"ar": "ممرات خشبية معلّقة داخل وادٍ ضيق عميق نحته النهر.",
+"old": "استمتع بالمناظر الطبيعية ونزهة منعشة في Gorges du Fier.",
+"n": "مضيق فيير",
+"oldn": "Gorges du Fier"
+},
+"im_fr_lakeannecygreenway": {
+"ar": "مسار دراجات على ضفة البحيرة بإطلالات جبلية.",
+"old": "استكشف Lake Annecy Greenway بالدراجة واستمتع بالمشاهد المحيطة.",
+"n": "المسار الأخضر حول بحيرة آنسي",
+"oldn": "Lake Annecy Greenway"
+},
+"im_fr_talloiresvillage": {
+"ar": "قرية هادئة على ضفة بحيرة آنسي، فنادق ومطاعم بإطلالة ساحرة.",
+"old": "خطط لرحلة إلى Talloires Village واستمتع بالمنطقة المحيطة.",
+"n": "قرية تالوار",
+"oldn": "Talloires Village"
+},
+"im_fr_menthonsaintbernardcastle": {
+"ar": "قلعة بأبراج مدببة تطلّ على البحيرة، كأنها من حكايات الأطفال.",
+"old": "اكتشف تاريخ Menthon-Saint-Bernard Castle وموقعه المميز.",
+"n": "قلعة منتون سان برنار",
+"oldn": "Menthon-Saint-Bernard Castle"
+},
+"im_fr_lakeannecycruise": {
+"ar": "رحلة بالقارب على البحيرة بين الجبال والقرى.",
+"old": "خصص وقتاً لتجربة مميزة في Lake Annecy Cruise.",
+"n": "رحلة بحيرة آنسي",
+"oldn": "Lake Annecy Cruise"
+},
+"im_fr_lakeannecypaddleboarding": {
+"ar": "تجديف على لوح فوق المياه الفيروزية، نشاط صيفي ممتع.",
+"old": "خصص وقتاً لتجربة مميزة في Lake Annecy Paddleboarding.",
+"n": "التجديف وقوفًا في بحيرة آنسي",
+"oldn": "Lake Annecy Paddleboarding"
+},
+"im_fr_disneylandpark": {
+"ar": "حديقة ديزني الأساسية في باريس، قلعة الجميلة النائمة وعالم الحكايات.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في Disneyland Park.",
+"n": "حديقة ديزني لاند",
+"oldn": "Disneyland Park"
+},
+"im_fr_disneyadventureworld": {
+"ar": "الحديقة الثانية في ديزني باريس، عوالم الأفلام وألعاب مثيرة.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في Disney Adventure World.",
+"n": "عالم ديزني للمغامرات",
+"oldn": "Disney Adventure World"
+},
+"im_fr_worldoffrozen": {
+"ar": "منطقة مستوحاة من فيلم ملكة الثلج داخل ديزني باريس.",
+"old": "استكشف الترفيه العائلي والتجارب ذات الطابع الخاص في World of Frozen.",
+"n": "عالم ملكة الثلج",
+"oldn": "World of Frozen"
+},
+"im_fr_disneytalesofmagic": {
+"ar": "عرض بشخصيات ديزني في الحديقة، فرحة للأطفال.",
+"old": "استمتع بنزهة عائلية في Disney Tales of Magic.",
+"n": "حكايات ديزني السحرية",
+"oldn": "Disney Tales of Magic"
+},
+"im_fr_disneycascadeoflights": {
+"ar": "عرض أضواء مسائي في ديزني باريس.",
+"old": "استمتع بنزهة عائلية في Disney Cascade of Lights.",
+"n": "شلال أضواء ديزني",
+"oldn": "Disney Cascade of Lights"
+},
+"im_fr_disneyvillage": {
+"ar": "شارع مطاعم ومتاجر وترفيه بين الحديقتين والفنادق.",
+"old": "تجول بين المتاجر والأجواء النابضة بالحياة في Disney Village.",
+"n": "قرية ديزني",
+"oldn": "Disney Village"
+},
+"im_fr_disneyhotelnewyorktheartofmarvel": {
+"ar": "فندق بطابع أبطال مارفل قرب الحدائق.",
+"old": "فكر في الإقامة في Disney Hotel New York - The Art of Marvel لاستكشاف الوجهة.",
+"n": "فندق ديزني نيويورك",
+"oldn": "Disney Hotel New York - The Art of Marvel"
+},
+"im_fr_disneylandhotel": {
+"ar": "الفندق الوردي عند مدخل الحديقة، الأقرب إلى القلعة.",
+"old": "فكر في الإقامة في Disneyland Hotel لاستكشاف الوجهة.",
+"n": "فندق ديزني لاند",
+"oldn": "Disneyland Hotel"
+},
+"im_fr_disneynewportbayclub": {
+"ar": "فندق بطابع بحري على بحيرة ديزني.",
+"old": "فكر في الإقامة في Disney Newport Bay Club لاستكشاف الوجهة.",
+"n": "فندق ديزني نيوبورت باي كلوب",
+"oldn": "Disney Newport Bay Club"
+},
+"im_fr_disneysequoialodge": {
+"ar": "فندق بطابع الغابات الأمريكية قرب البحيرة.",
+"old": "فكر في الإقامة في Disney Sequoia Lodge لاستكشاف الوجهة.",
+"n": "فندق ديزني سيكويا لودج",
+"oldn": "Disney Sequoia Lodge"
+},
+"im_fr_disneyhotelcheyenne": {
+"ar": "فندق بطابع الغرب الأمريكي، خيار عائلي اقتصادي.",
+"old": "فكر في الإقامة في Disney Hotel Cheyenne لاستكشاف الوجهة.",
+"n": "فندق ديزني شايين",
+"oldn": "Disney Hotel Cheyenne"
+},
+"im_fr_disneyhotelsantafe": {
+"ar": "فندق اقتصادي بطابع أفلام السيارات.",
+"old": "فكر في الإقامة في Disney Hotel Santa Fe لاستكشاف الوجهة.",
+"n": "فندق ديزني سانتا في",
+"oldn": "Disney Hotel Santa Fe"
+},
+"im_fr_disneydavycrockettranch": {
+"ar": "أكواخ وسط الغابة قرب ديزني، إقامة عائلية بمطبخ.",
+"old": "فكر في الإقامة في Disney Davy Crockett Ranch لاستكشاف الوجهة.",
+"n": "مزرعة ديفي كروكيت",
+"oldn": "Disney Davy Crockett Ranch"
+},
+"im_fr_disneypremieraccess": {
+"ar": "خدمة مدفوعة لتقليل الانتظار في طوابير الألعاب.",
+"old": "خصص وقتاً لتجربة مميزة في Disney Premier Access.",
+"n": "الدخول السريع في ديزني",
+"oldn": "Disney Premier Access"
+},
+"im_fr_disneycharacterencounters": {
+"ar": "فرصة لالتقاط الصور مع شخصيات ديزني المحبوبة.",
+"old": "استمتع بنزهة عائلية في Disney Character Encounters.",
+"n": "لقاء شخصيات ديزني",
+"oldn": "Disney Character Encounters"
+},
+"im_fr_itsasmallworld": {
+"ar": "رحلة بالقارب بين دمى تغنّي من أنحاء العالم، مناسبة لكل الأعمار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: it's a small world.",
+"n": "عالم صغير",
+"oldn": "it's a small world"
+},
+"im_fr_adventureisle": {
+"ar": "جزيرة كهوف وجسور معلّقة وسفينة قراصنة، يستكشفها الأطفال بحرية.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Adventure Isle.",
+"n": "جزيرة المغامرات",
+"oldn": "Adventure Isle"
+},
+"im_fr_alicescuriouslabyrinth": {
+"ar": "متاهة مستوحاة من أليس في بلاد العجائب، تنتهي بقلعة الملكة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Alice's Curious Labyrinth.",
+"n": "متاهة أليس",
+"oldn": "Alice's Curious Labyrinth"
+},
+"im_fr_autopia": {
+"ar": "سيارات صغيرة يقودها الأطفال على مسار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Autopia.",
+"n": "أوتوبيا",
+"oldn": "Autopia"
+},
+"im_fr_avengersassembleflightforce": {
+"ar": "قطار أفعواني سريع بطابع أبطال مارفل.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Avengers Assemble: Flight Force.",
+"n": "المنتقمون: قوة الطيران",
+"oldn": "Avengers Assemble: Flight Force"
+},
+"im_fr_bigthundermountain": {
+"ar": "قطار منجم أفعواني على جزيرة وسط البحيرة، من أشهر ألعاب الحديقة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Big Thunder Mountain.",
+"n": "جبل الرعد الكبير",
+"oldn": "Big Thunder Mountain"
+},
+"im_fr_blancheneigeetlesseptnains": {
+"ar": "رحلة في حكاية بياض الثلج، للأطفال الصغار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Blanche-Neige et les Sept Nains.",
+"n": "بياض الثلج والأقزام السبعة",
+"oldn": "Blanche-Neige et les Sept Nains"
+},
+"im_fr_buzzlightyearlaserblast": {
+"ar": "لعبة تصويب بالليزر مع باز من قصة لعبة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Buzz Lightyear Laser Blast.",
+"n": "باز لايتيير",
+"oldn": "Buzz Lightyear Laser Blast"
+},
+"im_fr_carsquatrerouesrallye": {
+"ar": "لعبة دوّارة بسيارات من فيلم السيارات، للصغار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Cars Quatre Roues Rallye.",
+"n": "سيارات: رالي العجلات الأربع",
+"oldn": "Cars Quatre Roues Rallye"
+},
+"im_fr_carsroadtrip": {
+"ar": "جولة بطابع فيلم السيارات عبر الطريق الأمريكي.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Cars ROAD TRIP.",
+"n": "رحلة السيارات",
+"oldn": "Cars ROAD TRIP"
+},
+"im_fr_caseyjrlepetittrainducirque": {
+"ar": "قطار صغير بطابع دامبو، مناسب للأطفال.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Casey Jr. – le Petit Train du Cirque.",
+"n": "قطار السيرك الصغير",
+"oldn": "Casey Jr. – le Petit Train du Cirque"
+},
+"im_fr_discoveryarcade": {
+"ar": "ممرّ مسقوف موازٍ للشارع الرئيسي، بديكورات المخترعين القدامى.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Discovery Arcade.",
+"n": "ممرّ الاكتشاف",
+"oldn": "Discovery Arcade"
+},
+"im_fr_disneylandrailroadmainstreetstation": {
+"ar": "قطار بخاري يدور حول الحديقة، جولة مريحة بين المناطق.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Disneyland Railroad Main Street Station.",
+"n": "قطار ديزني لاند",
+"oldn": "Disneyland Railroad Main Street Station"
+},
+"im_fr_dumbotheflyingelephant": {
+"ar": "الفيل الطائر الشهير، لعبة دوّارة للصغار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Dumbo the Flying Elephant.",
+"n": "دامبو الفيل الطائر",
+"oldn": "Dumbo the Flying Elephant"
+},
+"im_fr_frontierlandplayground": {
+"ar": "ملعب أطفال بطابع الغرب الأمريكي.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Frontierland Playground.",
+"n": "ملعب أرض الحدود",
+"oldn": "Frontierland Playground"
+},
+"im_fr_frozeneverafter": {
+"ar": "رحلة بالقارب في عالم ملكة الثلج وأغانيها.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Frozen Ever After.",
+"n": "مغامرة ملكة الثلج",
+"oldn": "Frozen Ever After"
+},
+"im_fr_horsedrawnstreetcars": {
+"ar": "عربات تجرّها الخيول على الشارع الرئيسي.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Horse-Drawn Streetcars.",
+"n": "عربات الخيول",
+"oldn": "Horse-Drawn Streetcars"
+},
+"im_fr_indianajonesandthetempleofperil": {
+"ar": "قطار أفعواني بطابع المغامرة وسط أطلال الغابة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Indiana Jones and the Temple of Peril.",
+"n": "إنديانا جونز ومعبد الخطر",
+"oldn": "Indiana Jones and the Temple of Peril"
+},
+"im_fr_starwarshyperspacemountain": {
+"ar": "قطار أفعواني مظلم بطابع حرب النجوم، من أكثر الألعاب إثارة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Star Wars Hyperspace Mountain.",
+"n": "جبل الفضاء حرب النجوم",
+"oldn": "Star Wars Hyperspace Mountain"
+},
+"im_fr_startourstheadventurescontinue": {
+"ar": "محاكاة رحلة فضائية في عالم حرب النجوم.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Star Tours: The Adventures Continue.",
+"n": "رحلات النجوم",
+"oldn": "Star Tours: The Adventures Continue"
+},
+"im_fr_crushscoaster": {
+"ar": "قطار دوّار بطابع البحث عن نيمو.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Crush's Coaster.",
+"n": "قطار السلحفاة كراش",
+"oldn": "Crush's Coaster"
+},
+"im_fr_thetwilightzonetowerofterror": {
+"ar": "برج سقوط حرّ مخيف في فندق مهجور، للباحثين عن الإثارة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: The Twilight Zone Tower of Terror.",
+"n": "برج الرعب",
+"oldn": "The Twilight Zone Tower of Terror"
+},
+"im_fr_rcracer": {
+"ar": "لعبة بطابع قصة لعبة تتأرجح على مسار نصف دائري.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: RC Racer.",
+"n": "سيارة السباق",
+"oldn": "RC Racer"
+},
+"im_fr_raiponcetangledspin": {
+"ar": "لعبة دوّارة بطابع رابونزل، للعائلة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Raiponce Tangled Spin.",
+"n": "دوّارة رابونزل",
+"oldn": "Raiponce Tangled Spin"
+},
+"im_fr_peterpansflight": {
+"ar": "سفينة طائرة تحلّق بك فوق لندن الليلية إلى أرض الأحلام، من أحبّ ألعاب الحديقة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Peter Pan's Flight.",
+"n": "رحلة بيتر بان",
+"oldn": "Peter Pan's Flight"
+},
+"im_fr_slinkydogzigzagspin": {
+"ar": "لعبة دوّارة بطابع قصة لعبة، مناسبة للصغار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Slinky Dog Zigzag Spin.",
+"n": "دوّامة الكلب سلينكي",
+"oldn": "Slinky Dog Zigzag Spin"
+},
+"im_fr_lestapisvolantsflyingcarpetsoveragrabah": {
+"ar": "بساط علاء الدين الطائر، تتحكم بارتفاعه وتدور فوق المدينة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Les Tapis Volants - Flying Carpets Over Agrabah.",
+"n": "البساط الطائر فوق أغرابة",
+"oldn": "Les Tapis Volants - Flying Carpets Over Agrabah"
+},
+"im_fr_lecarrouseldelancelot": {
+"ar": "دوّامة خيول تقليدية أمام قلعة الجميلة النائمة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Le Carrousel de Lancelot.",
+"n": "دوّامة لانسلوت",
+"oldn": "Le Carrousel de Lancelot"
+},
+"im_fr_lepaysdescontesdefees": {
+"ar": "رحلة هادئة بالقارب بين مجسمات حكايات الأطفال الشهيرة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Le Pays des Contes de Fées.",
+"n": "أرض الحكايات الخرافية",
+"oldn": "Le Pays des Contes de Fées"
+},
+"im_fr_spidermanwebadventure": {
+"ar": "لعبة تصويب تفاعلية مع الرجل العنكبوت في منطقة مارفل.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Spider-Man W.E.B. Adventure.",
+"n": "مغامرة الرجل العنكبوت",
+"oldn": "Spider-Man W.E.B. Adventure"
+},
+"im_fr_ratatouillelaventuretotalementtoqueedere": {
+"ar": "رحلة ثلاثية الأبعاد تصغّرك بحجم فأر داخل مطبخ باريسي.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Ratatouille: L’Aventure Totalement Toquée de Rémy.",
+"n": "مغامرة ريمي الفأر الطباخ",
+"oldn": "Ratatouille: L’Aventure Totalement Toquée de Rémy"
+},
+"im_fr_piratesofthecaribbean": {
+"ar": "رحلة بالقارب بين معارك القراصنة والكنوز، من كلاسيكيات الحديقة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Pirates of the Caribbean.",
+"n": "قراصنة الكاريبي",
+"oldn": "Pirates of the Caribbean"
+},
+"im_fr_madhattersteacups": {
+"ar": "فناجين دوّارة من أليس في بلاد العجائب.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Mad Hatter's Tea Cups.",
+"n": "فناجين صانع القبعات",
+"oldn": "Mad Hatter's Tea Cups"
+},
+"im_fr_phantommanor": {
+"ar": "قصر مهجور على تلّة، رحلة مرعبة خفيفة بين الأشباح.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Phantom Manor.",
+"n": "القصر المسكون",
+"oldn": "Phantom Manor"
+},
+"im_fr_toysoldiersparachutedrop": {
+"ar": "برج هبوط بالمظلات بطابع جنود قصة لعبة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Toy Soldiers Parachute Drop.",
+"n": "مظلات الجنود",
+"oldn": "Toy Soldiers Parachute Drop"
+},
+"im_fr_lesvoyagesdepinocchio": {
+"ar": "رحلة في حكاية بينوكيو، للأطفال الصغار.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Les Voyages de Pinocchio.",
+"n": "رحلات بينوكيو",
+"oldn": "Les Voyages de Pinocchio"
+},
+"im_fr_lacabanedesrobinson": {
+"ar": "بيت خشبي على شجرة عملاقة تصعده وتطلّ على الحديقة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: La Cabane des Robinson.",
+"n": "كوخ روبنسون",
+"oldn": "La Cabane des Robinson"
+},
+"im_fr_lepassageenchantedaladdin": {
+"ar": "ممرّ بمشاهد من حكاية علاء الدين.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Le Passage Enchanté d'Aladdin.",
+"n": "ممرّ علاء الدين المسحور",
+"oldn": "Le Passage Enchanté d'Aladdin"
+},
+"im_fr_disneystarsonparade": {
+"ar": "استعراض يومي بعربات ضخمة وشخصيات ديزني المحبوبة.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: Disney Stars on Parade.",
+"n": "موكب نجوم ديزني",
+"oldn": "Disney Stars on Parade"
+},
+"im_fr_thelionkingrhythmsofthepridelands": {
+"ar": "عرض موسيقي حيّ مستوحى من فيلم الأسد الملك.",
+"old": "استمتع بتجربة معلم ترفيهي عائلي في ديزني لاند باريس: The Lion King: Rhythms of the Pride Lands.",
+"n": "الأسد الملك: إيقاعات الأرض",
+"oldn": "The Lion King: Rhythms of the Pride Lands"
+},
+"im_fr_hoteldesinvalides": {
+"ar": "مجمّع تاريخي بقبّة ذهبية، فيه ضريح نابليون بونابرت.",
+"old": "اكتشف هذا المعلم المميز في Paris: Hôtel des Invalides.",
+"n": "قصر الإنفاليد",
+"oldn": "Hôtel des Invalides"
+},
+"im_fr_museedelarmee": {
+"ar": "داخل الإنفاليد، أسلحة ودروع وتاريخ عسكري فرنسي عبر القرون.",
+"old": "اكتشف هذا المعلم المميز في Paris: Musée de l’Armée.",
+"n": "متحف الجيش",
+"oldn": "Musée de l’Armée"
+},
+"im_fr_museedesplansreliefs": {
+"ar": "مجسّمات قديمة دقيقة لمدن وقلاع فرنسية، داخل الإنفاليد.",
+"old": "اكتشف هذا المعلم المميز في Paris: Musée des Plans-Reliefs.",
+"n": "متحف المجسّمات البارزة",
+"oldn": "Musée des Plans-Reliefs"
+},
+"im_fr_museedelordredelaliberation": {
+"ar": "متحف داخل الإنفاليد يكرّم أبطال تحرير فرنسا.",
+"old": "اكتشف هذا المعلم المميز في Paris: Musée de l’Ordre de la Libération.",
+"n": "متحف وسام التحرير",
+"oldn": "Musée de l’Ordre de la Libération"
+},
+"im_fr_pantheon": {
+"ar": "معبد كلاسيكي بقبّة ضخمة يرقد فيه عظماء فرنسا، وبندول فوكو يتأرجح تحت قبّته.",
+"old": "اكتشف هذا المعلم المميز في Paris: Panthéon.",
+"n": "البانثيون",
+"oldn": "Panthéon"
+},
+"im_fr_palaisgarnier": {
+"ar": "دار أوبرا فخمة بدرج رخامي وسقف رسمه شاغال، تحفة القرن التاسع عشر.",
+"old": "اكتشف هذا المعلم المميز في Paris: Palais Garnier.",
+"n": "أوبرا غارنييه",
+"oldn": "Palais Garnier"
+},
+"im_fr_placevendome": {
+"ar": "ساحة أنيقة يتوسطها عمود برونزي، وتحيط بها أشهر محلات المجوهرات وفندق ريتز.",
+"old": "اكتشف هذا المعلم المميز في Paris: Place Vendôme.",
+"n": "ساحة فاندوم",
+"oldn": "Place Vendôme"
+},
+"im_fr_ruedelapaix": {
+"ar": "شارع راقٍ بين الأوبرا وفاندوم، محلات مجوهرات عريقة.",
+"old": "اكتشف هذا المعلم المميز في Paris: Rue de la Paix.",
+"n": "شارع السلام",
+"oldn": "Rue de la Paix"
+},
+"im_fr_museepicassoparis": {
+"ar": "قصر تاريخي في حي ماريه يضمّ مجموعة كبيرة من أعمال بيكاسو.",
+"old": "اكتشف هذا المعلم المميز في Paris: Musée Picasso Paris.",
+"n": "متحف بيكاسو",
+"oldn": "Musée Picasso Paris"
+},
+"im_fr_theatreduchatelet": {
+"ar": "مسرح عريق في وسط باريس، عروض موسيقية واستعراضات.",
+"old": "اكتشف هذا المعلم المميز في Paris: Théâtre du Châtelet.",
+"n": "مسرح الشاتليه",
+"oldn": "Théâtre du Châtelet"
+},
+"im_fr_placedelamadeleine": {
+"ar": "ساحة حول كنيسة المادلين بأعمدتها الإغريقية، ومحلات أطعمة فاخرة.",
+"old": "اكتشف هذا المعلم المميز في Paris: Place de la Madeleine.",
+"n": "ساحة المادلين",
+"oldn": "Place de la Madeleine"
+},
+"im_fr_galerieslafayettehaussmann": {
+"ar": "متجر كبير بقبّة زجاجية ملوّنة مذهلة، وسطحه يطلّ مجانًا على باريس.",
+"old": "اكتشف هذا المعلم المميز في Paris: Galeries Lafayette Haussmann.",
+"n": "غاليري لافاييت",
+"oldn": "Galeries Lafayette Haussmann"
+},
+"im_fr_printempshaussmann": {
+"ar": "متجر عريق بجوار لافاييت، وسطحه يطلّ على أسطح باريس.",
+"old": "اكتشف هذا المعلم المميز في Paris: Printemps Haussmann.",
+"n": "برنتان",
+"oldn": "Printemps Haussmann"
+},
+"im_fr_parcmonceau": {
+"ar": "حديقة أنيقة بأعمدة وأطلال رومانسية، يحبها أهل الحي.",
+"old": "اكتشف هذا المعلم المميز في Paris: Parc Monceau.",
+"n": "حديقة مونسو",
+"oldn": "Parc Monceau"
+},
+"im_fr_palaisroyalgarden": {
+"ar": "حديقة هادئة بأشجار مصفوفة وأعمدة بورين المخططة الشهيرة.",
+"old": "اكتشف هذا المعلم المميز في Paris: Palais Royal Garden.",
+"n": "حديقة القصر الملكي",
+"oldn": "Palais Royal Garden"
+},
+"im_fr_placedesvosges": {
+"ar": "أقدم ساحة مخططة في باريس، بيوت حمراء متطابقة حول حديقة هادئة في حي ماريه.",
+"old": "اكتشف هذا المعلم المميز في Paris: Place des Vosges.",
+"n": "ساحة فوج",
+"oldn": "Place des Vosges"
+},
+"im_fr_catacombsofparis": {
+"ar": "ممرات تحت الأرض تصطفّ فيها عظام ملايين الباريسيين، تجربة غريبة لا تُنسى.",
+"old": "اكتشف هذا المعلم المميز في Paris: Catacombs of Paris.",
+"n": "سراديب باريس",
+"oldn": "Catacombs of Paris"
+},
+"im_fr_palaislascaris": {
+"ar": "قصر باروكي في نيس القديمة، يضمّ مجموعة آلات موسيقية قديمة.",
+"old": "اكتشف هذا المعلم المميز في Nice: Palais Lascaris.",
+"n": "قصر لاسكاريس",
+"oldn": "Palais Lascaris"
+},
+"im_fr_palaisdejusticebookmarket": {
+"ar": "سوق كتب قديمة في ساحة قصر العدل بنيس.",
+"old": "اكتشف هذا المعلم المميز في Nice: Palais de Justice Book Market.",
+"n": "سوق الكتب أمام قصر العدل",
+"oldn": "Palais de Justice Book Market"
+},
+"im_fr_courssaleyafleamarket": {
+"ar": "سوق التحف والأنتيكات يوم الإثنين في كور ساليا.",
+"old": "اكتشف هذا المعلم المميز في Nice: Cours Saleya Flea Market.",
+"n": "سوق كور ساليا للتحف",
+"oldn": "Cours Saleya Flea Market"
+},
+"im_fr_nicecastlewaterfall": {
+"ar": "شلال صناعي على تلّة القلعة في نيس، ومنه إطلالة على البحر.",
+"old": "اكتشف هذا المعلم المميز في Nice: Nice Castle Waterfall.",
+"n": "شلال تلة القلعة",
+"oldn": "Nice Castle Waterfall"
+},
+"im_fr_garedusud": {
+"ar": "محطة قطار قديمة بواجهة حديدية جميلة، تحوّلت إلى سوق طعام.",
+"old": "اكتشف هذا المعلم المميز في Nice: Gare du Sud.",
+"n": "محطة الجنوب",
+"oldn": "Gare du Sud"
+},
+"im_fr_musiciensquarter": {
+"ar": "حي سكني أنيق في نيس، مبانٍ من زمن الحقبة الجميلة.",
+"old": "اكتشف هذا المعلم المميز في Nice: Musiciens Quarter.",
+"n": "حي الموسيقيين",
+"oldn": "Musiciens Quarter"
+},
+"im_fr_cimiezquarter": {
+"ar": "حي راقٍ على تلّة في نيس، أطلال رومانية ومتحف ماتيس ودير بحديقة.",
+"old": "اكتشف هذا المعلم المميز في Nice: Cimiez Quarter.",
+"n": "حي سيمييه",
+"oldn": "Cimiez Quarter"
+},
+"im_fr_lugdunumromantheatres": {
+"ar": "مسرحان رومانيان على تلة فورفيير، من أقدم آثار ليون.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Lugdunum Roman Theatres.",
+"n": "المسارح الرومانية في ليون",
+"oldn": "Lugdunum Roman Theatres"
+},
+"im_fr_traboulesofvieuxlyon": {
+"ar": "ممرات مخفية تعبر بين البيوت في ليون القديمة، استخدمها تجار الحرير قديمًا.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Traboules of Vieux Lyon.",
+"n": "ممرات ليون السرّية",
+"oldn": "Traboules of Vieux Lyon"
+},
+"im_fr_auditoriumdelyon": {
+"ar": "قاعة حفلات موسيقية كبيرة، مقرّ أوركسترا ليون الوطنية.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Auditorium de Lyon.",
+"n": "قاعة الحفلات في ليون",
+"oldn": "Auditorium de Lyon"
+},
+"im_fr_flowertree": {
+"ar": "منحوتة ضخمة لشجرة من الزهور الملوّنة في ليون.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Flower Tree.",
+"n": "شجرة الزهور",
+"oldn": "Flower Tree"
+},
+"im_fr_amphitheatreofthethreegauls": {
+"ar": "أطلال مدرّج روماني على سفح كروا روس.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Amphitheatre of the Three Gauls.",
+"n": "مدرّج الغال الثلاثة",
+"oldn": "Amphitheatre of the Three Gauls"
+},
+"im_fr_churchofsaintbrunoleschartreux": {
+"ar": "كنيسة باروكية في كروا روس بقبّة مهيبة.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Church of Saint-Bruno-les-Chartreux.",
+"n": "كنيسة سان برونو",
+"oldn": "Church of Saint-Bruno-les-Chartreux"
+},
+"im_fr_saoneriverbanks": {
+"ar": "ممشى على ضفاف السون بين ليون القديمة والضفة المقابلة.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Saône River Banks.",
+"n": "ضفاف نهر السون",
+"oldn": "Saône River Banks"
+},
+"im_fr_operadelyon": {
+"ar": "دار أوبرا كلاسيكية بسقف زجاجي نصف أسطواني حديث.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Opéra de Lyon.",
+"n": "أوبرا ليون",
+"oldn": "Opéra de Lyon"
+},
+"im_fr_churchofsaintnizier": {
+"ar": "كنيسة قوطية في قلب شبه جزيرة ليون.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Church of Saint-Nizier.",
+"n": "كنيسة سان نيزييه",
+"oldn": "Church of Saint-Nizier"
+},
+"im_fr_saintjeancathedral": {
+"ar": "كاتدرائية ليون القوطية، فيها ساعة فلكية قديمة.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Saint-Jean Cathedral.",
+"n": "كاتدرائية سان جان",
+"oldn": "Saint-Jean Cathedral"
+},
+"im_fr_churchofsaintbonaventure": {
+"ar": "كنيسة قوطية قرب ساحة الكورديليه.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Church of Saint-Bonaventure.",
+"n": "كنيسة سان بونافنتور",
+"oldn": "Church of Saint-Bonaventure"
+},
+"im_fr_basilicaofsaintmartindainay": {
+"ar": "من أقدم كنائس ليون، طراز روماني هادئ.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Basilica of Saint-Martin d’Ainay.",
+"n": "بازيليك سان مارتان ديني",
+"oldn": "Basilica of Saint-Martin d’Ainay"
+},
+"im_fr_saintgeorgeschurch": {
+"ar": "كنيسة قوطية على ضفاف السون في ليون القديمة.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Saint-Georges Church.",
+"n": "كنيسة سان جورج",
+"oldn": "Saint-Georges Church"
+},
+"im_fr_soieriesaintgeorges": {
+"ar": "ورشة نسيج حرير يدوي، ترى فيها النول التقليدي يعمل.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Soierie Saint-Georges.",
+"n": "مشغل حرير سان جورج",
+"oldn": "Soierie Saint-Georges"
+},
+"im_fr_lyoncourthouseof24columns": {
+"ar": "قصر عدل بواجهة من أربعة وعشرين عمودًا على نهر السون.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Lyon Courthouse of 24 Columns.",
+"n": "قصر العدل ذو الأعمدة الأربعة والعشرين",
+"oldn": "Lyon Courthouse of 24 Columns"
+},
+"im_fr_saintjeanarchaeologicalgarden": {
+"ar": "أطلال قديمة بجوار كاتدرائية سان جان.",
+"old": "اكتشف هذا المعلم المميز في Lyon: Saint-Jean Archaeological Garden.",
+"n": "الحديقة الأثرية سان جان",
+"oldn": "Saint-Jean Archaeological Garden"
+},
+"im_fr_chateaudeduingt": {
+"ar": "قلعة صغيرة على لسان في بحيرة آنسي، من أجمل مشاهدها.",
+"old": "اكتشف هذا المعلم المميز في Annecy: Château de Duingt.",
+"n": "قلعة دوينغ",
+"oldn": "Château de Duingt"
+},
+"im_fr_chateaudemontrottier": {
+"ar": "قلعة من القرون الوسطى قرب آنسي، مجموعة تحف ودروع.",
+"old": "اكتشف هذا المعلم المميز في Annecy: Château de Montrottier.",
+"n": "قلعة مونتروتييه",
+"oldn": "Château de Montrottier"
+},
+"im_fr_abbeyoflerins": {
+"ar": "دير على جزيرة سانت أونورا، يسكنه الرهبان منذ قرون.",
+"old": "اكتشف هذا المعلم المميز في Cannes: Abbey of Lérins.",
+"n": "دير ليرين",
+"oldn": "Abbey of Lérins"
+},
+"im_fr_fortroyalsaintemarguerite": {
+"ar": "قلعة على الجزيرة سُجن فيها الرجل ذو القناع الحديدي.",
+"old": "اكتشف هذا المعلم المميز في Cannes: Fort Royal Sainte-Marguerite.",
+"n": "القلعة الملكية سانت مارغريت",
+"oldn": "Fort Royal Sainte-Marguerite"
+},
+"im_fr_cannescroisettewaterfront": {
+"ar": "الممشى البحري في كان، أنسب وقت له الغروب.",
+"old": "اكتشف هذا المعلم المميز في Cannes: Cannes Croisette Waterfront.",
+"n": "واجهة لا كروازيت",
+"oldn": "Cannes Croisette Waterfront"
+},
+"im_fr_saintechapelle": {
+"ar": "كنيسة قوطية جدرانها نوافذ زجاجية ملوّنة، يغمرها الضوء كالجواهر.",
+"old": "اكتشف معلم Sainte-Chapelle واستمتع بجانب مميز من Paris.",
+"n": "الكنيسة المقدسة",
+"oldn": "Sainte-Chapelle"
+},
+"im_fr_conciergerie": {
+"ar": "قصر قديم تحوّل إلى سجن أيام الثورة الفرنسية، فيه زنزانة ماري أنطوانيت.",
+"old": "اكتشف معلم Conciergerie واستمتع بجانب مميز من Paris.",
+"n": "الكونسييرجري",
+"oldn": "Conciergerie"
+},
+"im_fr_notredamecathedral": {
+"ar": "كاتدرائية باريس القوطية الأشهر، أُعيد افتتاحها بعد الترميم في نهاية ٢٠٢٤.",
+"old": "اكتشف معلم Notre-Dame Cathedral واستمتع بجانب مميز من Paris.",
+"n": "كاتدرائية نوتردام",
+"oldn": "Notre-Dame Cathedral"
+},
+"im_fr_boursedecommercepinaultcollection": {
+"ar": "مبنى دائري تاريخي تحوّل إلى متحف للفن المعاصر بقبّة مزخرفة.",
+"old": "اكتشف معلم Bourse de Commerce - Pinault Collection واستمتع بجانب مميز من Paris.",
+"n": "بورصة التجارة",
+"oldn": "Bourse de Commerce - Pinault Collection"
+},
+"im_fr_forumdesimages": {
+"ar": "مركز سينمائي في وسط باريس، أفلام عن المدينة ومكتبة أفلام.",
+"old": "اكتشف معلم Forum des Images واستمتع بجانب مميز من Paris.",
+"n": "منتدى الصور",
+"oldn": "Forum des Images"
+},
+"im_fr_operacomique": {
+"ar": "دار أوبرا عريقة في باريس، عروض موسيقية ومسرحية.",
+"old": "اكتشف معلم Opéra Comique واستمتع بجانب مميز من Paris.",
+"n": "الأوبرا الكوميدية",
+"oldn": "Opéra Comique"
+},
+"im_fr_carreaudutemple": {
+"ar": "سوق قديم بسقف حديدي في حي ماريه، يحتضن فعاليات ومعارض.",
+"old": "اكتشف معلم Carreau du Temple واستمتع بجانب مميز من Paris.",
+"n": "كارو دو تومبل",
+"oldn": "Carreau du Temple"
+},
+"im_fr_nationalarchivesmuseum": {
+"ar": "قصور تاريخية في حي ماريه، وثائق نادرة وحدائق هادئة.",
+"old": "اكتشف معلم National Archives Museum واستمتع بجانب مميز من Paris.",
+"n": "متحف الأرشيف الوطني",
+"oldn": "National Archives Museum"
+},
+"im_fr_fresquedescanuts": {
+"ar": "جدارية عملاقة في كروا روس تخدع العين، تحكي حياة عمال الحرير.",
+"old": "اكتشف معلم Fresque des Canuts واستمتع بجانب مميز من Lyon.",
+"n": "جدارية الكانو",
+"oldn": "Fresque des Canuts"
+},
+"im_fr_lesroutesdelasoiemural": {
+"ar": "جدارية في ليون تحكي تاريخ تجارة الحرير.",
+"old": "اكتشف معلم Les Routes de la Soie Mural واستمتع بجانب مميز من Lyon.",
+"n": "جدارية طرق الحرير",
+"oldn": "Les Routes de la Soie Mural"
+},
+"im_fr_fresquedeslyonnais": {
+"ar": "جدارية ضخمة يظهر فيها مشاهير ليون على الشرفات والنوافذ.",
+"old": "اكتشف معلم Fresque des Lyonnais واستمتع بجانب مميز من Lyon.",
+"n": "جدارية أهل ليون",
+"oldn": "Fresque des Lyonnais"
+},
+"im_fr_labibliothequedelacitemural": {
+"ar": "جدارية كأنها رفوف كتب حقيقية على واجهة مبنى.",
+"old": "اكتشف معلم La Bibliothèque de la Cité Mural واستمتع بجانب مميز من Lyon.",
+"n": "جدارية مكتبة المدينة",
+"oldn": "La Bibliothèque de la Cité Mural"
+},
+"im_fr_tonytolletmural": {
+"ar": "جدارية في ليون، من فنون الشوارع الشهيرة في المدينة.",
+"old": "اكتشف معلم Tony Tollet Mural واستمتع بجانب مميز من Lyon.",
+"n": "جدارية توني توليه",
+"oldn": "Tony Tollet Mural"
+},
+"im_fr_courdesvoraces": {
+"ar": "فناء بدرج حجري ضخم متعدد الطوابق في كروا روس.",
+"old": "اكتشف معلم Cour des Voraces واستمتع بجانب مميز من Lyon.",
+"n": "فناء فوراس",
+"oldn": "Cour des Voraces"
+},
+"im_fr_monteedelagrandecote": {
+"ar": "شارع صاعد في كروا روس، يطلّ على ليون من أعلاه.",
+"old": "اكتشف معلم Montée de la Grande Côte واستمتع بجانب مميز من Lyon.",
+"n": "منحدر الكوت الكبير",
+"oldn": "Montée de la Grande Côte"
+},
+"im_fr_maisondescanuts": {
+"ar": "ورشة حرير تشرح حياة عمال الحرير في ليون والنول اليدوي.",
+"old": "اكتشف معلم Maison des Canuts واستمتع بجانب مميز من Lyon.",
+"n": "بيت الكانو",
+"oldn": "Maison des Canuts"
+},
+"im_fr_passagethiaffait": {
+"ar": "ممرّ بدرج قديم في كروا روس، يضم محلات مصممين.",
+"old": "اكتشف معلم Passage Thiaffait واستمتع بجانب مميز من Lyon.",
+"n": "ممرّ تيافيه",
+"oldn": "Passage Thiaffait"
+},
+"im_fr_coldelaforclaz": {
+"ar": "ممرّ جبلي يطلّ على بحيرة آنسي من الأعلى، ومنه تنطلق المظلات.",
+"old": "اكتشف معلم Col de la Forclaz واستمتع بجانب مميز من Annecy.",
+"n": "ممرّ فوركلاز",
+"oldn": "Col de la Forclaz"
+},
+"im_fr_plateaudesglieres": {
+"ar": "هضبة جبلية واسعة، مراعٍ ومسارات مشي وتاريخ المقاومة.",
+"old": "اكتشف معلم Plateau des Glières واستمتع بجانب مميز من Annecy.",
+"n": "هضبة غليير",
+"oldn": "Plateau des Glières"
+},
+"im_fr_nationalresistancemonument": {
+"ar": "نصب على هضبة غليير يخلّد المقاومة الفرنسية.",
+"old": "اكتشف معلم National Resistance Monument واستمتع بجانب مميز من Annecy.",
+"n": "النصب الوطني للمقاومة",
+"oldn": "National Resistance Monument"
+},
+"im_fr_albysurcheranoldtown": {
+"ar": "قرية قديمة بساحة أروقة على النهر قرب آنسي.",
+"old": "اكتشف معلم Alby-sur-Chéran Old Town واستمتع بجانب مميز من Annecy.",
+"n": "بلدة ألبي سور شيران",
+"oldn": "Alby-sur-Chéran Old Town"
+},
+"im_fr_abimebridge": {
+"ar": "جسر معلّق فوق وادٍ عميق، إطلالة مثيرة.",
+"old": "اكتشف معلم Abîme Bridge واستمتع بجانب مميز من Annecy.",
+"n": "جسر الهاوية",
+"oldn": "Abîme Bridge"
+},
+"im_fr_secretgardens": {
+"ar": "حدائق خاصة ساحرة بممرات ونوافير وزوايا مخفية قرب آنسي.",
+"old": "اكتشف معلم Secret Gardens واستمتع بجانب مميز من Annecy.",
+"n": "الحدائق السرّية",
+"oldn": "Secret Gardens"
+},
+"im_fr_semnozmountain": {
+"ar": "جبل يطلّ على بحيرة آنسي وجبال الألب، مسارات مشي.",
+"old": "اكتشف معلم Semnoz Mountain واستمتع بجانب مميز من Annecy.",
+"n": "جبل سمنوز",
+"oldn": "Semnoz Mountain"
+},
+"im_fr_internationalanimatedfilmcentre": {
+"ar": "مركز في قلعة آنسي، مدينة مهرجان الرسوم المتحركة الشهير.",
+"old": "اكتشف معلم International Animated Film Centre واستمتع بجانب مميز من Annecy.",
+"n": "مركز أفلام الرسوم المتحركة",
+"oldn": "International Animated Film Centre"
+},
+"im_fr_lakeannecyparagliding": {
+"ar": "طيران مظلي مع مدرّب فوق البحيرة، مشهد من السماء لا يُنسى.",
+"old": "اكتشف معلم Lake Annecy Paragliding واستمتع بجانب مميز من Annecy.",
+"n": "الطيران المظلي فوق بحيرة آنسي",
+"oldn": "Lake Annecy Paragliding"
+},
+"im_fr_cheranriverwalk": {
+"ar": "مسار مشي على ضفاف نهر شيران.",
+"old": "اكتشف معلم Chéran River Walk واستمتع بجانب مميز من Annecy.",
+"n": "ممشى نهر شيران",
+"oldn": "Chéran River Walk"
+},
+"im_fr_museumofshoemaking": {
+"ar": "متحف صغير يحكي حرفة صناعة الأحذية في المنطقة.",
+"old": "اكتشف معلم Museum of Shoemaking واستمتع بجانب مميز من Annecy.",
+"n": "متحف صناعة الأحذية",
+"oldn": "Museum of Shoemaking"
+},
+"im_fr_chaosducheran": {
+"ar": "صخور ضخمة متناثرة في مجرى النهر، مكان طبيعي للتنزه.",
+"old": "اكتشف معلم Chaos du Chéran واستمتع بجانب مميز من Annecy.",
+"n": "فوضى شيران",
+"oldn": "Chaos du Chéran"
+},
+"im_fr_jardindelavillaratti": {
+"ar": "حديقة في نيس بنباتات متوسطية.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة فيلا راتي",
+"oldn": "Jardin de la Villa Ratti"
+},
+"im_fr_jardindesarenesdecimiez": {
+"ar": "حديقة زيتون بجوار أطلال رومانية في سيمييه.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة مدرّج سيمييه",
+"oldn": "Jardin des Arenes de Cimiez"
+},
+"im_fr_montboronforestpark": {
+"ar": "غابة على تلة شرق نيس، مسارات مشي وإطلالات على البحر.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "غابة جبل بورون",
+"oldn": "Mont Boron Forest Park"
+},
+"im_fr_valrosecastlepark": {
+"ar": "حديقة قصر قديم داخل حرم جامعي في نيس.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة قصر فالروز",
+"oldn": "Valrose Castle Park"
+},
+"im_fr_cimiezmonasterygarden": {
+"ar": "حديقة الدير بإطلالة على نيس والبحر، من أهدأ زوايا المدينة.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة دير سيمييه",
+"oldn": "Cimiez Monastery Garden"
+},
+"im_fr_jardinalsacelorraine": {
+"ar": "حديقة صغيرة في وسط نيس، ملعب أطفال وظل.",
+"old": "اكتشف هذا المعلم المميز في منطقة Nice واستمتع بالتعرف على طابعه الخاص.",
+"n": "حديقة الألزاس واللورين",
+"oldn": "Jardin Alsace Lorraine"
+},
+"im_fr_galeriemo11": {
+"ar": "معرض فني صغير في كان.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "معرض فني في كان",
+"oldn": "Galerie MO11"
+},
+"im_fr_espacemiramar": {
+"ar": "مركز ثقافي على لا كروازيت، معارض فنية.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "فضاء ميرامار",
+"oldn": "Espace Miramar"
+},
+"im_fr_lesuquetdesartistes": {
+"ar": "مكان فنّي في الحي القديم بكان، معارض وورش.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "سوكيه الفنانين",
+"oldn": "Le Suquet des Artistes"
+},
+"im_fr_lemediterranoscope": {
+"ar": "مركز تعليمي عن البحر المتوسط، مناسب للعائلات.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "ميديترانوسكوب",
+"oldn": "Le Mediterranoscope"
+},
+"im_fr_museumoftheironmaskandroyalfort": {
+"ar": "متحف داخل قلعة سانت مارغريت، يحكي لغز الرجل ذي القناع الحديدي.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "متحف القناع الحديدي",
+"oldn": "Museum of the Iron Mask and Royal Fort"
+},
+"im_fr_galeriesbartouxcannes": {
+"ar": "معرض للفن المعاصر في كان.",
+"old": "اكتشف هذا المعلم المميز في منطقة Cannes واستمتع بالتعرف على طابعه الخاص.",
+"n": "معارض بارتو في كان",
+"oldn": "Galeries Bartoux Cannes"
+},
+"im_fr_villamassenamuseum": {
+"ar": "فيلا من الحقبة الجميلة على ممشى الإنجليز، تحكي تاريخ نيس.",
+"old": "استكشف فيلا من العصر الجميل ومجموعات توثق تاريخ نيس والريفيرا.",
+"n": "متحف فيلا ماسينا",
+"oldn": "Villa Masséna Museum"
+},
+"im_fr_marcchagallnationalmuseum": {
+"ar": "متحف مخصص للوحات شاغال المستوحاة من الكتب المقدسة.",
+"old": "شاهد لوحات مارك شاغال واستمتع بزيارة فنية مناسبة للعائلة.",
+"n": "متحف مارك شاغال الوطني",
+"oldn": "Marc Chagall National Museum"
+},
+"im_fr_charlesnegrephotographymuseum": {
+"ar": "متحف تصوير فوتوغرافي في نيس القديمة.",
+"old": "اكتشف معارض التصوير الفوتوغرافي في قلب نيس القديمة.",
+"n": "متحف شارل نيغر للتصوير",
+"oldn": "Charles Nègre Photography Museum"
+},
+"im_fr_notredamedesperancechurch": {
+"ar": "كنيسة تاريخية على قمة لو سوكيه، تطلّ على كان.",
+"old": "زر كنيسة تاريخية في الحي القديم ذي الأجواء المميزة.",
+"n": "كنيسة نوتردام ديسبيرانس",
+"oldn": "Notre-Dame d’Espérance Church"
+},
+"im_fr_squaretoweroflesuquet": {
+"ar": "برج من القرون الوسطى يطلّ على كان وخليجها.",
+"old": "تأمل برجاً من العصور الوسطى يطل على مدينة كان وخليجها.",
+"n": "البرج المربع في لو سوكيه",
+"oldn": "Square Tower of Le Suquet"
+},
+"im_fr_museumofworldexplorations": {
+"ar": "متحف في قلعة لو سوكيه، تحف من حضارات العالم.",
+"old": "اكتشف مجموعات المتحف داخل القلعة القديمة في حي لو سوكيه.",
+"n": "متحف استكشافات العالم",
+"oldn": "Museum of World Explorations"
+},
+"im_fr_villarothschildnoaillesmedialibrary": {
+"ar": "فيلا أنيقة تحوّلت إلى مكتبة، بحديقة جميلة.",
+"old": "شاهد فيلا تاريخية أنيقة تحيط بها حديقة منسقة.",
+"n": "مكتبة فيلا روتشيلد",
+"oldn": "Villa Rothschild Noailles Media Library"
+},
+"im_fr_villadomergue": {
+"ar": "فيلا فنية بحدائق إيطالية، تُقام فيها معارض.",
+"old": "استكشف فيلا فنية تشتهر بفضائها المخصص للمعارض.",
+"n": "فيلا دومرغ",
+"oldn": "Villa Domergue"
+},
+"im_fr_lamalmaisonartcentre": {
+"ar": "مركز فني على لا كروازيت، معارض فن معاصر.",
+"old": "استمتع بمعارض الفن المعاصر على جادة لا كروازيت.",
+"n": "مركز لا مالميزون للفنون",
+"oldn": "La Malmaison Art Centre"
+},
+"im_is_hallgrimskirkja": {
+"ar": "كنيسة ريكيافيك الأشهر بواجهة مستوحاة من أعمدة البازلت، وبرجها يمنحك أجمل إطلالة على المدينة الملوّنة.",
+"old": "اكتشف كنيسة هالغريمسكيركيا في منطقة Hallgrímstorg، وهي محطة مميزة للمسافرين المهتمين بـالمواقع التاريخية في ريكيافيك."
+},
+"im_is_sunvoyager": {
+"ar": "منحوتة فولاذية على شكل قارب يشبه هيكل الفايكنغ، تطلّ على البحر وجبل إيسيا عند الغروب.",
+"old": "اكتشف تمثال مسافر الشمس في منطقة Sæbraut، وهي محطة مميزة للمسافرين المهتمين بـالمعالم السياحية في ريكيافيك."
+},
+"im_is_harpaconcerthall": {
+"ar": "قاعة حفلات زجاجية على الميناء، تتلألأ واجهتها البلورية بالألوان والضوء.",
+"old": "اكتشف قاعة حفلات هاربا في منطقة Old Harbour، وهي محطة مميزة للمسافرين المهتمين بـالمعالم السياحية في ريكيافيك."
+},
+"im_is_perlanmuseum": {
+"ar": "متحف تحت قبة زجاجية على تلة، يحاكي الأنهار الجليدية والبراكين وفيه كهف جليدي حقيقي.",
+"old": "اكتشف متحف بيرلان في منطقة Öskjuhlíð، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_reykjavikfamilyparkandzoo": {
+"ar": "منتزه عائلي وحديقة حيوان صغيرة لحيوانات المزارع الآيسلندية، مناسب للأطفال.",
+"old": "اكتشف منتزه وحديقة حيوان ريكيافيك في منطقة Laugardalur، وهي محطة مميزة للمسافرين المهتمين بـالأنشطة العائلية في ريكيافيك."
+},
+"im_is_nationalmuseumoficeland": {
+"ar": "المتحف الوطني الآيسلندي، رحلة في تاريخ الجزيرة من الاستيطان حتى اليوم.",
+"old": "اكتشف المتحف الوطني الآيسلندي في منطقة Suðurgata، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_thesettlementexhibition": {
+"ar": "معرض تحت الأرض حول أطلال بيت من عصر الفايكنغ، من أقدم آثار الاستيطان في ريكيافيك.",
+"old": "اكتشف معرض الاستيطان في منطقة Aðalstræti، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_reykjavikartmuseumhafnarhus": {
+"ar": "متحف فني في مخزن قديم على الميناء، معارض فن آيسلندي معاصر.",
+"old": "اكتشف متحف ريكيافيك للفنون هافنارهوس في منطقة Hafnarhús، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_laugavegur": {
+"ar": "الشارع الرئيسي في ريكيافيك، متاجر ومقاهٍ ومطاعم على امتداد وسط المدينة.",
+"old": "اكتشف شارع لوغافيغور في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالتسوق في ريكيافيك."
+},
+"im_is_skolavorustigur": {
+"ar": "شارع مرصوف يقود إلى كنيسة هالغريمسكيركيا، بمتاجر حرف ومحلات صوف، وجزء منه مطلي بألوان قوس قزح.",
+"old": "اكتشف شارع سكولاڤوردوستيغور في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالتسوق في ريكيافيك."
+},
+"im_is_hverfisgata": {
+"ar": "شارع حيوي في وسط ريكيافيك بمطاعم ومقاهٍ متنوعة.",
+"old": "اكتشف شارع هفيرفيسغاتا في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالتسوق في ريكيافيك."
+},
+"im_is_bjarinsbeztupylsur": {
+"ar": "كشك نقانق شهير منذ عقود في وسط ريكيافيك، وجبة آيسلندية سريعة على طريقة السكان.",
+"old": "اكتشف بايارينس بيستو بيلسور في منطقة Tryggvagata، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_grottalighthouse": {
+"ar": "منارة على شبه جزيرة يُحاصرها المدّ، من أجمل الأماكن لمشاهدة الغروب والشفق القطبي.",
+"old": "اكتشف منارة غروتا في منطقة Seltjarnarnes، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_reykjavikbotanicalgarden": {
+"ar": "حديقة نباتية في لوغاردالور، نباتات آيسلندية وأجواء هادئة.",
+"old": "اكتشف الحديقة النباتية في ريكيافيك في منطقة Laugardalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_laugardalurpark": {
+"ar": "منتزه واسع يضمّ حديقة نباتية ومسبحًا حراريًا وحديقة العائلة، متنفّس أهل ريكيافيك.",
+"old": "اكتشف منتزه لوغاردالور في منطقة Laugardalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_elliaardalurvalley": {
+"ar": "وادٍ أخضر يعبره نهر داخل المدينة، مسارات مشي وطبيعة هادئة.",
+"old": "اكتشف وادي إيليذاآردالور في منطقة Elliðaárdalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_heimorknaturereserve": {
+"ar": "محمية طبيعية على أطراف ريكيافيك، غابات وحقول حمم ومسارات طويلة.",
+"old": "اكتشف محمية هايثمورك في منطقة Heiðmörk، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_tjorninpond": {
+"ar": "بحيرة صغيرة في قلب المدينة بجوار مبنى البلدية، يتجمع عندها البط والإوز.",
+"old": "اكتشف بحيرة تيورنين في منطقة Tjörnin، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_hljomskalagarurpark": {
+"ar": "منتزه بجانب بحيرة تيورنين، مساحة خضراء للنزهة في وسط المدينة.",
+"old": "اكتشف منتزه هليومسكالاغاردور في منطقة Tjörnin، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_klambratunpark": {
+"ar": "منتزه في ريكيافيك بجوار متحف كيارفالسستاذير، مساحة خضراء هادئة.",
+"old": "اكتشف منتزه كلامبراتون في منطقة Klambratún، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_austurvollursquare": {
+"ar": "ساحة صغيرة أمام البرلمان، قلب ريكيافيك القديم وملتقى أهلها.",
+"old": "اكتشف ساحة أوستورفولور في منطقة Austurvöllur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_vieyisland": {
+"ar": "جزيرة قريبة تصلها بعبّارة قصيرة، طبيعة هادئة وأعمال فنية ومسارات مشي.",
+"old": "اكتشف جزيرة فيذي في منطقة Viðey، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_mountesja": {
+"ar": "جبل يطلّ على ريكيافيك، مسار صعود محبوب بإطلالة على المدينة والخليج.",
+"old": "اكتشف جبل إيسيا في منطقة Mount Esja، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_oskjuhlihill": {
+"ar": "تل غابي في ريكيافيك يحمل قبّة بيرلان، مسارات مشي وإطلالات.",
+"old": "اكتشف تل أوسكيوهليذ في منطقة Öskjuhlíð، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_nautholsvikgeothermalbeach": {
+"ar": "شاطئ رملي ذهبي بمياه مدفأة حراريًا وأحواض ساخنة، تجربة سباحة فريدة في المحيط الأطلسي.",
+"old": "اكتشف شاطئ نوثولسفيك الحراري في منطقة Nauthólsvík، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في ريكيافيك."
+},
+"im_is_hofihouse": {
+"ar": "بيت أبيض تاريخي على الساحل، شهد قمة ريغان وغورباتشوف الشهيرة عام ١٩٨٦.",
+"old": "اكتشف منزل هوفذي في منطقة Höfði، وهي محطة مميزة للمسافرين المهتمين بـالمواقع التاريخية في ريكيافيك."
+},
+"im_is_alingiparliamenthouse": {
+"ar": "مبنى البرلمان الآيسلندي الحجري، من أقدم البرلمانات في العالم.",
+"old": "اكتشف مبنى البرلمان الآيسلندي في منطقة Austurvöllur، وهي محطة مميزة للمسافرين المهتمين بـالمواقع التاريخية في ريكيافيك."
+},
+"im_is_arbropenairmuseum": {
+"ar": "متحف مفتوح يعيد بناء قرية آيسلندية قديمة ببيوت عشبية تقليدية.",
+"old": "اكتشف متحف آرباير المفتوح في منطقة Árbær، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_einarjonssonsculpturemuseum": {
+"ar": "متحف منحوتات أول نحّات آيسلندي، وحديقته مفتوحة مجانًا بجوار هالغريمسكيركيا.",
+"old": "اكتشف متحف منحوتات أينار يونسون في منطقة Eiríksgata، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_skylagoon": {
+"ar": "بحيرة حرارية على المحيط بإطلالة لا نهائية، وطقوس سبع خطوات بين الماء الساخن والبارد والساونا.",
+"old": "اكتشف سكاي لاغون في منطقة Kópavogur، وهي محطة مميزة للمسافرين المهتمين بـالتجارب في ريكيافيك."
+},
+"im_is_aurorareykjavik": {
+"ar": "معرض تفاعلي عن الشفق القطبي، يعرّفك على أسراره قبل أن تطارده في السماء.",
+"old": "اكتشف متحف أورورا ريكيافيك في منطقة Grandi، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_lavashowreykjavik": {
+"ar": "عرض حيّ تُصهر فيه حمم بركانية حقيقية أمامك، تجربة نادرة في العالم.",
+"old": "اكتشف عرض الحمم البركانية ريكيافيك في منطقة Grandi، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_thevolcanoexpress": {
+"ar": "تجربة محاكاة تأخذك داخل ثوران بركاني، ممتعة للعائلة.",
+"old": "اكتشف تجربة فولكانو إكسبرس في منطقة Harpa، وهي محطة مميزة للمسافرين المهتمين بـالمتاحف في ريكيافيك."
+},
+"im_is_alafosswoolstore": {
+"ar": "متجر صوف عريق قرب ريكيافيك، كنزات لوبابيسا الآيسلندية الشهيرة.",
+"old": "اكتشف متجر صوف آلافوس في منطقة Mosfellsbær، وهي محطة مميزة للمسافرين المهتمين بـالتسوق في ريكيافيك."
+},
+"im_is_graikotturinn": {
+"ar": "مقهى صغير محبوب للفطور في وسط ريكيافيك، معروف بفطائره الكبيرة.",
+"old": "اكتشف غراي كوتورين في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالفطور في ريكيافيك."
+},
+"im_is_jomfruin": {
+"ar": "مطعم دنماركي الطابع يشتهر بسندويتشات سموربرو المفتوحة.",
+"old": "اكتشف يومفروين في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_grillmarkaurinn": {
+"ar": "مطعم مشويات في وسط ريكيافيك يقدّم مكونات آيسلندية محلية.",
+"old": "اكتشف غريل ماركادورين في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_loarestaurant": {
+"ar": "مطعم في وسط ريكيافيك يقدّم أطباقًا آيسلندية حديثة.",
+"old": "اكتشف مطعم لوا في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_apotekkitchenbar": {
+"ar": "مطعم أنيق في مبنى صيدلية تاريخي، أطباق للمشاركة في وسط المدينة.",
+"old": "اكتشف مطعم أبو تيك في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_fjallkonan": {
+"ar": "مطعم بأجواء آيسلندية دافئة يقدّم أطباقًا محلية مريحة.",
+"old": "اكتشف فيالكونان في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_maturogdrykkur": {
+"ar": "مطعم يعيد تقديم الأطباق الآيسلندية التقليدية بأسلوب عصري.",
+"old": "اكتشف ماتور أوغ دريكور في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_fishmarketrestaurant": {
+"ar": "مطعم مأكولات بحرية في وسط ريكيافيك، أسماك آيسلندية طازجة بلمسة آسيوية.",
+"old": "اكتشف مطعم فيش ماركت في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_geirismart": {
+"ar": "مطعم عصري في وسط ريكيافيك.",
+"old": "اكتشف غيري سمارت في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_hjajoni": {
+"ar": "مطعم في وسط ريكيافيك بأجواء بسيطة.",
+"old": "اكتشف هيا يوني في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_reykjavikbistro": {
+"ar": "مطعم بيسترو في ريكيافيك، وجبات مريحة وسط المدينة.",
+"old": "اكتشف بيسترو ريكيافيك في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_frokenreykjavik": {
+"ar": "مطعم في وسط ريكيافيك بأجواء عصرية.",
+"old": "اكتشف فروكن ريكيافيك في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_jorgensenkitchen": {
+"ar": "مطعم في وسط ريكيافيك، خيار لطيف للعشاء.",
+"old": "اكتشف يورغنسن كيتشن في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_solrestaurant": {
+"ar": "مطعم في وسط ريكيافيك، تجربة طعام هادئة.",
+"old": "اكتشف مطعم سول في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_laufbistro": {
+"ar": "مطعم بيسترو في وسط ريكيافيك.",
+"old": "اكتشف لاوف بيسترو في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_sushisocial": {
+"ar": "مطعم يمزج السوشي بالنكهات الآيسلندية والأمريكية الجنوبية.",
+"old": "اكتشف سوشي سوشيال في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_treslocos": {
+"ar": "مطعم مكسيكي في وسط ريكيافيك، خيار مختلف ونكهات حارة.",
+"old": "اكتشف تريس لوكوس في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_kronikan": {
+"ar": "مطعم ومقهى في وسط ريكيافيك.",
+"old": "اكتشف كرونيكان في منطقة Miðborg، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_bryggjuhusi": {
+"ar": "مطعم في مبنى قديم على الميناء، أجواء دافئة وإطلالة على المرفأ.",
+"old": "اكتشف بريغيوهوسيث في منطقة Grandi، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_raageri": {
+"ar": "مطعم في سلتيارنارنيس قرب منارة غروتا.",
+"old": "اكتشف راذاغيرذي في منطقة Seltjarnarnes، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_perlanrestaurant": {
+"ar": "مطعم في قبة بيرلان، عشاء بإطلالة بانورامية على ريكيافيك.",
+"old": "اكتشف مطعم بيرلان في منطقة Öskjuhlíð، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_blikbistro": {
+"ar": "مطعم بيسترو في كوبافوغور.",
+"old": "اكتشف بيسترو بليك في منطقة Kópavogur، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في ريكيافيك."
+},
+"im_is_ingvellirnationalpark": {
+"ar": "منتزه ثينغفيتلير الوطني، موقع أقدم برلمان في العالم وحيث تنفصل الصفيحتان الأمريكية والأوراسية.",
+"old": "اكتشف منتزه ثينغفيتلير الوطني في منطقة Þingvellir، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_silfrafissure": {
+"ar": "شق بين قارتين بمياه جليدية صافية تُرى لأكثر من مئة متر، تغطس فيه بين أمريكا وأوروبا.",
+"old": "اكتشف شق سيلفرا في منطقة Þingvellir، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_geysirgeothermalarea": {
+"ar": "منطقة حرارية تغلي أرضها وتتصاعد منها الأبخرة، أصل كلمة «غيسير» في لغات العالم.",
+"old": "اكتشف منطقة غيسير الحرارية في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_strokkurgeyser": {
+"ar": "نافورة حارة تقذف الماء عاليًا كل بضع دقائق، عرض طبيعي لا يملّ.",
+"old": "اكتشف نافورة ستروكور الحارة في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_gullfosswaterfall": {
+"ar": "شلال غولفوس المهيب ينهمر على درجتين في وادٍ عميق، وقوس قزح يعلوه في الأيام المشمسة.",
+"old": "اكتشف شلال غولفوس في منطقة Gullfoss، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_skalholtcathedral": {
+"ar": "كاتدرائية في موقع ديني تاريخي، كان مركزًا لآيسلندا قرونًا طويلة.",
+"old": "اكتشف كاتدرائية سكالهولت في منطقة Skálholt، وهي محطة مميزة للمسافرين المهتمين بـالمواقع التاريخية في الدائرة الذهبية."
+},
+"im_is_hjalparfosswaterfall": {
+"ar": "شلال مزدوج بين حقول الحمم، أقل زحامًا من شلالات الدائرة الذهبية الشهيرة.",
+"old": "اكتشف شلال هيالبارفوس في منطقة Þjórsárdalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_bruarhlogorge": {
+"ar": "وادٍ ضيق ينحت فيه النهر صخورًا غريبة الشكل.",
+"old": "اكتشف وادي بروارهلوث في منطقة Hvítá، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_kericrater": {
+"ar": "فوهة بركانية حمراء تحتضن بحيرة زرقاء، مشهد ألوان مدهش.",
+"old": "اكتشف فوهة كيريث في منطقة Grímsnes، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_bruarfosswaterfall": {
+"ar": "شلال صغير بمياه زرقاء فاتحة ساحرة، تصله بمشي قصير.",
+"old": "اكتشف شلال بروارفوس في منطقة Brúará، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_haukadalsskogurforest": {
+"ar": "غابة قرب منطقة غيسير، مسارات مشي هادئة.",
+"old": "اكتشف غابة هاوكادالسكوجور في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الدائرة الذهبية."
+},
+"im_is_skjolcenterbistro": {
+"ar": "مطعم في مركز سكيول على طريق الدائرة الذهبية، استراحة مريحة.",
+"old": "اكتشف مطعم مركز سكيول في منطقة Kjóastaðir، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في الدائرة الذهبية."
+},
+"im_is_skjolbuggyrides": {
+"ar": "جولة بعربات الطرق الوعرة في طبيعة الدائرة الذهبية.",
+"old": "اكتشف جولات عربات سكيول في منطقة Kjóastaðir، وهي محطة مميزة للمسافرين المهتمين بـالتجارب في الدائرة الذهبية."
+},
+"im_is_skjolhorsebackriding": {
+"ar": "جولة على الخيول الآيسلندية بمشيتها الفريدة.",
+"old": "اكتشف ركوب الخيل في سكيول في منطقة Kjóastaðir، وهي محطة مميزة للمسافرين المهتمين بـالتجارب في الدائرة الذهبية."
+},
+"im_is_hotelskalholt": {
+"ar": "فندق بجوار كاتدرائية سكالهولت، إقامة هادئة في الريف.",
+"old": "اكتشف فندق سكالهولت في منطقة Skálholt، وهي محطة مميزة للمسافرين المهتمين بـالإقامة في الدائرة الذهبية."
+},
+"im_is_hvonnrestaurant": {
+"ar": "مطعم في منطقة الدائرة الذهبية بأطباق محلية.",
+"old": "اكتشف مطعم هفون في منطقة Skálholt، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في الدائرة الذهبية."
+},
+"im_is_hotelgrimsborgir": {
+"ar": "فندق ريفي فاخر قرب الدائرة الذهبية بأحواض ساخنة.",
+"old": "اكتشف فندق غريمسبرغير في منطقة Ásborgir، وهي محطة مميزة للمسافرين المهتمين بـالإقامة في الدائرة الذهبية."
+},
+"im_is_grimsborgirrestaurant": {
+"ar": "مطعم فندق غريمسبرغير، عشاء هادئ في الريف.",
+"old": "اكتشف مطعم غريمسبرغير في منطقة Ásborgir، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في الدائرة الذهبية."
+},
+"im_is_hotelgeysir": {
+"ar": "فندق مقابل منطقة غيسير الحرارية، إطلالة على النوافير الحارة.",
+"old": "اكتشف فندق غيسير في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالإقامة في الدائرة الذهبية."
+},
+"im_is_litligeysirhotel": {
+"ar": "فندق صغير قرب منطقة غيسير.",
+"old": "اكتشف فندق ليتلي غيسير في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالإقامة في الدائرة الذهبية."
+},
+"im_is_geysirrestaurant": {
+"ar": "مطعم مقابل منطقة غيسير، استراحة بعد مشاهدة النوافير.",
+"old": "اكتشف مطعم غيسير في منطقة Haukadalur، وهي محطة مميزة للمسافرين المهتمين بـالمطاعم في الدائرة الذهبية."
+},
+"im_is_slakkiminizoo": {
+"ar": "حديقة حيوان صغيرة لحيوانات المزارع، محطة لطيفة للأطفال.",
+"old": "اكتشف حديقة حيوان سلاكي الصغيرة في منطقة Laugarás، وهي محطة مميزة للمسافرين المهتمين بـالأنشطة العائلية في الدائرة الذهبية."
+},
+"im_is_laugaraslagoon": {
+"ar": "بحيرة حرارية في قرية لوغاراس، استرخاء في الماء الدافئ.",
+"old": "اكتشف بحيرة لوغاراس الحرارية في منطقة Laugarás، وهي محطة مميزة للمسافرين المهتمين بـالتجارب في الدائرة الذهبية."
+},
+"im_is_seljalandsfosswaterfall": {
+"ar": "شلال تمشي خلف ستار مائه في مسار دائري، من أجمل مشاهد آيسلندا.",
+"old": "اكتشف شلال سيليالاندسفوس في منطقة Seljalandsfoss، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_skogafosswaterfall": {
+"ar": "شلال ضخم عريض يتصاعد رذاذه، ودرج بجانبه يصعد بك إلى قمته.",
+"old": "اكتشف شلال سكوغافوس في منطقة Skógar، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_dyrholaeyviewpoint": {
+"ar": "رأس صخري بقوس طبيعي ضخم فوق البحر، وموطن لطيور البفن صيفًا.",
+"old": "اكتشف إطلالة ديرهولاي في منطقة Dyrhólaey، وهي محطة مميزة للمسافرين المهتمين بـالإطلالات في الساحل الجنوبي."
+},
+"im_is_reynisfjarablacksandbeach": {
+"ar": "شاطئ رمال سوداء وأعمدة بازلت وصخور في البحر، أمواجه خطيرة فابقَ بعيدًا عن الماء.",
+"old": "اكتشف شاطئ رينيسفيارا الأسود في منطقة Vík، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_svartifosswaterfall": {
+"ar": "شلال تحيط به أعمدة بازلت سوداء كأنابيب الأرغن، في منتزه سكافتافيل.",
+"old": "اكتشف شلال سفارتيفوس في منطقة Skaftafell، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_fjarargljufurcanyon": {
+"ar": "وادٍ عميق متعرّج بجدران خضراء، مسار مشي بإطلالات مذهلة.",
+"old": "اكتشف وادي فياذرارغليوفور في منطقة Kirkjubæjarklaustur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_jokulsarlonglacierlagoon": {
+"ar": "بحيرة جليدية تطفو فيها جبال جليد زرقاء نحو البحر، من أعجب مشاهد آيسلندا.",
+"old": "اكتشف بحيرة يوكولسارلون الجليدية في منطقة Jökulsárlón، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_vestrahornmountain": {
+"ar": "جبل حادّ القمم ينعكس على رمال سوداء، من أجمل المناظر للتصوير.",
+"old": "اكتشف جبل فيستراهورن في منطقة Stokksnes، وهي محطة مميزة للمسافرين المهتمين بـالإطلالات في الساحل الجنوبي."
+},
+"im_is_fossasiuwaterfall": {
+"ar": "شلال رفيع ينساب من حافة جرف على الطريق الدائري.",
+"old": "اكتشف شلال فوس آ سيدو في منطقة Foss á Síðu، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_kvernufosswaterfall": {
+"ar": "شلال مخفي في وادٍ صغير قرب سكوغافوس، تمشي خلفه.",
+"old": "اكتشف شلال كفيرنوفوس في منطقة Skógar، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_systrafosswaterfall": {
+"ar": "شلال مزدوج فوق قرية كيركيوباياركلاوستور.",
+"old": "اكتشف شلال سيسترافوس في منطقة Kirkjubæjarklaustur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_hjorleifshoficape": {
+"ar": "رأس صخري منعزل على السهل الأسود، طبيعة ومشاهد واسعة.",
+"old": "اكتشف رأس هيورليفشوفذي في منطقة Hjörleifshöfði، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_kirkjugolfbasaltpavement": {
+"ar": "أرضية بازلتية ملساء تشبه البلاط، تكوّن طبيعي غريب.",
+"old": "اكتشف أرضية كيركيوغولف البازلتية في منطقة Kirkjubæjarklaustur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_dverghamrarbasaltcolumns": {
+"ar": "أعمدة بازلتية سداسية في الريف الجنوبي، ترتبط بأساطير الأقزام.",
+"old": "اكتشف أعمدة دفيرغهامار البازلتية في منطقة Kirkjubæjarklaustur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_solheimasandurplanewreck": {
+"ar": "حطام طائرة عسكرية على شاطئ أسود، تصله بمشي طويل على الرمال.",
+"old": "اكتشف حطام طائرة سولهيماسندور في منطقة Sólheimasandur، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_gluggafosswaterfall": {
+"ar": "شلال في ريف الجنوب، محطة هادئة.",
+"old": "اكتشف شلال غلوغافوس في منطقة Fljótshlíð، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_drifandiwaterfall": {
+"ar": "شلال في ريف الجنوب، طبيعة بعيدة عن الزحام.",
+"old": "اكتشف شلال دريفاندي في منطقة Eyjafjöll، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
+},
+"im_is_gljufrabuiwaterfall": {
+"ar": "شلال مخفي داخل شق صخري قرب سيليالاندسفوس، تصله عبر الماء.",
+"old": "اكتشف شلال غليوفرابوي في منطقة Seljalandsfoss، وهي محطة مميزة للمسافرين المهتمين بـالطبيعة في الساحل الجنوبي."
 }
 }
