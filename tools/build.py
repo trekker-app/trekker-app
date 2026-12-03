@@ -189,7 +189,7 @@ NOTES = r"""
   if(!d){d=document.createElement('div');d.className='tkn';if(id)d.dataset.id=id;
    const t=document.createElement('span');t.className='tkt';const x=document.createElement('button');x.className='tkx';x.textContent='✕';x.setAttribute('aria-label','close');x.onclick=()=>{d.remove();lay()};d.append(t,x);b.prepend(d)}
   else if(d!==b.firstChild)b.prepend(d);
-  const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';lay()};
+  const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';clearTimeout(d._t);if(kind==='ok'&&!busy)d._t=setTimeout(()=>{if(d.isConnected){d.remove();lay()}},7000);lay()}; /* 2026-12-03: a stale «انتشر بالتطبيق ✓» looked like the next action (a paste) had published. Success notices close by themselves after 7 s; warnings/errors stay until ✕. */
  if(typeof toast==='function'){toast=function(m){if(!m)return;const ok=/✓|✅|تم |انحفظ|انشر|انتشر|نجح|Done|Saved|Published/.test(m),bad=/ما قدر|خطأ|غلط|فشل|error|failed|could not/i.test(m);tkNote(null,m,bad?'err':ok?'ok':'info')};window.toast=toast}
  if(typeof stWarn==='function'){stWarn=function(t){tkNote('stw',t,'err')};window.stWarn=stWarn}
 })();
