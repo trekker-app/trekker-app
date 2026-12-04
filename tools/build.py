@@ -227,6 +227,13 @@ table tr:hover td{background:rgba(127,127,127,.06)}
 html:has(#mmenu.on),html:has(#mmenu.on) body{overflow:hidden!important;overscroll-behavior:none}
 #mmenu.on{touch-action:none;overscroll-behavior:contain}
 #mmenu.on .mm{touch-action:pan-y;overscroll-behavior:contain;animation:none}
+
+/* 2026-12-04 Ahmed: review top row overflowed on phones (page wobbled sideways/up-down) + selected segment invisible in dark */
+@media (max-width:600px){.rvtop{flex-wrap:wrap!important}.rvtop>.impcaps{flex:1 1 100%!important}.rvtop .rvbulk{flex:1 1 0!important;justify-content:center;min-width:0}
+ html,body{overflow-x:hidden!important}.main{overflow-x:clip}}
+.seg button.on{background:#fff!important;color:#0f172a!important;box-shadow:0 2px 8px rgba(15,23,42,.12)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:rgba(201,180,138,.24)!important;color:#fff!important}}
+:root[data-theme="dark"] .seg button.on{background:rgba(201,180,138,.24)!important;color:#fff!important}
 </style>
 """
 
