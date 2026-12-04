@@ -95,7 +95,7 @@ head = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Trekker: وين نروح اليوم؟ الجواب عندنا.">
+<meta name="description" content="Trekker: إلى أين نذهب اليوم؟ الجواب لدينا.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -111,7 +111,7 @@ open(O('index.html'), 'w', encoding='utf8').write(head.replace('<meta charset="u
 GATE_OLD = 'if(!gateOk())gateShow();'
 assert admin.count(GATE_OLD) == 1
 GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow();return}
- I18N.word&&I18N.word('البريد أو كلمة المرور غلط','Wrong email or password');
+ I18N.word&&I18N.word('البريد أو كلمة المرور غير صحيحة','Wrong email or password');
  /* phone (Ahmed 2026-12-01): tapping «دخول»/«تأكيد» with the keyboard open closed the keyboard, the card moved and the tap missed; submit on the press itself */
  (function(){const g=document.getElementById('gate');if(!g||g._tkPd)return;g._tkPd=1;g.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.gbtn');if(!b||b.disabled)return;const f=b.closest('form');if(!f)return;e.preventDefault();f.requestSubmit()})})();
  gateDraw=function(){const c=document.getElementById('gcard');c.innerHTML=gateHead('لوحة الإدارة · دخول المدير')+`
@@ -126,17 +126,17 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
   c.querySelector('#gfg').onclick=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger');
    if(!em){er.textContent=gT('اكتب بريدك الإلكتروني أولاً');return}
    const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
-   er.style.color=error?'':'#16a34a';er.textContent=gT(error?'ما قدرنا نرسل الرابط، حاول بعد شوي':'أرسلنا رابط تغيير كلمة المرور لبريدك')};
+   er.style.color=error?'':'#16a34a';er.textContent=gT(error?'تعذّر إرسال الرابط، حاول بعد قليل':'أرسلنا رابط تغيير كلمة المرور إلى بريدك')};
   const pw=c.querySelector('#gpw');c.querySelector('#gsh').onclick=e=>{const sh=pw.type==='password';pw.type=sh?'text':'password';e.target.textContent=gT(sh?'إخفاء':'إظهار')};
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
-   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('ما وصل رد، سكّر الصفحة وافتحها من جديد');return}b.disabled=false;
-   if(error){er.textContent=gT('البريد أو كلمة المرور غلط');return}
+   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('لم يصل رد، أغلق الصفحة وافتحها من جديد');return}b.disabled=false;
+   if(error){er.textContent=gT('البريد أو كلمة المرور غير صحيحة');return}
    if(!(await TK_AAL_OK())){mfaDraw();return}
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
   setTimeout(()=>c.querySelector(GATE.email?'#gpw':'#gem').focus(),50)};
  /* second step: the 6-digit code from the authenticator app */
  function mfaDraw(){const g=document.getElementById('gate');g.hidden=false;const c=document.getElementById('gcard');c.innerHTML=gateHead(gT('التحقق بخطوتين'))+`
-  <form id="gf2" novalidate><p style="text-align:center;font-size:14.5px">${gT('اكتب الرمز من تطبيق المصادقة بتلفونك')}</p>
+  <form id="gf2" novalidate><p style="text-align:center;font-size:14.5px">${gT('اكتب الرمز من تطبيق المصادقة في هاتفك')}</p>
    <div class="gotp"><input id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="max-width:220px;letter-spacing:8px" placeholder="000000"></div>
    <div class="gerr" id="ger"></div><button class="gbtn" type="submit">${gT('تأكيد')}</button></form>
   <p style="text-align:center;margin:12px 0 0"><a href="#" id="gback" style="color:inherit;opacity:.8;font-size:13.5px">${gT('رجوع')}</a></p>`;
@@ -148,7 +148,7 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    try{const {data:ss}=await TO(sb.auth.getSession(),8000);if(!ss||!ss.session){gateOut();return}
     const {data:fl,error:fe}=await TO(sb.auth.mfa.listFactors(),12000);if(fe&&/jwt|session|token|401|403/i.test(fe.message||''))throw 'expired';const f=fl&&fl.totp&&fl.totp[0];if(!f)throw 'expired';
     const {error}=await TO(sb.auth.mfa.challengeAndVerify({factorId:f.id,code:i.value}),12000);if(error)throw(/jwt|session|token|expired|401|403/i.test(error.message||'')&&!/code|invalid totp/i.test(error.message||'')?'expired':error);
-    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، ادخل بالإيميل وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز غلط، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
+    g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، سجّل الدخول بالبريد الإلكتروني وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز خاطئ، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
  gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
@@ -182,7 +182,7 @@ NOTES = r"""
   ns.forEach((d,i)=>d.classList.toggle('hid',!open&&i>=SHOW));
   let bar=b.querySelector('.tkbar');if(n>SHOW){if(!bar){bar=document.createElement('div');bar.className='tkbar';b.appendChild(bar)}
    bar.innerHTML='';const more=document.createElement('button');more.textContent=open?(en()?'Show less':'إخفاء القديمة'):(en()?'+'+(n-SHOW)+' more':'+'+(n-SHOW)+' تنبيهات');more.onclick=()=>{open=!open;lay()};
-   const clr=document.createElement('button');clr.textContent=en()?'Clear all':'امسح الكل';clr.onclick=()=>{ns.forEach(x=>x.remove());open=false;lay()};bar.append(more,clr);b.appendChild(bar)}
+   const clr=document.createElement('button');clr.textContent=en()?'Clear all':'احذف الكل';clr.onclick=()=>{ns.forEach(x=>x.remove());open=false;lay()};bar.append(more,clr);b.appendChild(bar)}
   else if(bar)bar.remove()}
  window.tkNote=function(id,text,kind,busy){const b=box();let d=id?b.querySelector('.tkn[data-id="'+id+'"]'):null;
   if(!text){if(d)d.remove();lay();return}
@@ -190,7 +190,7 @@ NOTES = r"""
    const t=document.createElement('span');t.className='tkt';const x=document.createElement('button');x.className='tkx';x.textContent='✕';x.setAttribute('aria-label','close');x.onclick=()=>{d.remove();lay()};d.append(t,x);b.prepend(d)}
   else if(d!==b.firstChild)b.prepend(d);
   const c=C[kind]||C.info;d.style.background=c[0];d.style.color=c[1];d.querySelector('.tkt').textContent=text;d.style.opacity=busy?'.95':'1';clearTimeout(d._t);if(kind==='ok'&&!busy)d._t=setTimeout(()=>{if(d.isConnected){d.remove();lay()}},7000);lay()}; /* 2026-12-03: a stale «انتشر بالتطبيق ✓» looked like the next action (a paste) had published. Success notices close by themselves after 7 s; warnings/errors stay until ✕. */
- if(typeof toast==='function'){toast=function(m){if(!m)return;const ok=/✓|✅|تم |انحفظ|انشر|انتشر|نجح|Done|Saved|Published/.test(m),bad=/ما قدر|خطأ|غلط|فشل|error|failed|could not/i.test(m);tkNote(null,m,bad?'err':ok?'ok':'info')};window.toast=toast}
+ if(typeof toast==='function'){toast=function(m){if(!m)return;const ok=/✓|✅|تم |تمت |انحفظ|انشر|انتشر|نُشر|حُفظ|أُضيف|نجح|Done|Saved|Published/.test(m),bad=/ما قدر|تعذّر|لم |خطأ|خاطئ|غلط|فشل|error|failed|could not/i.test(m);tkNote(null,m,bad?'err':ok?'ok':'info')};window.toast=toast}
  if(typeof stWarn==='function'){stWarn=function(t){tkNote('stw',t,'err')};window.stWarn=stWarn}
 })();
 </script>
@@ -281,7 +281,7 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
 """
 
 LOADER = r"""
-<div id="tkload" aria-label="جاري التحميل"><canvas id="tkleyes"></canvas><div class="tkl-in"><div class="tkl-ring"></div><svg viewBox="0 0 100 100" class="tkl-ai"><defs><linearGradient id="tklg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#C9B48A"/><stop offset="1" stop-color="#8E7647"/></linearGradient></defs><path class="s1" d="M46 14C49 36 56 43 78 46C56 49 49 56 46 78C43 56 36 49 14 46C36 43 43 36 46 14Z" fill="url(#tklg)"/><path class="s2" d="M78 12C79 20 81 22 89 23C81 24 79 26 78 34C77 26 75 24 67 23C75 22 77 20 78 12Z" fill="#F3E3B5"/><path class="s3" d="M76 64C77 70 78 71 84 72C78 73 77 74 76 80C75 74 74 73 68 72C74 71 75 70 76 64Z" fill="#C9B48A"/></svg></div><div class="tkl-t">Trekker</div></div>
+<div id="tkload" aria-label="جارٍ التحميل"><canvas id="tkleyes"></canvas><div class="tkl-in"><div class="tkl-ring"></div><svg viewBox="0 0 100 100" class="tkl-ai"><defs><linearGradient id="tklg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#C9B48A"/><stop offset="1" stop-color="#8E7647"/></linearGradient></defs><path class="s1" d="M46 14C49 36 56 43 78 46C56 49 49 56 46 78C43 56 36 49 14 46C36 43 43 36 46 14Z" fill="url(#tklg)"/><path class="s2" d="M78 12C79 20 81 22 89 23C81 24 79 26 78 34C77 26 75 24 67 23C75 22 77 20 78 12Z" fill="#F3E3B5"/><path class="s3" d="M76 64C77 70 78 71 84 72C78 73 77 74 76 80C75 74 74 73 68 72C74 71 75 70 76 64Z" fill="#C9B48A"/></svg></div><div class="tkl-t">Trekker</div></div>
 <style>#tkload{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000;transition:opacity .9s ease}#tkload.out{opacity:0;pointer-events:none}#tkleyes{position:absolute;inset:0;width:100%;height:100%}.tkl-in,.tkl-t{z-index:1}.tkl-in{margin-top:-22vh;position:relative;width:132px;height:132px;display:grid;place-items:center}.tkl-ai{width:76px;height:76px;overflow:visible;filter:drop-shadow(0 0 14px rgba(201,180,138,.45))}.tkl-ai path{transform-box:fill-box;transform-origin:center}.tkl-ai .s1{animation:tklpulse 1.6s ease-in-out infinite}.tkl-ai .s2{animation:tkltw 1.6s ease-in-out infinite .4s}.tkl-ai .s3{animation:tkltw 1.6s ease-in-out infinite .9s}.tkl-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,180,138,.12);border-top-color:#C9B48A;animation:tklspin 1.1s linear infinite}.tkl-t{color:#e8e1d2;font:700 20px/1 Inter,system-ui,sans-serif;letter-spacing:.5px;opacity:.9}@keyframes tklspin{to{transform:rotate(360deg)}}@keyframes tklpulse{0%,100%{transform:scale(.86) rotate(0)}50%{transform:scale(1.06) rotate(45deg)}}@keyframes tkltw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}@media (prefers-reduced-motion:reduce){.tkl-ring,.tkl-ai path{animation-duration:3s}}</style>
 <script>
 
@@ -364,7 +364,7 @@ ZOOM = r"""
  const step=d=>{const i=S.findIndex(x=>x>=z-.001);set(S[Math.min(S.length-1,Math.max(0,(i<0?3:i)+d))])};
  window.tkZoom=d=>d===0?set(1):step(d);
  const st=document.createElement('style');st.textContent='.tkz{display:flex;align-items:center;justify-content:space-between;gap:6px;direction:ltr;border-radius:14px;padding:4px;margin-top:8px;border:1px solid var(--line,#475569);background:var(--panel,rgba(255,255,255,.06))}.tkz button{width:40px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}.tkz button:hover{background:rgba(127,127,127,.15)}.tkz .zv{flex:1;text-align:center;font:600 13px system-ui,sans-serif;cursor:pointer}.side-foot .tkz{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}';document.head.appendChild(st);
- const box=()=>{const d=document.createElement('div');d.className='tkz';d.innerHTML='<button type="button" aria-label="Zoom out" title="تصغير" onclick="tkZoom(-1)">−</button><span class="zv" title="رجّع الحجم الطبيعي" onclick="tkZoom(0)"></span><button type="button" aria-label="Zoom in" title="تكبير" onclick="tkZoom(1)">+</button>';return d};
+ const box=()=>{const d=document.createElement('div');d.className='tkz';d.innerHTML='<button type="button" aria-label="Zoom out" title="تصغير" onclick="tkZoom(-1)">−</button><span class="zv" title="أعِد الحجم الطبيعي" onclick="tkZoom(0)"></span><button type="button" aria-label="Zoom in" title="تكبير" onclick="tkZoom(1)">+</button>';return d};
  const sf=document.querySelector('.side-foot');if(sf)sf.insertBefore(box(),sf.firstChild);
  if(typeof mmOpen==='function'){const o=mmOpen;window.mmOpen=function(){o.apply(this,arguments);const mm=document.querySelector('#mmenu .mm');if(mm&&!mm.querySelector('.tkz')){const b=box();b.style.margin='0 0 10px';const h=mm.querySelector('h3');h?h.after(b):mm.prepend(b)}paint()}}
  set(z);
@@ -392,9 +392,9 @@ PUB = r"""
   const cnt=ms=>(ms||[]).reduce((n,m)=>n+(m&&m.t==='addq'&&m.ps?m.ps.length:0),0),n1=cnt(out);
   if(!window.TK_PUBOK){try{const d=await DB.doc('pub/app').get(),n0=d&&d.exists?cnt((d.data()||{}).msgs):0;
    if(n0>50&&n1<n0*0.8){pubBlock(n0,n1);return}}catch(e){clearTimeout(t);t=setTimeout(pub,30000);return}}}
-  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;{const pn=document.querySelector('.tkn[data-id="pub"]');if(pn&&/جاري النشر|Publishing/.test(pn.textContent))pubSt(0)}}}
+  try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;{const pn=document.querySelector('.tkn[data-id="pub"]');if(pn&&/جار[يٍ] النشر|Publishing/.test(pn.textContent))pubSt(0)}}}
  /* 2026-12-03 (Ahmed: an edit never reached the app and nothing said so): small status pill 1 = publishing, 2 = published ✓, 3 = failed (retrying), 0 = hide */
- function pubSt(k,why){if(!k){tkNote('pub','');return}const en=window.I18N&&I18N.lang==='en';tkNote('pub',k===4?(en?'Waiting for data to load before publishing… ':'ينتظر البيانات تحمل قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…'),k===2?'ok':k===1?'info':'warn',k===1||k===4)}
+ function pubSt(k,why){if(!k){tkNote('pub','');return}const en=window.I18N&&I18N.lang==='en';tkNote('pub',k===4?(en?'Waiting for data to load before publishing… ':'بانتظار تحميل البيانات قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جارٍ النشر في التطبيق…'):k===2?(en?'Published to the app ✓':'نُشر في التطبيق ✓'):(en?'Not published yet, retrying…':'لم يُنشر بعد، سنحاول مرة ثانية…'),k===2?'ok':k===1?'info':'warn',k===1||k===4)}
  let _busy=0,_wait=0,_lastJs='',_lastH='';
  const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
@@ -409,13 +409,13 @@ PUB = r"""
   const up=[];L.forEach((p,i)=>{const j=JSON.stringify(p),c=PLC.get(p.id);let h;if(c&&c[0]===j)h=c[1];else{h='2'+plH(CJ(p));PLC.set(p.id,[j,h])}const x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
   const gone=[...srv.values()].filter(x=>!x.del&&!seen.has(x.id)).map(x=>x.id);
   const en=window.I18N&&I18N.lang==='en';
-  for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جاري نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
+  for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جارٍ نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
   for(let i=0;i<gone.length;i+=200){const r=await sb.from('places').update({del:true}).in('id',gone.slice(i,i+200));if(r.error)throw r.error}
   plBar('');const msgs=[];let put=false;out.forEach(m=>{if(m&&m.t==='addq'){if(!put){msgs.push({t:'pl',n:L.length});put=true}}else msgs.push(m)});if(!put)msgs.unshift({t:'pl',n:L.length});
   return {msgs,n:L.length,up:up.length,gone:gone.length}}
  function pubBlock(n0,n1){if(document.getElementById('tkpubb'))return;const en=I18N.lang==='en',d=document.createElement('div');d.id='tkpubb';
   d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px #0006';
-  d.innerHTML=(en?'Not published: the app has '+n0+' places and this page would leave '+n1+'. Reload the page first.':'ما نشرت: التطبيق فيه '+n0+' مكان وهالصفحة بتخليهم '+n1+'. سوّ تحديث للصفحة أول.')+' <button style="margin-inline-start:8px">'+(en?'Publish anyway':'انشر رغم كذا')+'</button> <button>✕</button>';
+  d.innerHTML=(en?'Not published: the app has '+n0+' places and this page would leave '+n1+'. Reload the page first.':'لم أنشر: في التطبيق '+n0+' مكان وهذه الصفحة ستجعلها '+n1+'. حدّث الصفحة أولاً.')+' <button style="margin-inline-start:8px">'+(en?'Publish anyway':'انشر رغم ذلك')+'</button> <button>✕</button>';
   const b=d.querySelectorAll('button');b[0].onclick=()=>{window.TK_PUBOK=1;d.remove();pub()};b[1].onclick=()=>d.remove();document.body.appendChild(d)}
  window.TK_PUB=pub;window.TK_PLSYNC=plSync;const w=setInterval(()=>{if(typeof DB!=='undefined'&&DB){clearInterval(w);setTimeout(pub,4000);offerImport()}},1000);
  /* first run on the new server: offer to bring in the data exported from the old admin */
@@ -423,13 +423,13 @@ PUB = r"""
   const en=I18N.lang==='en',d=document.createElement('div');d.id='tkimp';
   d.style.cssText='position:fixed;z-index:9999;inset-inline:16px;bottom:16px;max-width:520px;margin-inline:auto;background:#0f172a;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.6 system-ui,sans-serif';
   d.innerHTML='<b style="display:block;font-size:15px;margin-bottom:4px">'+(en?'Bring in your data from the old admin':'انقل بياناتك من الأدمن القديم')+'</b>'+(en?'Pick the file trekker-admin-data.json.':'اختر ملف trekker-admin-data.json.')+
-   '<div style="display:flex;gap:8px;margin-top:10px"><label style="background:#C9B48A;color:#0f172a;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer">'+(en?'Choose file':'اختر الملف')+'<input type="file" accept=".json,application/json" hidden></label><button style="background:none;border:1px solid #475569;color:#cbd5e1;border-radius:10px;padding:8px 14px;cursor:pointer">'+(en?'Later':'بعدين')+'</button></div><div class="st" style="margin-top:8px;color:#fca5a5"></div>';
+   '<div style="display:flex;gap:8px;margin-top:10px"><label style="background:#C9B48A;color:#0f172a;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer">'+(en?'Choose file':'اختر الملف')+'<input type="file" accept=".json,application/json" hidden></label><button style="background:none;border:1px solid #475569;color:#cbd5e1;border-radius:10px;padding:8px 14px;cursor:pointer">'+(en?'Later':'لاحقاً')+'</button></div><div class="st" style="margin-top:8px;color:#fca5a5"></div>';
   document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();
   d.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const st=d.querySelector('.st');
    try{const j=JSON.parse(await f.text());const docs=j&&j.docs;if(!docs)throw new Error('bad file');const ks=Object.keys(docs);
     for(let i=0;i<ks.length;i++){st.style.color='#cbd5e1';st.textContent=(i+1)+' / '+ks.length;await DB.doc(ks[i]).set(docs[ks[i]])}
-    st.style.color='#86efac';st.textContent=en?'Done. Reloading…':'تم. نعيد التحميل…';setTimeout(()=>location.reload(),1200)}
-   catch(err){st.textContent=(en?'Could not import: ':'ما قدرنا نستورد: ')+(err&&err.message||err)}}}
+    st.style.color='#86efac';st.textContent=en?'Done. Reloading…':'تم. جارٍ إعادة التحميل…';setTimeout(()=>location.reload(),1200)}
+   catch(err){st.textContent=(en?'Could not import: ':'تعذّر الاستيراد: ')+(err&&err.message||err)}}}
 })();
 </script>
 """
@@ -446,7 +446,7 @@ ROWS = r"""
  let B={},ts='',busy=false,again=false,mine=false,pt=null;const JC=new Map();
  const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
  const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}};
- function bar(t){tkNote('rows',t||'',/ما قدرت|ما نجح|امتلت|failed|full|Could not/i.test(t||'')?'err':'info',1)}
+ function bar(t){tkNote('rows',t||'',/ما قدرت|ما نجح|امتلت|تعذّر|لم تنجح|امتلأت|failed|full|Could not/i.test(t||'')?'err':'info',1)}
  /* the local lists as rows: ok|pid, no|pid, rx|setting, imp|id */
  function rows(){const m=new Map(),R=REVST||{};Object.keys(R.ok||{}).forEach(id=>m.set('ok|'+id,{k:'ok',id,v:R.ok[id]}));
   (R.no||[]).forEach(id=>m.set('no|'+id,{k:'no',id:String(id),v:1}));
@@ -469,15 +469,15 @@ ROWS = r"""
  async function pull(full){let a=0,list=[],mx=full?'':ts;
   for(;;){let q=sb.from(T).select('k,id,v,h,o,del,updated_at');if(!full&&ts)q=q.gt('updated_at',new Date(Date.parse(ts)-120000).toISOString());
    const r=await q.order('k').order('id').range(a,a+999);if(r.error)throw r.error;list=list.concat(r.data);r.data.forEach(x=>{if(!mx||x.updated_at>mx)mx=x.updated_at});
-   if(full&&list.length>1000)bar((en()?'Loading the review list ':'جاري تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
+   if(full&&list.length>1000)bar((en()?'Loading the review list ':'جارٍ تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
   bar('');const ch=apply(list,full);ts=mx||ts;svB();if(ch)saveLocal();return ch}
  async function push(){const cur=rows(),up=[],gone={};let okGone=0,okB=0,nB=0;
   /* 2026-12-04 (Ahmed: rejecting places felt slow): hashing every approved place (~8,000) after each tap froze the phone; now only rows whose JSON changed are re-hashed */cur.forEach((r,key)=>{const j=JSON.stringify(r.v),c=JC.get(key);let h;if(c&&c[0]===j)h=c[1];else{h='2'+H(CJ(r.v));JC.set(key,[j,h])}if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
   Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|')okB++;if(!cur.has(key)){const i=key.indexOf('|'),k=key.slice(0,i);(gone[k]=gone[k]||[]).push(key.slice(i+1));if(k==='ok')okGone++}});
   if(!up.length&&!Object.keys(gone).length)return;
   /* a page that could not load its lists must never wipe the server */
-  if(!window.TK_STOK&&(nB>20&&!cur.size||nB>100&&(cur.size<nB*0.5||okGone>50&&okGone>okB*0.3))){stWarn(en()?'This page did not load all review data, so nothing was saved. Reload the page.':'هالصفحة ما حملت كل بيانات المراجعة، فما حفظت شي. سوّ تحديث للصفحة.');return}
-  try{for(let i=0;i<up.length;i+=250){const b=up.slice(i,i+250);if(up.length>250)bar((en()?'Saving review ':'جاري حفظ المراجعة ')+Math.min(i+250,up.length)+' / '+up.length);
+  if(!window.TK_STOK&&(nB>20&&!cur.size||nB>100&&(cur.size<nB*0.5||okGone>50&&okGone>okB*0.3))){stWarn(en()?'This page did not load all review data, so nothing was saved. Reload the page.':'هذه الصفحة لم تحمّل كل بيانات المراجعة، لذلك لم أحفظ شيئاً. حدّث الصفحة.');return}
+  try{for(let i=0;i<up.length;i+=250){const b=up.slice(i,i+250);if(up.length>250)bar((en()?'Saving review ':'جارٍ حفظ المراجعة ')+Math.min(i+250,up.length)+' / '+up.length);
     const r=await sb.from(T).upsert(b.map(x=>({k:x.k,id:x.id,v:x.v,h:x.h,o:x.o,del:false})));if(r.error)throw r.error;b.forEach(x=>{B[x.key]=x.h})}
    for(const k in gone)for(let i=0;i<gone[k].length;i+=200){const ids=gone[k].slice(i,i+200);const r=await sb.from(T).update({del:true}).eq('k',k).in('id',ids);if(r.error)throw r.error;ids.forEach(id=>{delete B[k+'|'+id]})}}
   finally{bar('');svB()}}
@@ -494,16 +494,16 @@ ROWS = r"""
    if(!full)K2.forEach(k=>{_stReady[k]=true});
    try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});bar('');if(ch){stReload();return}}
    catch(e){console.warn('rows start',e);if(missing(e)){try{LS.removeItem('tk-rows')}catch(x){}location.reload();return}
-    bar((en()?'Review sync failed, retrying: ':'تزامن المراجعة ما نجح، بحاول مرة ثانية: ')+String(e&&(e.message||e.code)||e).slice(0,90));setTimeout(start,20000);return}
+    bar((en()?'Review sync failed, retrying: ':'لم تنجح مزامنة المراجعة، سأحاول مرة ثانية: ')+String(e&&(e.message||e.code)||e).slice(0,90));setTimeout(start,20000);return}
    setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);addEventListener('focus',()=>sync());return}
   /* first time on this device: once the old lists have loaded, check the table; the first device copies the lists into it */
   const w=setInterval(async()=>{if(typeof DB==='undefined'||!DB||!K2.every(k=>_stReady[k]))return;clearInterval(w);
    try{const pr=await sb.from(T).select('id').eq('k','meta').eq('id','mig').maybeSingle();if(pr.error){if(missing(pr.error))return;throw pr.error}
-    if(!pr.data){if(window._stBroken){bar(en()?'Browser storage is full; reload the page to move the review list':'ذاكرة المتصفح امتلت، سوّ تحديث عشان أنقل المراجعة');return}try{svFlush()}catch(e){}B={};
-     const n=rows().size;bar((en()?'Moving the review list to the server… ':'جاري نقل المراجعة للسيرفر… ')+n);await push();
+    if(!pr.data){if(window._stBroken){bar(en()?'Browser storage is full; reload the page to move the review list':'امتلأت ذاكرة المتصفح، حدّث الصفحة لأنقل المراجعة');return}try{svFlush()}catch(e){}B={};
+     const n=rows().size;bar((en()?'Moving the review list to the server… ':'جارٍ نقل المراجعة إلى الخادم… ')+n);await push();
      const r=await sb.from(T).upsert({k:'meta',id:'mig',v:{at:Date.now(),n},h:'m'});if(r.error)throw r.error}
-    LS.setItem('tk-rows','1');LS.removeItem('tk-rowsh');LS.removeItem('tk-rowsts');try{toast(en()?'Review list now syncs row by row':'المراجعة صارت تنحفظ على السيرفر مكان مكان')}catch(e){}setTimeout(()=>location.reload(),800)}
-   catch(e){console.warn('rows move',e);bar((en()?'Could not move the review list, retrying in a minute: ':'ما قدرت أنقل المراجعة، بحاول بعد دقيقة: ')+String(e&&(e.message||e.code)||e).slice(0,80));setTimeout(()=>{bar('');start()},60000)}},1000)}
+    LS.setItem('tk-rows','1');LS.removeItem('tk-rowsh');LS.removeItem('tk-rowsts');try{toast(en()?'Review list now syncs row by row':'أصبحت المراجعة تُحفظ على الخادم مكاناً مكاناً')}catch(e){}setTimeout(()=>location.reload(),800)}
+   catch(e){console.warn('rows move',e);bar((en()?'Could not move the review list, retrying in a minute: ':'تعذّر نقل المراجعة، سأحاول بعد دقيقة: ')+String(e&&(e.message||e.code)||e).slice(0,80));setTimeout(()=>{bar('');start()},60000)}},1000)}
  start()})();
 </script>
 """
@@ -512,12 +512,12 @@ CHPW = r"""
 /* Change password (signed in), or set a new one after the email reset link (recovery=true). */
 (function(){const sb=window.TK_SBC;if(!sb)return;const T=x=>{try{return gT(x)}catch(e){return x}};
  [['تغيير كلمة المرور','Change password'],['كلمة المرور الحالية','Current password'],['كلمة المرور الجديدة','New password'],['أعد كتابة كلمة المرور الجديدة','Repeat the new password'],['حفظ','Save'],['إلغاء','Cancel'],
-  ['كلمة المرور الحالية غلط','Current password is wrong'],['كلمة المرور لازم تكون 8 أحرف أو أكثر','Password must be 8 characters or more'],['كلمتا المرور مو متطابقتين','The passwords don\'t match'],
-  ['تم تغيير كلمة المرور','Password changed'],['ما قدرنا نغيّرها: ','Could not change it: '],['نسيت كلمة المرور؟','Forgot password?'],['اكتب بريدك الإلكتروني أولاً','Type your email first'],
-  ['أرسلنا رابط تغيير كلمة المرور لبريدك','We sent a password reset link to your email'],['الرمز من تطبيق المصادقة','Code from the authenticator app'],['التحقق بخطوتين','Two-step verification'],['اكتب الرمز من تطبيق المصادقة بتلفونك','Enter the code from the authenticator app on your phone'],['تأكيد','Confirm'],['رجوع','Back'],['الرمز غلط، حاول مرة ثانية','Wrong code, try again'],
+  ['كلمة المرور الحالية غير صحيحة','Current password is wrong'],['يجب أن تكون كلمة المرور 8 أحرف أو أكثر','Password must be 8 characters or more'],['كلمتا المرور غير متطابقتين','The passwords don\'t match'],
+  ['تم تغيير كلمة المرور','Password changed'],['تعذّر تغييرها: ','Could not change it: '],['نسيت كلمة المرور؟','Forgot password?'],['اكتب بريدك الإلكتروني أولاً','Type your email first'],
+  ['أرسلنا رابط تغيير كلمة المرور إلى بريدك','We sent a password reset link to your email'],['الرمز من تطبيق المصادقة','Code from the authenticator app'],['التحقق بخطوتين','Two-step verification'],['اكتب الرمز من تطبيق المصادقة في هاتفك','Enter the code from the authenticator app on your phone'],['تأكيد','Confirm'],['رجوع','Back'],['الرمز خاطئ، حاول مرة ثانية','Wrong code, try again'],
   ['التحقق بخطوتين مفعّل','Two-step verification is on'],['إيقاف التحقق بخطوتين','Turn off two-step verification'],['إغلاق','Close'],['تفعيل','Turn on'],
-  ['1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على تلفونك.','1. Install Google Authenticator or Microsoft Authenticator on your phone.'],['2. افتحه واضغط + وصوّر هذا الرمز.','2. Open it, tap + and scan this code.'],['أو اكتب هذا المفتاح يدوياً:','Or type this key manually:'],['3. اكتب الرمز اللي يطلع لك (6 أرقام).','3. Enter the 6-digit code it shows.'],
-  ['تم تفعيل التحقق بخطوتين','Two-step verification turned on'],['تم إيقاف التحقق بخطوتين','Two-step verification turned off'],['من الحين، كل دخول للأدمن يطلب كلمة المرور والرمز من التطبيق.','From now on every admin sign-in asks for your password and the code from the app.'],['ما قدرنا: ','Could not: '],['ما قدرنا نرسل الرابط، حاول بعد شوي','Could not send the link, try again shortly'],['اختر كلمة مرور جديدة','Choose a new password']
+  ['1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على هاتفك.','1. Install Google Authenticator or Microsoft Authenticator on your phone.'],['2. افتحه واضغط + وصوّر هذا الرمز.','2. Open it, tap + and scan this code.'],['أو اكتب هذا المفتاح يدوياً:','Or type this key manually:'],['3. اكتب الرمز الذي يظهر لك (6 أرقام).','3. Enter the 6-digit code it shows.'],
+  ['تم تفعيل التحقق بخطوتين','Two-step verification turned on'],['تم إيقاف التحقق بخطوتين','Two-step verification turned off'],['من الآن، كل دخول إلى الأدمن يطلب كلمة المرور والرمز من التطبيق.','From now on every admin sign-in asks for your password and the code from the app.'],['تعذّر ذلك: ','Could not: '],['تعذّر إرسال الرابط، حاول بعد قليل','Could not send the link, try again shortly'],['اختر كلمة مرور جديدة','Choose a new password']
  ].forEach(w=>{try{I18N.word(w[0],w[1])}catch(e){}});
  window.TK_CHPW=function(rec){document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
   d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;font:15px/1.6 inherit';
@@ -530,13 +530,13 @@ CHPW = r"""
   d.querySelector('.cx').onclick=()=>d.remove();setTimeout(()=>f.querySelector('input').focus(),50);
   let fac=null;sb.auth.mfa.listFactors().then(({data})=>{fac=data&&data.totp&&data.totp[0];if(fac){const m=d.querySelector('.mf');m.hidden=false;const x=m.querySelector('input');x.type='text';x.inputMode='numeric';x.maxLength=6}}).catch(()=>{});
   f.onsubmit=async e=>{e.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');
-   if(v('pw1').length<8){er.textContent=T('كلمة المرور لازم تكون 8 أحرف أو أكثر');return}
-   if(v('pw1')!==v('pw2')){er.textContent=T('كلمتا المرور مو متطابقتين');return}
+   if(v('pw1').length<8){er.textContent=T('يجب أن تكون كلمة المرور 8 أحرف أو أكثر');return}
+   if(v('pw1')!==v('pw2')){er.textContent=T('كلمتا المرور غير متطابقتين');return}
    b.disabled=true;try{
     if(!rec){const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;
-     const r=await sb.auth.signInWithPassword({email:em,password:v('pw0')});if(r.error){er.textContent=T('كلمة المرور الحالية غلط');return}}
-    if(fac){const r=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('pwc').trim()});if(r.error){er.textContent=T('الرمز غلط، حاول مرة ثانية');return}}
-    const {error}=await sb.auth.updateUser({password:v('pw1')});if(error){er.textContent=T('ما قدرنا نغيّرها: ')+error.message;return}
+     const r=await sb.auth.signInWithPassword({email:em,password:v('pw0')});if(r.error){er.textContent=T('كلمة المرور الحالية غير صحيحة');return}}
+    if(fac){const r=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('pwc').trim()});if(r.error){er.textContent=T('الرمز خاطئ، حاول مرة ثانية');return}}
+    const {error}=await sb.auth.updateUser({password:v('pw1')});if(error){er.textContent=T('تعذّر تغييرها: ')+error.message;return}
     d.remove();try{toast(T('تم تغيير كلمة المرور'))}catch(e){}if(rec){try{history.replaceState(null,'',location.pathname)}catch(e){}document.getElementById('gate').hidden=true}
    }finally{b.disabled=false}}};
  /* 2026-12-03: re-check the password (+ 2-step code when on) before a big delete. Resolves true/false. */
@@ -550,30 +550,30 @@ CHPW = r"""
   document.body.appendChild(d);const f=d.querySelector('form'),er=d.querySelector('.er'),v=id=>(d.querySelector('#'+id)||{}).value||'';
   const done=x=>{d.remove();res(x)};d.querySelector('.cx').onclick=()=>done(false);setTimeout(()=>d.querySelector('#ra0').focus(),50);
   let fac=null;sb.auth.mfa.listFactors().then(({data})=>{fac=data&&data.totp&&data.totp[0];if(fac){d.querySelector('.mf').hidden=false;const x=d.querySelector('#rac');x.inputMode='numeric';x.maxLength=6}}).catch(()=>{});
-  f.onsubmit=async ev=>{ev.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');if(!v('ra0')){er.textContent=T('كلمة المرور الحالية غلط');return}b.disabled=true;try{
-    const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;if(!em){er.textContent=T('ما قدرنا: ')+'session';return}
-    const r=await sb.auth.signInWithPassword({email:em,password:v('ra0')});if(r.error){er.textContent=T('كلمة المرور الحالية غلط');return}
-    if(fac){const c=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('rac').trim()});if(c.error){er.textContent=T('الرمز غلط، حاول مرة ثانية');return}}
-    done(true)}catch(x){er.textContent=T('ما قدرنا: ')+(x&&x.message||x)}finally{b.disabled=false}}})};
+  f.onsubmit=async ev=>{ev.preventDefault();er.textContent='';const b=f.querySelector('[type=submit]');if(!v('ra0')){er.textContent=T('كلمة المرور الحالية غير صحيحة');return}b.disabled=true;try{
+    const {data}=await sb.auth.getSession();const em=data&&data.session&&data.session.user.email;if(!em){er.textContent=T('تعذّر ذلك: ')+'session';return}
+    const r=await sb.auth.signInWithPassword({email:em,password:v('ra0')});if(r.error){er.textContent=T('كلمة المرور الحالية غير صحيحة');return}
+    if(fac){const c=await sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:v('rac').trim()});if(c.error){er.textContent=T('الرمز خاطئ، حاول مرة ثانية');return}}
+    done(true)}catch(x){er.textContent=T('تعذّر ذلك: ')+(x&&x.message||x)}finally{b.disabled=false}}})};
  /* two-step verification with an authenticator app (TOTP) */
  const box=html=>{document.getElementById('tkpw')?.remove();const d=document.createElement('div');d.id='tkpw';
   d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;overflow:auto';
   d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.3);font:15px/1.7 system-ui,sans-serif">'+html+'</form>';document.body.appendChild(d);return d};
  const btns=(ok)=>'<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px">'+(ok?'<button type="submit" style="flex:1;background:#1E3A5F;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T(ok)+'</button>':'')+'<button type="button" class="cx" style="'+(ok?'':'flex:1;')+'background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T(ok?'إلغاء':'إغلاق')+'</button></div>';
  window.TK_2FA=async function(){const {data}=await sb.auth.mfa.listFactors();const all=(data&&data.all)||[],on=(data&&data.totp)||[];
-  if(on.length){const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين مفعّل')+' ✅</b><p style="color:#475569;margin:8px 0 0">'+T('من الحين، كل دخول للأدمن يطلب كلمة المرور والرمز من التطبيق.')+'</p>'+btns('إيقاف التحقق بخطوتين'));
+  if(on.length){const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين مفعّل')+' ✅</b><p style="color:#475569;margin:8px 0 0">'+T('من الآن، كل دخول إلى الأدمن يطلب كلمة المرور والرمز من التطبيق.')+'</p>'+btns('إيقاف التحقق بخطوتين'));
    d.querySelector('.cx').onclick=()=>d.remove();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.mfa.unenroll({factorId:on[0].id});
-    if(error){d.querySelector('.er').textContent=T('ما قدرنا: ')+error.message;return}await sb.auth.refreshSession().catch(()=>{});d.remove();try{toast(T('تم إيقاف التحقق بخطوتين'))}catch(e){}};return}
+    if(error){d.querySelector('.er').textContent=T('تعذّر ذلك: ')+error.message;return}await sb.auth.refreshSession().catch(()=>{});d.remove();try{toast(T('تم إيقاف التحقق بخطوتين'))}catch(e){}};return}
   for(const f of all)if(f.factor_type==='totp'&&f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id}).catch(()=>{});
   const {data:en,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Trekker admin '+Date.now().toString(36)});
-  if(error){const d=box('<b>'+T('التحقق بخطوتين')+'</b><p>'+T('ما قدرنا: ')+String(error.message).replace(/</g,'&lt;')+'</p>'+btns());d.querySelector('.cx').onclick=()=>d.remove();return}
-  const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين')+'</b><p style="margin:8px 0 0">'+T('1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على تلفونك.')+'</p><p style="margin:4px 0 0">'+T('2. افتحه واضغط + وصوّر هذا الرمز.')+'</p>'+
+  if(error){const d=box('<b>'+T('التحقق بخطوتين')+'</b><p>'+T('تعذّر ذلك: ')+String(error.message).replace(/</g,'&lt;')+'</p>'+btns());d.querySelector('.cx').onclick=()=>d.remove();return}
+  const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين')+'</b><p style="margin:8px 0 0">'+T('1. نزّل تطبيق Google Authenticator أو Microsoft Authenticator على هاتفك.')+'</p><p style="margin:4px 0 0">'+T('2. افتحه واضغط + وصوّر هذا الرمز.')+'</p>'+
    '<div style="display:grid;place-items:center;margin:10px 0"><img alt="QR" style="width:190px;height:190px;background:#fff" src="'+en.totp.qr_code+'"></div>'+
    '<p style="margin:0;font-size:13px;color:#475569">'+T('أو اكتب هذا المفتاح يدوياً:')+'</p><div dir="ltr" style="font:600 14px ui-monospace,monospace;word-break:break-all;background:#f1f5f9;border-radius:8px;padding:8px 10px;user-select:all">'+en.totp.secret+'</div>'+
-   '<p style="margin:10px 0 4px">'+T('3. اكتب الرمز اللي يطلع لك (6 أرقام).')+'</p><input id="mfc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="000000" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:20px ui-monospace,monospace;letter-spacing:6px;text-align:center">'+btns('تفعيل'));
+   '<p style="margin:10px 0 4px">'+T('3. اكتب الرمز الذي يظهر لك (6 أرقام).')+'</p><input id="mfc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="000000" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:20px ui-monospace,monospace;letter-spacing:6px;text-align:center">'+btns('تفعيل'));
   d.querySelector('.cx').onclick=()=>{sb.auth.mfa.unenroll({factorId:en.id}).catch(()=>{});d.remove()};
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const code=d.querySelector('#mfc').value.replace(/\D/g,'');
-   const {error}=await sb.auth.mfa.challengeAndVerify({factorId:en.id,code});if(error){d.querySelector('.er').textContent=T('الرمز غلط، حاول مرة ثانية');return}
+   const {error}=await sb.auth.mfa.challengeAndVerify({factorId:en.id,code});if(error){d.querySelector('.er').textContent=T('الرمز خاطئ، حاول مرة ثانية');return}
    d.remove();try{toast(T('تم تفعيل التحقق بخطوتين'))}catch(e){}}};
 })();
 </script>
@@ -590,7 +590,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
 admin = admin.replace(INB, "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'').replace('/staging/admin','/admin')+'/inbox/';")
-admin = admin.replace('</body>\n</html>\n', stage_bar('نسخة تجريبية · للمشاهدة فقط، ما ينحفظ شي') + '</body>\n</html>\n')
+admin = admin.replace('</body>\n</html>\n', stage_bar('نسخة تجريبية · للمشاهدة فقط، لا يُحفظ شيء') + '</body>\n</html>\n')
 if not LIVE:
     # static files the pages need, copied next to them
     for f in ('sw.js', 'manifest.webmanifest'):
