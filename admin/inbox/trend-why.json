@@ -471,11 +471,29 @@
 },
 {
 "cc": "KW",
+"en": "Bartone",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #90)",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://www.naboo.app/en-gb/explorer/houses/bartone-sharq",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Burma Restaurant",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Cro Bakery & Cafe",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #90)",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://deliveroo.com.kw/en/menu/Kuwait/mishref/cro-bakery-and-cafe-mishref",
 "kind": "article"
 },
 {
@@ -687,6 +705,15 @@
 },
 {
 "cc": "SA",
+"en": "Bait Al Shawarma",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #99)",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://sabq.org/article/hxc7q3m",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "BattleKart Riyadh",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -710,6 +737,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.arabnews.pk/node/2334846",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Coucou Bake",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #91)",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://restaurantguru.com/Coucou-Bake-Riyadh",
 "kind": "article"
 },
 {
@@ -800,6 +836,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Kimono",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #97)",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://www.arabnews.jp/en/features/where-we-are-going-today-kimono-japanese-cuisine-in-riyadh-150052",
 "kind": "article"
 },
 {
@@ -1056,6 +1101,132 @@
 },
 {
 "cc": "TH",
+"en": "Andamanda Phuket",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #76 #77 #81 #87)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/andamanda-phuket-water-park",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Aquaria Phuket",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #77 #79 #87)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://uk.trip.com/toplist/tripbest/recommend/phuket/best-family-friendly-attractions/100001425524",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Baan 125 Hangout",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #86)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://wanderlog.com/place/details/4322671/baan-125-hangout--coffee-potteries-and-friends",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Central Patong",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #82)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Central Phuket Festival",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #79 #82)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Central Phuket Floresta",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #79 #82)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Hanuman World",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #80 #84 #87 #88)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://www.timeout.com/phuket/things-to-do/hanuman-world",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Jungceylon",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #82)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Karon Viewpoint",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #77)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://www.expedia.co.uk/Karon-View-Point-Karon.d6145546.Attraction",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Ma Doo Bua",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #84)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://thesmartlocal.com/thailand/ma-doo-bua-cafe-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Phuket Riding Club",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #81)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://windowonphuket.com/things-to-do/962/phuket-riding-club",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Premium Outlet Phuket",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #82)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Rock Beach Swing",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #87)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://www.klook.com/destination/p50068076-rock-beach-swing",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Siam Niramit Phuket",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #77)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://www.timeout.com/phuket/things-to-do/siam-niramit",
+"kind": "article"
+},
+{
+"cc": "TH",
 "en": "Song Wat Road",
 "why": "Time Out calls it a TikTok hotspot and one of Bangkok's trending neighbourhoods, with TikTok-famous cafés",
 "src": "Time Out Bangkok",
@@ -1070,6 +1241,24 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://phuket-insider.com/en/places/the-commune-resto-bar",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Tiger Park Phuket",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #81 #84)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://www.klook.com/en-MY/destination/p50293984-tiger-park-phuket/",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Tree Bay Clubhouse",
+"why": "shown in Ahmed's shared social video(s) (Trekker Links #83)",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://phuket-insider.com/en/places/tree-bay-clubhouse/",
 "kind": "article"
 },
 {

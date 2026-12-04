@@ -3339,6 +3339,34 @@
    "name": "2026-12-04.xlsx",
    "country": "Uzbekistan",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Kazakhstan/2026-12-04.xlsx",
+   "path": "kazakhstan-2026-12-04-3f884245.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Kazakhstan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-04-trends.xlsx",
+   "path": "kuwait-2026-12-04-a397401e.xlsx",
+   "name": "2026-12-04-trends.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-04-trends-6.xlsx",
+   "path": "saudi-arabia-2026-12-04-15d1c1e1.xlsx",
+   "name": "2026-12-04-trends-6.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Thailand/2026-12-04-trends-3.xlsx",
+   "path": "thailand-2026-12-04-2302f0bf.xlsx",
+   "name": "2026-12-04-trends-3.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-04"
   }
  ]
 }
