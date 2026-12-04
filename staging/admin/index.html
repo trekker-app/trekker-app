@@ -1761,29 +1761,32 @@ const locsArea=p=>String(p.city||'').split(' · ').pop();
 const locsFixed=p=>{const x=LOCS[p.id],e=EDITS[p.id];return !!(x&&(x.done||(e&&e.ml&&e.ml!==(x.ml0||''))))};
 const locsSt=p=>{const x=LOCS[p.id];if(!x)return 'wait';if(locsFixed(p))return 'fixed';return x.s};
 const LOCST={ok:['✅','في نفس المنطقة'],far:['⚠️','في منطقة ثانية'],none:['❓','لم يُعثر عليه'],fixed:['✔️','تم التعديل'],wait:['⏳','لم يُفحص']};
-async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!LOCS[p.id]);if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
+async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!LOCS[p.id]||(!('oa' in LOCS[p.id])&&!locsFixed(p)));if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
  LOCRUN={n:0,t:todo.length,stop:0};render(true);const cc=locsCC(),cEn=gmCcEn(cc),cAr=ccName(cc);
- const osm=async q=>{const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'json',limit:'3',countrycodes:cc.toLowerCase(),'accept-language':'en'});try{const r=await fetch(u);if(!r.ok)return [];return await r.json()}catch(e){return []}finally{await new Promise(z=>setTimeout(z,1100))}};
+ const osm=async q=>{const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'json',limit:'3',countrycodes:cc.toLowerCase(),'accept-language':'en',namedetails:'1'});try{const r=await fetch(u);if(!r.ok)return [];return await r.json()}catch(e){return []}finally{await new Promise(z=>setTimeout(z,1100))}};
  const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^al[\s-]|[\s-]al[\s-]/g,' ').replace(/[^a-z0-9]/g,'');
  for(const p of todo){if(LOCRUN.stop)break;LOCRUN.n++;const a=pinRaw(p.id)||{};const en=a.en||'',area=a.cityEn||'',ar=a.n||p.name;
   let h=[];if(en)h=await osm([en,area,cEn].filter(Boolean).join(', '));if(!h.length&&en&&area)h=await osm(en+', '+cEn);if(!h.length)h=await osm(ar+' '+cAr);
-  let s='none',o='';if(h.length){o=h[0].display_name||'';const A=norm(area),D=norm(o),arA=locsArea(p);s=(A&&D.includes(A))||(arA&&o.includes(arA))?'ok':'far'}
-  LOCS[p.id]={s,o:o.slice(0,140),ml0:a.ml||'',at:Date.now()};if(LOCRUN.n%5===0){locsSave();if(cur()==='locs')render(true)}}
+  let s='none',o='',oa='';if(h.length){o=h[0].display_name||'';const nd=h[0].namedetails||{};oa=nd['name:ar']||(/[\u0600-\u06FF]/.test(nd.name||'')?nd.name:'')||'';const A=norm(area),D=norm(o),arA=locsArea(p);s=(A&&D.includes(A))||(arA&&o.includes(arA))?'ok':'far'}
+  LOCS[p.id]={s,o:o.slice(0,140),oa:String(oa).slice(0,80),ml0:a.ml||'',at:Date.now()};if(LOCRUN.n%5===0){locsSave();if(cur()==='locs')render(true)}}
  locsSave();LOCRUN=null;render(true);toast('انتهى الفحص')}
+const locsNameDiff=p=>{const x=LOCS[p.id];if(!x||!x.oa||x.nok)return false;const a=pinNorm((EDITS[p.id]&&EDITS[p.id].n)||p.name),b=pinNorm(x.oa);return a&&b&&a!==b&&!a.includes(b)&&!b.includes(a)};
+function locsUseName(id){const x=LOCS[id];if(!x||!x.oa)return;const e=EDITS[id];if(e&&!e.pin)e.n=x.oa;else EDITS[id]=Object.assign({pin:1},e||{},{n:x.oa});if(!EDITS[id].ml){const a=pinRaw(id)||{};if(a.ml)EDITS[id].ml=a.ml}edSaveStore();edApplyRow(id);toAppSend({t:'edit',id,e:EDITS[id]});x.nok=1;locsSave();toast('تم تغيير الاسم إلى «'+x.oa+'»');render(true)}
+function locsKeepName(id){const x=LOCS[id];if(!x)return;x.nok=1;locsSave();render(true)}
 function locsOk(id){const x=LOCS[id];if(!x)return;x.done=1;locsSave();render(true)}
 function locsGm(id){const a=pinRaw(id)||{},p=S.places.find(x=>x.id===id)||{};return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(gmRich(a.en||a.n||p.name,Object.assign({cc:p.cc},a)))}
 V.locs=()=>{const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(cs[c]||0)+1});const all=locsAll(),R=LOCRUN,f=S.locF||'need';
  const cnt=k=>all.filter(p=>locsSt(p)===k).length;const need=p=>['far','none'].includes(locsSt(p));
- const rows=all.filter(p=>f==='all'||(f==='need'?need(p):locsSt(p)===f)).sort((a,b)=>(need(b)-need(a))||String(a.name).localeCompare(String(b.name),'ar'));
+ const rows=all.filter(p=>f==='all'||(f==='name'?locsNameDiff(p):f==='need'?need(p):locsSt(p)===f)).sort((a,b)=>(need(b)-need(a))||String(a.name).localeCompare(String(b.name),'ar'));
  const chip=(k,l)=>`<button class="btn sm ${f===k?'pri':''}" onclick="S.locF='${k}';render(true)">${l}</button>`;
  return `<div class="sec-h"><h2>📍 مراجعة المواقع</h2></div>
- <p class="small mute">اختر الدولة واضغط «افحص الدولة»: يبحث عن كل مكان منشور في OpenStreetMap (مجاني) ويقارن المنطقة. اضغط اسم المكان لتفتح «تعديل»، الصق رابط Google Maps الصحيح في خانة الموقع واحفظ. يصل التعديل للمستخدمين تلقائياً.</p>
+ <p class="small mute">اختر الدولة واضغط «افحص الدولة»: يبحث عن كل مكان منشور في OpenStreetMap (مجاني) ويقارن المنطقة والاسم العربي. اضغط اسم المكان لتفتح «تعديل»، الصق رابط Google Maps الصحيح في خانة الموقع واحفظ. يصل التعديل للمستخدمين تلقائياً.</p>
  <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.locCC=this.value;render(true)">${Object.keys(cs).sort((a,b)=>ccName(a).localeCompare(ccName(b),'ar')).map(c=>`<option value="${c}" ${c===locsCC()?'selected':''}>${esc(ccName(c))} (${cs[c]})</option>`).join('')}</select>
  ${R?`<button class="btn" onclick="LOCRUN.stop=1">إيقاف</button><span class="small">جارٍ الفحص ${R.n} / ${R.t}… (مكان كل ثانية تقريباً)</span>`:`<button class="btn pri" onclick="locsRun()">${ic('search',14)} ${cnt('wait')<all.length?'افحص الباقي':'افحص الدولة'}</button>`}</div>
- <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${chip('need','يحتاج مراجعة ('+(cnt('far')+cnt('none'))+')')}${chip('far','⚠️ منطقة ثانية ('+cnt('far')+')')}${chip('none','❓ غير موجود ('+cnt('none')+')')}${chip('ok','✅ صحيح ('+cnt('ok')+')')}${chip('fixed','✔️ تم ('+cnt('fixed')+')')}${chip('all','الكل ('+all.length+')')}</div>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${chip('need','يحتاج مراجعة ('+(cnt('far')+cnt('none'))+')')}${chip('far','⚠️ منطقة ثانية ('+cnt('far')+')')}${chip('none','❓ غير موجود ('+cnt('none')+')')}${chip('ok','✅ صحيح ('+cnt('ok')+')')}${chip('fixed','✔️ تم ('+cnt('fixed')+')')}${chip('name','🔤 أسماء تختلف ('+all.filter(locsNameDiff).length+')')}${chip('all','الكل ('+all.length+')')}</div>
  <div class="card">${rows.length?rows.map(p=>{const k=locsSt(p),x=LOCS[p.id]||{},L=LOCST[k];return `<div style="border-bottom:1px solid var(--line);padding:10px 14px">
   <div class="row spread" style="gap:8px"><button class="btn ghost" style="padding:4px 0;font-weight:700;text-align:start" onclick="editP('${p.id}')">${esc(p.name)}</button><span class="small">${L[0]} ${L[1]}</span></div>
-  <div class="small mute">منطقتنا: ${esc(locsArea(p))}${x.o?` · <span dir="ltr" class="lat">OSM: ${esc(x.o)}</span>`:''}</div>
+  ${locsNameDiff(p)?`<div class="small" style="margin:4px 0">🔤 الاسم في OpenStreetMap: <b>${esc(x.oa)}</b> <button class="btn sm ok" onclick="locsUseName('${p.id}')">استخدم هذا الاسم</button> <button class="btn sm ghost" onclick="locsKeepName('${p.id}')">اسمنا صحيح</button></div>`:''}<div class="small mute">منطقتنا: ${esc(locsArea(p))}${x.o?` · <span dir="ltr" class="lat">OSM: ${esc(x.o)}</span>`:''}</div>
   <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><a class="btn sm" href="${esc(locsGm(p.id))}" target="_blank" rel="noopener">${ic('pin',13)} افتح في Google</a><button class="btn sm" onclick="editP('${p.id}')">${ic('edit',13)} تعديل</button>${k==='far'||k==='none'?`<button class="btn sm ghost" onclick="locsOk('${p.id}')">${ic('check',13)} صحيح كما هو</button>`:''}</div></div>`}).join(''):`<div class="empty">${ic('check')}<span>${all.some(p=>LOCS[p.id])?'لا شيء هنا.':'اضغط «افحص الدولة» لتبدأ.'}</span></div>`}</div>`};
 
 /* country → city filter for «الأماكن» (Ahmed, 2026-11-28) */
