@@ -1702,6 +1702,9 @@ function edReset(){const id=ED.id;delete EDITS[id];edSaveStore();const p=S.place
    For every published place of a country: two free IDs-only Text Searches (English name + area + city + country, then Arabic name + city + country).
    Both give the same first place → the link becomes an exact place link (query_place_id), so the app opens the pin directly.
    Otherwise Ahmed picks on the small map (Maps Embed, free). Results sync across devices (tk-pins). Changes go to users with «انشر». ---------- */
+/* country of a published row: its cc, else the country in «البلد · المدينة» (2026-12-04: rows without cc were all counted as Kuwait) */
+const plCN=p=>p.cc?ccName(p.cc):(String(p.city||'').split(' · ')[0]||'الكويت');
+const plCC=p=>{if(p.cc)return p.cc;const n=plCN(p);if(!window._n2cc){window._n2cc={};S.places.forEach(x=>{if(x.cc)window._n2cc[ccName(x.cc)]=x.cc})}return window._n2cc[n]||(n==='الكويت'?'KW':'')};
 let PINS={};try{PINS=JSON.parse(localStorage.getItem('tk-pins')||'{}')||{}}catch(e){}
 const pinSave=()=>{try{localStorage.setItem('tk-pins',JSON.stringify(PINS))}catch(e){}};
 const pinRaw=id=>{try{return document.getElementById('appf').contentWindow.tkRaw(id)}catch(e){return null}};
@@ -1714,9 +1717,9 @@ const pinNorm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أ
 const pinNameDiff=p=>{const x=PINS[p.id];if(!x||!x.gn||x.nok||!/[\u0600-\u06FF]/.test(x.gn))return false;const a=pinNorm((EDITS[p.id]&&EDITS[p.id].n)||p.name),b=pinNorm(x.gn);return a&&b&&a!==b&&!a.includes(b)&&!b.includes(a)};
 function pinUseName(id){const x=PINS[id];if(!x||!x.gn)return;const e=EDITS[id];if(e&&!e.pin)e.n=x.gn;else EDITS[id]=Object.assign({pin:1},e||{},{n:x.gn});edSaveStore();edApplyRow(id);toAppSend({t:'edit',id,e:EDITS[id]});x.nok=1;pinSave();toast('تم تغيير الاسم إلى «'+x.gn+'»');pinRender()}
 function pinKeepName(id){const x=PINS[id];if(!x)return;x.nok=1;pinSave();pinRender()}
-function pinOpen(cc){S.pinCC=cc||S.pinCC||'KW';S.pinI=0;pinRender()}
-function pinList(){return S.places.filter(p=>(p.cc||'KW')===S.pinCC)}
-function pinRender(){const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(cs[c]||0)+1});const all=pinList();
+function pinOpen(cc){S.pinCC=cc||S.pinCC||'الكويت';if(/^[A-Z]{2}$/.test(S.pinCC))S.pinCC=ccName(S.pinCC);S.pinI=0;pinRender()}
+function pinList(){return S.places.filter(p=>plCN(p)===S.pinCC)}
+function pinRender(){const cs={};S.places.forEach(p=>{const c=plCN(p);cs[c]=(cs[c]||0)+1});const all=pinList();
  const st=k=>all.filter(p=>(PINS[p.id]||{}).st===k).length,ok=st('ok')+st('man'),pick=all.filter(p=>{const x=PINS[p.id];return x&&(x.st==='pick'||x.st==='none')});
  const cur=pick[Math.min(S.pinI||0,Math.max(0,pick.length-1))];const R=PINRUN;
  let mapH='';if(cur&&!R){const x=PINS[cur.id],ids=x.ids||[],i=Math.min(x.i||0,Math.max(0,ids.length-1)),q=ids[i]?'place_id:'+ids[i]:x.q;
@@ -1729,7 +1732,7 @@ function pinRender(){const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(
  document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this&&!PINRUN)closeM()"><div class="card" role="dialog" aria-modal="true" style="max-width:640px;max-height:90vh;overflow:auto">
  <div class="row spread"><h2>📍 تثبيت مواقع الأماكن</h2><button class="btn sm ghost" onclick="${R?'PINRUN.stop=1':'closeM()'}" aria-label="إغلاق">${ic('x',16)}</button></div>
  <p class="small mute">يبحث في Google عن كل مكان منشور مرتين (بالإنجليزي وبالعربي). إذا اتفق البحثان يُثبَّت الدبوس تلقائياً، فيفتح المكان في الخريطة مباشرة بدل قائمة الخيارات. الباقي تختاره أنت من الخريطة. البحث مجاني، ويجيب أيضاً اسم المكان العربي في Google لتقارنه باسمنا. يصل التعديل للمستخدمين تلقائياً.</p>
- <div class="row" style="gap:8px;flex-wrap:wrap"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.pinCC=this.value;S.pinI=0;pinRender()">${Object.keys(cs).sort((a,b)=>ccName(a).localeCompare(ccName(b),'ar')).map(c=>`<option value="${c}" ${c===S.pinCC?'selected':''}>${esc(ccName(c))} (${cs[c]})</option>`).join('')}</select>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.pinCC=this.value;S.pinI=0;pinRender()">${Object.keys(cs).sort((a,b)=>a.localeCompare(b,'ar')).map(c=>`<option value="${esc(c)}" ${c===S.pinCC?'selected':''}>${esc(c)} (${cs[c]})</option>`).join('')}</select>
  ${R?`<button class="btn" onclick="PINRUN.stop=1">إيقاف</button>`:`<button class="btn pri" onclick="pinRun()">${ic('search',14)} ${ok||pick.length?'افحص الباقي':'ابدأ الفحص'}</button>`}</div>
  <div class="row" style="gap:14px;margin-top:10px;flex-wrap:wrap"><span>✓ مثبّت: <b>${ok}</b></span><span>🟡 يحتاج اختيارك: <b>${pick.length}</b></span><span class="mute">من ${all.length}</span>${R?`<span>جارٍ الفحص ${R.n} / ${R.t}…</span>`:''}</div>
  ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}${(()=>{const nd=R?[]:all.filter(pinNameDiff);return nd.length?`<div class="card pad" style="margin-top:12px"><b>أسماء تختلف عن Google (${nd.length})</b><p class="small mute" style="margin:4px 0 8px">اسمنا مقابل اسم المكان في Google بالعربي.</p>${nd.slice(0,40).map(p=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="small">اسمنا: <b>${esc((EDITS[p.id]&&EDITS[p.id].n)||p.name)}</b></div><div class="small">Google: <b>${esc(PINS[p.id].gn)}</b></div><div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ok" onclick="pinUseName('${p.id}')">استخدم اسم Google</button><button class="btn sm ghost" onclick="pinKeepName('${p.id}')">اسمنا صحيح</button></div></div>`).join('')}</div>`:''})()}</div></div>`}
@@ -1740,7 +1743,7 @@ async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL
  let Place;try{({Place}=await gvTO(gmLoadA().then(()=>google.maps.importLibrary('places')),20000))}catch(e){PINRUN=null;pinRender();toast('تعذّر تحميل خرائط Google: '+gErr(e));return}
  const find=async q=>{const r=await gvTO(Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3}),15000);return (r.places||[]).map(x=>x.id)};
  for(const p of todo){if(PINRUN.stop)break;PINRUN.n++;const a=pinRaw(p.id)||{};if(a.chain){PINS[p.id]={st:'ok',chain:1};continue}
-  const ctyAr=String(p.city||'').split(' · ').pop(),q1=gmRich(a.q||a.en||a.n||p.name,Object.assign({cc:p.cc},a)),q2=[a.n||p.name,ctyAr,ccName(p.cc||'KW')].filter(Boolean).join(' ');
+  const ctyAr=String(p.city||'').split(' · ').pop(),q1=gmRich(a.q||a.en||a.n||p.name,Object.assign({cc:plCC(p)},a)),q2=[a.n||p.name,ctyAr,plCN(p)].filter(Boolean).join(' ');
   try{const i1=await find(q1);/* 2026-12-04: Google allows only 100 searches a day on this new account → one search first; a single result whose Google name matches ours is pinned without the second search */if(i1.length===1){const inf=await pinInfo(i1[0]);const g=pinNorm(inf.gn),o=pinNorm(a.n||p.name),en=String(a.en||'').toLowerCase().replace(/[^a-z0-9]/g,''),ge=String(inf.gn||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(g&&((o&&(g===o||g.includes(o)||o.includes(g)))||(en&&ge&&(ge.includes(en)||en.includes(ge))))){pinSet(p.id,i1[0],q1,inf.ll);PINS[p.id]={st:'ok',gn:inf.gn||''};if(PINRUN.n%5===0){pinSave();pinRender()}await new Promise(z=>setTimeout(z,250));continue}}await new Promise(z=>setTimeout(z,250));const i2=q2.trim().toLowerCase()!==q1.trim().toLowerCase()?await find(q2):i1;
    const old=(/[?&]query_place_id=([^&#]+)/.exec(a.ml||'')||[])[1];
    if(i1.length&&i2.length&&i1[0]===i2[0]){const inf=await pinInfo(i1[0]);pinSet(p.id,i1[0],q1,inf.ll);PINS[p.id]={st:'ok',gn:inf.gn||''}}
@@ -1755,33 +1758,35 @@ async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL
 let LOCS={};try{LOCS=JSON.parse(localStorage.getItem('tk-locs')||'{}')||{}}catch(e){}
 const locsSave=()=>{try{localStorage.setItem('tk-locs',JSON.stringify(LOCS))}catch(e){}};
 let LOCRUN=null;
-const locsCC=()=>S.locCC||'KW';
-const locsAll=()=>S.places.filter(p=>(p.cc||'KW')===locsCC());
+/* 2026-12-04: the first run checked places of every country under Kuwait → drop those results (except ones Ahmed already confirmed or fixed) */
+function locsMig(){if(LOCS._v===2)return;Object.keys(LOCS).forEach(id=>{const p=S.places.find(q=>q.id===id);const x=LOCS[id];if(p&&x&&typeof x==='object'&&!x.cn&&!x.done&&!x.nok&&plCN(p)!=='الكويت')delete LOCS[id]});LOCS._v=2;locsSave()}
+const locsCN=()=>{let c=S.locCC||'الكويت';if(/^[A-Z]{2}$/.test(c))c=ccName(c);return c};
+const locsAll=()=>S.places.filter(p=>plCN(p)===locsCN());
 const locsArea=p=>String(p.city||'').split(' · ').pop();
 const locsFixed=p=>{const x=LOCS[p.id],e=EDITS[p.id];return !!(x&&(x.done||(e&&e.ml&&e.ml!==(x.ml0||''))))};
 const locsSt=p=>{const x=LOCS[p.id];if(!x)return 'wait';if(locsFixed(p))return 'fixed';return x.s};
 const LOCST={ok:['✅','في نفس المنطقة'],far:['⚠️','في منطقة ثانية'],none:['❓','لم يُعثر عليه'],fixed:['✔️','تم التعديل'],wait:['⏳','لم يُفحص']};
 async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!LOCS[p.id]||(!('oa' in LOCS[p.id])&&!locsFixed(p)));if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
- LOCRUN={n:0,t:todo.length,stop:0};render(true);const cc=locsCC(),cEn=gmCcEn(cc),cAr=ccName(cc);
- const osm=async q=>{const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'json',limit:'3',countrycodes:cc.toLowerCase(),'accept-language':'en',namedetails:'1'});try{const r=await fetch(u);if(!r.ok)return [];return await r.json()}catch(e){return []}finally{await new Promise(z=>setTimeout(z,1100))}};
+ LOCRUN={n:0,t:todo.length,stop:0};render(true);const cAr=locsCN(),cc=plCC(todo[0])||'',cEn=gmCcEn(cc);
+ const osm=async q=>{const P={q,format:'json',limit:'3','accept-language':'en',namedetails:'1'};if(cc)P.countrycodes=cc.toLowerCase();const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams(P);try{const r=await fetch(u);if(!r.ok)return [];return await r.json()}catch(e){return []}finally{await new Promise(z=>setTimeout(z,1100))}};
  const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^al[\s-]|[\s-]al[\s-]/g,' ').replace(/[^a-z0-9]/g,'');
  for(const p of todo){if(LOCRUN.stop)break;LOCRUN.n++;const a=pinRaw(p.id)||{};const en=a.en||'',area=a.cityEn||'',ar=a.n||p.name;
   let h=[];if(en)h=await osm([en,area,cEn].filter(Boolean).join(', '));if(!h.length&&en&&area)h=await osm(en+', '+cEn);if(!h.length)h=await osm(ar+' '+cAr);
   let s='none',o='',oa='';if(h.length){o=h[0].display_name||'';const nd=h[0].namedetails||{};oa=nd['name:ar']||(/[\u0600-\u06FF]/.test(nd.name||'')?nd.name:'')||'';const A=norm(area),D=norm(o),arA=locsArea(p);s=(A&&D.includes(A))||(arA&&o.includes(arA))?'ok':'far'}
-  LOCS[p.id]={s,o:o.slice(0,140),oa:String(oa).slice(0,80),ml0:a.ml||'',at:Date.now()};if(LOCRUN.n%5===0){locsSave();if(cur()==='locs')render(true)}}
+  LOCS[p.id]={cn:cAr,s,o:o.slice(0,140),oa:String(oa).slice(0,80),ml0:a.ml||'',at:Date.now()};if(LOCRUN.n%5===0){locsSave();if(cur()==='locs')render(true)}}
  locsSave();LOCRUN=null;render(true);toast('انتهى الفحص')}
 const locsNameDiff=p=>{const x=LOCS[p.id];if(!x||!x.oa||x.nok)return false;const a=pinNorm((EDITS[p.id]&&EDITS[p.id].n)||p.name),b=pinNorm(x.oa);return a&&b&&a!==b&&!a.includes(b)&&!b.includes(a)};
 function locsUseName(id){const x=LOCS[id];if(!x||!x.oa)return;const e=EDITS[id];if(e&&!e.pin)e.n=x.oa;else EDITS[id]=Object.assign({pin:1},e||{},{n:x.oa});if(!EDITS[id].ml){const a=pinRaw(id)||{};if(a.ml)EDITS[id].ml=a.ml}edSaveStore();edApplyRow(id);toAppSend({t:'edit',id,e:EDITS[id]});x.nok=1;locsSave();toast('تم تغيير الاسم إلى «'+x.oa+'»');render(true)}
 function locsKeepName(id){const x=LOCS[id];if(!x)return;x.nok=1;locsSave();render(true)}
 function locsOk(id){const x=LOCS[id];if(!x)return;x.done=1;locsSave();render(true)}
-function locsGm(id){const a=pinRaw(id)||{},p=S.places.find(x=>x.id===id)||{};return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(gmRich(a.en||a.n||p.name,Object.assign({cc:p.cc},a)))}
-V.locs=()=>{const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(cs[c]||0)+1});const all=locsAll(),R=LOCRUN,f=S.locF||'need';
+function locsGm(id){const a=pinRaw(id)||{},p=S.places.find(x=>x.id===id)||{};return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(gmRich(a.en||a.n||p.name,Object.assign({cc:plCC(p)},a)))}
+V.locs=()=>{locsMig();const cs={};S.places.forEach(p=>{const c=plCN(p);cs[c]=(cs[c]||0)+1});const all=locsAll(),R=LOCRUN,f=S.locF||'need';
  const cnt=k=>all.filter(p=>locsSt(p)===k).length;const need=p=>['far','none'].includes(locsSt(p));
  const rows=all.filter(p=>f==='all'||(f==='name'?locsNameDiff(p):f==='need'?need(p):locsSt(p)===f)).sort((a,b)=>(need(b)-need(a))||String(a.name).localeCompare(String(b.name),'ar'));
  const chip=(k,l)=>`<button class="btn sm ${f===k?'pri':''}" onclick="S.locF='${k}';render(true)">${l}</button>`;
  return `<div class="sec-h"><h2>📍 مراجعة المواقع</h2></div>
  <p class="small mute">اختر الدولة واضغط «افحص الدولة»: يبحث عن كل مكان منشور في OpenStreetMap (مجاني) ويقارن المنطقة والاسم العربي. اضغط اسم المكان لتفتح «تعديل»، الصق رابط Google Maps الصحيح في خانة الموقع واحفظ. يصل التعديل للمستخدمين تلقائياً.</p>
- <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.locCC=this.value;render(true)">${Object.keys(cs).sort((a,b)=>ccName(a).localeCompare(ccName(b),'ar')).map(c=>`<option value="${c}" ${c===locsCC()?'selected':''}>${esc(ccName(c))} (${cs[c]})</option>`).join('')}</select>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.locCC=this.value;render(true)">${Object.keys(cs).sort((a,b)=>a.localeCompare(b,'ar')).map(c=>`<option value="${esc(c)}" ${c===locsCN()?'selected':''}>${esc(c)} (${cs[c]})</option>`).join('')}</select>
  ${R?`<button class="btn" onclick="LOCRUN.stop=1">إيقاف</button><span class="small">جارٍ الفحص ${R.n} / ${R.t}… (مكان كل ثانية تقريباً)</span>`:`<button class="btn pri" onclick="locsRun()">${ic('search',14)} ${cnt('wait')<all.length?'افحص الباقي':'افحص الدولة'}</button>`}</div>
  <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${chip('need','يحتاج مراجعة ('+(cnt('far')+cnt('none'))+')')}${chip('far','⚠️ منطقة ثانية ('+cnt('far')+')')}${chip('none','❓ غير موجود ('+cnt('none')+')')}${chip('ok','✅ صحيح ('+cnt('ok')+')')}${chip('fixed','✔️ تم ('+cnt('fixed')+')')}${chip('name','🔤 أسماء تختلف ('+all.filter(locsNameDiff).length+')')}${chip('all','الكل ('+all.length+')')}</div>
  <div class="card">${rows.length?rows.map(p=>{const k=locsSt(p),x=LOCS[p.id]||{},L=LOCST[k];return `<div style="border-bottom:1px solid var(--line);padding:10px 14px">
