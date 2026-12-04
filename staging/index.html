@@ -2112,7 +2112,7 @@ window.tkGet=id=>{const p=pl(id);if(!p)return null;return {n:p.n,desc:p.desc||''
 const _ED=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],_t12=v=>{const [h,m]=v.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')};
 function _applyEdit(id,e){const p=pl(id);if(!p)return;if(!p._o)p._o={n:p.n,desc:p.desc,img:String(p.img||'').startsWith('lg_')?p._lgi:p.img,gal:p.gal,hours:p.hours,hrs:p.hrs,ll:p.ll,q:p.q,ml:p.ml,logo:p.logo,br:p.br,multi:p.multi,chain:p.chain,cq:p.cq};
  if(!e){Object.assign(p,p._o);if(typeof tkLogo==='function')tkLogo(p);return}
- if(e.pin){Object.assign(p,p._o);p.ml=e.ml||p._o.ml;if(typeof tkLogo==='function')tkLogo(p);return} /* 2026-12-04: pin-only edit (📍 ثبّت المواقع) changes only the Maps link */
+ if(e.pin){Object.assign(p,p._o);p.ml=e.ml||p._o.ml;if(e.n)p.n=e.n;if(e.ll){p.ll=e.ll}if(typeof tkLogo==='function')tkLogo(p);return} /* 2026-12-04: pin-only edit (📍 ثبّت المواقع) changes only the Maps link */
  p.n=e.n||p._o.n;p.desc=e.desc!=null?e.desc:p._o.desc;
  if(e.gal&&e.gal.length){IMG['e_'+id]=e.gal[0];p.img='e_'+id;p.gal=e.gal}else{p.gal=null;p.img=String(p._o.img).startsWith('ph_')?p._o.img:('ph_'+(p.cat in {food:1,cafe:1,sight:1,souq:1}?p.cat:'sight'))}
  p.hours=e.hours||null;p.hrs=e.hours?e.hours.map((h,i)=>_ED[i]+': '+(h.open?_t12(h.from)+' – '+_t12(h.to):'مغلق')).join('<br>'):'';
