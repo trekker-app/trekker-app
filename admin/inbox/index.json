@@ -3381,6 +3381,13 @@
    "name": "2026-12-05.xlsx",
    "country": "Mauritius",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Seychelles/2026-12-05.xlsx",
+   "path": "seychelles-2026-12-05-239f1a54.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Seychelles",
+   "date": "2026-12-05"
   }
  ]
 }
