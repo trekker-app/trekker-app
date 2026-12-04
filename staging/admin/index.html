@@ -2782,6 +2782,19 @@ html:has(#mmenu.on),html:has(#mmenu.on) body{overflow:hidden!important;overscrol
  body::after{background:radial-gradient(420px 380px at 90% 6%,rgba(29,95,180,.30),transparent 70%),radial-gradient(460px 420px at 0% 48%,rgba(201,180,138,.38),transparent 70%),radial-gradient(460px 420px at 85% 96%,rgba(124,58,237,.22),transparent 70%),#eef1f6!important}
  html[data-theme="dark"] body::after{background:radial-gradient(420px 380px at 90% 6%,rgba(201,180,138,.22),transparent 70%),radial-gradient(460px 420px at 0% 50%,rgba(29,95,180,.26),transparent 70%),radial-gradient(460px 420px at 85% 96%,rgba(124,58,237,.18),transparent 70%),#07090d!important}}
 @media (max-width:860px) and (prefers-color-scheme:dark),(hover:none) and (prefers-color-scheme:dark){html:not([data-theme="light"]) body::after{background:radial-gradient(420px 380px at 90% 6%,rgba(201,180,138,.22),transparent 70%),radial-gradient(460px 420px at 0% 50%,rgba(29,95,180,.26),transparent 70%),radial-gradient(460px 420px at 85% 96%,rgba(124,58,237,.18),transparent 70%),#07090d!important}}
+
+/* 2026-12-04 Ahmed: pop-up windows must be SOLID (glass made the page behind show through) and lock the page behind */
+html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;overscroll-behavior:none}
+#modal .modal{overscroll-behavior:contain;touch-action:none}
+#modal .modal>.card{touch-action:pan-y;overscroll-behavior:contain;overflow:auto;max-height:calc(100dvh - 32px)}
+#modal .modal>.card,.modal .card{background:#fff!important;border:1px solid rgba(15,23,42,.08)!important;box-shadow:0 24px 60px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#modal .modal>.card,.modal .card){background:#161a24!important;border-color:rgba(255,255,255,.10)!important}}
+:root[data-theme="dark"] :is(#modal .modal>.card,.modal .card){background:#161a24!important;border-color:rgba(255,255,255,.10)!important}
+
+:root{--mtile:#f2f4f8;--mline:rgba(15,23,42,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mtile:rgba(255,255,255,.06);--mline:rgba(255,255,255,.10)}}
+:root[data-theme="dark"]{--mtile:rgba(255,255,255,.06);--mline:rgba(255,255,255,.10)}
+#modal .card :is(.qi,.upht,.pc,.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.ib,select.inp,textarea.inp,.qwarn){background:var(--mtile)!important;border:1px solid var(--mline)!important}
 </style>
 
 <script>
