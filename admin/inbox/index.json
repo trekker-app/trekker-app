@@ -2765,6 +2765,20 @@
    "name": "2026-12-04.xlsx",
    "country": "Spain",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-04-trends.xlsx",
+   "path": "saudi-arabia-2026-12-04-d45748b1.xlsx",
+   "name": "2026-12-04-trends.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:United States/2026-12-04.xlsx",
+   "path": "united-states-2026-12-04-5c885b17.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "United States",
+   "date": "2026-12-04"
   }
  ]
 }
