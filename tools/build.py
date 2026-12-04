@@ -89,7 +89,8 @@ APP_LOADER = r"""
 })();
 </script>
 """
-LZ = '<script>' + open(T('tools','lz-string.min.js'),encoding='utf8').read() + '\n' + open(T('tools','ls-compress.js'),encoding='utf8').read() + '</script>\n'
+_LZSRC = open(T('tools','lz-string.min.js'),encoding='utf8').read()
+LZ = '<script>' + _LZSRC + '\nwindow.__LZSRC=' + json.dumps(_LZSRC).replace('</','<\\/') + ';\n' + open(T('tools','ls-compress.js'),encoding='utf8').read() + '</script>\n'
 head = '''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
