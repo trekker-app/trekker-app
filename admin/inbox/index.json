@@ -3220,6 +3220,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Switzerland",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Germany/2026-12-04-gems-own.xlsx",
+   "path": "germany-2026-12-04-2d26314c.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Germany",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:France/2026-12-04-gems-own.xlsx",
+   "path": "france-2026-12-04-956d15ca.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "France",
+   "date": "2026-12-04"
   }
  ]
 }
