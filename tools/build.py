@@ -217,6 +217,19 @@ table tr:hover td{background:rgba(127,127,127,.06)}
 </style>
 """
 
+LOADER = r"""
+<div id="tkload" aria-label="جاري التحميل"><div class="tkl-in"><div class="tkl-ring"></div><svg viewBox="0 0 100 100" class="tkl-ai"><defs><linearGradient id="tklg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#C9B48A"/><stop offset="1" stop-color="#8E7647"/></linearGradient></defs><path class="s1" d="M46 14C49 36 56 43 78 46C56 49 49 56 46 78C43 56 36 49 14 46C36 43 43 36 46 14Z" fill="url(#tklg)"/><path class="s2" d="M78 12C79 20 81 22 89 23C81 24 79 26 78 34C77 26 75 24 67 23C75 22 77 20 78 12Z" fill="#F3E3B5"/><path class="s3" d="M76 64C77 70 78 71 84 72C78 73 77 74 76 80C75 74 74 73 68 72C74 71 75 70 76 64Z" fill="#C9B48A"/></svg></div><div class="tkl-t">Trekker</div></div>
+<style>#tkload{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#161b26,#07090d 70%);transition:opacity .45s}#tkload.out{opacity:0;pointer-events:none}.tkl-in{position:relative;width:132px;height:132px;display:grid;place-items:center}.tkl-ai{width:76px;height:76px;overflow:visible;filter:drop-shadow(0 0 14px rgba(201,180,138,.45))}.tkl-ai path{transform-box:fill-box;transform-origin:center}.tkl-ai .s1{animation:tklpulse 1.6s ease-in-out infinite}.tkl-ai .s2{animation:tkltw 1.6s ease-in-out infinite .4s}.tkl-ai .s3{animation:tkltw 1.6s ease-in-out infinite .9s}.tkl-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,180,138,.12);border-top-color:#C9B48A;animation:tklspin 1.1s linear infinite}.tkl-t{color:#e8e1d2;font:700 20px/1 Inter,system-ui,sans-serif;letter-spacing:.5px;opacity:.9}@keyframes tklspin{to{transform:rotate(360deg)}}@keyframes tklpulse{0%,100%{transform:scale(.86) rotate(0)}50%{transform:scale(1.06) rotate(45deg)}}@keyframes tkltw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}@media (prefers-reduced-motion:reduce){.tkl-ring,.tkl-ai path{animation-duration:3s}}</style>
+<script>
+/* 2026-12-04 (Ahmed «حط لوقو البرنامج ودائرة تدور تبين ان قام يسوي loading»): splash until the login screen shows or the data has loaded */
+(function(){const t0=Date.now();const done=()=>{const e=document.getElementById('tkload');if(!e||e.classList.contains('out'))return;e.classList.add('out');setTimeout(()=>e.remove(),500)};
+ const tick=()=>{const g=document.getElementById('gate'),v=document.getElementById('view'),el=Date.now()-t0;
+  const gateOn=g&&!g.hidden&&getComputedStyle(g).display!=='none'&&g.offsetHeight>0;
+  const has=v&&v.children.length>0;let core=false;try{core=typeof _stReady!=='undefined'&&['tk-rev','tk-imp','tk-man','tk-del'].every(k=>_stReady[k])}catch(e){}
+  if(gateOn&&el>300||has&&core||has&&el>15000||el>30000)return done();setTimeout(tick,200)};
+ setTimeout(tick,300)})();
+</script>
+"""
 ZOOM = r"""
 <script>
 /* 2026-12-03 (Ahmed «خل اقدر اسوي زوم… وزوم اوت»): − / + to zoom the admin, remembered per device.
@@ -447,7 +460,7 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
          '<meta name="robots" content="noindex,nofollow">\n'
          '<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">\n'
          '<style>html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}</style>\n'
-         + SB + '</head>\n<body>\n' + admin + NOTES + ZOOM + GLASS + PUB + ROWS + CHPW + '</body>\n</html>\n')
+         + SB + '</head>\n<body>\n' + LOADER + admin + NOTES + ZOOM + GLASS + PUB + ROWS + CHPW + '</body>\n</html>\n')
 # admin under /staging/ reads the real World inbox files of the live site (no change on the live admin)
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
