@@ -2800,6 +2800,20 @@
    "name": "2026-12-04.xlsx",
    "country": "Malaysia",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Russia/2026-12-04.xlsx",
+   "path": "russia-2026-12-04-0707bf72.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Russia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-04-gulf.xlsx",
+   "path": "united-arab-emirates-2026-12-04-d21c437e.xlsx",
+   "name": "2026-12-04-gulf.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-04"
   }
  ]
 }
