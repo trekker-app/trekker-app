@@ -3101,6 +3101,13 @@
    "name": "2026-12-04.xlsx",
    "country": "Singapore",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Egypt/2026-12-04-gems-own.xlsx",
+   "path": "egypt-2026-12-04-496d77d5.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Egypt",
+   "date": "2026-12-04"
   }
  ]
 }
