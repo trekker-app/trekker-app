@@ -3248,6 +3248,41 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Spain",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Czechia/2026-12-04-gems-own.xlsx",
+   "path": "czechia-2026-12-04-a10d1e2c.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Bosnia and Herzegovina/2026-12-04-gems-own.xlsx",
+   "path": "bosnia-and-herzegovina-2026-12-04-8d1fdf6a.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Bosnia and Herzegovina",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Netherlands/2026-12-04-gems-own.xlsx",
+   "path": "netherlands-2026-12-04-bfe1eeb2.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Netherlands",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Singapore/2026-12-04-gems-own.xlsx",
+   "path": "singapore-2026-12-04-6c499ae2.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Japan/2026-12-04-gems-own.xlsx",
+   "path": "japan-2026-12-04-6fdf7e49.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Japan",
+   "date": "2026-12-04"
   }
  ]
 }
