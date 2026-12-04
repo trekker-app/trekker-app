@@ -3129,6 +3129,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Georgia",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Jordan/2026-12-04-gems-own.xlsx",
+   "path": "jordan-2026-12-04-83f7b7ad.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Jordan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Thailand/2026-12-04-gems-own.xlsx",
+   "path": "thailand-2026-12-04-96d32008.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-04"
   }
  ]
 }
