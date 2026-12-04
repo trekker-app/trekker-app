@@ -207,13 +207,26 @@ GLASS = r"""
 html,body{background:var(--glbg)!important;background-attachment:fixed!important}
 .card,.gcard,.qdd,.lgdd{background:var(--gl)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh),var(--gls)!important;border-radius:18px}
 .qi,.upht,.pc{background:var(--gl2)!important;border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh)}
-.btn,.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp{background:var(--gl2)!important;border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh)}
+.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp{background:var(--gl2)!important;border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh)}
 .seg{background:var(--gl2)!important}
 .side{background:var(--glside)!important;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border-inline-end:1px solid rgba(255,255,255,.08)!important}
 .modal{background:rgba(10,12,18,.32)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gate{background:var(--glbg)!important}
 .modal .card{background:var(--gl)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
 table tr:hover td{background:rgba(127,127,127,.06)}
+/* 2026-12-04 (Ahmed «عدل الالوان… الادمن بطيء»): on phones the blur behind every card made text look washed out and slowed scrolling. Phones get solid frosted colours, no live blur */
+@media (max-width:860px),(hover:none){html,body{background-attachment:scroll!important}
+ .card,.gcard,.qdd,.lgdd,.modal .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.94)!important}
+ .qi,.upht,.pc,.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp,.seg{background:rgba(255,255,255,.85)!important}
+ .modal{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,12,18,.55)!important}}
+@media (max-width:860px) and (prefers-color-scheme:dark),(hover:none) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.card,.gcard,.qdd,.lgdd,.modal .card){background:rgba(22,26,36,.96)!important}:root:not([data-theme="light"]) :is(.qi,.upht,.pc,.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp,.seg){background:rgba(255,255,255,.06)!important}}
+@media (max-width:860px),(hover:none){:root[data-theme="dark"] :is(.card,.gcard,.qdd,.lgdd,.modal .card){background:rgba(22,26,36,.96)!important}:root[data-theme="dark"] :is(.qi,.upht,.pc,.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.qwarn,.qcap,.rchip,.qcc button,.chips button,.ib,select.inp,textarea.inp,.seg){background:rgba(255,255,255,.06)!important}}
+/* coloured buttons keep their colour (approve green, primary, reject red) */
+.btn.ok{background:var(--ok)!important;color:#fff!important}.btn.pri,.btn.gold{background:var(--a-acc)!important;color:var(--on-acc)!important}.btn.bad{background:var(--bad-soft)!important;color:var(--bad)!important}
+/* menu sheet: the page behind stays still and the sheet itself does not slide */
+html:has(#mmenu.on),html:has(#mmenu.on) body{overflow:hidden!important;overscroll-behavior:none}
+#mmenu.on{touch-action:none;overscroll-behavior:contain}
+#mmenu.on .mm{touch-action:pan-y;overscroll-behavior:contain;animation:none}
 </style>
 """
 
@@ -318,7 +331,7 @@ PUB = r"""
   if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){_wait=_wait||Date.now();if(Date.now()-_wait>8000)pubSt(4,['tk-rev','tk-man','tk-del','tk-imp'].filter(k=>!_stReady[k]).join(', '));clearTimeout(t);t=setTimeout(pub,3000);return}_wait=0;
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
-  const js=JSON.stringify(out);let h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;
+  const js=JSON.stringify(out);let h;if(js===_lastJs)h=_lastH;else{h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;_lastJs=js;_lastH=h}
   let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
   if(_busy&&Date.now()-_busy<90000){clearTimeout(t);t=setTimeout(pub,5000);return}_busy=Date.now();pubSt(1);try{
   /* 2026-12-03 (Ahmed «ابدأ الحين»): places live in their own table, one row per place; only new/changed places are uploaded. pub/app keeps the rest (small). Falls back to the old single file until the table exists. */
@@ -332,9 +345,10 @@ PUB = r"""
   try{await DB.doc('pub/app').set({msgs,ts:Date.now()});pubSt(2);try{localStorage.setItem('tk-pubh',h);if(pl)localStorage.setItem('tk-plok','1')}catch(e){}}catch(e){console.warn('pub',e);pubSt(3);clearTimeout(t);t=setTimeout(pub,30000)}}finally{_busy=false;{const pn=document.querySelector('.tkn[data-id="pub"]');if(pn&&/جاري النشر|Publishing/.test(pn.textContent))pubSt(0)}}}
  /* 2026-12-03 (Ahmed: an edit never reached the app and nothing said so): small status pill 1 = publishing, 2 = published ✓, 3 = failed (retrying), 0 = hide */
  function pubSt(k,why){if(!k){tkNote('pub','');return}const en=window.I18N&&I18N.lang==='en';tkNote('pub',k===4?(en?'Waiting for data to load before publishing… ':'ينتظر البيانات تحمل قبل النشر… ')+(why||''):k===1?(en?'Publishing to the app…':'جاري النشر للتطبيق…'):k===2?(en?'Published to the app ✓':'انتشر بالتطبيق ✓'):(en?'Not published yet, retrying…':'ما انتشر للحين، بنحاول مرة ثانية…'),k===2?'ok':k===1?'info':'warn',k===1||k===4)}
- let _busy=0,_wait=0;
+ let _busy=0,_wait=0,_lastJs='',_lastH='';
  const CJ=v=>v===null||typeof v!=='object'?(v===undefined||typeof v==='function'?'null':JSON.stringify(v)):Array.isArray(v)?'['+v.map(CJ).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&typeof v[k]!=='function').map(k=>JSON.stringify(k)+':'+CJ(v[k])).join(',')+'}'; /* 2026-12-03: key order does not count (the server's jsonb reorders keys), so a place is re-sent only when its content really changed */
  const plH=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*31+c)|0;b=(b*131+c)|0}return s.length.toString(36)+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+ const PLC=new Map(); /* 2026-12-04: place hashes are remembered; only places whose content changed are re-hashed (re-hashing ~8,600 places froze phones after each approve) */
  function plBar(txt){tkNote('pl',txt||'','info',1)}
  async function plSync(out){const sb=window.TK_SBC;if(!sb)return null;
   const pr=await sb.from('places').select('id').limit(1);if(pr.error){if(/PGRST205|42P01|does not exist|schema cache/i.test(String(pr.error.code||'')+' '+String(pr.error.message||'')))return null;throw pr.error}
@@ -342,7 +356,7 @@ PUB = r"""
   const srv=new Map();let mx=-1;for(let a=0;;a+=1000){const r=await sb.from('places').select('id,h,del,o').order('id').range(a,a+999);if(r.error)throw r.error;r.data.forEach(x=>{srv.set(x.id,x);if(x.o>mx)mx=x.o});if(r.data.length<1000)break}
   const live=[...srv.values()].filter(x=>!x.del).length;
   if(!window.TK_PUBOK&&live>50&&L.length<live*0.8){pubBlock(live,L.length);return 'blocked'}
-  const up=[];L.forEach((p,i)=>{const h='2'+plH(CJ(p)),x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
+  const up=[];L.forEach((p,i)=>{const j=JSON.stringify(p),c=PLC.get(p.id);let h;if(c&&c[0]===j)h=c[1];else{h='2'+plH(CJ(p));PLC.set(p.id,[j,h])}const x=srv.get(p.id);if(!x||x.h!==h||x.del)up.push({id:p.id,data:p,h,del:false,o:x?x.o:++mx})});
   const gone=[...srv.values()].filter(x=>!x.del&&!seen.has(x.id)).map(x=>x.id);
   const en=window.I18N&&I18N.lang==='en';
   for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جاري نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
