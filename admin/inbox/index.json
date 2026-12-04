@@ -3234,6 +3234,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "France",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Italy/2026-12-04-gems-own.xlsx",
+   "path": "italy-2026-12-04-37e8f586.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Italy",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Spain/2026-12-04-gems-own.xlsx",
+   "path": "spain-2026-12-04-5a6b2d58.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Spain",
+   "date": "2026-12-04"
   }
  ]
 }
