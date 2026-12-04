@@ -240,7 +240,8 @@ function beast(cx,cy,w,h,open,lookX,lookY,side,a,boost=0,dil=0){
 }
 
  const st=[...Array(90)].map((_,i)=>({x:hf(i*3.1),y:hf(i*7.7),r:hf(i*1.9)*1.4+.3,p:hf(i*5.3)*6.28}));
- let W=0,H=0,dpr=1;const oc=document.createElement('canvas'),ox=oc.getContext('2d'),MAIN=ctx;const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=oc.width=W*dpr;cv.height=oc.height=H*dpr};fit();addEventListener('resize',fit);
+ let W=0,H=0,dpr=1;const MAIN=ctx;const oc=document.createElement('canvas');oc.width=1080;oc.height=560;const ox=oc.getContext('2d');
+ const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
  const t0=performance.now();let nb=2.6,bl=-1;
  const fr=()=>{if(!document.getElementById('tkleyes'))return;const t=(performance.now()-t0)/1000;ctx=MAIN;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   for(const s of st){ctx.fillStyle='rgba(255,250,235,'+(.25+.25*Math.sin(t*1.4+s.p))+')';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()}
@@ -248,15 +249,15 @@ function beast(cx,cy,w,h,open,lookX,lookY,side,a,boost=0,dil=0){
   const bu=bl<0?1:Math.min(1,(t-bl)/.26),blink=1-Math.sin(bu*Math.PI);
   const open=Math.min(1,t/1.1)*blink;
   const lx=Math.sin(t*.8)*.8+Math.sin(t*2.1)*.15,ly=Math.sin(t*.6+1)*.3;
-  const tw=document.querySelector('#tkload .tkl-t'),tb=tw?tw.getBoundingClientRect().bottom:H*.6;
-  const sc=Math.min(W/1080*.7,H/1920*.85,.4),w=150*sc,h=88*sc,sep=185*sc,cx=W/2,cy=tb+h+34;
-  const boost=.55+.25*Math.sin(t*1.3);
-  /* drawn off-screen, then edges dissolved into the dark like in the promo video */
-  ctx=ox;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
-  beast(cx-sep,cy,w,h,open,lx,ly,-1,1,boost,0);beast(cx+sep,cy,w,h,open,lx,ly,1,1,boost,0);
-  ctx.globalCompositeOperation='destination-in';const R=(sep+w)*1.15,mg=ctx.createRadialGradient(cx,cy,0,cx,cy,R);mg.addColorStop(0,'rgba(0,0,0,1)');mg.addColorStop(.45,'rgba(0,0,0,1)');mg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save();ctx.translate(cx,cy);ctx.scale(1,.42);ctx.translate(-cx,-cy);ctx.fillStyle=mg;ctx.fillRect(cx-R*2,cy-R*5,R*4,R*10);ctx.restore();ctx.globalCompositeOperation='source-over';
-  ctx=MAIN;const ea=Math.min(1,t/1.2);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=ea;ctx.filter='blur('+((1-ea)*12)+'px)';ctx.drawImage(oc,0,0);ctx.filter='none';ctx.globalAlpha=1;
+  /* drawn at the promo video's own size (1080 px wide), then scaled down, so lines and glow keep the video's proportions */
+  const S=.87,SEP=200,ecx=540,ecy=280,boost=.75+.25*Math.sin(t*1.3);
+  ctx=ox;ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,1080,560);
+  beast(ecx-SEP*S,ecy,150*S,88*S,open,lx,ly,-1,1,boost,0);beast(ecx+SEP*S,ecy,150*S,88*S,open,lx,ly,1,1,boost,0);
+  ctx.globalCompositeOperation='destination-in';const R=(SEP*S+150*S)*1.15,mg=ctx.createRadialGradient(ecx,ecy,0,ecx,ecy,R);mg.addColorStop(0,'rgba(0,0,0,1)');mg.addColorStop(.45,'rgba(0,0,0,1)');mg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.save();ctx.translate(ecx,ecy);ctx.scale(1,.42);ctx.translate(-ecx,-ecy);ctx.fillStyle=mg;ctx.fillRect(-2000,-4000,5080,9000);ctx.restore();ctx.globalCompositeOperation='source-over';
+  ctx=MAIN;const tw=document.querySelector('#tkload .tkl-t'),tb=tw?tw.getBoundingClientRect().bottom:H*.6;
+  const dw=Math.min(W*.92,560),dh=dw*560/1080,dx=(W-dw)/2,dy=tb+8-dh*.18;
+  const ea=Math.min(1,t/1.2);ctx.globalAlpha=ea;ctx.filter='blur('+((1-ea)*10)+'px)';ctx.drawImage(oc,dx,dy,dw,dh);ctx.filter='none';ctx.globalAlpha=1;
   requestAnimationFrame(fr)};requestAnimationFrame(fr)})();
 /* 2026-12-04 (Ahmed «حط لوقو البرنامج ودائرة تدور تبين ان قام يسوي loading»): splash until the login screen shows or the data has loaded */
 (function(){const t0=Date.now();const done=()=>{const e=document.getElementById('tkload');if(!e||e.classList.contains('out'))return;e.classList.add('out');setTimeout(()=>e.remove(),500)};
