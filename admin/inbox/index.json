@@ -3059,6 +3059,20 @@
    "name": "2026-12-04-gems.xlsx",
    "country": "Uzbekistan",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Bahrain/2026-12-04-gulf.xlsx",
+   "path": "bahrain-2026-12-04-b826cef7.xlsx",
+   "name": "2026-12-04-gulf.xlsx",
+   "country": "Bahrain",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Maldives/2026-12-04.xlsx",
+   "path": "maldives-2026-12-04-011bcf3f.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-04"
   }
  ]
 }
