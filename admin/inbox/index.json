@@ -2870,6 +2870,195 @@
    "name": "2026-12-04.xlsx",
    "country": "Lebanon",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Austria/2026-12-04-gems.xlsx",
+   "path": "austria-2026-12-04-aa0c894d.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Austria",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-04-gems.xlsx",
+   "path": "azerbaijan-2026-12-04-2d7563b9.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Bosnia and Herzegovina/2026-12-04-gems.xlsx",
+   "path": "bosnia-and-herzegovina-2026-12-04-8d6b756b.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Bosnia and Herzegovina",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Czechia/2026-12-04-gems.xlsx",
+   "path": "czechia-2026-12-04-4c6918c6.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Egypt/2026-12-04-gems.xlsx",
+   "path": "egypt-2026-12-04-bfb013cb.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Egypt",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:France/2026-12-04-gems.xlsx",
+   "path": "france-2026-12-04-0d1693cd.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "France",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Georgia/2026-12-04-gems.xlsx",
+   "path": "georgia-2026-12-04-64fb8bf4.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Germany/2026-12-04-gems.xlsx",
+   "path": "germany-2026-12-04-a0bbdd98.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Germany",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Italy/2026-12-04-gems.xlsx",
+   "path": "italy-2026-12-04-be35fe2e.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Italy",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Japan/2026-12-04-gems.xlsx",
+   "path": "japan-2026-12-04-4a98d73d.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Japan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Jordan/2026-12-04-gems.xlsx",
+   "path": "jordan-2026-12-04-242b9cf9.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Jordan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Kazakhstan/2026-12-04-gems.xlsx",
+   "path": "kazakhstan-2026-12-04-757a2466.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Kazakhstan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Malaysia/2026-12-04-gems.xlsx",
+   "path": "malaysia-2026-12-04-d5af9cc3.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Malaysia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Mauritius/2026-12-04-gems.xlsx",
+   "path": "mauritius-2026-12-04-9803f616.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Mauritius",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Morocco/2026-12-04-gems.xlsx",
+   "path": "morocco-2026-12-04-8a12145e.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Morocco",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Netherlands/2026-12-04-gems.xlsx",
+   "path": "netherlands-2026-12-04-6cb51008.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Netherlands",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Seychelles/2026-12-04-gems.xlsx",
+   "path": "seychelles-2026-12-04-b356b213.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Seychelles",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Singapore/2026-12-04-gems.xlsx",
+   "path": "singapore-2026-12-04-1eb26506.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:South Korea/2026-12-04-gems.xlsx",
+   "path": "south-korea-2026-12-04-f0885371.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Spain/2026-12-04-gems.xlsx",
+   "path": "spain-2026-12-04-b9d67371.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Spain",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Sri Lanka/2026-12-04-gems.xlsx",
+   "path": "sri-lanka-2026-12-04-3154f12c.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Sri Lanka",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Switzerland/2026-12-04-gems.xlsx",
+   "path": "switzerland-2026-12-04-1c4c0b20.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Switzerland",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Tanzania/2026-12-04-gems.xlsx",
+   "path": "tanzania-2026-12-04-3d752c7e.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Tanzania",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Thailand/2026-12-04-gems.xlsx",
+   "path": "thailand-2026-12-04-ed05fd53.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Turkey/2026-12-04-gems.xlsx",
+   "path": "turkey-2026-12-04-3f8d6d2d.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-04-gems.xlsx",
+   "path": "united-kingdom-2026-12-04-d681613b.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Uzbekistan/2026-12-04-gems.xlsx",
+   "path": "uzbekistan-2026-12-04-9cb81ea7.xlsx",
+   "name": "2026-12-04-gems.xlsx",
+   "country": "Uzbekistan",
+   "date": "2026-12-04"
   }
  ]
 }

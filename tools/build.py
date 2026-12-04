@@ -282,68 +282,11 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
 """
 
 LOADER = r"""
-<div id="tkload" aria-label="جارٍ التحميل"><canvas id="tkleyes"></canvas><div class="tkl-in"><div class="tkl-ring"></div><svg viewBox="0 0 100 100" class="tkl-ai"><defs><linearGradient id="tklg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#C9B48A"/><stop offset="1" stop-color="#8E7647"/></linearGradient></defs><path class="s1" d="M46 14C49 36 56 43 78 46C56 49 49 56 46 78C43 56 36 49 14 46C36 43 43 36 46 14Z" fill="url(#tklg)"/><path class="s2" d="M78 12C79 20 81 22 89 23C81 24 79 26 78 34C77 26 75 24 67 23C75 22 77 20 78 12Z" fill="#F3E3B5"/><path class="s3" d="M76 64C77 70 78 71 84 72C78 73 77 74 76 80C75 74 74 73 68 72C74 71 75 70 76 64Z" fill="#C9B48A"/></svg></div><div class="tkl-t">Trekker</div></div>
-<style>#tkload{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000;transition:opacity .9s ease}#tkload.out{opacity:0;pointer-events:none}#tkleyes{position:absolute;inset:0;width:100%;height:100%}.tkl-in,.tkl-t{z-index:1}.tkl-in{margin-top:-22vh;position:relative;width:132px;height:132px;display:grid;place-items:center}.tkl-ai{width:76px;height:76px;overflow:visible;filter:drop-shadow(0 0 14px rgba(201,180,138,.45))}.tkl-ai path{transform-box:fill-box;transform-origin:center}.tkl-ai .s1{animation:tklpulse 1.6s ease-in-out infinite}.tkl-ai .s2{animation:tkltw 1.6s ease-in-out infinite .4s}.tkl-ai .s3{animation:tkltw 1.6s ease-in-out infinite .9s}.tkl-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,180,138,.12);border-top-color:#C9B48A;animation:tklspin 1.1s linear infinite}.tkl-t{color:#e8e1d2;font:700 20px/1 Inter,system-ui,sans-serif;letter-spacing:.5px;opacity:.9}@keyframes tklspin{to{transform:rotate(360deg)}}@keyframes tklpulse{0%,100%{transform:scale(.86) rotate(0)}50%{transform:scale(1.06) rotate(45deg)}}@keyframes tkltw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}@media (prefers-reduced-motion:reduce){.tkl-ring,.tkl-ai path{animation-duration:3s}}</style>
+<div id="tkload" aria-label="جارٍ التحميل"><div class="tkl-in"><div class="tkl-ring"></div><svg viewBox="0 0 120 120" class="tkl-globe"><g fill="none" stroke="#C9B48A" stroke-width="1.1"><circle cx="60" cy="60" r="50" stroke-opacity=".55"/><g stroke-opacity=".28"><ellipse cx="60" cy="60" rx="50" ry="17"/><line x1="10" y1="60" x2="110" y2="60"/><path d="M17 35H103M17 85H103" /></g><g stroke-opacity=".32"><ellipse cx="60" cy="60" ry="50" rx="50"><animate attributeName="rx" values="50;0;50" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="6s" begin="-0.0s" repeatCount="indefinite"/></ellipse><ellipse cx="60" cy="60" ry="50" rx="50"><animate attributeName="rx" values="50;0;50" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="6s" begin="-1.5s" repeatCount="indefinite"/></ellipse><ellipse cx="60" cy="60" ry="50" rx="50"><animate attributeName="rx" values="50;0;50" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="6s" begin="-3.0s" repeatCount="indefinite"/></ellipse><ellipse cx="60" cy="60" ry="50" rx="50"><animate attributeName="rx" values="50;0;50" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="6s" begin="-4.5s" repeatCount="indefinite"/></ellipse></g></g></svg><svg viewBox="0 0 100 100" class="tkl-ai"><defs><linearGradient id="tklg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#C9B48A"/><stop offset="1" stop-color="#8E7647"/></linearGradient></defs><path class="s1" d="M46 14C49 36 56 43 78 46C56 49 49 56 46 78C43 56 36 49 14 46C36 43 43 36 46 14Z" fill="url(#tklg)"/><path class="s2" d="M78 12C79 20 81 22 89 23C81 24 79 26 78 34C77 26 75 24 67 23C75 22 77 20 78 12Z" fill="#F3E3B5"/><path class="s3" d="M76 64C77 70 78 71 84 72C78 73 77 74 76 80C75 74 74 73 68 72C74 71 75 70 76 64Z" fill="#C9B48A"/></svg></div><div class="tkl-t">Trekker</div></div>
+<style>#tkload{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000;transition:opacity .9s ease}#tkload.out{opacity:0;pointer-events:none}.tkl-in,.tkl-t{z-index:1}.tkl-in{position:relative;width:168px;height:168px;display:grid;place-items:center}.tkl-globe{position:absolute;inset:9px;width:150px;height:150px;filter:drop-shadow(0 0 10px rgba(201,180,138,.18))}.tkl-ai{position:relative}.tkl-ai{width:60px;height:60px;overflow:visible;filter:drop-shadow(0 0 14px rgba(201,180,138,.45))}.tkl-ai path{transform-box:fill-box;transform-origin:center}.tkl-ai .s1{animation:tklpulse 1.6s ease-in-out infinite}.tkl-ai .s2{animation:tkltw 1.6s ease-in-out infinite .4s}.tkl-ai .s3{animation:tkltw 1.6s ease-in-out infinite .9s}.tkl-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,180,138,.12);border-top-color:#C9B48A;animation:tklspin 1.1s linear infinite}.tkl-t{color:#e8e1d2;font:700 20px/1 Inter,system-ui,sans-serif;letter-spacing:.5px;opacity:.9}@keyframes tklspin{to{transform:rotate(360deg)}}@keyframes tklpulse{0%,100%{transform:scale(.86) rotate(0)}50%{transform:scale(1.06) rotate(45deg)}}@keyframes tkltw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}@media (prefers-reduced-motion:reduce){.tkl-ring,.tkl-ai path{animation-duration:3s}}</style>
 <script>
 
-/* 2026-12-04 (Ahmed «حط عيون القطو اللي سويناها بالفيديو الاعلاني بالخلفية… وترمش وتتحرك كأن تدور»): the gold cat eyes from the promo video, blinking and looking around behind the loader */
-(function(){const cv=document.getElementById('tkleyes');if(!cv)return;let ctx=cv.getContext('2d');const hf=x=>{const v=Math.sin(x)*43758.5453;return v-Math.floor(v)};
-function beast(cx,cy,w,h,open,lookX,lookY,side,a,boost=0,dil=0){
- if(a<=0)return;ctx.save();ctx.globalAlpha=a;
- const oh=h*Math.max(open,.02);
- const xo=cx+side*w, yo=cy-h*.38, xi=cx-side*w*.95, yi=cy+h*.22;
- const P=(u,up)=>{const c1x=xi+(xo-xi)*.25,c2x=xi+(xo-xi)*.7;
-  const c1y=up? yi-oh*1.15 : yi+oh*.75, c2y=up? yo-oh*1.0 : yo+oh*1.05;
-  const m=1-u;return [m*m*m*xi+3*m*m*u*c1x+3*m*u*u*c2x+u*u*u*xo, m*m*m*yi+3*m*m*u*c1y+3*m*u*u*c2y+u*u*u*yo];};
- const shape=()=>{ctx.beginPath();ctx.moveTo(...P(0,1));for(let u=.04;u<=1.001;u+=.04)ctx.lineTo(...P(u,1));for(let u=1;u>=-.001;u-=.04)ctx.lineTo(...P(u,0));ctx.closePath();};
- // glow in the dark
- const gr=w*(1.5+.5*boost);const g=ctx.createRadialGradient(cx,cy,0,cx,cy,gr);g.addColorStop(0,`rgba(242,190,90,${(.16+.34*boost)*open})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(cx-gr,cy-gr,gr*2,gr*2);
- ctx.save();shape();ctx.clip();
- const ix=cx+lookX*w*.22, iy=cy+lookY*h*.18-h*.08, R=w*.78;
- const ig=ctx.createRadialGradient(ix,iy,R*.05,ix,iy,R);
- const L=.85+.15*boost;
- ig.addColorStop(0,`rgba(255,247,200,${L})`);ig.addColorStop(.35,'#F6D77E');ig.addColorStop(.7,'#D9A442');ig.addColorStop(.92,'#8a5a1a');ig.addColorStop(1,'#2a1a06');
- ctx.fillStyle=ig;ctx.fillRect(cx-w*1.2,cy-h*2,w*2.4,h*4);
- // fibres
- ctx.strokeStyle='rgba(120,70,10,.25)';ctx.lineWidth=1.5;for(let i=0;i<90;i++){const an=i/90*6.283;const r1=R*(.18+.06*hf(i*3.1));ctx.beginPath();ctx.moveTo(ix+Math.cos(an)*r1,iy+Math.sin(an)*r1);ctx.lineTo(ix+Math.cos(an)*R*(.75+.2*hf(i*7.7)),iy+Math.sin(an)*R*(.75+.2*hf(i*7.7)));ctx.stroke();}
- ctx.strokeStyle='rgba(255,240,190,.18)';for(let i=0;i<40;i++){const an=i/40*6.283+.05;ctx.beginPath();ctx.moveTo(ix+Math.cos(an)*R*.25,iy+Math.sin(an)*R*.25);ctx.lineTo(ix+Math.cos(an)*R*.55,iy+Math.sin(an)*R*.55);ctx.stroke();}
- // slit pupil -> dilates round
- const pw=R*(.11-.04*boost+.85*dil), ph=R*(.95-.2*dil);
- ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(ix,iy,Math.max(pw,R*.04),ph,0,0,7);ctx.fill();
- const pg=ctx.createRadialGradient(ix,iy,0,ix,iy,ph);pg.addColorStop(.0,'rgba(0,0,0,0)');ctx.fillStyle='rgba(0,0,0,0)';
- // highlight
- ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(ix+side*-R*.25,iy-R*.32,R*.09,R*.06,-.6,0,7);ctx.fill();
- // lid shading
- const ls=ctx.createLinearGradient(0,cy-oh*1.4,0,cy);ls.addColorStop(0,'rgba(0,0,0,.85)');ls.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ls;ctx.fillRect(cx-w*1.2,cy-h*2,w*2.4,h*2-oh*.1);
- ctx.restore();
- // dark rim (like real animal eye margin), thin gold edge
- shape();ctx.lineWidth=9;ctx.strokeStyle='#050402';ctx.stroke();
- shape();ctx.lineWidth=1.6;ctx.strokeStyle=`rgba(201,180,138,${.35+.3*open})`;ctx.stroke();
- // tear-duct notch
- ctx.beginPath();ctx.moveTo(xi,yi);ctx.lineTo(xi-side*w*.16,yi+h*.18);ctx.lineWidth=3;ctx.strokeStyle='rgba(201,180,138,.35)';ctx.stroke();
- ctx.restore();
-}
-
- const st=[...Array(90)].map((_,i)=>({x:hf(i*3.1),y:hf(i*7.7),r:hf(i*1.9)*1.4+.3,p:hf(i*5.3)*6.28}));
- let W=0,H=0,dpr=1;const MAIN=ctx;const oc=document.createElement('canvas');oc.width=720;oc.height=374;const ox=oc.getContext('2d');
- const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
- let t0=0,nb=2.2,bl=-1;
- const fr=()=>{if(!document.getElementById('tkleyes'))return;if(!t0)t0=performance.now(); /* the clock starts at the first painted frame, so the fade-in is always seen even when the page is busy loading */const t=(performance.now()-t0)/1000;ctx=MAIN;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  for(const s of st){ctx.fillStyle='rgba(255,250,235,'+(.25+.25*Math.sin(t*1.4+s.p))+')';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()}
-  if(t>nb){bl=t;nb=t+1.8+hf(t)*2.2}
-  const bu=bl<0?1:Math.min(1,(t-bl)/.2),blink=1-Math.sin(bu*Math.PI);
-  const open=Math.min(1,Math.max(0,(t-.3)/.7))*blink;
-  const lx=Math.sin(t*1.25)*.85+Math.sin(t*2.9)*.12,ly=Math.sin(t*.9+1)*.3;
-  /* drawn at the promo video's own size (1080 px wide), then scaled down, so lines and glow keep the video's proportions */
-  const S=.87,SEP=200,ecx=540,ecy=280,boost=.85+.15*Math.sin(t*1.1);
-  ctx=ox;ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,720,374);ctx.setTransform(720/1080,0,0,720/1080,0,0);
-  beast(ecx-SEP*S,ecy,150*S,88*S,open,lx,ly,-1,1,boost,0);beast(ecx+SEP*S,ecy,150*S,88*S,open,lx,ly,1,1,boost,0);
-  ctx.globalCompositeOperation='destination-in';const R=(SEP*S+150*S)*1.15,mg=ctx.createRadialGradient(ecx,ecy,0,ecx,ecy,R);mg.addColorStop(0,'rgba(0,0,0,1)');mg.addColorStop(.45,'rgba(0,0,0,1)');mg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save();ctx.translate(ecx,ecy);ctx.scale(1,.42);ctx.translate(-ecx,-ecy);ctx.fillStyle=mg;ctx.fillRect(-2000,-4000,5080,9000);ctx.restore();ctx.globalCompositeOperation='source-over';
-  ctx=MAIN;const tw=document.querySelector('#tkload .tkl-t'),tb=tw?tw.getBoundingClientRect().bottom:H*.6;
-  const dw=Math.min(W*1.05,720),dh=dw*560/1080,dx=(W-dw)/2,dy=tb-dh*.12;
-  const e0=Math.min(1,t/1.2),ea=e0*e0*(3-2*e0);ctx.globalAlpha=ea;ctx.drawImage(oc,dx,dy,dw,dh);ctx.globalAlpha=1;
-  requestAnimationFrame(fr)};requestAnimationFrame(fr)})();
+/* 2026-12-04 (Ahmed «شيل عيون القطو… والدائرة اللي تدور خلها تدور على رسم الكرة الأرضيه وبنص الكرة الأرضي شعار ال ai»): cat eyes removed; the spinning ring now circles a turning globe with the AI mark in its centre */
 /* 2026-12-04 (Ahmed «حط لوقو البرنامج ودائرة تدور تبين ان قام يسوي loading»): splash until the login screen shows or the data has loaded */
 (function(){const t0=Date.now();const done=()=>{const e=document.getElementById('tkload');if(!e||e.classList.contains('out'))return;e.classList.add('out');setTimeout(()=>e.remove(),950)};
  const tick=()=>{const g=document.getElementById('gate'),v=document.getElementById('view'),el=Date.now()-t0;
