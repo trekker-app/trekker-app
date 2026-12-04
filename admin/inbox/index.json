@@ -3164,6 +3164,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Malaysia",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Indonesia/2026-12-04-gems-own.xlsx",
+   "path": "indonesia-2026-12-04-40d57770.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Indonesia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Maldives/2026-12-04-gems-own.xlsx",
+   "path": "maldives-2026-12-04-f2ddadea.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-04"
   }
  ]
 }
