@@ -270,6 +270,13 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mtile:rgba(255,255,255,.06);--mline:rgba(255,255,255,.10)}}
 :root[data-theme="dark"]{--mtile:rgba(255,255,255,.06);--mline:rgba(255,255,255,.10)}
 #modal .card :is(.qi,.upht,.pc,.btn:not(.ok,.pri,.gold,.bad,.trn,.ghost),.inp,.ib,select.inp,textarea.inp,.qwarn){background:var(--mtile)!important;border:1px solid var(--mline)!important}
+
+/* 2026-12-04 Ahmed «خل المربعات مرتبه»: published-places buttons in an even 2-column grid on phones */
+@media (max-width:700px){.sec-h:has(.pacts){flex-direction:column;align-items:stretch!important;gap:10px}.sec-h:has(.pacts)>h2{text-align:start}
+ .pacts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px!important}
+ .pacts>.btn{width:100%;justify-content:center;white-space:nowrap;min-height:46px;margin:0!important;overflow:hidden;text-overflow:ellipsis}
+ .pacts>.btn.pri:first-child,.pacts>.btn.bad:nth-child(even){grid-column:1/-1}
+ .pacts>:not(.btn){grid-column:1/-1;max-width:none!important;width:100%}}
 </style>
 """
 
