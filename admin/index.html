@@ -2848,12 +2848,14 @@ table tr:hover td{background:rgba(127,127,127,.06)}
     const r=await sb.from(T).upsert(b.map(x=>({k:x.k,id:x.id,v:x.v,h:x.h,o:x.o,del:false})));if(r.error)throw r.error;b.forEach(x=>{B[x.key]=x.h})}
    for(const k in gone)for(let i=0;i<gone[k].length;i+=200){const ids=gone[k].slice(i,i+200);const r=await sb.from(T).update({del:true}).eq('k',k).in('id',ids);if(r.error)throw r.error;ids.forEach(id=>{delete B[k+'|'+id]})}}
   finally{bar('');svB()}}
- async function sync(){if(!on()||!_stReady['tk-rev'])return;if(busy){again=true;return}busy=true;
+ async function sync(){if(!on()||!_stReady['tk-rev']||!(await signed()))return;if(busy){again=true;return}busy=true;
   try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
   finally{busy=false;if(again){again=false;setTimeout(sync,500)}}}
  window.TK_ROWSYNC=sync;
  const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,2500)}}catch(e){}}; /* 2026-12-04: wait for a pause in tapping, so 10 quick rejects save once */
- async function start(){ldB();
+ /* 2026-12-04 (Ahmed saw «permission denied for table review_rows» on the login screen): sync only while signed in */
+ const signed=async()=>{try{const {data}=await sb.auth.getSession();return !!(data&&data.session)}catch(e){return false}};
+ async function start(){if(!(await signed())){bar('');setTimeout(start,3000);return}ldB();
   if(on()){const full=!ts||!Object.keys(B).length;
    /* 2026-12-03: this device's lists were synced before, so the page (and publishing) can work at once; uploading/downloading changes runs behind */
    if(!full)K2.forEach(k=>{_stReady[k]=true});
