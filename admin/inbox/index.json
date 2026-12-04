@@ -2849,6 +2849,13 @@
    "name": "2026-12-04-trends.xlsx",
    "country": "Thailand",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Greece/2026-12-04.xlsx",
+   "path": "greece-2026-12-04-c883841c.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Greece",
+   "date": "2026-12-04"
   }
  ]
 }
