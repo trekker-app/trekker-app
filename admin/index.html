@@ -1706,7 +1706,13 @@ const pinSave=()=>{try{localStorage.setItem('tk-pins',JSON.stringify(PINS))}catc
 const pinRaw=id=>{try{return document.getElementById('appf').contentWindow.tkRaw(id)}catch(e){return null}};
 const pinHasId=u=>/[?&]query_place_id=/.test(u||'');
 let PINRUN=null;
-function pinSet(id,gid,q){const e=EDITS[id];const ml=gvLink(q,gid);if(e&&!e.pin)e.ml=ml;else EDITS[id]={pin:1,ml};edSaveStore();toAppSend({t:'edit',id,e:EDITS[id]})}
+function pinSet(id,gid,q,ll){const e=EDITS[id];const ml=gvLink(q,gid);if(e&&!e.pin){e.ml=ml;if(ll&&!e.ll)e.ll=ll}else EDITS[id]=Object.assign({},e||{},{pin:1,ml},ll?{ll}:{});edSaveStore();toAppSend({t:'edit',id,e:EDITS[id]})}
+/* Google's Arabic name + coordinates of the pinned place (Place Details: displayName = Pro tier, 5,000 free a month; run per country) */
+async function pinInfo(gid){try{const {Place}=await google.maps.importLibrary('places');const g=new Place({id:gid,requestedLanguage:'ar'});await gvTO(g.fetchFields({fields:['displayName','location']}),15000);const l=g.location;return {gn:String(g.displayName||''),ll:l?[+l.lat().toFixed(6),+l.lng().toFixed(6)]:null}}catch(e){return {}}}
+const pinNorm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال|\sال/g,' ').replace(/[^\u0600-\u06FFa-z0-9]/gi,'').toLowerCase();
+const pinNameDiff=p=>{const x=PINS[p.id];if(!x||!x.gn||x.nok||!/[\u0600-\u06FF]/.test(x.gn))return false;const a=pinNorm((EDITS[p.id]&&EDITS[p.id].n)||p.name),b=pinNorm(x.gn);return a&&b&&a!==b&&!a.includes(b)&&!b.includes(a)};
+function pinUseName(id){const x=PINS[id];if(!x||!x.gn)return;const e=EDITS[id];if(e&&!e.pin)e.n=x.gn;else EDITS[id]=Object.assign({pin:1},e||{},{n:x.gn});edSaveStore();edApplyRow(id);toAppSend({t:'edit',id,e:EDITS[id]});x.nok=1;pinSave();toast('تم تغيير الاسم إلى «'+x.gn+'»');pinRender()}
+function pinKeepName(id){const x=PINS[id];if(!x)return;x.nok=1;pinSave();pinRender()}
 function pinOpen(cc){S.pinCC=cc||S.pinCC||'KW';S.pinI=0;pinRender()}
 function pinList(){return S.places.filter(p=>(p.cc||'KW')===S.pinCC)}
 function pinRender(){const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(cs[c]||0)+1});const all=pinList();
@@ -1721,12 +1727,12 @@ function pinRender(){const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(
   <button class="btn ghost" onclick="S.pinI=((S.pinI||0)+1)%${pick.length};pinRender()">تخطَّ الآن</button><button class="btn ghost" onclick="closeM();editP('${cur.id}')">${ic('edit',14)} تعديل</button><button class="btn ghost bad" onclick="closeM();askDel('p','${cur.id}','${esc(cur.name).replace(/'/g,'')}')">${ic('trash',14)} احذف المكان</button></div></div>`}
  document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this&&!PINRUN)closeM()"><div class="card" role="dialog" aria-modal="true" style="max-width:640px;max-height:90vh;overflow:auto">
  <div class="row spread"><h2>📍 تثبيت مواقع الأماكن</h2><button class="btn sm ghost" onclick="${R?'PINRUN.stop=1':'closeM()'}" aria-label="إغلاق">${ic('x',16)}</button></div>
- <p class="small mute">يبحث في Google عن كل مكان منشور مرتين (بالإنجليزي وبالعربي). إذا اتفق البحثان يُثبَّت الدبوس تلقائياً، فيفتح المكان في الخريطة مباشرة بدل قائمة الخيارات. الباقي تختاره أنت من الخريطة. البحث مجاني. يصل التعديل للمستخدمين تلقائياً.</p>
+ <p class="small mute">يبحث في Google عن كل مكان منشور مرتين (بالإنجليزي وبالعربي). إذا اتفق البحثان يُثبَّت الدبوس تلقائياً، فيفتح المكان في الخريطة مباشرة بدل قائمة الخيارات. الباقي تختاره أنت من الخريطة. البحث مجاني، ويجيب أيضاً اسم المكان العربي في Google لتقارنه باسمنا. يصل التعديل للمستخدمين تلقائياً.</p>
  <div class="row" style="gap:8px;flex-wrap:wrap"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.pinCC=this.value;S.pinI=0;pinRender()">${Object.keys(cs).sort((a,b)=>ccName(a).localeCompare(ccName(b),'ar')).map(c=>`<option value="${c}" ${c===S.pinCC?'selected':''}>${esc(ccName(c))} (${cs[c]})</option>`).join('')}</select>
  ${R?`<button class="btn" onclick="PINRUN.stop=1">إيقاف</button>`:`<button class="btn pri" onclick="pinRun()">${ic('search',14)} ${ok||pick.length?'افحص الباقي':'ابدأ الفحص'}</button>`}</div>
  <div class="row" style="gap:14px;margin-top:10px;flex-wrap:wrap"><span>✓ مثبّت: <b>${ok}</b></span><span>🟡 يحتاج اختيارك: <b>${pick.length}</b></span><span class="mute">من ${all.length}</span>${R?`<span>جارٍ الفحص ${R.n} / ${R.t}…</span>`:''}</div>
- ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}</div></div>`}
-function pinYes(id){const x=PINS[id];if(!x||!x.ids||!x.ids.length)return;pinSet(id,x.ids[x.i||0],x.q);PINS[id]={st:'man'};pinSave();toast('تم تثبيت الموقع ✓');pinRender()}
+ ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}${(()=>{const nd=R?[]:all.filter(pinNameDiff);return nd.length?`<div class="card pad" style="margin-top:12px"><b>أسماء تختلف عن Google (${nd.length})</b><p class="small mute" style="margin:4px 0 8px">اسمنا مقابل اسم المكان في Google بالعربي.</p>${nd.slice(0,40).map(p=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="small">اسمنا: <b>${esc((EDITS[p.id]&&EDITS[p.id].n)||p.name)}</b></div><div class="small">Google: <b>${esc(PINS[p.id].gn)}</b></div><div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ok" onclick="pinUseName('${p.id}')">استخدم اسم Google</button><button class="btn sm ghost" onclick="pinKeepName('${p.id}')">اسمنا صحيح</button></div></div>`).join('')}</div>`:''})()}</div></div>`}
+async function pinYes(id){const x=PINS[id];if(!x||!x.ids||!x.ids.length)return;const gid=x.ids[x.i||0];const inf=await pinInfo(gid);pinSet(id,gid,x.q,inf.ll);PINS[id]={st:'man',gn:inf.gn||''};pinSave();toast('تم تثبيت الموقع ✓');pinRender()}
 function pinNext(id){const x=PINS[id];if(!x)return;x.i=((x.i||0)+1)%x.ids.length;pinSave();pinRender()}
 async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL){toast('مفتاح خرائط Google غير متاح في هذه الصفحة');return}
  const todo=pinList().filter(p=>{const x=PINS[p.id];return !x||x.st==='err'});PINRUN={n:0,t:todo.length,stop:0};pinRender();
@@ -1736,7 +1742,7 @@ async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL
   const ctyAr=String(p.city||'').split(' · ').pop(),q1=gmRich(a.q||a.en||a.n||p.name,Object.assign({cc:p.cc},a)),q2=[a.n||p.name,ctyAr,ccName(p.cc||'KW')].filter(Boolean).join(' ');
   try{const i1=await find(q1);await new Promise(z=>setTimeout(z,250));const i2=q2.trim().toLowerCase()!==q1.trim().toLowerCase()?await find(q2):i1;
    const old=(/[?&]query_place_id=([^&#]+)/.exec(a.ml||'')||[])[1];
-   if(i1.length&&i2.length&&i1[0]===i2[0]){pinSet(p.id,i1[0],q1);PINS[p.id]={st:'ok'}}
+   if(i1.length&&i2.length&&i1[0]===i2[0]){const inf=await pinInfo(i1[0]);pinSet(p.id,i1[0],q1,inf.ll);PINS[p.id]={st:'ok',gn:inf.gn||''}}
    else{const ids=[...new Set([...(old?[decodeURIComponent(old)]:[]),...i1,...i2])];PINS[p.id]=ids.length?{st:'pick',ids,i:0,q:q1}:{st:'none',ids:[],q:q1}}}
   catch(e){const m=String((e&&e.message)||e);if(/quota|OVER_QUERY|RESOURCE_EXHAUSTED|429/i.test(m)){PINRUN.err='انتهت حصة Google لليوم، أكمل بكرة.';break}PINS[p.id]={st:'err'}}
   if(PINRUN.n%5===0){pinSave();pinRender()}await new Promise(z=>setTimeout(z,250))}
