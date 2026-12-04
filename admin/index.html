@@ -1326,7 +1326,7 @@ V.content=()=>{const cm=S.cTab==='flag'?S.comments.filter(c=>c.flag):S.comments;
   ${cm.map(c=>`<tr><td style="min-width:240px"><b>${esc(c.user)}</b> <span class="small mute">· ${c.when}</span> ${c.flag?'<span class="flag">👎 '+(c.reps||[]).length+'</span>':''}${(S.blocked||[]).includes(c.user)?'<span class="pill p-mute" style="margin-inline-start:6px">محظور</span>':''}<div class="small">${esc(c.txt)}</div>${c.flag&&c.reps?`<div class="reps">${c.reps.map(r=>`<span>👎 <b>${esc(r[0])}</b> · ${esc(r[1])} · ${esc(r[2])}</span>`).join('')}</div>`:''}</td><td class="small" style="white-space:nowrap">${esc(c.place)}</td><td class="stars">${'★'.repeat(c.stars)}<span style="opacity:.25">${'★'.repeat(5-c.stars)}</span></td>
   <td style="white-space:nowrap">${c.flag?`<button class="btn sm ghost" onclick="keepC('${c.id}')">إبقاء</button>`:''}${(S.blocked||[]).includes(c.user)?'':`<button class="btn sm ghost" onclick="blockU('${c.id}')">حظر الكاتب</button>`}<button class="btn sm bad" onclick="askDel('c','${c.id}','تعليق ${esc(c.user)}')">${ic('trash',14)} حذف</button></td></tr>`).join('')}
  </tbody></table>`:`<div class="empty">${ic('check')}<span>لا توجد تعليقات مبلّغ عنها.</span></div>`}</div>
- ${gphCard()}<div class="sec-h sec"><h2>الأماكن المنشورة</h2><div class="row pacts" style="gap:8px;position:relative"><button class="btn pri" onclick="addP()">${ic('plus',16)} ${L('إضافة مكان','Add place')}</button><button class="btn" onclick="backupXls()" title="ينزّل ملف إكسل فيه كل الأماكن ووصفها ومواقعها وفروعها">${ic('download',16)} نسخة احتياطية</button><label class="btn" style="cursor:pointer" title="يرفع ملف النسخة الاحتياطية وينشر أماكنه مباشرة دون مراجعة">${ic('file',16)} رفع نسخة احتياطية<input type="file" accept=".xlsx,.xls" hidden onchange="restoreXls(this)"></label><button class="btn ${S.noPh?'pri':''}" onclick="S.noPh=!S.noPh;S.gsel=new Set();render(true)" title="يعرض فقط الأماكن التي ليست لها صورة، ويمكنك تشغيل صور Google لها">${ic('camera',16)} بدون صورة (${S.places.filter(noPhoto).length})</button><button data-pfbtn class="btn ${S.pf&&S.pf.length?'pri':''}" onclick="pfOpen()">${ic('globe',16)} الدولة والمدينة${S.pf&&S.pf.length?' ('+S.pf.length+')':''}</button>${S.pf&&S.pf.length?`<button class="btn" onclick="S.pf=[];S.pfD=[];S.pfOn=false;render(true);toast('أُزيل الفلتر')" title="أزِل الفلتر">${ic('x',16)} أزِل الفلتر</button>`:''}<button class="btn bad" onclick="ccDelOpen()" title="احذف كل أماكن دولة (المنشورة والتي في المراجعة)">${ic('trash',16)} احذف دولة</button><input class="inp" id="psearch" placeholder="ابحث عن مكان…" style="max-width:260px" value="${esc(S.pq||'')}" oninput="filterP(this.value)"><span id="psHint" class="small mute"></span>${S.pfOn?pfPanel():''}</div></div>
+ ${gphCard()}<div class="sec-h sec"><h2>الأماكن المنشورة</h2><div class="row pacts" style="gap:8px;position:relative"><button class="btn pri" onclick="addP()">${ic('plus',16)} ${L('إضافة مكان','Add place')}</button><button class="btn" onclick="backupXls()" title="ينزّل ملف إكسل فيه كل الأماكن ووصفها ومواقعها وفروعها">${ic('download',16)} نسخة احتياطية</button><label class="btn" style="cursor:pointer" title="يرفع ملف النسخة الاحتياطية وينشر أماكنه مباشرة دون مراجعة">${ic('file',16)} رفع نسخة احتياطية<input type="file" accept=".xlsx,.xls" hidden onchange="restoreXls(this)"></label><button class="btn ${S.noPh?'pri':''}" onclick="S.noPh=!S.noPh;S.gsel=new Set();render(true)" title="يعرض فقط الأماكن التي ليست لها صورة، ويمكنك تشغيل صور Google لها">${ic('camera',16)} بدون صورة (${S.places.filter(noPhoto).length})</button><button data-pfbtn class="btn ${S.pf&&S.pf.length?'pri':''}" onclick="pfOpen()">${ic('globe',16)} الدولة والمدينة${S.pf&&S.pf.length?' ('+S.pf.length+')':''}</button>${S.pf&&S.pf.length?`<button class="btn" onclick="S.pf=[];S.pfD=[];S.pfOn=false;render(true);toast('أُزيل الفلتر')" title="أزِل الفلتر">${ic('x',16)} أزِل الفلتر</button>`:''}<button class="btn" onclick="pinOpen()" title="يثبّت دبوس Google الصحيح لكل مكان منشور حتى لا تظهر قائمة خيارات في الخريطة">📍 ثبّت المواقع</button><button class="btn bad" onclick="ccDelOpen()" title="احذف كل أماكن دولة (المنشورة والتي في المراجعة)">${ic('trash',16)} احذف دولة</button><input class="inp" id="psearch" placeholder="ابحث عن مكان…" style="max-width:260px" value="${esc(S.pq||'')}" oninput="filterP(this.value)"><span id="psHint" class="small mute"></span>${S.pfOn?pfPanel():''}</div></div>
  ${S.noPh?gphBar():''} <div class="card tbl"><table><thead><tr><th>المكان</th><th>التصنيف</th><th>المشاهدات</th><th>التقييم</th><th></th></tr></thead><tbody id="ptb">
   ${pRows()}
  </tbody></table></div>`};
@@ -1696,6 +1696,51 @@ function edSave(){edKeep();const E=ED;if(!E.n.trim()){toast('اكتب اسم ا�
  const ok=edSaveStore();edApplyRow(E.id);toAppSend({t:'edit',id:E.id,e:EDITS[E.id]});closeM();render(true);
  toast(ok?'تم حفظ التعديل وتحديثه في التطبيق':'تم التحديث في التطبيق، لكن الصور كبيرة ولم تُحفظ على هذا الجهاز')}
 function edReset(){const id=ED.id;delete EDITS[id];edSaveStore();const p=S.places.find(x=>x.id===id);if(p){p.img=p.img0;p.name=p.name0}toAppSend({t:'edit',id,e:null});closeM();render(true);toast('عاد المكان إلى أصله. حدّث صفحة التطبيق لتعود صوره الأصلية')}
+
+/* ---------- 📍 fix published pins (Ahmed 2026-12-04 «حتى الدبوس… معطيني اختيارات القوقل ماب»): a Maps link that is only a name search shows Google's list of options.
+   For every published place of a country: two free IDs-only Text Searches (English name + area + city + country, then Arabic name + city + country).
+   Both give the same first place → the link becomes an exact place link (query_place_id), so the app opens the pin directly.
+   Otherwise Ahmed picks on the small map (Maps Embed, free). Results sync across devices (tk-pins). Changes go to users with «انشر». ---------- */
+let PINS={};try{PINS=JSON.parse(localStorage.getItem('tk-pins')||'{}')||{}}catch(e){}
+const pinSave=()=>{try{localStorage.setItem('tk-pins',JSON.stringify(PINS))}catch(e){}};
+const pinRaw=id=>{try{return document.getElementById('appf').contentWindow.tkRaw(id)}catch(e){return null}};
+const pinHasId=u=>/[?&]query_place_id=/.test(u||'');
+let PINRUN=null;
+function pinSet(id,gid,q){const e=EDITS[id];const ml=gvLink(q,gid);if(e&&!e.pin)e.ml=ml;else EDITS[id]={pin:1,ml};edSaveStore();toAppSend({t:'edit',id,e:EDITS[id]})}
+function pinOpen(cc){S.pinCC=cc||S.pinCC||'KW';S.pinI=0;pinRender()}
+function pinList(){return S.places.filter(p=>(p.cc||'KW')===S.pinCC)}
+function pinRender(){const cs={};S.places.forEach(p=>{const c=p.cc||'KW';cs[c]=(cs[c]||0)+1});const all=pinList();
+ const st=k=>all.filter(p=>(PINS[p.id]||{}).st===k).length,ok=st('ok')+st('man'),pick=all.filter(p=>{const x=PINS[p.id];return x&&(x.st==='pick'||x.st==='none')});
+ const cur=pick[Math.min(S.pinI||0,Math.max(0,pick.length-1))];const R=PINRUN;
+ let mapH='';if(cur&&!R){const x=PINS[cur.id],ids=x.ids||[],i=Math.min(x.i||0,Math.max(0,ids.length-1)),q=ids[i]?'place_id:'+ids[i]:x.q;
+  const src='https://www.google.com/maps/embed/v1/place?key='+encodeURIComponent(window.TK_GM_KEY||'')+'&language=ar&q='+encodeURIComponent(q);
+  mapH=`<div class="card pad" style="margin-top:12px"><div class="row spread"><b>${esc(cur.name)}</b><span class="small mute">${esc(cur.city||'')}</span></div>
+  <p class="small" style="margin:6px 0">${x.st==='none'?'⚠️ لم يجد Google هذا المكان بالاسم. افتحه في خرائط Google وانسخ رابطه في «تعديل»، أو احذفه إذا لم يعد موجوداً.':`🟡 وجد Google ${ids.length} ${ids.length===1?'مكاناً لكن البحثين لم يتفقا عليه':'أماكن'}. هذا ${i+1} من ${ids.length}. هل هذا هو المكان الصحيح؟`}</p>
+  ${window.TK_GM_KEY?`<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="خريطة المكان" style="width:100%;height:260px;border:0;border-radius:12px"></iframe>`:''}
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">${ids.length?`<button class="btn ok" onclick="pinYes('${cur.id}')">${ic('check',14)} هذا هو</button>`:''}${ids.length>1?`<button class="btn" onclick="pinNext('${cur.id}')">المكان التالي</button>`:''}
+  <button class="btn ghost" onclick="S.pinI=((S.pinI||0)+1)%${pick.length};pinRender()">تخطَّ الآن</button><button class="btn ghost" onclick="closeM();editP('${cur.id}')">${ic('edit',14)} تعديل</button><button class="btn ghost bad" onclick="closeM();askDel('p','${cur.id}','${esc(cur.name).replace(/'/g,'')}')">${ic('trash',14)} احذف المكان</button></div></div>`}
+ document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this&&!PINRUN)closeM()"><div class="card" role="dialog" aria-modal="true" style="max-width:640px;max-height:90vh;overflow:auto">
+ <div class="row spread"><h2>📍 تثبيت مواقع الأماكن</h2><button class="btn sm ghost" onclick="${R?'PINRUN.stop=1':'closeM()'}" aria-label="إغلاق">${ic('x',16)}</button></div>
+ <p class="small mute">يبحث في Google عن كل مكان منشور مرتين (بالإنجليزي وبالعربي). إذا اتفق البحثان يُثبَّت الدبوس تلقائياً، فيفتح المكان في الخريطة مباشرة بدل قائمة الخيارات. الباقي تختاره أنت من الخريطة. البحث مجاني. يصل التعديل للمستخدمين بعد «انشر».</p>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><select class="inp" style="width:auto" ${R?'disabled':''} onchange="S.pinCC=this.value;S.pinI=0;pinRender()">${Object.keys(cs).sort((a,b)=>ccName(a).localeCompare(ccName(b),'ar')).map(c=>`<option value="${c}" ${c===S.pinCC?'selected':''}>${esc(ccName(c))} (${cs[c]})</option>`).join('')}</select>
+ ${R?`<button class="btn" onclick="PINRUN.stop=1">إيقاف</button>`:`<button class="btn pri" onclick="pinRun()">${ic('search',14)} ${ok||pick.length?'افحص الباقي':'ابدأ الفحص'}</button>`}</div>
+ <div class="row" style="gap:14px;margin-top:10px;flex-wrap:wrap"><span>✓ مثبّت: <b>${ok}</b></span><span>🟡 يحتاج اختيارك: <b>${pick.length}</b></span><span class="mute">من ${all.length}</span>${R?`<span>جارٍ الفحص ${R.n} / ${R.t}…</span>`:''}</div>
+ ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}</div></div>`}
+function pinYes(id){const x=PINS[id];if(!x||!x.ids||!x.ids.length)return;pinSet(id,x.ids[x.i||0],x.q);PINS[id]={st:'man'};pinSave();toast('تم تثبيت الموقع ✓');pinRender()}
+function pinNext(id){const x=PINS[id];if(!x)return;x.i=((x.i||0)+1)%x.ids.length;pinSave();pinRender()}
+async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL){toast('مفتاح خرائط Google غير متاح في هذه الصفحة');return}
+ const todo=pinList().filter(p=>{const x=PINS[p.id];return !x||x.st==='err'});PINRUN={n:0,t:todo.length,stop:0};pinRender();
+ let Place;try{({Place}=await gvTO(gmLoadA().then(()=>google.maps.importLibrary('places')),20000))}catch(e){PINRUN=null;pinRender();toast('تعذّر تحميل خرائط Google: '+gErr(e));return}
+ const find=async q=>{const r=await gvTO(Place.searchByText({textQuery:q,fields:['id'],maxResultCount:3}),15000);return (r.places||[]).map(x=>x.id)};
+ for(const p of todo){if(PINRUN.stop)break;PINRUN.n++;const a=pinRaw(p.id)||{};if(a.chain){PINS[p.id]={st:'ok',chain:1};continue}
+  const ctyAr=String(p.city||'').split(' · ').pop(),q1=gmRich(a.q||a.en||a.n||p.name,Object.assign({cc:p.cc},a)),q2=[a.n||p.name,ctyAr,ccName(p.cc||'KW')].filter(Boolean).join(' ');
+  try{const i1=await find(q1);await new Promise(z=>setTimeout(z,250));const i2=q2.trim().toLowerCase()!==q1.trim().toLowerCase()?await find(q2):i1;
+   const old=(/[?&]query_place_id=([^&#]+)/.exec(a.ml||'')||[])[1];
+   if(i1.length&&i2.length&&i1[0]===i2[0]){pinSet(p.id,i1[0],q1);PINS[p.id]={st:'ok'}}
+   else{const ids=[...new Set([...(old?[decodeURIComponent(old)]:[]),...i1,...i2])];PINS[p.id]=ids.length?{st:'pick',ids,i:0,q:q1}:{st:'none',ids:[],q:q1}}}
+  catch(e){const m=String((e&&e.message)||e);if(/quota|OVER_QUERY|RESOURCE_EXHAUSTED|429/i.test(m)){PINRUN.err='انتهت حصة Google لليوم، أكمل بكرة.';break}PINS[p.id]={st:'err'}}
+  if(PINRUN.n%5===0){pinSave();pinRender()}await new Promise(z=>setTimeout(z,250))}
+ pinSave();const err=PINRUN.err;PINRUN=null;S.pinI=0;pinRender();if(err)toast(err);else toast('انتهى الفحص')}
 
 /* country → city filter for «الأماكن» (Ahmed, 2026-11-28) */
 const ccName=c=>{const G={KW:'الكويت',SA:'السعودية',AE:'الإمارات',QA:'قطر',BH:'البحرين',OM:'عُمان',TR:'تركيا',AT:'النمسا'};if(G[c])return G[c];try{return new Intl.DisplayNames(['ar'],{type:'region'}).of(c)}catch(e){return c||'أخرى'}};
@@ -2128,7 +2173,7 @@ function adSave(){adKeep();const A=AD,n=A.n.trim();if(!n){toast(L('اكتب اس
  closeM();render(true);toast(DB||ok1?L('أُضيف «'+n+'» ونُشر في التطبيق، ويظهر على كل أجهزتك','«'+n+'» added and published in the app, on all your devices'):L('نُشر في التطبيق لكنه لم يُحفظ على هذا الجهاز','Published in the app but not saved on this device'))}
 
 /* ===== sync all admin decisions online (Ahmed 2026-11-28): same state on phone, iPad, laptop, web ===== */
-const SYNCK=['tk-terms','tk-rev','tk-del','tk-pcat','tk-fresh','tk-newoff','tk-edits','tk-cats','tk-imp','tk-man','tk-users','tk-uph','tk-usage','tk-inbox'];
+const SYNCK=['tk-pins','tk-terms','tk-rev','tk-del','tk-pcat','tk-fresh','tk-newoff','tk-edits','tk-cats','tk-imp','tk-man','tk-users','tk-uph','tk-usage','tk-inbox'];
 /* 2026-12-03: once the review table is in use on this device (tk-rows), tk-rev and tk-imp sync row by row (tools/build.py ROWS), not as st/ files */
 const stRowsK=k=>(k==='tk-rev'||k==='tk-imp')&&(()=>{try{return localStorage.getItem('tk-rows')==='1'}catch(e){return false}})();
 let _stApplying=false,_stT={},_stRl=null,_stPend=false,_stReady={};
