@@ -2828,6 +2828,27 @@
    "name": "2026-12-04.xlsx",
    "country": "Czechia",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Bosnia and Herzegovina/2026-12-04-2.xlsx",
+   "path": "bosnia-and-herzegovina-2026-12-04-904cfa3a.xlsx",
+   "name": "2026-12-04-2.xlsx",
+   "country": "Bosnia and Herzegovina",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-04-trends-2.xlsx",
+   "path": "saudi-arabia-2026-12-04-e2c637b7.xlsx",
+   "name": "2026-12-04-trends-2.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Thailand/2026-12-04-trends.xlsx",
+   "path": "thailand-2026-12-04-7774db24.xlsx",
+   "name": "2026-12-04-trends.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-04"
   }
  ]
 }
