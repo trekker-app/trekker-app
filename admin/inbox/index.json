@@ -2821,6 +2821,13 @@
    "name": "2026-12-04.xlsx",
    "country": "Germany",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Czechia/2026-12-04.xlsx",
+   "path": "czechia-2026-12-04-1dac16f8.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-04"
   }
  ]
 }
