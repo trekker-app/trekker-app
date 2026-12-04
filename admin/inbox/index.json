@@ -3108,6 +3108,27 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Egypt",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-04-gems-own.xlsx",
+   "path": "azerbaijan-2026-12-04-5a5c4d28.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Morocco/2026-12-04-gems-own.xlsx",
+   "path": "morocco-2026-12-04-e87566ef.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Morocco",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Georgia/2026-12-04-gems-own.xlsx",
+   "path": "georgia-2026-12-04-bf687870.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-04"
   }
  ]
 }
