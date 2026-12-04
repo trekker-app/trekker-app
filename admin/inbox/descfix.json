@@ -15654,5 +15654,478 @@
 },
 "im_et_churchofsaintgeorge": {
 "del": 1
+},
+"im_kw_ahmadioiltownheritagearea": {
+"del": 1
+},
+"im_kw_khiranmarina": {
+"del": 1
+},
+"im_kw_alkoutmarina": {
+"del": 1
+},
+"im_kw_fahaheeloldsouq": {
+"del": 1
+},
+"im_kw_fahaheelwaterfront": {
+"del": 1
+},
+"im_kw_failakagreektemplesite": {
+"del": 1
+},
+"im_kw_failakaheritagevillage": {
+"del": 1
+},
+"im_kw_failakaarchaeologicalsites": {
+"del": 1
+},
+"im_kw_farwaniyasouq": {
+"del": 1
+},
+"im_kw_jahrasouq": {
+"del": 1
+},
+"im_kw_hawallielectronicsmarket": {
+"del": 1
+},
+"im_kw_kuwaittextilemarket": {
+"del": 1
+},
+"im_kw_alhamraluxurycenter": {
+"del": 1
+},
+"im_kw_blajatwaterfront": {
+"del": 1
+},
+"im_kw_albustanmall": {
+"del": 1
+},
+"im_kw_surrapark": {
+"del": 1
+},
+"im_kw_kuwaitindustriespridefestivalseason4": {
+"del": 1
+},
+"im_kw_yasminfarm": {
+"del": 1
+},
+"im_kw_alkoutbeach": {
+"del": 1
+},
+"im_kw_q8kartingalkout": {
+"del": 1
+},
+"im_kw_fahaheelpark": {
+"del": 1
+},
+"im_kw_fahaheelfruitvegetablemarket": {
+"del": 1
+},
+"im_kw_habitatmuseum": {
+"del": 1
+},
+"im_kw_beitdickson": {
+"del": 1
+},
+"kw_jon": {
+"del": 1
+},
+"kw_brw": {
+"del": 1
+},
+"kw_republique": {
+"del": 1
+},
+"kw_aventura": {
+"del": 1
+},
+"kw_winterland": {
+"del": 1
+},
+"kw_marinaevent": {
+"del": 1
+},
+"kw_huts": {
+"del": 1
+},
+"kw_teasea": {
+"del": 1
+},
+"kw_rooftop": {
+"del": 1
+},
+"im_kw_souqalwatiya": {
+"n": "سوق الوطية",
+"oldn": "سوق الواتية",
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla",
+"q": "Souq Al Watiya, Kuwait City, Kuwait",
+"oldq": "Souq Al Watiya, Qibla, Kuwait City, الكويت"
+},
+"im_kw_failakaikarossettlement": {
+"n": "موقع إيكاروس الأثري في فيلكا",
+"oldn": "مستوطنة إيكاروس في فيلكا"
+},
+"im_kw_kuwaitzoo": {
+"n": "حديقة الحيوانات",
+"oldn": "حديقة الحيوان الكويتية"
+},
+"im_kw_thepromenademall": {
+"n": "مجمع البروميناد",
+"oldn": "البروميناد مول"
+},
+"im_kw_alqurainmartyrsmuseum": {
+"n": "بيت القرين",
+"oldn": "متحف بيت القرين",
+"city": "القرين",
+"oldcity": "مدينة الكويت",
+"cityEn": "Al Qurain",
+"q": "Al Qurain Martyrs Museum, Al Qurain, Mubarak Al-Kabeer, Kuwait",
+"oldq": "Al Qurain Martyrs Museum, Al Qurain, Kuwait City, الكويت"
+},
+"im_kw_almuthannacomplex": {
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
+},
+"im_kw_kuwaitplanetarium": {
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
+},
+"im_kw_souqalsaffarin": {
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
+},
+"im_kw_souqaltamrkuwait": {
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
+},
+"im_kw_kuwaitmaritimemuseum": {
+"n": "المتحف البحري",
+"oldn": "المتحف البحري الكويتي"
+},
+"im_kw_mahboulabeach": {
+"city": "المهبولة",
+"oldcity": "المنقف",
+"cityEn": "Mahboula"
+},
+"im_kw_alhamratowershoppingcenter": {
+"n": "برج الحمراء ومجمع الحمراء",
+"oldn": "برج ومجمع الحمراء",
+"city": "شرق",
+"oldcity": "Kuwait City (Capital)",
+"cityEn": "Sharq"
+},
+"im_kw_souqsharq": {
+"city": "شرق",
+"oldcity": "Kuwait City (Capital)",
+"cityEn": "Sharq"
+},
+"im_kw_sharqfishmarket": {
+"n": "سوق السمك في سوق شرق",
+"oldn": "سوق السمك في شرق",
+"city": "شرق",
+"oldcity": "Kuwait City (Capital)",
+"cityEn": "Sharq"
+},
+"im_kw_libeirut": {
+"city": "المرقاب",
+"oldcity": "Kuwait City (Capital)",
+"cityEn": "Mirqab"
+},
+"im_kw_alsoorloungelachocolateriedekuwait": {
+"city": "المرقاب",
+"oldcity": "Kuwait City (Capital)",
+"cityEn": "Mirqab"
+},
+"im_kw_baitahmed": {
+"city": "مدينة الكويت",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Kuwait City"
+},
+"im_kw_habibrestaurant": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_harouncaferestaurant": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_naanaacafe": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_hoshbuyaqoub": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_hallelcafesafatsquare": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_luqaimatkaifak": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_alrumaihsamboosa": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_burmarestaurant": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_mubarakitorestaurant": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_tafaseel": {
+"city": "القبلة",
+"oldcity": "Kuwait City (Al Asimah)",
+"cityEn": "Qibla"
+},
+"im_kw_albarrakcomplexabayabasement": {
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_floislandmessilahbeach": {
+"city": "المسيلة",
+"oldcity": "Mubarak Al Kabeer",
+"cityEn": "Messila"
+},
+"im_kw_trampomurouj": {
+"city": "صبحان",
+"oldcity": "Mubarak Al Kabeer",
+"cityEn": "Sabhan"
+},
+"im_kw_o3ozoneindoorskydiving": {
+"city": "صباح السالم",
+"oldcity": "Mubarak Al Kabeer",
+"cityEn": "Sabah Al Salem"
+},
+"im_kw_funquestworld": {
+"city": "المسيلة",
+"oldcity": "Mubarak Al Kabeer",
+"cityEn": "Messila"
+},
+"im_kw_alkhiranmall": {
+"city": "الخيران",
+"oldcity": "الأحمدي",
+"cityEn": "Al Khiran"
+},
+"im_kw_thegatemall": {
+"city": "العقيلة",
+"oldcity": "الأحمدي",
+"cityEn": "Egaila"
+},
+"im_kw_fintasbeach": {
+"city": "الفنطاس",
+"oldcity": "الأحمدي",
+"cityEn": "Fintas"
+},
+"im_kw_fintaspark": {
+"city": "الفنطاس",
+"oldcity": "الأحمدي",
+"cityEn": "Fintas"
+},
+"im_kw_madisonheigtheavenues": {
+"city": "الري",
+"oldcity": "الفروانية",
+"cityEn": "Al Rai"
+},
+"im_kw_amitinouratheavenues": {
+"city": "الري",
+"oldcity": "الفروانية",
+"cityEn": "Al Rai"
+},
+"im_kw_voxcinemastheavenues": {
+"city": "الري",
+"oldcity": "الفروانية",
+"cityEn": "Al Rai"
+},
+"im_kw_superparktheavenues": {
+"city": "الري",
+"oldcity": "الفروانية",
+"cityEn": "Al Rai"
+},
+"im_kw_tekzonetheavenues": {
+"city": "الري",
+"oldcity": "الفروانية",
+"cityEn": "Al Rai"
+},
+"im_kw_zahrawalkingtrack": {
+"city": "الزهراء",
+"oldcity": "حولي",
+"cityEn": "Al Zahra"
+},
+"im_kw_kuwaitinternationalfairground": {
+"city": "مشرف",
+"oldcity": "حولي",
+"cityEn": "Mishref"
+},
+"im_kw_bbtplayground": {
+"city": "الجابرية",
+"oldcity": "حولي",
+"cityEn": "Jabriya"
+},
+"im_kw_alhashemiii": {
+"n": "سفينة الهاشمي 2",
+"oldn": "الهاشمي الثاني",
+"city": "سلوى",
+"oldcity": "حولي",
+"cityEn": "Salwa"
+},
+"im_kw_tareqrajabmuseum": {
+"city": "الجابرية",
+"oldcity": "حولي",
+"cityEn": "Jabriya"
+},
+"im_kw_aventuramall": {
+"n": "مجمع أفنتورا",
+"oldn": "أفينتورا مول",
+"city": "مدينة جابر الأحمد",
+"oldcity": "Capital",
+"cityEn": "Jaber Al Ahmad City"
+},
+"im_kw_jimmyssmashburgershuwaikh": {
+"city": "الشويخ الصناعية",
+"oldcity": "Capital",
+"cityEn": "Shuwaikh Industrial"
+},
+"im_kw_freejswaelehmubarakiya": {
+"n": "مطعم فريج صويلح - المباركية",
+"oldn": "فريج صويلح المباركية",
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_saifmarzouqalshamlanmuseum": {
+"city": "الدعية",
+"oldcity": "Capital",
+"cityEn": "Daiya"
+},
+"im_kw_historicalvintageandclassiccarsmuseum": {
+"city": "الشويخ الصناعية",
+"oldcity": "Capital",
+"cityEn": "Shuwaikh Industrial"
+},
+"im_kw_sheikhmubarakkiosk": {
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_amricaniculturalcentre": {
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_baitalbadr": {
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_saduhouse": {
+"city": "القبلة",
+"oldcity": "Capital",
+"cityEn": "Qibla"
+},
+"im_kw_souqaljumaafridaymarket": {
+"city": "الري",
+"oldcity": "Al Rai",
+"cityEn": "Al Rai"
+},
+"im_kw_souqalharim": {
+"city": "القبلة",
+"oldcity": "Al Qibla",
+"cityEn": "Qibla"
+},
+"im_kw_souqalmaseel": {
+"city": "القبلة",
+"oldcity": "Al Qibla",
+"cityEn": "Qibla"
+},
+"im_kw_alfordacentralfruitvegetablemarket": {
+"city": "الصليبية",
+"oldcity": "Sulaibiya",
+"cityEn": "Sulaibiya"
+},
+"im_kw_safatsquare": {
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
+},
+"im_kw_movenpickhotelresortalbidaakuwait": {
+"city": "البدع",
+"oldcity": "السالمية",
+"cityEn": "Al Bidaa"
+},
+"im_kw_jumeirahmessilahbeachhotelspa": {
+"city": "المسيلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Messila"
+},
+"im_kw_grandhyattkuwait": {
+"city": "الري",
+"oldcity": "مدينة الكويت",
+"cityEn": "Al Rai"
+},
+"im_kw_hiltongardeninnkuwait": {
+"city": "الفروانية",
+"oldcity": "مدينة الكويت",
+"cityEn": "Farwaniya"
+},
+"im_kw_fourpointsbysheratonkuwait": {
+"city": "شرق",
+"oldcity": "مدينة الكويت",
+"cityEn": "Sharq"
+},
+"im_kw_fourseasonshotelkuwaitatburjalshaya": {
+"city": "المرقاب",
+"oldcity": "مدينة الكويت",
+"cityEn": "Mirqab"
+},
+"im_kw_onesharq": {
+"city": "شرق",
+"oldcity": "مدينة الكويت",
+"cityEn": "Sharq"
+},
+"im_kw_mughalmahal": {
+"city": "شرق",
+"oldcity": "مدينة الكويت",
+"cityEn": "Sharq"
+},
+"im_kw_darhamad": {
+"city": "شرق",
+"oldcity": "مدينة الكويت",
+"cityEn": "Sharq"
+},
+"im_kw_ummalmaradimisland": {
+"city": "جزر الكويت الجنوبية",
+"oldcity": "الأحمدي",
+"cityEn": "Southern islands"
+},
+"im_kw_qaruhisland": {
+"city": "جزر الكويت الجنوبية",
+"oldcity": "الأحمدي",
+"cityEn": "Southern islands"
+},
+"im_kw_kubbarisland": {
+"city": "جزر الكويت الجنوبية",
+"oldcity": "الأحمدي",
+"cityEn": "Southern islands"
 }
 }
