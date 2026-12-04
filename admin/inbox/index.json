@@ -3143,6 +3143,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "Thailand",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Morocco/2026-12-04-gems-own-redo.xlsx",
+   "path": "morocco-2026-12-04-redo-fab52ec7.xlsx",
+   "name": "2026-12-04-gems-own-redo.xlsx",
+   "country": "Morocco",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Azerbaijan/2026-12-04-gems-own-redo.xlsx",
+   "path": "azerbaijan-2026-12-04-redo-f5b8915c.xlsx",
+   "name": "2026-12-04-gems-own-redo.xlsx",
+   "country": "Azerbaijan",
+   "date": "2026-12-04"
   }
  ]
 }

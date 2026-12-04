@@ -198,6 +198,7 @@ NOTES = r"""
 """
 GLASS = r"""
 <style id="tkglass">
+/* 2026-12-04 review: keep «رفض» well away from «موافقة ونشر» on phones */@media (max-width:700px){.rvrej{margin-top:22px!important;margin-inline-start:auto!important}}
 /* 2026-12-03 (Ahmed «سو الويب قلاس ستايل»): frosted-glass look for the whole admin, light + dark. */
 :root{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.66);--glb:rgba(255,255,255,.78);--glh:rgba(255,255,255,.95);--gls:0 10px 34px rgba(15,23,42,.08);--glside:rgba(15,23,42,.86);
  --glbg:radial-gradient(900px 600px at 100% -10%,rgba(29,95,180,.20),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(201,180,138,.22),transparent 60%),radial-gradient(900px 700px at 60% 110%,rgba(124,58,237,.12),transparent 60%),#eef1f6}
