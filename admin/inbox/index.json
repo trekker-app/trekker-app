@@ -2814,6 +2814,13 @@
    "name": "2026-12-04-gulf.xlsx",
    "country": "United Arab Emirates",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Germany/2026-12-04.xlsx",
+   "path": "germany-2026-12-04-79e6e442.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Germany",
+   "date": "2026-12-04"
   }
  ]
 }
