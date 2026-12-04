@@ -2723,6 +2723,20 @@
    "country": "Uzbekistan",
    "date": "2026-12-04",
    "v": "ff4c4582"
+  },
+  {
+   "id": "pf:Georgia/2026-12-04.xlsx",
+   "path": "georgia-2026-12-04-5fa78280.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-04-gulf.xlsx",
+   "path": "kuwait-2026-12-04-26970bb6.xlsx",
+   "name": "2026-12-04-gulf.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-04"
   }
  ]
 }
