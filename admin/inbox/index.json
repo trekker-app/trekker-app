@@ -3213,6 +3213,13 @@
    "name": "2026-12-04-trends-2.xlsx",
    "country": "Thailand",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Switzerland/2026-12-04-gems-own.xlsx",
+   "path": "switzerland-2026-12-04-259c6df7.xlsx",
+   "name": "2026-12-04-gems-own.xlsx",
+   "country": "Switzerland",
+   "date": "2026-12-04"
   }
  ]
 }
