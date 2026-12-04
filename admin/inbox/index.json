@@ -3087,6 +3087,20 @@
    "name": "2026-12-04-gems-own.xlsx",
    "country": "United Kingdom",
    "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-04-trends-3.xlsx",
+   "path": "saudi-arabia-2026-12-04-60ba6eee.xlsx",
+   "name": "2026-12-04-trends-3.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "pf:Singapore/2026-12-04.xlsx",
+   "path": "singapore-2026-12-04-95252042.xlsx",
+   "name": "2026-12-04.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-04"
   }
  ]
 }
