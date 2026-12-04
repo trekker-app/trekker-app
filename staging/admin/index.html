@@ -2759,6 +2759,9 @@ html:has(#mmenu.on),html:has(#mmenu.on) body{overflow:hidden!important;overscrol
 .seg button.on{background:#fff!important;color:#0f172a!important;box-shadow:0 2px 8px rgba(15,23,42,.12)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:rgba(201,180,138,.24)!important;color:#fff!important}}
 :root[data-theme="dark"] .seg button.on{background:rgba(201,180,138,.24)!important;color:#fff!important}
+
+/* 2026-12-04 Ahmed «ليش في بار للتحريك»: hide the scrollbar inside the menu sheet (it still scrolls if needed) */
+#mmenu .mm{scrollbar-width:none;-ms-overflow-style:none}#mmenu .mm::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
 
 <script>
