@@ -41,10 +41,12 @@ select{margin-bottom:10px}
 .t-new{background:#2a2a30;color:#ccc}.t-review{background:#3a3320;color:var(--g)}.t-trend{background:var(--g);color:#000;font-weight:700}.t-exists{background:#1d2b22;color:#8fd19e}.t-unclear{background:#2b1d1d;color:#e59a9a}
 .run{padding:0 14px 12px}.run .go{width:100%}.rn{font-size:12.5px;color:var(--g);border:1px solid #3a3320;border-radius:12px;padding:9px 12px;text-align:center}
 .rt{margin-top:6px;background:none;border:1px solid #3a3320;color:var(--g);border-radius:10px;padding:4px 10px;font-size:12px}
+.no{display:inline-block;min-width:34px;color:var(--g);font-weight:800;font-size:12px;direction:ltr}
 .gh{margin:14px 16px 8px;font-size:13px;font-weight:700;color:var(--m)}
 .gd summary{cursor:pointer;list-style:none}.gd summary::before{content:"▸ "}.gd[open] summary::before{content:"▾ "}
 .row .ok{color:#8fd19e;font-size:12px;margin-top:4px}
 .ov{display:inline-block;margin-top:8px;border:1px solid #3a3320;color:var(--g);border-radius:10px;padding:5px 12px;font-size:12.5px;text-decoration:none}
+.rt.ig{color:var(--m);border-color:var(--l)}
 .nm{display:flex;gap:6px;margin-top:7px}.nm input{padding:7px 10px;font-size:13px}.nm .rt{margin:0;flex:none}
 .empty{text-align:center;color:var(--m);padding:40px 20px;font-size:14px}
 .setup{padding:30px 20px;text-align:center}
@@ -122,12 +124,12 @@ function setup(msg){document.body.className='list';
     try{await rpc('tk_link_list',{k,only_new:true}); setKey(k); list();}catch(err){$('#e').textContent=err.message;$('#s').disabled=false}};
 }
 /* results grouped (Ahmed 2026-12-05: «ليش ما ادري بالنتيجه؟»): needs-a-name first, then waiting, then done (folded) */
-function rowNew(r){return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.url&&!/instagram\.com/.test(r.url)&&r.status==='new'&&r.media_st!=='ok'?`<button class="rt" data-id="${+r.id}" data-u="${esc(r.url)}">⟳ نزّل الفيديو مرة ثانية</button>`:''}${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`}
-function rowDone(r){const c=+r.places||0;return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):''))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>
+function rowNew(r){return `<div class="row"><div class="a"><b><span class="no">#${+r.id}</span> ${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.url&&!/instagram\.com/.test(r.url)&&r.status==='new'&&r.media_st!=='ok'?`<button class="rt" data-id="${+r.id}" data-u="${esc(r.url)}">⟳ نزّل الفيديو مرة ثانية</button>`:''}${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`}
+function rowDone(r){const c=+r.places||0;return `<div class="row"><div class="a"><b><span class="no">#${+r.id}</span> ${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):''))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>
   <div class="ok">${r.status==='exists'?'✓ المكان موجود عندنا من قبل':`✓ أخذت ${c>1?c+' أماكن':'المكان'} وانضاف للمراجعة`}</div>${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:''}</div>`}
-function rowUnclear(r){return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${r.country?arName(r.country):'بدون دولة'}</b><span class="tag t-unclear">ما انعرف المكان</span></div>
+function rowUnclear(r){return `<div class="row"><div class="a"><b><span class="no">#${+r.id}</span> ${r.country?flag(r.country)+' ':''}${r.country?arName(r.country):'بدون دولة'}</b><span class="tag t-unclear">ما انعرف المكان</span></div>
   ${r.place?`<div class="n" style="color:var(--t)">قريت من الفيديو: <b>${esc(r.place)}</b></div>`:''}<div class="n">${r.place?'بس ما لقيته بالبحث. صحّح الاسم أو اكتبه مع المدينة وأدوره مرة ثانية بقوقل ماب وأوبن ستريت ماب.':'ما قدرت أعرف المكان من الفيديو. اكتب اسمه (والمدينة إذا تعرفها) وأدوره بقوقل ماب وأوبن ستريت ماب.'}</div>
-  <div class="nm"><input id="nm${+r.id}" placeholder="مثلًا: كافيه X، حطين، الرياض"><button class="rt" data-nm="${+r.id}">دوّره</button></div>
+  <div class="nm"><input id="nm${+r.id}" placeholder="مثلًا: كافيه X، حطين، الرياض"><button class="rt" data-nm="${+r.id}">دوّره</button><button class="rt ig" data-ig="${+r.id}">تجاهل</button></div>
   ${r.url&&/^https:\/\//.test(r.url)?`<a class="ov" href="${esc(r.url)}">▶ افتح الفيديو</a>`:'<span class="u">📎 ملفات من الاستوديو (انمسحت بعد التحليل)</span>'}</div>`}
 function groups(rows){
   const un=rows.filter(r=>r.status==='unclear'), nw=rows.filter(r=>r.status==='new'), dn=rows.filter(r=>r.status!=='unclear'&&r.status!=='new');
@@ -166,6 +168,9 @@ async function list(){document.body.className='list';
   <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
   ${rows.length?groups(rows):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
   document.querySelectorAll('.rt[data-id]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='ينزل…';NAT.media(b.dataset.id,key().toLowerCase().replace(/[^0-9a-f]/g,''),b.dataset.u)});
+  /* «تجاهل» (Ahmed 2026-12-05): he doesn't know the place either → remove the link from his list */
+  document.querySelectorAll('[data-ig]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='…';
+    try{await rpc('tk_link_del',{k:key(),link_id:+b.dataset.ig}); list()}catch(err){b.disabled=false;b.textContent='تجاهل'}});
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.nm,inp=$('#nm'+id),v=inp.value.trim(); if(!v){inp.focus();return}
     b.disabled=true;b.textContent='…';
     try{await rpc('tk_link_name',{k:key(),link_id:id,n:v}); try{await rpc('tk_run_ask',{k:key()})}catch(e){} list()}catch(err){b.disabled=false;b.textContent='دوّره';inp.value='';inp.placeholder=/function|schema/.test(err.message)?'لازم ملف SQL رقم 6 ينشغل':err.message}});
