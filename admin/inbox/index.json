@@ -3584,6 +3584,41 @@
    "name": "2026-12-05.xlsx",
    "country": "Lebanon",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Bahrain/2026-12-06-trends.xlsx",
+   "path": "bahrain-2026-12-06-5420d336.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Bahrain",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Jordan/2026-12-06-trends.xlsx",
+   "path": "jordan-2026-12-06-dfb6c884.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Jordan",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-06-trends.xlsx",
+   "path": "kuwait-2026-12-06-703a3b8d.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Qatar/2026-12-06-trends.xlsx",
+   "path": "qatar-2026-12-06-fde8ec46.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-06-trends.xlsx",
+   "path": "saudi-arabia-2026-12-06-b9a50a79.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-06"
   }
  ]
 }

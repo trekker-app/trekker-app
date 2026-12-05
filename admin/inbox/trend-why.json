@@ -92,6 +92,33 @@
 "kind": "article"
 },
 {
+"cc": "BH",
+"en": "Black Stripe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.naboo.app/en-ca/explorer/houses/black-stripe-manama",
+"kind": "article"
+},
+{
+"cc": "BH",
+"en": "Café Lilou",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.bahrain.com/en/lilou",
+"kind": "article"
+},
+{
+"cc": "BH",
+"en": "PRO",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://es.restaurantguru.com/PRO-Manama",
+"kind": "article"
+},
+{
 "cc": "FR",
 "en": "Ritz Paris",
 "why": "seen in Ahmed's shared video",
@@ -606,10 +633,28 @@
 },
 {
 "cc": "KW",
+"en": "Oban Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Safir Camp",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Samoon Mudawar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -638,6 +683,51 @@
 "src": "Times of Oman (ONA)",
 "date": "2026-11-25",
 "url": "https://timesofoman.com/article/179594-muttrah-teleferik-project-officially-opened",
+"kind": "article"
+},
+{
+"cc": "QA",
+"en": "Belhambar Qatari Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://wanderlog.com/place/details/5897354/belhambar-qatari-restaurant",
+"kind": "article"
+},
+{
+"cc": "QA",
+"en": "Folium Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "QA",
+"en": "Kamaji",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "QA",
+"en": "Rusk Artisanal Bakery",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://wanderlog.com/place/details/1410867/rusk-artisanal-bakery",
+"kind": "article"
+},
+{
+"cc": "QA",
+"en": "Sasso West Walk",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.opentable.com/r/sasso-west-walk-doha",
 "kind": "article"
 },
 {
@@ -701,6 +791,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.kupi.com/en/explore/saudi-arabia/jeddah/atelier-la-vie-center",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Avola Roastery",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "",
 "kind": "article"
 },
 {
@@ -795,11 +894,29 @@
 },
 {
 "cc": "SA",
+"en": "Eski Kahve",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Fabulous Restaurant",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://wanderlog.com/place/details/8035348/fabulous-restaurant",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Huge Zone",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "https://hugezone-sa.com/KRNqERn",
 "kind": "article"
 },
 {
@@ -894,6 +1011,15 @@
 },
 {
 "cc": "SA",
+"en": "Mahd Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Maman",
 "why": "Riyadh food creator video, Persian dining recommendation",
 "src": "Ahmed (social video)",
@@ -948,6 +1074,15 @@
 },
 {
 "cc": "SA",
+"en": "NAC Hittin",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://restaurantguru.com/NAC-Riyadh-nak-Riyadh",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Omo Omo",
 "why": "featured in Riyadh '10 trending cafes and restaurants' video (multiple branches)",
 "src": "Ahmed (social video)",
@@ -962,6 +1097,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Parker's",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://sa.gaultmillau.com/en/restaurants/parker-s",
 "kind": "article"
 },
 {
@@ -1020,6 +1164,15 @@
 },
 {
 "cc": "SA",
+"en": "Samouli Lab",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Sculpture Café",
 "why": "in «Jeddah food trends» video (Ahmed's link 48)",
 "src": "Ahmed (social video)",
@@ -1042,6 +1195,15 @@
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Shayan Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1143,6 +1305,16 @@
 "date": "2026-12-02",
 "url": "https://www.arabnews.com/corporate-and-sponsored-content/cenomi-centers-hosts-grand-opening-of-u-walk-jeddah-2462901",
 "kind": "article"
+},
+{
+"cc": "SA",
+"en": "Wadi Walk",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article",
+"soon": 1
 },
 {
 "cc": "SA",
