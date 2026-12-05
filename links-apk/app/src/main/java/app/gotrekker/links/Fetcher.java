@@ -97,20 +97,22 @@ final class Fetcher {
                     }
                     if (got[0] == null && got.length > 2 && got[2] != null) {
                         /* Ahmed 2026-12-05 «اذا الفيديو صور؟»: TikTok photo post → upload every picture */
-                        int n = 0;
+                        int n = 0, tried = 0; String err = "";
                         for (String iu : got[2].split("\n")) {
                             if (iu.trim().isEmpty()) continue;
+                            tried++;
                             try { paths.add(upload(key, id + "-p" + String.format(java.util.Locale.US, "%02d", ++n) + ".jpg", toJpeg(get(unesc(iu.trim()), url)), "image/jpeg")); }
-                            catch (Throwable ignored) { }
+                            catch (Throwable e) { err = String.valueOf(e.getMessage()).replaceAll("https?://\\S+", "url"); if (err.length() > 60) err = err.substring(0, 60); }
                         }
+                        igDiag = "[tt photo imgs=" + tried + " up=" + paths.size() + (err.isEmpty() ? "" : " e=" + err) + "]";
                         if (!paths.isEmpty()) {
-                            report(key, id, paths, "ok", cap);
+                            report(key, id, paths, "ok", paths.size() < tried ? (cap == null ? "" : cap + " ") + igDiag : cap);
                             toast(app, "✓ انرفعت " + paths.size() + " صورة، الايجنت بيحللها بأقرب تشغيلة");
                             if (after != null) new Handler(Looper.getMainLooper()).post(after);
                             return;
                         }
                     }
-                    if (got[0] == null) { report(key, id, paths, "fail", igDiag == null ? cap : (cap == null ? "" : cap + " ") + igDiag); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
+                    if (got[0] == null) { report(key, id, paths, "fail", igDiag == null ? cap : (cap == null ? "" : cap + " ") + igDiag); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : got.length > 2 && got[2] != null ? "انحفظ اللنك، بس تيك توك ما عطاني الصور. احفظ الصور (⋯ ← حفظ) وشاركها هني من الاستوديو" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                     byte[] b = get(got[0], url);
                     paths.addAll(putVideo(app, key, id + "-1", b));
                 }
@@ -241,6 +243,20 @@ final class Fetcher {
         String imgs = null;
         if (finalUrl.contains("tiktok.com")) {
             imgs = tikTokImages(html);
+            if (imgs == null) imgs = imagesRx(html);
+            boolean photo = finalUrl.contains("/photo/");
+            if (imgs == null && photo) {
+                /* photo pages often come without the data: ask TikTok's item API, then fall back to the cover picture */
+                String pid = first(finalUrl, "/photo/(\\d+)");
+                if (pid != null) try { imgs = imagesRx(page("https://www.tiktok.com/api/item/detail/?itemId=" + pid + "&aid=1988")[1]); } catch (Exception ignored) { }
+                if (imgs == null) { String og = meta(html, "og:image"); if (og != null) imgs = og + "\n"; }
+                if (imgs == null && pid != null) try {
+                    String oe = page("https://www.tiktok.com/oembed?url=" + java.net.URLEncoder.encode(finalUrl, "UTF-8"))[1];
+                    String th = first(oe, "\"thumbnail_url\":\"([^\"]+)\"");
+                    if (th != null) imgs = th + "\n";
+                } catch (Exception ignored) { }
+                if (imgs == null) imgs = "";   // photo post but no pictures found: say so instead of trying a music track as video
+            }
             v = imgs != null ? null : smallestTikTok(html);
             if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
             String d = first(html, "\"desc\":\"([^\"]{3,})\"");
@@ -285,6 +301,18 @@ final class Fetcher {
             }
             return b.length() == 0 ? null : b.toString();
         } catch (Exception e) { return null; }
+    }
+
+    /** picture links of a photo post found anywhere in a page / API answer (first link of each urlList after "imagePost") */
+    static String imagesRx(String txt) {
+        if (txt == null) return null;
+        int at = txt.indexOf("\"imagePost\"");
+        if (at < 0) return null;
+        String seg = txt.substring(at, Math.min(txt.length(), at + 120000));
+        Matcher m = Pattern.compile("\"imageURL\":\\{\"urlList\":\\[\"((?:[^\"\\\\]|\\\\.)+)\"").matcher(seg);
+        StringBuilder b = new StringBuilder(); int n = 0;
+        while (m.find() && n < 35) { b.append(m.group(1)).append('\n'); n++; }
+        return b.length() == 0 ? null : b.toString();
     }
 
     /** any picture (jpeg/png/webp/heic) → JPEG, at most 1080 px wide, so the analysis can read it */
