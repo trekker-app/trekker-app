@@ -516,11 +516,38 @@
 },
 {
 "cc": "KW",
+"en": "CAF",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.tamdeen.com/portfolio/caf",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Cro Bakery & Cafe",
 "why": "shown in Ahmed's shared social video(s) (Trekker Links #90)",
 "src": "Ahmed (social video)",
 "date": "2026-12-04",
 "url": "https://deliveroo.com.kw/en/menu/Kuwait/mishref/cro-bakery-and-cafe-mishref",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Details Perfumes",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "El Terra",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -597,6 +624,15 @@
 },
 {
 "cc": "KW",
+"en": "Late Rooftop",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Luqaimat Kaifak",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
@@ -611,6 +647,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Mukha Rooftop",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.lonelyplanet.com/kuwait/kuwait-city/nightlife/mukha/a/poi-dri/1607929/361091",
 "kind": "article"
 },
 {
@@ -642,6 +687,15 @@
 },
 {
 "cc": "KW",
+"en": "Pero Rooftop",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Safir Camp",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -652,6 +706,15 @@
 {
 "cc": "KW",
 "en": "Samoon Mudawar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Sway Kuwait",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -750,6 +813,24 @@
 },
 {
 "cc": "SA",
+"en": "Al Bujairi Terrace",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.visitsaudi.com/en/see-do/destinations/riyadh/diriyah",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Al Ghadir Walkway",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Al Jood Sweets",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 42)",
 "src": "Ahmed (social video)",
@@ -786,6 +867,15 @@
 },
 {
 "cc": "SA",
+"en": "Asl Al Lulua",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Atelier La Vie",
 "why": "featured as one of the top Jeddah dining/café complexes in a video Ahmed shared (link 53, alongside Jeddah Yacht Club, City Yard, The Boulevard, Sky Walk, Le Prestige)",
 "src": "Ahmed (social video)",
@@ -799,6 +889,24 @@
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-04",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "BK Garden",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Bag Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -840,6 +948,42 @@
 },
 {
 "cc": "SA",
+"en": "Behind Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Belong",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Bi Karam",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Blu Pizza",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Boulevard Flowers",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -854,6 +998,24 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.arabnews.pk/node/2334846",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Chef's Burger",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Coffeum",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-04",
+"url": "",
 "kind": "article"
 },
 {
@@ -876,11 +1038,38 @@
 },
 {
 "cc": "SA",
+"en": "Dakkat Nakhl",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Dash Food Truck",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Deerah Winter",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://alriyadh.gov.sa/en/news/riyadh-news-341",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Diriyah Sports Track",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -912,11 +1101,56 @@
 },
 {
 "cc": "SA",
+"en": "Finding Sushi",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Habatain Shawarma",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Hanoverian",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Haru",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Huge Zone",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-04",
 "url": "https://hugezone-sa.com/KRNqERn",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Jade Room",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -948,11 +1182,38 @@
 },
 {
 "cc": "SA",
+"en": "Jon & Vinny's",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Jubbah Rock Art Site",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://whc.unesco.org/en/list/1472",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Kashtat Tawla",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Kayf Al Mazraa",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -993,11 +1254,56 @@
 },
 {
 "cc": "SA",
+"en": "Kintan",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Krew",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Kuuru",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Latisha Specialty Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Laysen Valley",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.factmagazines.com/saudi-arabia/riyadh-saudi-arabia/things-to-do-riyadh-saudi-arabia/the-ultimate-guide-to-laysen-valley-cafes-cuisines-and-concept-stores",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Lunch Room",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1012,6 +1318,24 @@
 {
 "cc": "SA",
 "en": "Mahd Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Malfa",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Mama's Focaccia",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -1092,6 +1416,24 @@
 },
 {
 "cc": "SA",
+"en": "Opinion",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Out of Line",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Oven & Cheese",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
@@ -1110,10 +1452,28 @@
 },
 {
 "cc": "SA",
+"en": "Peak Up Burger",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Pencil",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Qamar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1164,10 +1524,28 @@
 },
 {
 "cc": "SA",
+"en": "Samar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Samouli Lab",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-04",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "San Carlo",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1209,6 +1587,24 @@
 },
 {
 "cc": "SA",
+"en": "Shogun",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Signature Juices",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-02",
+"url": "https://franarabia.com/franchises/signature-juices",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Sikkat Al Atima (Riyadh Street Food Alley)",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1232,6 +1628,24 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://en.wikipedia.org/wiki/Six_Flags_Qiddiya",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Smokey Beards Q",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Society",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1263,6 +1677,15 @@
 },
 {
 "cc": "SA",
+"en": "Steak Station",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Sukkar Al Mathaq Sweets",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 40)",
 "src": "Ahmed (social video)",
@@ -1290,11 +1713,29 @@
 },
 {
 "cc": "SA",
+"en": "The Pal",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "The Village Mall",
 "why": "listed among Jeddah's most beautiful malls (Ahmed's link 46)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.hamat.sa/en/the-village-mall",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Tokyo",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1308,6 +1749,24 @@
 },
 {
 "cc": "SA",
+"en": "Umm Sharif",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Wadi Hanifa (Irqah)",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://en.wikipedia.org/wiki/Wadi_Hanifa",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Wadi Walk",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1315,6 +1774,15 @@
 "url": "",
 "kind": "article",
 "soon": 1
+},
+{
+"cc": "SA",
+"en": "Wallpaper Pizza",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
 },
 {
 "cc": "SA",
