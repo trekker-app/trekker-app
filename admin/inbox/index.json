@@ -3493,6 +3493,20 @@
    "name": "2026-12-05.xlsx",
    "country": "United States",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Oman/2026-12-05-trends.xlsx",
+   "path": "oman-2026-12-05-d4eb2f7e.xlsx",
+   "name": "2026-12-05-trends.xlsx",
+   "country": "Oman",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Thailand/2026-12-05.xlsx",
+   "path": "thailand-2026-12-05-1b7f4e4d.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-05"
   }
  ]
 }
