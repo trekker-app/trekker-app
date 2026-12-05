@@ -3479,6 +3479,13 @@
    "name": "2026-12-05-gulf.xlsx",
    "country": "Oman",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Spain/2026-12-05.xlsx",
+   "path": "spain-2026-12-05-97752fc8.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Spain",
+   "date": "2026-12-05"
   }
  ]
 }
