@@ -741,11 +741,110 @@
 },
 {
 "cc": "OM",
+"en": "ARAM Café",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://restaurantguru.com/ARAM-Muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Asia Kitchen",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Cliff Café Jabal Shams",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://wanderlog.com/place/details/8657220/cliff-café",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Cliff Deck Muscat Bay",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://restaurantguru.com/Cliff-Deck-Muscat-2",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Mesa Mutrah",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Muttrah Cable Car (Muttrah Teleferik)",
 "why": "officially opened 24-25 Nov 2026 with a 'large turnout from residents, citizens and tourists'; earlier viral video of trial cabins",
 "src": "Times of Oman (ONA)",
 "date": "2026-11-25",
 "url": "https://timesofoman.com/article/179594-muttrah-teleferik-project-officially-opened",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Ronit Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Rozna Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://curlytales.com/relish-traditional-omani-food-at-rozna-a-beautiful-restaurant-in-muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Shajar Café",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Si Breeze",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "The St. Regis Al Mouj Muscat Resort",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.marriott.com/en-us/hotels/mctxr-the-st-regis-al-mouj-muscat-resort",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "W Muscat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.marriott.com/hotels/travel/mctwh/",
 "kind": "article"
 },
 {

@@ -3626,6 +3626,27 @@
    "name": "2026-12-06.xlsx",
    "country": "Maldives",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-06-trends-2.xlsx",
+   "path": "kuwait-2026-12-06-94f485f7.xlsx",
+   "name": "2026-12-06-trends-2.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-06-trends-2.xlsx",
+   "path": "saudi-arabia-2026-12-06-dd075433.xlsx",
+   "name": "2026-12-06-trends-2.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Singapore/2026-12-06.xlsx",
+   "path": "singapore-2026-12-06-50ad0024.xlsx",
+   "name": "2026-12-06.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-06"
   }
  ]
 }
