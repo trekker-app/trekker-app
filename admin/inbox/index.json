@@ -3528,6 +3528,20 @@
    "name": "2026-12-05.xlsx",
    "country": "Russia",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Germany/2026-12-05.xlsx",
+   "path": "germany-2026-12-05-5cf1a8ed.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Germany",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-05-gulf.xlsx",
+   "path": "saudi-arabia-2026-12-05-ecf3997a.xlsx",
+   "name": "2026-12-05-gulf.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-05"
   }
  ]
 }
