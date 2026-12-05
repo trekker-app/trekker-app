@@ -741,6 +741,15 @@
 },
 {
 "cc": "OM",
+"en": "A'Raya",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=A%27Raya+Muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "ARAM Café",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -750,11 +759,65 @@
 },
 {
 "cc": "OM",
+"en": "Al Bustan Palace",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Al+Bustan+Palace",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Khuwair Square",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://timesofoman.com/article/158440-khuwair-square-project-inaugurated-in-muscats-ministries-district",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Mirani Fort",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.omanobserver.om/article/1151867/oman/tourism/al-mirani-fort-in-muscat-opens-to-visitors",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Qurum Beach",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.omantourism.gov.om",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Alila Jabal Akhdar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Alila+Jabal+Akhdar",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Asia Kitchen",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "City Centre Muscat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://en.wikipedia.org/wiki/Muscat_City_Centre",
 "kind": "article"
 },
 {
@@ -777,11 +840,65 @@
 },
 {
 "cc": "OM",
+"en": "Daymaniyat Islands",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Daymaniyat+Islands",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Dukanah Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.happycow.net/reviews/dukanah-cafe-muscat-265797",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Jumeirah Muscat Bay",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.jumeirah.com/en/stay/muscat/jumeirah-muscat-bay",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Lazy Cat Oman",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Mall of Oman",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://experienceoman.om/destinations/muscat/mall-of-oman",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Mesa Mutrah",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Mutrah Souq",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Mutrah+Souq",
 "kind": "article"
 },
 {
@@ -795,11 +912,74 @@
 },
 {
 "cc": "OM",
+"en": "Mysk Al Mouj",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Mysk+Al+Mouj",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Nizwa Fort",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Nizwa+Fort",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Nizwa Souq",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.omantourism.gov.om",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Oman Across Ages Museum",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Oman+Across+Ages+Museum",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Oman Avenues Mall",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Oman+Avenues+Mall",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Ramssa",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.arrivalguides.com/en/Travelguide/MUSCAT/dining/ramssa-omani-restaurant-135672",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Ronit Restaurant",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Royal Opera House Muscat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Royal+Opera+House+Muscat",
 "kind": "article"
 },
 {
@@ -813,11 +993,29 @@
 },
 {
 "cc": "OM",
+"en": "Sawjarah Village",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.omantourism.gov.om",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Shajar Café",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Shangri-La Barr Al Jissah",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.shangri-la.com/muscat/barraljissahresort/",
 "kind": "article"
 },
 {
@@ -831,11 +1029,47 @@
 },
 {
 "cc": "OM",
+"en": "Tarini Lounge",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.jumeirah.com/en/stay/muscat/jumeirah-muscat-bay",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "The Chedi Muscat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=The+Chedi+Muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "The St. Regis Al Mouj Muscat Resort",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://www.marriott.com/en-us/hotels/mctxr-the-st-regis-al-mouj-muscat-resort",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "The Village",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=The+Village+Muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "The Walk Al Mouj",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://nominatim.openstreetmap.org/ui/search.html?q=The+Walk+Al+Mouj",
 "kind": "article"
 },
 {
