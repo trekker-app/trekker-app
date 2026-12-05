@@ -26,6 +26,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (IgWatch.on(this)) IgWatch.schedule(this);   // listen again after a reboot / app update
         web = new WebView(this);
         if (mode().equals("share")) web.setBackgroundColor(Color.TRANSPARENT);
         setContentView(web);
@@ -46,6 +47,15 @@ public class MainActivity extends Activity {
                 }
                 return "{\"removed\":" + removed + ",\"left\":" + files.size() + "}";
             }
+            /* auto-send of Instagram downloads (IgWatch) */
+            @JavascriptInterface public void setKey(String k) { IgWatch.setKey(MainActivity.this, k); }
+            @JavascriptInterface public String watchState() { return !IgWatch.on(MainActivity.this) ? "off" : (havePerm() ? "on" : "noperm"); }
+            @JavascriptInterface public void watchOn(boolean v) { runOnUiThread(() -> {
+                if (!v) { IgWatch.enable(MainActivity.this, false); refresh(); return; }
+                if (havePerm()) { IgWatch.enable(MainActivity.this, true); refresh(); return; }
+                if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 7);
+                else if (android.os.Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 7);
+            }); }
             @JavascriptInterface public int fileCount() { return files == null ? 0 : files.size(); }
             /* after the row is saved: get the video (or the shared files) in the background and upload it */
             @JavascriptInterface public void media(String id, String key, String url) {
@@ -114,5 +124,21 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (mode().equals("list") && web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+
+    boolean havePerm() {
+        if (android.os.Build.VERSION.SDK_INT >= 33) return checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (android.os.Build.VERSION.SDK_INT >= 23) return checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        return true;
+    }
+    void refresh() { if (web != null) web.post(() -> web.evaluateJavascript("typeof watchBar==='function'&&watchBar()", null)); }
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == 7) {
+            boolean ok = havePerm();
+            if (ok) IgWatch.enable(this, true);
+            Toast.makeText(getApplicationContext(), ok ? "✓ من الحين أي تنزيل من انستا ينرسل تلقائي" : "بدون صلاحية الصور والفيديو ما أقدر أشوف تنزيلات انستا", Toast.LENGTH_LONG).show();
+            refresh();
+        }
     }
 }

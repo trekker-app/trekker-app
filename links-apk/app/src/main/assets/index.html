@@ -155,16 +155,23 @@ function report(){document.body.className='list'; const rows=(LAST||[]).filter(r
   <div class="n" style="margin:0 16px 10px;color:var(--m);font-size:12px">${last?'آخر تحليل: '+day(last)+' '+new Date(last).toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'}):'للحين ما صار تحليل'} · التحليل كل ساعة على الدقيقة 35</div>
   ${days||'<div class="empty">للحين ما في نتايج.</div>'}`;
 }
+/* «📥 تنزيلات انستا» (Ahmed 2026-12-05): Instagram downloads are sent automatically */
+function watchBar(){const el=$('#wb'); if(!el) return; if(!NAT.watchState){el.innerHTML='';return}
+  const st=NAT.watchState();
+  el.innerHTML=st==='on'?`<div class="rn" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>📥 تنزيلات انستا تنرسل تلقائي ✓</span><button class="rt" id="wbo" style="margin:0">وقّف</button></div>`
+    :`<button class="rt" id="wbo" style="width:100%;padding:9px">📥 ${st==='noperm'?'عطني صلاحية الصور والفيديو عشان أرسل تنزيلات انستا':'أرسل تنزيلات انستا تلقائي'}</button>`;
+  $('#wbo').onclick=()=>NAT.watchOn(st!=='on');
+}
 async function list(){document.body.className='list';
   if(!key()) return setup();
   $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div><div class="empty">يحمّل…</div>`;
   let rows;
   try{ rows=await rpc('tk_link_list',{k:key()}) }catch(err){ if(/رمز/.test(err.message)){setKey('');return setup(err.message)} $('.empty').textContent=err.message; return; }
-  rows=rows||[]; LAST=rows;
+  rows=rows||[]; LAST=rows; try{NAT.setKey&&NAT.setKey(key())}catch(e){}
   const n=s=>rows.filter(r=>r.status===s).length;
   $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="report()">📊 تقرير</button><button style="margin-inline-start:6px" onclick="list()">↻ تحديث</button></div>
   <div class="stats"><div class="st"><b>${rows.length}</b>أرسلتها</div><div class="st"><b>${n('new')}</b>بالانتظار</div><div class="st"><b>${n('review')+n('trend')}</b>انضافت</div></div>
-  <div class="run" id="run"></div>
+  <div class="run" id="run"></div><div class="run" id="wb"></div>
   <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
   ${rows.length?groups(rows):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
   document.querySelectorAll('.rt[data-id]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='ينزل…';NAT.media(b.dataset.id,key().toLowerCase().replace(/[^0-9a-f]/g,''),b.dataset.u)});
@@ -174,7 +181,7 @@ async function list(){document.body.className='list';
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.nm,inp=$('#nm'+id),v=inp.value.trim(); if(!v){inp.focus();return}
     b.disabled=true;b.textContent='…';
     try{await rpc('tk_link_name',{k:key(),link_id:id,n:v}); try{await rpc('tk_run_ask',{k:key()})}catch(e){} list()}catch(err){b.disabled=false;b.textContent='دوّره';inp.value='';inp.placeholder=/function|schema/.test(err.message)?'لازم ملف SQL رقم 6 ينشغل':err.message}});
-  runBar(n('new'));
+  runBar(n('new')); watchBar();
   $('#pa').onclick=async()=>{const u=pickUrl($('#p').value); if(!u){$('#p').value='';return} $('#pa').disabled=true;
     try{const r=await rpc('tk_link_add2',{k:key(),u});if(r&&!r.again)NAT.media(String(r.id),key().toLowerCase().replace(/[^0-9a-f]/g,''),u); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
 }
