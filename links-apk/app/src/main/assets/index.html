@@ -126,7 +126,7 @@ function rowNew(r){return `<div class="row"><div class="a"><b>${r.country?flag(r
 function rowDone(r){const c=+r.places||0;return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):''))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>
   <div class="ok">${r.status==='exists'?'✓ المكان موجود عندنا من قبل':`✓ أخذت ${c>1?c+' أماكن':'المكان'} وانضاف للمراجعة`}</div>${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:''}</div>`}
 function rowUnclear(r){return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${r.country?arName(r.country):'بدون دولة'}</b><span class="tag t-unclear">ما انعرف المكان</span></div>
-  <div class="n">ما قدرت أعرف المكان من الفيديو. اكتب اسمه (والمدينة إذا تعرفها) وأدوره بقوقل ماب وأوبن ستريت ماب.</div>
+  ${r.place?`<div class="n" style="color:var(--t)">قريت من الفيديو: <b>${esc(r.place)}</b></div>`:''}<div class="n">${r.place?'بس ما لقيته بالبحث. صحّح الاسم أو اكتبه مع المدينة وأدوره مرة ثانية بقوقل ماب وأوبن ستريت ماب.':'ما قدرت أعرف المكان من الفيديو. اكتب اسمه (والمدينة إذا تعرفها) وأدوره بقوقل ماب وأوبن ستريت ماب.'}</div>
   <div class="nm"><input id="nm${+r.id}" placeholder="مثلًا: كافيه X، حطين، الرياض"><button class="rt" data-nm="${+r.id}">دوّره</button></div>
   ${r.url&&/^https:\/\//.test(r.url)?`<a class="ov" href="${esc(r.url)}">▶ افتح الفيديو</a>`:'<span class="u">📎 ملفات من الاستوديو (انمسحت بعد التحليل)</span>'}</div>`}
 function groups(rows){
