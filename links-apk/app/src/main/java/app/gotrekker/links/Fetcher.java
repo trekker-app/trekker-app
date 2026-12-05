@@ -240,25 +240,29 @@ final class Fetcher {
         String cap = meta(html, "og:description");
         if (cap == null) cap = meta(html, "og:title");
         String v = null;
-        String imgs = null;
+        String imgs = null, tdiag = null;
         if (finalUrl.contains("tiktok.com")) {
             imgs = tikTokImages(html);
             if (imgs == null) imgs = imagesRx(html);
-            boolean photo = finalUrl.contains("/photo/");
-            if (imgs == null && photo) {
-                /* photo pages often come without the data: ask TikTok's item API, then fall back to the cover picture */
-                String pid = first(finalUrl, "/photo/(\\d+)");
-                if (pid != null) try { imgs = imagesRx(page("https://www.tiktok.com/api/item/detail/?itemId=" + pid + "&aid=1988")[1]); } catch (Exception ignored) { }
-                if (imgs == null) { String og = meta(html, "og:image"); if (og != null) imgs = og + "\n"; }
-                if (imgs == null && pid != null) try {
+            if (imgs == null) {
+                v = smallestTikTok(html);
+                if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
+            }
+            if (imgs == null && v == null) {
+                /* no data in the page (photo posts often come like this): ask TikTok's item API, then take the cover picture */
+                String pid = first(finalUrl, "/(?:photo|video|v)/(\\d+)");
+                String how = "none";
+                if (pid != null) try { String api = page("https://www.tiktok.com/api/item/detail/?itemId=" + pid + "&aid=1988")[1]; imgs = imagesRx(api); if (imgs != null) how = "api"; else { v = first(api, "\"playAddr\":\"([^\"]+)\""); if (v != null) how = "api-video"; } } catch (Exception ignored) { }
+                if (imgs == null && v == null) { String og = meta(html, "og:image"); if (og != null) { imgs = og + "\n"; how = "cover"; } }
+                if (imgs == null && v == null && pid != null) try {
                     String oe = page("https://www.tiktok.com/oembed?url=" + java.net.URLEncoder.encode(finalUrl, "UTF-8"))[1];
                     String th = first(oe, "\"thumbnail_url\":\"([^\"]+)\"");
-                    if (th != null) imgs = th + "\n";
+                    if (th != null) { imgs = th + "\n"; how = "oembed"; }
                 } catch (Exception ignored) { }
-                if (imgs == null) imgs = "";   // photo post but no pictures found: say so instead of trying a music track as video
+                String shape = finalUrl.replaceAll("https?://([^/?]+)", "$1").replaceAll("\\d{6,}", "N").replaceAll("\\?.*", "");
+                tdiag = "[tt " + how + " page=" + (html == null ? 0 : html.length() / 1024) + "k " + (shape.length() > 60 ? shape.substring(0, 60) : shape) + "]";
+                if (imgs == null && v == null) imgs = "";
             }
-            v = imgs != null ? null : smallestTikTok(html);
-            if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
             String d = first(html, "\"desc\":\"([^\"]{3,})\"");
             if (d != null) cap = unesc(d);
             /* Ahmed 2026-12-05: creators hide the place name in TikTok's «search» suggestion (🔍 under the video / above the
@@ -280,6 +284,7 @@ final class Fetcher {
             }
         }
         if (cap != null) cap = html(cap);
+        if (tdiag != null) cap = (cap == null ? "" : cap + " ") + tdiag;
         return new String[]{v == null ? null : unesc(v), cap, imgs};
     }
 
