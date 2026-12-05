@@ -267,6 +267,9 @@ final class Fetcher {
             if (d != null) cap = unesc(d);
             /* Ahmed 2026-12-05: creators hide the place name in TikTok's «search» suggestion (🔍 under the video / above the
                comments) or in text stickers on the video: send those words too so the analysis can read them. */
+            /* the same video comes with different short links: send TikTok's own id so the analysis can spot repeats */
+            String tid = first(finalUrl, "/(?:video|photo|v)/(\\d{8,})");
+            if (tid != null) cap = (cap == null ? "" : cap + " | ") + "TikTok id: " + tid;
             String extra = tikTokWords(html);
             if (extra != null) cap = (cap == null ? "" : cap + " | ") + extra;
         } else if (finalUrl.contains("instagram.com")) {
