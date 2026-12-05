@@ -3402,6 +3402,13 @@
    "name": "2026-12-05-gulf.xlsx",
    "country": "Qatar",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Albania/2026-12-05.xlsx",
+   "path": "albania-2026-12-05-64004073.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Albania",
+   "date": "2026-12-05"
   }
  ]
 }
