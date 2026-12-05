@@ -3542,6 +3542,13 @@
    "name": "2026-12-05-gulf.xlsx",
    "country": "Saudi Arabia",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Czechia/2026-12-05.xlsx",
+   "path": "czechia-2026-12-05-ab2b99dd.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-05"
   }
  ]
 }
