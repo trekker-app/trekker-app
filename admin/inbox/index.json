@@ -3577,6 +3577,13 @@
    "name": "2026-12-05-unconfirmed.xlsx",
    "country": "Saudi Arabia",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Lebanon/2026-12-05.xlsx",
+   "path": "lebanon-2026-12-05-c3d38671.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Lebanon",
+   "date": "2026-12-05"
   }
  ]
 }
