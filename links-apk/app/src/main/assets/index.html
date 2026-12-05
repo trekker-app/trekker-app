@@ -41,6 +41,11 @@ select{margin-bottom:10px}
 .t-new{background:#2a2a30;color:#ccc}.t-review{background:#3a3320;color:var(--g)}.t-trend{background:var(--g);color:#000;font-weight:700}.t-exists{background:#1d2b22;color:#8fd19e}.t-unclear{background:#2b1d1d;color:#e59a9a}
 .run{padding:0 14px 12px}.run .go{width:100%}.rn{font-size:12.5px;color:var(--g);border:1px solid #3a3320;border-radius:12px;padding:9px 12px;text-align:center}
 .rt{margin-top:6px;background:none;border:1px solid #3a3320;color:var(--g);border-radius:10px;padding:4px 10px;font-size:12px}
+.gh{margin:14px 16px 8px;font-size:13px;font-weight:700;color:var(--m)}
+.gd summary{cursor:pointer;list-style:none}.gd summary::before{content:"▸ "}.gd[open] summary::before{content:"▾ "}
+.row .ok{color:#8fd19e;font-size:12px;margin-top:4px}
+.ov{display:inline-block;margin-top:8px;border:1px solid #3a3320;color:var(--g);border-radius:10px;padding:5px 12px;font-size:12.5px;text-decoration:none}
+.nm{display:flex;gap:6px;margin-top:7px}.nm input{padding:7px 10px;font-size:13px}.nm .rt{margin:0;flex:none}
 .empty{text-align:center;color:var(--m);padding:40px 20px;font-size:14px}
 .setup{padding:30px 20px;text-align:center}
 .setup p{color:var(--m);font-size:14px;line-height:1.7}
@@ -116,19 +121,54 @@ function setup(msg){document.body.className='list';
   $('#s').onclick=async()=>{const k=$('#k').value.trim(); if(!k)return; $('#s').disabled=true;
     try{await rpc('tk_link_list',{k,only_new:true}); setKey(k); list();}catch(err){$('#e').textContent=err.message;$('#s').disabled=false}};
 }
+/* results grouped (Ahmed 2026-12-05: «ليش ما ادري بالنتيجه؟»): needs-a-name first, then waiting, then done (folded) */
+function rowNew(r){return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.url&&!/instagram\.com/.test(r.url)&&r.status==='new'&&r.media_st!=='ok'?`<button class="rt" data-id="${+r.id}" data-u="${esc(r.url)}">⟳ نزّل الفيديو مرة ثانية</button>`:''}${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`}
+function rowDone(r){const c=+r.places||0;return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):''))}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>
+  <div class="ok">${r.status==='exists'?'✓ المكان موجود عندنا من قبل':`✓ أخذت ${c>1?c+' أماكن':'المكان'} وانضاف للمراجعة`}</div>${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:''}</div>`}
+function rowUnclear(r){return `<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${r.country?arName(r.country):'بدون دولة'}</b><span class="tag t-unclear">ما انعرف المكان</span></div>
+  <div class="n">ما قدرت أعرف المكان من الفيديو. اكتب اسمه (والمدينة إذا تعرفها) وأدوره بقوقل ماب وأوبن ستريت ماب.</div>
+  <div class="nm"><input id="nm${+r.id}" placeholder="مثلًا: كافيه X، حطين، الرياض"><button class="rt" data-nm="${+r.id}">دوّره</button></div>
+  ${r.url&&/^https:\/\//.test(r.url)?`<a class="ov" href="${esc(r.url)}">▶ افتح الفيديو</a>`:'<span class="u">📎 ملفات من الاستوديو (انمسحت بعد التحليل)</span>'}</div>`}
+function groups(rows){
+  const un=rows.filter(r=>r.status==='unclear'), nw=rows.filter(r=>r.status==='new'), dn=rows.filter(r=>r.status!=='unclear'&&r.status!=='new');
+  return (un.length?`<div class="gh">✍️ يبيلها اسم المكان (${un.length})</div>`+un.map(rowUnclear).join(''):'')
+   +(nw.length?`<div class="gh">⏳ بالانتظار (${nw.length})</div>`+nw.map(rowNew).join(''):'')
+   +(dn.length?`<details class="gd"><summary class="gh">✓ خلصت (${dn.length})</summary>${dn.map(rowDone).join('')}</details>`:'');
+}
+/* «📊 تقرير» (Ahmed 2026-12-05): what each analysis run took from the links */
+let LAST=[];
+function report(){document.body.className='list'; const rows=(LAST||[]).filter(r=>Date.now()-new Date(r.created_at)<30*864e5);
+  const done=rows.filter(r=>r.status!=='new'), sum=(a)=>a.reduce((t,r)=>t+(+r.places||(r.status==='review'||r.status==='trend'?1:0)),0);
+  const added=rows.filter(r=>r.status==='review'||r.status==='trend');
+  const last=done.map(r=>r.updated_at).sort().pop();
+  const day=d=>new Date(d).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+  const by={}; done.forEach(r=>{const k=new Date(r.updated_at).toDateString();(by[k]=by[k]||[]).push(r)});
+  const days=Object.keys(by).sort((a,b)=>new Date(b)-new Date(a)).map(k=>{const g=by[k],ad=g.filter(r=>r.status==='review'||r.status==='trend');
+    const ex=g.filter(r=>r.status==='exists').length, un=g.filter(r=>r.status==='unclear').length;
+    return `<div class="row"><div class="a"><b>${day(g[0].updated_at)}</b><span class="tag t-new">${g.length} لنك</span></div>
+     <div class="ok">✓ أخذت ${sum(ad)} مكان من ${ad.length} لنك</div>${ex?`<div class="n">موجود عندنا من قبل: ${ex}</div>`:''}${un?`<div class="n" style="color:#e59a9a">ما انعرف المكان: ${un}</div>`:''}
+     ${ad.length?`<div class="n">${ad.map(r=>esc((r.country?flag(r.country)+' ':'')+(r.place||'—'))).join(' · ')}</div>`:''}</div>`}).join('');
+  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>التقرير<button onclick="list()">→ رجوع</button></div>
+  <div class="lbl" style="margin:0 16px 6px">آخر 30 يوم</div><div class="stats"><div class="st"><b>${rows.length}</b>فيديو</div><div class="st"><b>${sum(added)}</b>مكان انضاف</div><div class="st"><b>${rows.filter(r=>r.status==='unclear').length}</b>ما انعرف</div><div class="st"><b>${rows.filter(r=>r.status==='new').length}</b>بالانتظار</div></div>
+  <div class="n" style="margin:0 16px 10px;color:var(--m);font-size:12px">${last?'آخر تحليل: '+day(last)+' '+new Date(last).toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'}):'للحين ما صار تحليل'} · التحليل كل ساعة على الدقيقة 35</div>
+  ${days||'<div class="empty">للحين ما في نتايج.</div>'}`;
+}
 async function list(){document.body.className='list';
   if(!key()) return setup();
   $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div><div class="empty">يحمّل…</div>`;
   let rows;
   try{ rows=await rpc('tk_link_list',{k:key()}) }catch(err){ if(/رمز/.test(err.message)){setKey('');return setup(err.message)} $('.empty').textContent=err.message; return; }
-  rows=rows||[];
+  rows=rows||[]; LAST=rows;
   const n=s=>rows.filter(r=>r.status===s).length;
-  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="list()">↻ تحديث</button></div>
+  $('#root').innerHTML=`<div class="top"><svg class="lg"><use href="#lg"/></svg>Trekker Links<button onclick="report()">📊 تقرير</button><button style="margin-inline-start:6px" onclick="list()">↻ تحديث</button></div>
   <div class="stats"><div class="st"><b>${rows.length}</b>أرسلتها</div><div class="st"><b>${n('new')}</b>بالانتظار</div><div class="st"><b>${n('review')+n('trend')}</b>انضافت</div></div>
   <div class="run" id="run"></div>
   <div class="add"><input id="p" placeholder="أو الصق لنك هني…" style="direction:ltr"><button class="btn" id="pa">أضف</button></div>
-  ${rows.length?rows.map(r=>`<div class="row"><div class="a"><b>${r.country?flag(r.country)+' ':''}${esc(r.place||(r.country?arName(r.country):'بدون دولة'))}${r.places>1?` · ${+r.places} أماكن`:''}${r.media_st==='ok'?' 🎬':r.media_st==='fail'?' <span style="color:#e59a9a;font-weight:400;font-size:11px">الفيديو ما نزل</span>':''}</b><span class="tag t-${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></div>${r.url&&!/instagram\.com/.test(r.url)&&r.status==='new'&&r.media_st!=='ok'?`<button class="rt" data-id="${+r.id}" data-u="${esc(r.url)}">⟳ نزّل الفيديو مرة ثانية</button>`:''}${r.note?`<div class="n">${esc(r.note)}</div>`:''}${r.url?`<a class="u" href="${/^https:\/\//.test(r.url)?esc(r.url):'#'}">${esc(r.url.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="u">📎 ملفات من الاستوديو</span>'}</div>`).join(''):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
-  document.querySelectorAll('.rt').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='ينزل…';NAT.media(b.dataset.id,key().toLowerCase().replace(/[^0-9a-f]/g,''),b.dataset.u)});
+  ${rows.length?groups(rows):'<div class="empty">للحين ما أرسلت لنكات.<br>من تيك توك أو انستا اضغط «مشاركة» واختر Trekker Links.</div>'}`;
+  document.querySelectorAll('.rt[data-id]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='ينزل…';NAT.media(b.dataset.id,key().toLowerCase().replace(/[^0-9a-f]/g,''),b.dataset.u)});
+  document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.nm,inp=$('#nm'+id),v=inp.value.trim(); if(!v){inp.focus();return}
+    b.disabled=true;b.textContent='…';
+    try{await rpc('tk_link_name',{k:key(),link_id:id,n:v}); try{await rpc('tk_run_ask',{k:key()})}catch(e){} list()}catch(err){b.disabled=false;b.textContent='دوّره';inp.value='';inp.placeholder=/function|schema/.test(err.message)?'لازم ملف SQL رقم 6 ينشغل':err.message}});
   runBar(n('new'));
   $('#pa').onclick=async()=>{const u=pickUrl($('#p').value); if(!u){$('#p').value='';return} $('#pa').disabled=true;
     try{const r=await rpc('tk_link_add2',{k:key(),u});if(r&&!r.again)NAT.media(String(r.id),key().toLowerCase().replace(/[^0-9a-f]/g,''),u); list()}catch(err){$('#p').value='';$('#p').placeholder=err.message;$('#pa').disabled=false}};
