@@ -95,6 +95,21 @@ final class Fetcher {
                             }
                         }
                     }
+                    if (got[0] == null && got.length > 2 && got[2] != null) {
+                        /* Ahmed 2026-12-05 «اذا الفيديو صور؟»: TikTok photo post → upload every picture */
+                        int n = 0;
+                        for (String iu : got[2].split("\n")) {
+                            if (iu.trim().isEmpty()) continue;
+                            try { paths.add(upload(key, id + "-p" + String.format(java.util.Locale.US, "%02d", ++n) + ".jpg", toJpeg(get(unesc(iu.trim()), url)), "image/jpeg")); }
+                            catch (Throwable ignored) { }
+                        }
+                        if (!paths.isEmpty()) {
+                            report(key, id, paths, "ok", cap);
+                            toast(app, "✓ انرفعت " + paths.size() + " صورة، الايجنت بيحللها بأقرب تشغيلة");
+                            if (after != null) new Handler(Looper.getMainLooper()).post(after);
+                            return;
+                        }
+                    }
                     if (got[0] == null) { report(key, id, paths, "fail", igDiag == null ? cap : (cap == null ? "" : cap + " ") + igDiag); toast(app, url.contains("instagram") ? "انحفظ اللنك، بس انستغرام ما عطاني الفيديو. نزّله من ⋯ ← تنزيل وشاركه هني" : "انحفظ اللنك، بس ما قدرت أنزل الفيديو. لو فيه أماكن كثيرة دز سكرين شوت أو تسجيل شاشة"); if (after != null) new Handler(Looper.getMainLooper()).post(after); return; }
                     byte[] b = get(got[0], url);
                     paths.addAll(putVideo(app, key, id + "-1", b));
@@ -223,8 +238,10 @@ final class Fetcher {
         String cap = meta(html, "og:description");
         if (cap == null) cap = meta(html, "og:title");
         String v = null;
+        String imgs = null;
         if (finalUrl.contains("tiktok.com")) {
-            v = smallestTikTok(html);
+            imgs = tikTokImages(html);
+            v = imgs != null ? null : smallestTikTok(html);
             if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
             String d = first(html, "\"desc\":\"([^\"]{3,})\"");
             if (d != null) cap = unesc(d);
@@ -247,7 +264,39 @@ final class Fetcher {
             }
         }
         if (cap != null) cap = html(cap);
-        return new String[]{v == null ? null : unesc(v), cap};
+        return new String[]{v == null ? null : unesc(v), cap, imgs};
+    }
+
+    /** TikTok photo posts (slideshows): the picture links, one per line (null if the post is a normal video). */
+    static String tikTokImages(String html) {
+        try {
+            String js = first(html, "<script id=\"__UNIVERSAL_DATA_FOR_REHYDRATION__\"[^>]*>(.*?)</script>");
+            if (js == null) return null;
+            JSONObject it = new JSONObject(js).getJSONObject("__DEFAULT_SCOPE__").getJSONObject("webapp.video-detail")
+                    .getJSONObject("itemInfo").getJSONObject("itemStruct");
+            JSONObject ip = it.optJSONObject("imagePost");
+            JSONArray im = ip == null ? null : ip.optJSONArray("images");
+            if (im == null || im.length() == 0) return null;
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < im.length() && i < 35; i++) {
+                JSONObject u = im.getJSONObject(i).optJSONObject("imageURL");
+                JSONArray ul = u == null ? null : u.optJSONArray("urlList");
+                if (ul != null && ul.length() > 0) b.append(ul.getString(0)).append('\n');
+            }
+            return b.length() == 0 ? null : b.toString();
+        } catch (Exception e) { return null; }
+    }
+
+    /** any picture (jpeg/png/webp/heic) → JPEG, at most 1080 px wide, so the analysis can read it */
+    static byte[] toJpeg(byte[] in) {
+        try {
+            android.graphics.Bitmap bm = android.graphics.BitmapFactory.decodeByteArray(in, 0, in.length);
+            if (bm == null) return in;
+            if (bm.getWidth() > 1080) bm = android.graphics.Bitmap.createScaledBitmap(bm, 1080, bm.getHeight() * 1080 / bm.getWidth(), true);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            bm.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, o);
+            return o.toByteArray();
+        } catch (Throwable e) { return in; }
     }
 
     static String[] page(String u) throws Exception {
