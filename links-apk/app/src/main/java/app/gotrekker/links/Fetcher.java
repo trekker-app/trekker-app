@@ -196,6 +196,25 @@ final class Fetcher {
         return out;
     }
 
+    /** TikTok search suggestions + on-video text stickers, e.g. "TikTok search: X, Y | On-video text: Z" (null if none). */
+    static String tikTokWords(String html) {
+        try {
+            java.util.LinkedHashSet<String> sw = new java.util.LinkedHashSet<>(), st = new java.util.LinkedHashSet<>();
+            Matcher m = Pattern.compile("\"suggestedWords\":\\[(.*?)\\]").matcher(html);
+            while (m.find()) { Matcher w = Pattern.compile("\"((?:[^\"\\\\]|\\\\.)+)\"").matcher(m.group(1)); while (w.find()) sw.add(unesc(w.group(1)).trim()); }
+            int vs = html.indexOf("videoSuggestWordsList");
+            m = Pattern.compile("\"word\":\"((?:[^\"\\\\]|\\\\.)+)\"").matcher(vs < 0 ? "" : html.substring(vs, Math.min(html.length(), vs + 4000)));
+            while (m.find()) sw.add(unesc(m.group(1)).trim());
+            m = Pattern.compile("\"stickerText\":\\[(.*?)\\]").matcher(html);
+            while (m.find()) { Matcher w = Pattern.compile("\"((?:[^\"\\\\]|\\\\.)+)\"").matcher(m.group(1)); while (w.find()) st.add(unesc(w.group(1)).trim()); }
+            sw.remove(""); st.remove("");
+            StringBuilder b = new StringBuilder();
+            if (!sw.isEmpty()) b.append("TikTok search: ").append(String.join(", ", sw));
+            if (!st.isEmpty()) b.append(b.length() > 0 ? " | " : "").append("On-video text: ").append(String.join(" / ", st));
+            return b.length() == 0 ? null : (b.length() > 500 ? b.substring(0, 500) : b.toString());
+        } catch (Exception e) { return null; }
+    }
+
     /** returns {videoUrl or null, caption or null} */
     static String[] videoOf(String link) throws Exception {
         if (CookieHandler.getDefault() == null) CookieHandler.setDefault(new CookieManager(null, CookiePolicy.ACCEPT_ALL));
@@ -209,6 +228,10 @@ final class Fetcher {
             if (v == null) v = first(html, "\"playAddr\":\"([^\"]+)\"", "\"downloadAddr\":\"([^\"]+)\"");
             String d = first(html, "\"desc\":\"([^\"]{3,})\"");
             if (d != null) cap = unesc(d);
+            /* Ahmed 2026-12-05: creators hide the place name in TikTok's «search» suggestion (🔍 under the video / above the
+               comments) or in text stickers on the video: send those words too so the analysis can read them. */
+            String extra = tikTokWords(html);
+            if (extra != null) cap = (cap == null ? "" : cap + " | ") + extra;
         } else if (finalUrl.contains("instagram.com")) {
             v = first(html, "\"video_url\":\"([^\"]+)\"", "property=\"og:video(?::secure_url)?\" content=\"([^\"]+)\"", "\"contentUrl\":\"([^\"]+)\"");
             if (v == null) {
