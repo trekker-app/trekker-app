@@ -41,18 +41,17 @@ public class IgWatch extends JobService {
         SharedPreferences.Editor e = p(c).edit().putBoolean("on", v);
         if (v) e.putLong("last", System.currentTimeMillis() / 1000); // only downloads from now on
         e.apply();
-        if (v) schedule(c); else { JobScheduler js = c.getSystemService(JobScheduler.class); if (js != null) js.cancel(JOB); }
+        if (v) { if (!schedule(c)) { p(c).edit().putBoolean("on", false).apply(); Fetcher.toast(c, "ما قدرت أشغّل الإرسال التلقائي على هالتلفون"); } } else try { JobScheduler js = c.getSystemService(JobScheduler.class); if (js != null) js.cancel(JOB); } catch (Throwable ignored) { }
     }
 
-    static void schedule(Context c) {
-        if (Build.VERSION.SDK_INT < 24 || !on(c)) return;
+    static boolean schedule(Context c) {
+        if (Build.VERSION.SDK_INT < 24 || !on(c)) return false;
         JobInfo.Builder b = new JobInfo.Builder(JOB, new ComponentName(c, IgWatch.class))
                 .addTriggerContentUri(new JobInfo.TriggerContentUri(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS))
                 .addTriggerContentUri(new JobInfo.TriggerContentUri(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS))
-                .setTriggerContentUpdateDelay(4000).setTriggerContentMaxDelay(20000)
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
-        JobScheduler js = c.getSystemService(JobScheduler.class);
-        if (js != null) js.schedule(b.build());
+                .setTriggerContentUpdateDelay(4000).setTriggerContentMaxDelay(20000);
+        /* never crash the app over the background job (Android 14 refused the network condition without a permission) */
+        try { JobScheduler js = c.getSystemService(JobScheduler.class); return js != null && js.schedule(b.build()) == JobScheduler.RESULT_SUCCESS; } catch (Throwable e) { return false; }
     }
 
     @Override public boolean onStartJob(JobParameters params) {

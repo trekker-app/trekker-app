@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (IgWatch.on(this)) IgWatch.schedule(this);   // listen again after a reboot / app update
+        try { if (IgWatch.on(this)) IgWatch.schedule(this); } catch (Throwable ignored) { }   // listen again after a reboot / app update
         web = new WebView(this);
         if (mode().equals("share")) web.setBackgroundColor(Color.TRANSPARENT);
         setContentView(web);
@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(code, perms, res);
         if (code == 7) {
             boolean ok = havePerm();
-            if (ok) IgWatch.enable(this, true);
+            try { if (ok) IgWatch.enable(this, true); } catch (Throwable ignored) { }
             Toast.makeText(getApplicationContext(), ok ? "✓ من الحين أي تنزيل من انستا ينرسل تلقائي" : "بدون صلاحية الصور والفيديو ما أقدر أشوف تنزيلات انستا", Toast.LENGTH_LONG).show();
             refresh();
         }

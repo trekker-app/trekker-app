@@ -6,5 +6,5 @@ import android.content.Intent;
 
 /** After the phone restarts, start listening for Instagram downloads again (if Ahmed turned it on). */
 public class BootReceiver extends BroadcastReceiver {
-    @Override public void onReceive(Context c, Intent i) { if (IgWatch.on(c)) IgWatch.schedule(c); }
+    @Override public void onReceive(Context c, Intent i) { try { if (IgWatch.on(c)) IgWatch.schedule(c); } catch (Throwable ignored) { } }
 }
