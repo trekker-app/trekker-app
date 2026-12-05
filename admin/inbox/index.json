@@ -3430,6 +3430,20 @@
    "name": "2026-12-05.xlsx",
    "country": "Kenya",
    "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-05-trends.xlsx",
+   "path": "saudi-arabia-2026-12-05-199b61ca.xlsx",
+   "name": "2026-12-05-trends.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pf:Turkey/2026-12-05.xlsx",
+   "path": "turkey-2026-12-05-06d213d7.xlsx",
+   "name": "2026-12-05.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-05"
   }
  ]
 }
