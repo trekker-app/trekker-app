@@ -3836,6 +3836,20 @@
    "name": "2026-12-06.xlsx",
    "country": "Turkey",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Georgia/2026-12-06.xlsx",
+   "path": "georgia-2026-12-06-7173082f.xlsx",
+   "name": "2026-12-06.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Philippines/2026-12-06-trends.xlsx",
+   "path": "philippines-2026-12-06-e4fbedc4.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Philippines",
+   "date": "2026-12-06"
   }
  ]
 }
