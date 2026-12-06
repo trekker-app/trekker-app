@@ -768,6 +768,24 @@
 },
 {
 "cc": "OM",
+"en": "Al Alam Palace",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Al%20Alam%20Palace%20Muscat",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Araimi Boulevard",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Al%20Araimi%20Boulevard",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Al Bustan Palace",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -782,6 +800,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Jalali Fort",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Al%20Jalali%20Fort%20Muscat",
 "kind": "article"
 },
 {
@@ -831,11 +858,29 @@
 },
 {
 "cc": "OM",
+"en": "Anah Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Asia Kitchen",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Beit Al Fateh",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.priceline.com/hotel-deals/en-us/P5000032738/H600605009/beit-al-fateh-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D9%81%D8%AA%D8%AD.ssp",
 "kind": "article"
 },
 {
@@ -903,6 +948,15 @@
 },
 {
 "cc": "OM",
+"en": "Doz Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Dukanah Cafe",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -917,6 +971,42 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Five Views Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Float Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Fluet Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Ghala Heights",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.sshic.com/our-projects/ghala-heights/",
 "kind": "article"
 },
 {
@@ -948,6 +1038,15 @@
 },
 {
 "cc": "OM",
+"en": "Jebel Sifah",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://omran.om/projects/jebel-sifah",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Jumeirah Muscat Bay",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -958,6 +1057,15 @@
 {
 "cc": "OM",
 "en": "Kazan Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Khamsa Restaurant",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -1002,6 +1110,15 @@
 },
 {
 "cc": "OM",
+"en": "Miss Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Mutrah Souq",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1033,7 +1150,7 @@
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
-"url": "https://nominatim.openstreetmap.org/ui/search.html?q=Nizwa+Fort",
+"url": "https://www.openstreetmap.org/search?query=Nizwa%20Fort",
 "kind": "article"
 },
 {
@@ -1042,7 +1159,7 @@
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
-"url": "https://www.omantourism.gov.om",
+"url": "https://www.openstreetmap.org/search?query=Nizwa%20Souq",
 "kind": "article"
 },
 {
@@ -1137,11 +1254,38 @@
 },
 {
 "cc": "OM",
+"en": "Shawathin Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Si Breeze",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Solo Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Square Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Square%20Al%20Khoudh",
 "kind": "article"
 },
 {
@@ -1182,6 +1326,15 @@
 },
 {
 "cc": "OM",
+"en": "The Cube Muscat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "The St. Regis Al Mouj Muscat Resort",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1214,6 +1367,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://www.marriott.com/hotels/travel/mctwh/",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Zahr Al Laymoun",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1281,6 +1443,15 @@
 },
 {
 "cc": "SA",
+"en": "Afandar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Al Bujairi Terrace",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1317,11 +1488,47 @@
 },
 {
 "cc": "SA",
+"en": "Al Rawaq Al Shaabi",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Alieia By The Sea",
 "why": "featured in Jeddah holiday must-visit video (also link 46) (Ahmed's link 44)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://sa.gaultmillau.com/en/restaurants/alieia",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Aqua Arabia",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Arkomi",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Aseeb",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1384,6 +1591,15 @@
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 40)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Bait Al Mona",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1452,6 +1668,15 @@
 },
 {
 "cc": "SA",
+"en": "Boulevard City",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Boulevard%20Riyadh%20City",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Boulevard Flowers",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1515,6 +1740,15 @@
 },
 {
 "cc": "SA",
+"en": "Daqeeq w Hatab",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Dash Food Truck",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1529,6 +1763,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://alriyadh.gov.sa/en/news/riyadh-news-341",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Diplomatic Quarter",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/search?query=Diplomatic%20Quarter%20Riyadh",
 "kind": "article"
 },
 {
@@ -1551,6 +1794,15 @@
 },
 {
 "cc": "SA",
+"en": "Earth Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Eski Kahve",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1565,6 +1817,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://wanderlog.com/place/details/8035348/fabulous-restaurant",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Fatoor Faris",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1699,6 +1960,15 @@
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 40,41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Khubz w Nawashef",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1866,11 +2136,47 @@
 },
 {
 "cc": "SA",
+"en": "Myz",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "NAC Hittin",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://restaurantguru.com/NAC-Riyadh-nak-Riyadh",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Najd Oasis Walk",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Nofa Riyadh, a Radisson Collection Resort",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.radissonhotels.com/ar-ae/hotels/radisson-collection-riyadh-nofa-resort",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "OLY Coffee",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1906,6 +2212,15 @@
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Oven Bistro",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1952,6 +2267,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.hospitalitynet.org/announcement/41014499/raffles-hotels-resorts-unveils-a-new-landmark-of-luxury-on-the-red-sea-corniche",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Rawdat Khuraim",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -2163,6 +2487,15 @@
 },
 {
 "cc": "SA",
+"en": "Tamees",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "The Good Butcher",
 "why": "featured in Jeddah holiday must-visit video (Ahmed's link 44)",
 "src": "Ahmed (social video)",
@@ -2231,6 +2564,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://en.wikipedia.org/wiki/Wadi_Hanifa",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Wadi Namar Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {

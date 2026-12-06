@@ -3682,6 +3682,20 @@
    "name": "2026-12-06-trends-3.xlsx",
    "country": "Oman",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Oman/2026-12-06-trends-4.xlsx",
+   "path": "oman-2026-12-06-a63a67c4.xlsx",
+   "name": "2026-12-06-trends-4.xlsx",
+   "country": "Oman",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-06-trends-3.xlsx",
+   "path": "saudi-arabia-2026-12-06-9c84b1f1.xlsx",
+   "name": "2026-12-06-trends-3.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-06"
   }
  ]
 }
