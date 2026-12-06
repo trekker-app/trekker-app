@@ -3822,6 +3822,13 @@
    "name": "2026-12-06-gulf.xlsx",
    "country": "United Arab Emirates",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Kenya/2026-12-06.xlsx",
+   "path": "kenya-2026-12-06-7e8195d8.xlsx",
+   "name": "2026-12-06.xlsx",
+   "country": "Kenya",
+   "date": "2026-12-06"
   }
  ]
 }
