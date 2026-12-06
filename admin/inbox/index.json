@@ -3717,6 +3717,55 @@
    "name": "2026-12-06.xlsx",
    "country": "Kazakhstan",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Austria/2026-12-06-trends.xlsx",
+   "path": "austria-2026-12-06-0e4ccb6d.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Austria",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-06-trends-3.xlsx",
+   "path": "kuwait-2026-12-06-11e9d627.xlsx",
+   "name": "2026-12-06-trends-3.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Qatar/2026-12-06-trends-2.xlsx",
+   "path": "qatar-2026-12-06-a7dec32a.xlsx",
+   "name": "2026-12-06-trends-2.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Russia/2026-12-06-trends.xlsx",
+   "path": "russia-2026-12-06-c008f6ab.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Russia",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-06-trends-5.xlsx",
+   "path": "saudi-arabia-2026-12-06-2a8adbc6.xlsx",
+   "name": "2026-12-06-trends-5.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Thailand/2026-12-06-trends.xlsx",
+   "path": "thailand-2026-12-06-5c8dc088.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "Thailand",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-06-trends.xlsx",
+   "path": "united-kingdom-2026-12-06-d55cf44e.xlsx",
+   "name": "2026-12-06-trends.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-06"
   }
  ]
 }

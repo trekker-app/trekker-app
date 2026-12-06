@@ -39,11 +39,38 @@
 },
 {
 "cc": "AT",
+"en": "Grand Hotel Zell am See",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/197149322",
+"kind": "article"
+},
+{
+"cc": "AT",
+"en": "Hotel Krallerhof",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/108215052",
+"kind": "article"
+},
+{
+"cc": "AT",
 "en": "I Mulini",
 "why": "New Italian café opening",
 "src": "1000things Magazine (Neue Restaurants in Wien im September 2026)",
 "date": "2026-09-03",
 "url": "https://www.1000thingsmagazine.com/de/a/2221534/neue-restaurants-in-wien-im-september-2026/",
+"kind": "article"
+},
+{
+"cc": "AT",
+"en": "Innsbruck Old Town",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -66,11 +93,29 @@
 },
 {
 "cc": "AT",
+"en": "Naturhotel Forsthofgut",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/319252149",
+"kind": "article"
+},
+{
+"cc": "AT",
 "en": "Prunkräume im Palais Coburg",
 "why": "New all-day restaurant opened 7 Sep 2026",
 "src": "Leadersnet",
 "date": "2026-09-08",
 "url": "https://www.leadersnet.at/news/103436,in-wien-und-kaernten-gehen-jetzt-mehrere-neue-lokale-an-den.html",
+"kind": "article"
+},
+{
+"cc": "AT",
+"en": "Salzburg Old Town",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -129,6 +174,15 @@
 },
 {
 "cc": "GB",
+"en": "74 Duke",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/462025223",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "99 Sushi Bar & Restaurant",
 "why": "UK debut, November 2026 opening",
 "src": "Restaurant Online (Restaurant radar: November 2026)",
@@ -147,11 +201,56 @@
 },
 {
 "cc": "GB",
+"en": "Arcade Food Hall",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/11708717472",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Battersea Power Station",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://en.wikipedia.org/wiki/Battersea_Power_Station",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Berenjak",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/13968960252",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Big Ben",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/1802652184",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Bleecker Burger",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Bottarga",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/12598766302",
 "kind": "article"
 },
 {
@@ -165,12 +264,48 @@
 },
 {
 "cc": "GB",
+"en": "Brown's Hotel",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/relation/2834617",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Buckingham Palace",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/relation/5208404",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Bushy Park",
 "why": "in a «free places in London» reel Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.royalparks.org.uk/visit/parks/bushy-park",
 "kind": "social"
+},
+{
+"cc": "GB",
+"en": "Café Vins",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/14178896087",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Camden Market",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/3608653828",
+"kind": "article"
 },
 {
 "cc": "GB",
@@ -201,11 +336,38 @@
 },
 {
 "cc": "GB",
+"en": "Chelsea",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/27467067",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Claridge's",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/26707112",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Coal Drops Yard",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://en.wikipedia.org/wiki/Coal_Drops_Yard",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Coqfighter",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/7873573769",
 "kind": "article"
 },
 {
@@ -219,12 +381,30 @@
 },
 {
 "cc": "GB",
+"en": "Crisp Pizza",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Crossrail Place Roof Garden",
 "why": "in a «free places in London» reel Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.visitlondon.com/things-to-do/place/51197152-crossrail-place-roof-garden",
 "kind": "social"
+},
+{
+"cc": "GB",
+"en": "Dishoom",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/276329431",
+"kind": "article"
 },
 {
 "cc": "GB",
@@ -242,6 +422,24 @@
 "src": "Time Out London / Hot Dinners",
 "date": "2026-10-31",
 "url": "https://www.timeout.com/london/news/best-new-restaurants-november-2026-103126",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Em Sherif",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Fatt Pundit",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/99952218",
 "kind": "article"
 },
 {
@@ -264,6 +462,15 @@
 },
 {
 "cc": "GB",
+"en": "Harrods",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/25739565",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Heard (Covent Garden)",
 "why": "New site opening 5 Nov 2026",
 "src": "Time Out London",
@@ -279,6 +486,24 @@
 "date": "2026-12-02",
 "url": "https://www.goparks.london/park/hampstead-heath-hill-garden-and-pergola",
 "kind": "social"
+},
+{
+"cc": "GB",
+"en": "Horizon 22",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/11262672466",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Hyde Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/372975520",
+"kind": "article"
 },
 {
 "cc": "GB",
@@ -309,6 +534,51 @@
 },
 {
 "cc": "GB",
+"en": "Knightsbridge",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/27396490",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "La Maison Ani",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Lakeside & Haverthwaite Railway",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Leicester Square",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/49796165",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "London Eye",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/469774034",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "London Museum (Smithfield)",
 "why": "New flagship museum opening 28 Nov 2026",
 "src": "Visit London",
@@ -327,12 +597,48 @@
 },
 {
 "cc": "GB",
+"en": "Mandarin Oriental Mayfair",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "National Maritime Museum",
 "why": "in a «free places in London» reel Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.visitbritain.com/en/things-to-do/free-things-do-london",
 "kind": "social"
+},
+{
+"cc": "GB",
+"en": "Nina",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Notting Hill",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/2268352172",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Old Bond Street",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/4370943",
+"kind": "article"
 },
 {
 "cc": "GB",
@@ -381,11 +687,65 @@
 },
 {
 "cc": "GB",
+"en": "Peaky Blinders Underworld",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Piccadilly Circus",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/relation/8250949",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Primrose Hill",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/4082666",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Regent Street",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.regentstreetonline.com/news/regent-street-festive-mile",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Regent's Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/relation/1384127",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Selfridges",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/39814415",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Shanghai Me",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -399,6 +759,96 @@
 },
 {
 "cc": "GB",
+"en": "Soho",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/relation/17710512",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Somerset House",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/662669394",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Supernova",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/479854344",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Beaumont",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/498819999",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Biltmore Mayfair",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/38318935",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Chancery Rosewood",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/25016088",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Connaught",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/26707058",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Dorchester",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/26706894",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Garden at 120",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/702823179",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "The Ritz London",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/26706806",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "The Royal Exchange",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -408,11 +858,74 @@
 },
 {
 "cc": "GB",
+"en": "The Shambles",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/23693559",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Toum",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Tower Bridge",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/378541210",
+"kind": "article"
+},
+{
+"cc": "GB",
 "en": "Trafalgar Square",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://visitlondon.com/things-to-do/whats-on/christmas/best-christmas-trees-in-london",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Villa Mamas",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/7117566387",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Warner Bros. Studio Tour London - The Making of Harry Potter",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "Yalla Beirut",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/156720875",
+"kind": "article"
+},
+{
+"cc": "GB",
+"en": "York Minster",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/28750371",
 "kind": "article"
 },
 {
@@ -480,6 +993,24 @@
 },
 {
 "cc": "KW",
+"en": "Al Shaheed Park Phase 3",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Aloha Kuwait",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Assima Mall",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -507,6 +1038,15 @@
 },
 {
 "cc": "KW",
+"en": "Bread Street",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Burma Restaurant",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
@@ -521,6 +1061,24 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://www.tamdeen.com/portfolio/caf",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Chinese Lantern Festival Kuwait",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Coca Couture",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -606,6 +1164,33 @@
 },
 {
 "cc": "KW",
+"en": "Jahra Nature Reserve",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/1345201569",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "K Land",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Kello",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Kuwait Industries Pride Festival (Season 4)",
 "why": "Ahmed shared 2 videos of the festival opening, «ترندات المباركية الشتوية»",
 "src": "Ahmed (social video)",
@@ -633,10 +1218,46 @@
 },
 {
 "cc": "KW",
+"en": "Layers Master",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Lazy Cat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Luqaimat Kaifak",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Matchbox",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Ministry of Interior Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -669,6 +1290,15 @@
 },
 {
 "cc": "KW",
+"en": "NACC",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Naanaa Cafe",
 "why": "featured in a «best restaurants & cafes in Mubarakiya» video Ahmed shared",
 "src": "Ahmed (social video)",
@@ -696,6 +1326,24 @@
 },
 {
 "cc": "KW",
+"en": "SI",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Safeer Camp",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
 "en": "Safir Camp",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -706,6 +1354,24 @@
 {
 "cc": "KW",
 "en": "Samoon Mudawar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "San Ristorante Aventura",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Swaikhat",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -729,6 +1395,42 @@
 "date": "2026-12-02",
 "url": "",
 "kind": "social"
+},
+{
+"cc": "KW",
+"en": "The Gathering",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "The Little Forest",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "The Neighbourhood",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "KW",
+"en": "Villa Shams",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
 },
 {
 "cc": "KW",
@@ -1389,6 +2091,15 @@
 },
 {
 "cc": "QA",
+"en": "Fereej Al Asmakh",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "QA",
 "en": "Folium Cafe",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1425,6 +2136,15 @@
 },
 {
 "cc": "SA",
+"en": "1883 Burger",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "24 Cafe",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
@@ -1438,6 +2158,15 @@
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 40,42)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "911 Pizza",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
 "url": "",
 "kind": "article"
 },
@@ -1479,6 +2208,15 @@
 },
 {
 "cc": "SA",
+"en": "Al Nakheel Mall",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/381458692",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Al Othaim Mall Al Khafji",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 42)",
 "src": "Ahmed (social video)",
@@ -1489,6 +2227,15 @@
 {
 "cc": "SA",
 "en": "Al Rawaq Al Shaabi",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Al Saqifah",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -1520,6 +2267,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Archi Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/1547693246",
 "kind": "article"
 },
 {
@@ -1650,6 +2406,15 @@
 },
 {
 "cc": "SA",
+"en": "Belmont",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Belong",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1660,6 +2425,15 @@
 {
 "cc": "SA",
 "en": "Bi Karam",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Black Gold Museum",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -1695,11 +2469,29 @@
 },
 {
 "cc": "SA",
+"en": "Bowling InterContinental Riyadh",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "CLE Cafe",
 "why": "in «Jeddah food trends» video (Ahmed's link 48)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.arabnews.pk/node/2334846",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Casa Nonna",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1785,6 +2577,24 @@
 },
 {
 "cc": "SA",
+"en": "Deki",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Dibsy",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Diplomatic Quarter",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1803,6 +2613,24 @@
 },
 {
 "cc": "SA",
+"en": "Do I Do",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Doff Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Doos Karting",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1813,6 +2641,24 @@
 {
 "cc": "SA",
 "en": "Earth Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Entrecôte Café de Paris",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/9975107406",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Escape Hotel Riyadh",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -1849,6 +2695,24 @@
 {
 "cc": "SA",
 "en": "Finding Sushi",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "First Street",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Good Neighbor",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -2181,11 +3045,29 @@
 },
 {
 "cc": "SA",
+"en": "Naila Art Gallery",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Najd Oasis Walk",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Najd Village Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/10789465905",
 "kind": "article"
 },
 {
@@ -2218,6 +3100,15 @@
 {
 "cc": "SA",
 "en": "Opinion",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Origin",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -2271,11 +3162,65 @@
 },
 {
 "cc": "SA",
+"en": "Peaks - The Stone",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Pencil",
 "why": "featured in Khafji «must-visit / best restaurants» videos Ahmed shared (links 41)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Place and People",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Porterhouse",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/5525638722",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "PrimeCut",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Prince Faisal bin Fahd Fine Arts Hall",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Public",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/node/11654990379",
 "kind": "article"
 },
 {
@@ -2334,11 +3279,29 @@
 },
 {
 "cc": "SA",
+"en": "Riyadh Park",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "https://www.openstreetmap.org/way/636659011",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Rosewood Jeddah",
 "why": "featured in Jeddah holiday must-visit video (Ahmed's link 44)",
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://www.rosewoodhotels.com/en/jeddah/accommodation/rooms",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Rowleys",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -2379,6 +3342,15 @@
 },
 {
 "cc": "SA",
+"en": "Sando",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "Sculpture Café",
 "why": "in «Jeddah food trends» video (Ahmed's link 48)",
 "src": "Ahmed (social video)",
@@ -2407,6 +3379,15 @@
 {
 "cc": "SA",
 "en": "Shayan Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Shiro",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -2631,6 +3612,15 @@
 },
 {
 "cc": "SA",
+"en": "Tul",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
 "en": "U Walk Jeddah",
 "why": "named in Jeddah places videos (also links 46, 49) (Ahmed's link 43)",
 "src": "Ahmed (social video)",
@@ -2641,6 +3631,24 @@
 {
 "cc": "SA",
 "en": "Umm Sharif",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Veni",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Veo",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -2678,6 +3686,15 @@
 {
 "cc": "SA",
 "en": "Wallpaper Pizza",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "SA",
+"en": "Westwood",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -2754,6 +3771,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-02",
 "url": "https://phuket101.net/best-shopping-malls-in-phuket",
+"kind": "article"
+},
+{
+"cc": "TH",
+"en": "Dinso Resort & Villas Phuket",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
