@@ -741,6 +741,15 @@
 },
 {
 "cc": "OM",
+"en": "% Arabica Muscat Hills Roastery & Bakery",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "A'Raya",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -764,6 +773,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://nominatim.openstreetmap.org/ui/search.html?q=Al+Bustan+Palace",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Al Diwaniya Omani Sweets",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -795,6 +813,15 @@
 },
 {
 "cc": "OM",
+"en": "Al Sawadi Beach",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Alila Jabal Akhdar",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -805,6 +832,24 @@
 {
 "cc": "OM",
 "en": "Asia Kitchen",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Block 2",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Cafe Farah",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
@@ -840,6 +885,15 @@
 },
 {
 "cc": "OM",
+"en": "Dawiri",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Daymaniyat Islands",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -858,11 +912,56 @@
 },
 {
 "cc": "OM",
+"en": "Dukkan Burger (Mall of Oman)",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Hormuz Grand Muscat (Radisson Collection)",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Imperial Kitchen",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Jebel Akhdar",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Jumeirah Muscat Bay",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://www.jumeirah.com/en/stay/muscat/jumeirah-muscat-bay",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Kazan Restaurant",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -881,6 +980,15 @@
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://experienceoman.om/destinations/muscat/mall-of-oman",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Mani's Cafe",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
@@ -1002,6 +1110,15 @@
 },
 {
 "cc": "OM",
+"en": "Serenity Lounge",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Shajar Café",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
@@ -1029,11 +1146,29 @@
 },
 {
 "cc": "OM",
+"en": "Swaikhat",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
+"kind": "article"
+},
+{
+"cc": "OM",
 "en": "Tarini Lounge",
 "why": "seen in Ahmed's shared video",
 "src": "Ahmed (social video)",
 "date": "2026-12-05",
 "url": "https://www.jumeirah.com/en/stay/muscat/jumeirah-muscat-bay",
+"kind": "article"
+},
+{
+"cc": "OM",
+"en": "Tender",
+"why": "seen in Ahmed's shared video",
+"src": "Ahmed (social video)",
+"date": "2026-12-05",
+"url": "",
 "kind": "article"
 },
 {
