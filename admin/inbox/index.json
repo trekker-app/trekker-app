@@ -3808,6 +3808,20 @@
    "name": "2026-12-06.xlsx",
    "country": "Montenegro",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Portugal/2026-12-06.xlsx",
+   "path": "portugal-2026-12-06-6e106b7a.xlsx",
+   "name": "2026-12-06.xlsx",
+   "country": "Portugal",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-06-gulf.xlsx",
+   "path": "united-arab-emirates-2026-12-06-edea2318.xlsx",
+   "name": "2026-12-06-gulf.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-06"
   }
  ]
 }
