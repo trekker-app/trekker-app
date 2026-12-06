@@ -35,7 +35,7 @@
     if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
     location.reload();
   };
-  const idleOut = () => TK_LOGOUT('طلعت تلقائياً بعد 20 دقيقة بدون استخدام');
+  const idleOut = () => TK_LOGOUT('سُجّل خروجك تلقائياً بعد 20 دقيقة دون استخدام');
   /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
   const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
   window.TK_CLAIM = async () => {
@@ -45,7 +45,7 @@
     try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
     try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
   };
-  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحد على الأدمن من جهاز ثاني، فطلّعناك من هنا') };
+  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحدهم إلى الأدمن من جهاز آخر، فسُجّل خروجك من هنا') };
   const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
   if (!window.TK_STAGING) authReady.then(() => {
     if (!mySid()) TK_CLAIM(); else loginCheck();
