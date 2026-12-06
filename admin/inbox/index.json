@@ -3661,6 +3661,20 @@
    "name": "2026-12-06-gulf.xlsx",
    "country": "Kuwait",
    "date": "2026-12-06"
+  },
+  {
+   "id": "pf:Oman/2026-12-06-trends-2.xlsx",
+   "path": "oman-2026-12-06-12aa1ed2.xlsx",
+   "name": "2026-12-06-trends-2.xlsx",
+   "country": "Oman",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "pf:South Korea/2026-12-06.xlsx",
+   "path": "south-korea-2026-12-06-0564418a.xlsx",
+   "name": "2026-12-06.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-06"
   }
  ]
 }
