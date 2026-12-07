@@ -1,0 +1,28 @@
+name: Save photo data
+# Copies the downloads of the photo-matching runs listed in tools/photos/save-runs.json into the branch "photo-data",
+# so Claude can read them (its network can't open GitHub's download links). Changes nothing in the app.
+on:
+  push:
+    paths: ['tools/photos/save-runs.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download and commit
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/out
+          for r in $(python3 -c "import json;print(' '.join(str(x) for x in json.load(open('tools/photos/save-runs.json'))))"); do
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -D /tmp/out/$r || echo "skip $r"
+          done
+          find /tmp/out -type f | head
+          git fetch origin photo-data || true
+          if git rev-parse --verify origin/photo-data >/dev/null 2>&1; then git checkout -B photo-data origin/photo-data; else git checkout --orphan photo-data && git rm -rfq . ; fi
+          for f in $(find /tmp/out -type f); do r=$(echo $f | cut -d/ -f4); cp "$f" "./$r-$(basename $f)"; done
+          for f in *.json *.jsonl; do [ -f "$f" ] && [ $(stat -c%s "$f") -gt 50000000 ] && gzip -9 "$f"; done || true
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A . && git commit -qm "photo data from runs" && git push -q origin photo-data || echo nothing
