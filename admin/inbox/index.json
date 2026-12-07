@@ -4025,6 +4025,20 @@
    "name": "2026-12-07-islands.xlsx",
    "country": "Vietnam",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Kazakhstan/2026-12-07.xlsx",
+   "path": "kazakhstan-2026-12-07-9d663139.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Kazakhstan",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Uzbekistan/2026-12-07.xlsx",
+   "path": "uzbekistan-2026-12-07-0ace8e1e.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Uzbekistan",
+   "date": "2026-12-07"
   }
  ]
 }
