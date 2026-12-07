@@ -3934,6 +3934,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Czechia",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Bosnia and Herzegovina/2026-12-07.xlsx",
+   "path": "bosnia-and-herzegovina-2026-12-07-cad412a6.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Bosnia and Herzegovina",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Qatar/2026-12-07-gulf.xlsx",
+   "path": "qatar-2026-12-07-8bf37592.xlsx",
+   "name": "2026-12-07-gulf.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-07"
   }
  ]
 }
