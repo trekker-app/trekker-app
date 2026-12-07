@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
     private Uri camUri;
 
     private WebView web;
+    private UpdateGate gate;
     private ValueCallback<Uri[]> fileCb;
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
@@ -134,6 +135,13 @@ public class MainActivity extends Activity {
 
         if (state != null) web.restoreState(state);
         else web.loadUrl(START);
+        gate = new UpdateGate(this);   // checked in onResume
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!gate.blocking()) gate.check();
     }
 
     private boolean hasContacts() {
@@ -250,6 +258,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (gate != null && gate.blocking()) { finish(); return; }
         // Let the app close its sheet / place page / tab first; leave the app only when it has nothing left to close.
         web.evaluateJavascript("(window.TK_BACK&&window.TK_BACK())?'1':'0'", v -> {
             if ("\"1\"".equals(v)) return;

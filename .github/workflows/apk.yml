@@ -46,6 +46,8 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Trekker.apk
-          F=Trekker.apk; if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab Trekker.aab; F="Trekker.apk Trekker.aab"; fi
+          # forced update: every new build becomes the minimum version (see UpdateGate.java)
+          echo '{"latest": ${{ github.run_number }}, "min": ${{ github.run_number }}, "apk": "https://github.com/trekker-app/trekker-app/releases/download/apk-latest/Trekker.apk"}' > version.json
+          F="Trekker.apk version.json"; if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab Trekker.aab; F="Trekker.apk version.json Trekker.aab"; fi
           gh release delete apk-latest --yes --cleanup-tag || true
           gh release create apk-latest $F --title "Trekker APK (build ${{ github.run_number }})" --notes "Test build for installing directly on Android (including Huawei). Download Trekker.apk below (Trekker.aab is for Google Play)." --latest
