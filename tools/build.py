@@ -325,6 +325,12 @@ PUB = r"""
   /* 2026-12-03: a device with stale local state published 22 places over 2,168. Publish only once the synced state has loaded. */
   if(typeof _stReady!=='undefined'&&!['tk-rev','tk-man','tk-del','tk-imp'].every(k=>_stReady[k])){_wait=_wait||Date.now();if(Date.now()-_wait>8000)pubSt(4,['tk-rev','tk-man','tk-del','tk-imp'].filter(k=>!_stReady[k]).join(', '));clearTimeout(t);t=setTimeout(pub,3000);return}_wait=0;
   try{sendPromo()}catch(e){console.warn('pub build',e)}window.toAppSend=keep;
+  /* 2026-12-07 (bulk pin fix of ~13,600 places): pin-only edits (exact Google place link + coordinates) are written into the place rows of the
+     places table instead of the edits message, so pub/app (downloaded on every app start) stays small. Admin state is not changed. */
+  try{const E=out.find(m=>m&&m.t==='edits'&&m.e);if(E){const PK={pin:1,ml:1,ll:1,n:1},rest={},fold={};let nf=0;
+   Object.keys(E.e).forEach(id=>{const e=E.e[id];if(e&&e.pin&&Object.keys(e).every(k=>PK[k]))fold[id]=e;else rest[id]=e});
+   out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps=m.ps.map(p=>{const e=p&&fold[p.id];if(!e)return p;nf++;const q=Object.assign({},p);if(e.ml)q.ml=e.ml;if(e.ll)q.ll=e.ll;if(e.n)q.n=e.n;delete fold[p.id];return q})});
+   Object.assign(rest,fold);/* places not in the list keep their edit */E.e=rest;}}catch(e){console.warn('pin fold',e)}
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h;if(js===_lastJs)h=_lastH;else{h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;_lastJs=js;_lastH=h}
   let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
