@@ -886,7 +886,12 @@ function tkNameFix(){try{const lg=window.I18N&&I18N.lang;P.forEach(p=>{if(lg&&lg
  const g=GN[p.id];if(g&&(n===g[0]||n===g[1])){p.n=g[1];p.en=g[2]}else if(!ARS.test(n)){p.en=n;p.n=p.nAr||enToAr(n)}if(lg&&lg!=='ar'&&p.en&&p._enW!==p.n){I18N.word(p.n,{[lg]:p.en});p._enW=p.n}})}catch(e){}}
 /* places whose city came in English (Excel) show it in Arabic when known */function tkCityFix(){try{P.forEach(p=>{const c=String(p.city||'');if(c&&!/[\u0600-\u06FF]/.test(c)){const a=CITY_ARX[cityK(c)];if(a){p.cityEn=p.cityEn||c;p.city=a}}})}catch(e){}}setTimeout(tkCityFix,0);
 /* 2026-12-07: a place whose city was saved in English (e.g. «Ordu», no cityEn) gets the Arabic city of the other places with that cityEn, so the city list shows it once */
-function cityAlias(cc){const nz=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase().trim(),m={};P.forEach(p=>{if(p.cc===cc&&p.cityEn&&/[\u0600-\u06FF]/.test(p.city||''))m[nz(p.cityEn)]=m[nz(p.cityEn)]||p.city});P.forEach(p=>{if(p.cc===cc&&p.city&&!/[\u0600-\u06FF]/.test(p.city)){const a=m[nz(p.city)];if(a){if(!p.cityEn)p.cityEn=p.city;p.city=a}}})}
+function cityAlias(cc){const AR=/[؀-ۿ]/,nz=x=>String(x||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9ء-ي]/g,'');
+ /* every spelling of one city (Arabic variants, «Sydney» vs «سيدني», accents, «Byblos (Jbeil)»/«Byblos/Jbeil») becomes the most used Arabic name (Ahmed 2026-12-07 «صلح تكرار باقي الدول») */
+ const en={},n={};P.forEach(p=>{if(p.cc!==cc||!p.city)return;const c=String(p.city).trim();n[c]=(n[c]||0)+1;if(p.cityEn&&!en[c])en[c]=p.cityEn});
+ const key=c=>nz(en[c]||(AR.test(c)?'':c))||nz(c),g={};Object.keys(n).forEach(c=>{const k=key(c);(g[k]=g[k]||[]).push(c)});
+ const to={};Object.values(g).forEach(cs=>{if(cs.length<2)return;cs.sort((a,b)=>(AR.test(b)-AR.test(a))||n[b]-n[a]);cs.slice(1).forEach(c=>to[c]=cs[0])});
+ P.forEach(p=>{if(p.cc!==cc||!p.city)return;const c=String(p.city).trim(),t=to[c];if(t){if(!p.cityEn)p.cityEn=en[t]||(AR.test(c)?'':c)||undefined;p.city=t}})}
 const cityOf=p=>{const c=String(p&&p.city||'').trim();if(!c||/^غير محدد/.test(c))return '';if(p.cityEn&&window.I18N&&I18N.lang&&I18N.lang!=='ar')return p.cityEn;return c};
 const loc=p=>{const c=cityOf(p),k=C[p.cc]||(p.cc?{f:flagOf(p.cc),n:ctryName(p.cc)}:C.KW);return `${k.f} ${c||k.n}`};
 const D=()=>C[S.dialect]||C.KW;
@@ -2022,6 +2027,7 @@ const A={
   else{cityAlias(cc);const cities=reg?REG[cc].find(r=>r[0]===reg)[1]:[...(CITIES[cc]||(REG[cc]?REG[cc].flatMap(r=>r[1]):[C[cc].city])),...P.filter(p=>p.cc===cc).map(p=>{const c=String(p.city||'').trim();return /^غير محدد/.test(c)?'':c})].filter((c,i,a)=>c&&a.indexOf(c)===i);
    /* one entry per city (Arabic key); English label from cityEn without accents (Istanbul/İstanbul showed 3 times in English, Ahmed 2026-12-07) */
    const enL=c=>{if(!(window.I18N&&I18N.lang&&I18N.lang!=='ar'))return c;const q=P.find(p=>p.cc===cc&&p.city===c&&p.cityEn);return q?String(q.cityEn).normalize('NFKD').replace(/[\u0300-\u036f]/g,''):c};
+   {const AR=/[\u0600-\u06FF]/,nz=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase().replace(/[^a-z0-9\u0621-\u064a]/g,''),seen={};cities.sort((a,b)=>AR.test(b)-AR.test(a));for(let i=0;i<cities.length;i++){const c=cities[i],k=nz(AR.test(c)?(enL(c)===c?c:enL(c)):c);if(seen[k]&&seen[k]!==c){cities.splice(i--,1)}else seen[k]=c;if(AR.test(c)){const q=P.find(p=>p.cc===cc&&p.city===c&&p.cityEn);if(q)seen[nz(q.cityEn)]=seen[nz(q.cityEn)]||c}}} /* a Latin duplicate (country default city in English) is dropped when the Arabic city is listed */
    if(cities.length===1){A.setView(reg?{cc,reg,city:cities[0]}:{cc,city:cities[0]});return}
    /* big countries (UK, Turkey…): only cities that have places, most first, under region headings + search (Ahmed 2026-11-29) */
    const nC=c=>P.filter(p=>p.cc===cc&&(p.city===c||p.cityEn===c)).length,withP=cities.filter(nC).sort((x,y)=>nC(y)-nC(x)),useC=withP.length?withP:cities,big=useC.length>5;
