@@ -1762,6 +1762,18 @@ function pinRender(){const cs={};S.places.forEach(p=>{const c=plCN(p);cs[c]=(cs[
  ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}${(()=>{const nd=R?[]:all.filter(pinNameDiff);return nd.length?`<div class="card pad" style="margin-top:12px"><b>أسماء تختلف عن Google (${nd.length})</b><p class="small mute" style="margin:4px 0 8px">اسمنا مقابل اسم المكان في Google بالعربي.</p>${nd.slice(0,40).map(p=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="small">اسمنا: <b>${esc((EDITS[p.id]&&EDITS[p.id].n)||p.name)}</b></div><div class="small">Google: <b>${esc(PINS[p.id].gn)}</b></div><div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ok" onclick="pinUseName('${p.id}')">استخدم اسم Google</button><button class="btn sm ghost" onclick="pinKeepName('${p.id}')">اسمنا صحيح</button></div></div>`).join('')}</div>`:''})()}</div></div>`}
 async function pinYes(id){const x=PINS[id];if(!x||!x.ids||!x.ids.length)return;const gid=x.ids[x.i||0];const inf=await pinInfo(gid);pinSet(id,gid,x.q,inf.ll);PINS[id]={st:'man',gn:inf.gn||''};pinSave();toast('تم تثبيت الموقع ✓');pinRender()}
 function pinNext(id){const x=PINS[id];if(!x)return;x.i=((x.i||0)+1)%x.ids.length;pinSave();pinRender()}
+/* 2026-12-07 night run (Ahmed «خلها تخلص اليوم، بقوم من النوم اراجع المواقع»): the pin check for all countries ran on the server; results arrive in
+   admin/inbox/pins.json [{id,st:'ok'|'pick'|'none',g,ll,q,ids}]. Applied once per place (only where PINS has nothing yet), after the synced state loaded,
+   so a second device finds them done and writes nothing. 🟡 ones show in «📍 ثبّت المواقع» → «🌍 كل الدول». */
+setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
+ if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
+ try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
+  const have=new Set(S.places.map(p=>p.id));let ok=0,pk=0;
+  a.forEach(x=>{if(!x||!x.id||PINS[x.id]||!have.has(x.id))return;
+   if(x.st==='ok'&&x.g){const e=EDITS[x.id],ml=gvLink(x.q||'',x.g);if(e&&!e.pin){e.ml=ml;if(x.ll&&!e.ll)e.ll=x.ll}else EDITS[x.id]=Object.assign({},e||{},{pin:1,ml},x.ll?{ll:x.ll}:{});PINS[x.id]={st:'ok',srv:1};ok++}
+   else if(x.st==='pick'&&x.ids&&x.ids.length){PINS[x.id]={st:'pick',ids:x.ids.slice(0,4),i:0,q:x.q||'',srv:1};pk++}
+   else if(x.st==='none'){PINS[x.id]={st:'none',ids:[],q:x.q||'',srv:1};pk++}});
+  if(ok||pk){edSaveStore();pinSave();if(ok)sendEdits();S.pinCC='*';toast(L('تثبيت المواقع: '+ok+' دبوس مؤكد، و'+pk+' 🟡 تنتظر اختيارك في «📍 ثبّت المواقع»','Pin check: '+ok+' pins confirmed, '+pk+' 🟡 waiting for you in “📍 Fix locations”'))}}catch(e){console.warn('pins.json',e)}},6000);
 async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL){toast(L('مفتاح خرائط Google غير متاح في هذه الصفحة','Google Maps key is not available on this page'));return}
  const todo=pinList().filter(p=>{const x=PINS[p.id];return !x||x.st==='err'});PINRUN={n:0,t:todo.length,stop:0,ok:0,pk:0};pinRender();
  let Place;try{({Place}=await gvTO(gmLoadA().then(()=>google.maps.importLibrary('places')),20000))}catch(e){PINRUN=null;pinRender();toast(L('تعذّر تحميل خرائط Google: ','Could not load Google Maps: ')+gErr(e));return}
