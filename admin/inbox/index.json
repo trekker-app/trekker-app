@@ -4004,6 +4004,27 @@
    "name": "2026-12-07.xlsx",
    "country": "South Korea",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Greece/2026-12-07-islands.xlsx",
+   "path": "greece-2026-12-07-c0a840a3.xlsx",
+   "name": "2026-12-07-islands.xlsx",
+   "country": "Greece",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Spain/2026-12-07-islands.xlsx",
+   "path": "spain-2026-12-07-965e5d9d.xlsx",
+   "name": "2026-12-07-islands.xlsx",
+   "country": "Spain",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Vietnam/2026-12-07-islands.xlsx",
+   "path": "vietnam-2026-12-07-d828043b.xlsx",
+   "name": "2026-12-07-islands.xlsx",
+   "country": "Vietnam",
+   "date": "2026-12-07"
   }
  ]
 }
