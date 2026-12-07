@@ -13,7 +13,12 @@ def get(url, tries=5):
     return {}
 WD = 'https://www.wikidata.org/w/api.php?'
 inp = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'tools/photos/wd-input.json'))
-out = {'ent': {}, 'search': {}, 'wp': {}, 'img': {}}
+out = {'ent': {}, 'search': {}, 'wp': {}, 'img': {}, 'cc': {}}
+# 0) country ISO code -> Wikidata id (to check that a match is in the right country)
+if inp.get('countries'):
+    j = get('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': 'SELECT ?c ?iso WHERE { ?c wdt:P297 ?iso }', 'format': 'json'}))
+    for b in (j.get('results') or {}).get('bindings', []):
+        out['cc'].setdefault(b['iso']['value'], []).append(b['c']['value'].rsplit('/', 1)[1])
 # 1) Wikipedia titles (from OSM "wikipedia" tag) -> qid
 wp = {}
 for k in inp.get('wp', []):

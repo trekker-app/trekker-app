@@ -1,0 +1,17 @@
+name: Look up places in OpenStreetMap
+# Reads tools/photos/nomi-input.json, asks OpenStreetMap (1 request a second) for each place's Wikidata id and map point,
+# and saves the answers as a download for photo matching. Changes nothing in the app.
+on:
+  push:
+    paths: ['tools/photos/nomi-input.json']
+  workflow_dispatch:
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: timeout 20400 python3 tools/photos/nomi_fetch.py tools/photos/nomi-input.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: nomi-out, path: nomi-out.jsonl, retention-days: 14}
