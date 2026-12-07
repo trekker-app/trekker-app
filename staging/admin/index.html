@@ -1769,7 +1769,7 @@ setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/clau
  if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
  try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
   const have=new Set(S.places.map(p=>p.id));let ok=0,pk=0;
-  a.forEach(x=>{if(!x||!x.id||PINS[x.id]||!have.has(x.id))return;
+  a.forEach(x=>{const o=x&&PINS[x.id];/* a later server pass may confirm a place that was 🟡 */if(!x||!x.id||!have.has(x.id)||(o&&!(o.srv&&o.st!=='ok'&&x.st==='ok')))return;
    if(x.st==='ok'&&x.g){const e=EDITS[x.id],ml=gvLink(x.q||'',x.g);if(e&&!e.pin){e.ml=ml;if(x.ll&&!e.ll)e.ll=x.ll}else EDITS[x.id]=Object.assign({},e||{},{pin:1,ml},x.ll?{ll:x.ll}:{});PINS[x.id]={st:'ok',srv:1};ok++}
    else if(x.st==='pick'&&x.ids&&x.ids.length){PINS[x.id]={st:'pick',ids:x.ids.slice(0,4),i:0,q:x.q||'',srv:1};pk++}
    else if(x.st==='none'){PINS[x.id]={st:'none',ids:[],q:x.q||'',srv:1};pk++}});
