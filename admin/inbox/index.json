@@ -4206,6 +4206,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Portugal",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Kenya/2026-12-07.xlsx",
+   "path": "kenya-2026-12-07-190c04ea.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Kenya",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-07-gulf.xlsx",
+   "path": "saudi-arabia-2026-12-07-a9e39e44.xlsx",
+   "name": "2026-12-07-gulf.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-07"
   }
  ]
 }
