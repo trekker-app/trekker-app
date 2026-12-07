@@ -4171,6 +4171,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Seychelles",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Armenia/2026-12-07.xlsx",
+   "path": "armenia-2026-12-07-97c9587e.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Armenia",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-07-trends.xlsx",
+   "path": "united-arab-emirates-2026-12-07-8d33a2d3.xlsx",
+   "name": "2026-12-07-trends.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-07"
   }
  ]
 }
