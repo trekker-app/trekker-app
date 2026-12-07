@@ -3976,6 +3976,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Maldives",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Singapore/2026-12-07.xlsx",
+   "path": "singapore-2026-12-07-c78353f0.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Malaysia/2026-12-07-trends.xlsx",
+   "path": "malaysia-2026-12-07-8ebb2854.xlsx",
+   "name": "2026-12-07-trends.xlsx",
+   "country": "Malaysia",
+   "date": "2026-12-07"
   }
  ]
 }
