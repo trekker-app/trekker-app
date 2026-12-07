@@ -4220,6 +4220,13 @@
    "name": "2026-12-07-gulf.xlsx",
    "country": "Saudi Arabia",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Turkey/2026-12-07.xlsx",
+   "path": "turkey-2026-12-07-1282a50b.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Turkey",
+   "date": "2026-12-07"
   }
  ]
 }
