@@ -1,0 +1,16 @@
+name: Fetch Wikimedia photo data
+# Reads tools/photos/wd-input.json and saves Wikidata/Commons data (photo file, author, licence) as a download.
+# Claude then matches it to places and sends only sure matches to the admin photo review. Changes nothing in the app.
+on:
+  push:
+    paths: ['tools/photos/wd-input.json']
+  workflow_dispatch:
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/photos/wd_fetch.py tools/photos/wd-input.json
+      - uses: actions/upload-artifact@v4
+        with: {name: wd-out, path: wd-out.json, retention-days: 14}
