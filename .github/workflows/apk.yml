@@ -2,7 +2,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'img/**', 'icons/**', 'android/**', '.github/workflows/apk.yml']
+    paths: ['index.html', 'img/**', 'icons/**', 'vendor/leaflet-*', 'android/**', '.github/workflows/apk.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,13 +23,29 @@ jobs:
           mkdir -p android/app/src/main/assets
           cp index.html manifest.webmanifest android/app/src/main/assets/
           cp -r icons img android/app/src/main/assets/
+          mkdir -p android/app/src/main/assets/vendor && cp vendor/leaflet-1.9.4.js android/app/src/main/assets/vendor/
+      - name: Release signing key (private, from the ANDROID_KEYSTORE_PASS secret)
+        env: { KS_PASS: '${{ secrets.ANDROID_KEYSTORE_PASS }}' }
+        run: |
+          if [ -n "$KS_PASS" ]; then
+            printf '%s' "$KS_PASS" > "$RUNNER_TEMP/ks.pass"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/release.jks.enc -out "$RUNNER_TEMP/release.jks" -pass file:"$RUNNER_TEMP/ks.pass"
+            rm -f "$RUNNER_TEMP/ks.pass"
+            echo "TK_KS=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "::add-mask::$KS_PASS"
+            echo "TK_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+            echo "Signing with the private release key."
+          else
+            echo "::warning::ANDROID_KEYSTORE_PASS secret not set: signing with the old public test key."
+          fi
       - name: Build
         working-directory: android
         env: { BUILD_NUMBER: '${{ github.run_number }}' }
-        run: gradle --no-daemon assembleRelease
+        run: gradle --no-daemon assembleRelease $([ -n "$TK_KS" ] && echo bundleRelease)
       - name: Publish to the "apk-latest" release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Trekker.apk
+          F=Trekker.apk; if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab Trekker.aab; F="Trekker.apk Trekker.aab"; fi
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest Trekker.apk --title "Trekker APK (build ${{ github.run_number }})" --notes "Test build for installing directly on Android (including Huawei). Download Trekker.apk below." --latest
+          gh release create apk-latest $F --title "Trekker APK (build ${{ github.run_number }})" --notes "Test build for installing directly on Android (including Huawei). Download Trekker.apk below (Trekker.aab is for Google Play)." --latest

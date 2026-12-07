@@ -11,7 +11,14 @@ android {
         versionName "1.0.${bn}"
     }
     signingConfigs {
-        // Test-only key for installing outside the stores. The store release will use a private key.
+        // Private release key: decrypted by the GitHub workflow from ../release.jks.enc with the ANDROID_KEYSTORE_PASS secret.
+        release {
+            storeFile file(System.getenv('TK_KS') ?: 'missing.jks')
+            storePassword System.getenv('TK_KS_PASS') ?: ''
+            keyAlias 'trekker'
+            keyPassword System.getenv('TK_KS_PASS') ?: ''
+        }
+        // Old public test key: only used when the secret is not set yet.
         test {
             storeFile file('trekker-test.jks')
             storePassword 'trekker-test'
@@ -20,7 +27,7 @@ android {
         }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.test }
+        release { minifyEnabled false; signingConfig System.getenv('TK_KS') ? signingConfigs.release : signingConfigs.test }
     }
     lint { checkReleaseBuilds false; abortOnError false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

@@ -18,6 +18,20 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - name: Release signing key (private, from the ANDROID_KEYSTORE_PASS secret)
+        env: { KS_PASS: '${{ secrets.ANDROID_KEYSTORE_PASS }}' }
+        run: |
+          if [ -n "$KS_PASS" ]; then
+            printf '%s' "$KS_PASS" > "$RUNNER_TEMP/ks.pass"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in links-apk/release.jks.enc -out "$RUNNER_TEMP/release.jks" -pass file:"$RUNNER_TEMP/ks.pass"
+            rm -f "$RUNNER_TEMP/ks.pass"
+            echo "TK_KS=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "::add-mask::$KS_PASS"
+            echo "TK_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+            echo "Signing with the private release key."
+          else
+            echo "::warning::ANDROID_KEYSTORE_PASS secret not set: signing with the old public test key."
+          fi
       - name: Build
         working-directory: links-apk
         env: { BUILD_NUMBER: '${{ github.run_number }}' }
