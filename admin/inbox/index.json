@@ -4227,6 +4227,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Turkey",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Georgia/2026-12-07.xlsx",
+   "path": "georgia-2026-12-07-87c32906.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:United Kingdom/2026-12-07.xlsx",
+   "path": "united-kingdom-2026-12-07-778b7ab3.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "United Kingdom",
+   "date": "2026-12-07"
   }
  ]
 }
