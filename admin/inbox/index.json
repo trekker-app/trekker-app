@@ -4039,6 +4039,20 @@
    "name": "2026-12-07.xlsx",
    "country": "Uzbekistan",
    "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Oman/2026-12-07-gulf.xlsx",
+   "path": "oman-2026-12-07-b7b6e18d.xlsx",
+   "name": "2026-12-07-gulf.xlsx",
+   "country": "Oman",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "pf:Tanzania/2026-12-07.xlsx",
+   "path": "tanzania-2026-12-07-67729dbf.xlsx",
+   "name": "2026-12-07.xlsx",
+   "country": "Tanzania",
+   "date": "2026-12-07"
   }
  ]
 }
