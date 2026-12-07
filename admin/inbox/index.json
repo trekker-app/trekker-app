@@ -3936,6 +3936,7 @@
    "date": "2026-12-07"
   },
   {
+<<<<<<< Updated upstream
    "id": "pf:Bosnia and Herzegovina/2026-12-07.xlsx",
    "path": "bosnia-and-herzegovina-2026-12-07-cad412a6.xlsx",
    "name": "2026-12-07.xlsx",
@@ -3989,6 +3990,12 @@
    "path": "malaysia-2026-12-07-8ebb2854.xlsx",
    "name": "2026-12-07-trends.xlsx",
    "country": "Malaysia",
+=======
+   "id": "pf:India/2026-12-07-islands.xlsx",
+   "path": "india-2026-12-07-7ca54599.xlsx",
+   "name": "2026-12-07-islands.xlsx",
+   "country": "India",
+>>>>>>> Stashed changes
    "date": "2026-12-07"
   }
  ]
