@@ -2544,9 +2544,10 @@ const impNone=v=>/^(none|null|n\/?a|not specified|unknown|-+|—|غير محدد
 function impCityA(area,c){const parts=String(area||'').split(/[,/]/).map(x=>x.trim()).filter(Boolean).reverse();for(const p of parts){const k=impK(p),a=CITY_AR[k];if(a&&!/^(muscat|oldmuscat)$/.test(k))return[a,p]}return impCity(c)}
 function impCity(c){c=String(c||'').trim();if(impNone(c)||/multiple|several|عدة|أكثر من/i.test(c))return['',''];const parts=c.split(/[,/]/).map(x=>x.trim()).filter(Boolean);for(const p of parts.slice().reverse()){const a=CITY_AR[impK(p)];if(a)return[a,p]}for(const p of parts){const a=CITY_AR[impK(p)];if(a)return[a,p]}return[c,c]}
 const impCat=c=>{const k=impK(c);if(/restaurant|مطاعم|مطعم|^food/.test(k))return'food';if(/cafe|coffee|bakery|bakeries|breakfast|dessert|sweet|كافيه|مقهى|مقاهي|حلويات|مخبز|فطور/.test(k))return'cafe';if(/supermarket|hypermarket|coop|cooperative|جمعي|مركزي|سوقمركزي/.test(k))return'mkt';if(/shop|market|mall|souq|outlet|سوق|اسواق|تسوق|مول/.test(k))return'souq';if(/camp|كشت/.test(k))return'camp';return'sight'};
-const impHas=(set,k)=>{if(!k)return false;if(set.has(k))return true;if(k.length<6)return false;for(const x of set){if(x.length>=6&&(k.startsWith(x)||x.startsWith(k)))return true}return false};
-function impKnown(){const s=new Set();Object.values(KNOWN_EN).forEach(n=>s.add(impK(n)));S.places.forEach(p=>s.add(impK(p.name)));Object.values(REVST.ok||{}).forEach(o=>{if(o.p){s.add(impK(o.p.n));if(o.p.en)s.add(impK(o.p.en))}});
- S.review.forEach(r=>{if(r.imp)return;s.add(impK(r.f.name[0]));if(r.app&&r.app.en)s.add(impK(r.app.en))});s.delete('');return s}
+/* 2026-12-07 (Ahmed «شي ضايع»): duplicates are checked inside the same country only. Before, «Half Moon Bay» in Antigua or «Central Market» in Cambodia was dropped because a place with that name (or a name starting the same) existed in another country. Keys are 'CC|key'; a key without country (old built-in places) still matches exactly. */
+const impHas=(set,k,cc)=>{if(!k)return false;if(set.has(k)||(cc&&set.has(cc+'|'+k)))return true;if(k.length<6||!cc)return false;const pre=cc+'|';for(const x of set){if(!x.startsWith(pre))continue;const y=x.slice(pre.length);if(y.length>=6&&(k.startsWith(y)||y.startsWith(k)))return true}return false};
+function impKnown(){const s=new Set(),a=(n,cc)=>{const k=impK(n);if(k)s.add(cc?cc+'|'+k:k)};Object.values(KNOWN_EN).forEach(n=>a(n));S.places.forEach(p=>a(p.name,p.cc));Object.values(REVST.ok||{}).forEach(o=>{if(o.p){a(o.p.n,o.p.cc);if(o.p.en)a(o.p.en,o.p.cc)}});
+ S.review.forEach(r=>{if(r.imp)return;const cc=r.app&&r.app.cc;a(r.f.name[0],cc);if(r.app&&r.app.en)a(r.app.en,cc)});return s}
 function impConf(note){if(/temporary|seasonal|event|not yet open|only a search|doubt|probab|verif|not established|unverified|not a single|not confirm|unconfirm|match not|confirmation|suggest|unclear|may show|not visible|likely|guess|محتمل|مو متأكد/i.test(note))return 60;if(/branch/i.test(note))return 75;return 90}
 /* photo column: a Wikimedia Commons file page becomes its image (Special:FilePath, 960px); a direct image link is used as is */
 function impImg(v){const u=String(v||'').trim();if(!/^https:\/\//.test(u))return'';const m=u.match(/commons\.wikimedia\.org\/wiki\/File:([^?#]+)/i);if(m)return'https://commons.wikimedia.org/wiki/Special:FilePath/'+m[1]+'?width=960';if(/\.(jpe?g|png|webp)(\?|$)/i.test(u)||/images\.unsplash\.com|upload\.wikimedia\.org/.test(u))return u;return''}
@@ -2594,7 +2595,7 @@ async function placesXls(inp){const file=inp.files&&inp.files[0];inp.value='';if
    const sheetCC=impCC([sn,String((rows[0]||[])[0]||'')]);
    rows.slice(hi+1).forEach((r,k)=>{const nm=String(r[cN]||'').trim();if(!nm)return;const rowNo=hi+2+k;
     const cc=(cCo>=0&&impCC([r[cCo]]))||sheetCC;if(!cc){bad.push(sn+' '+rowNo);return}
-    const nmAr=cNa>=0?String(r[cNa]||'').trim():'',key=impK(nm);if(impHas(known,key)||(nmAr&&impHas(known,impK(nmAr)))){dup.push(nm);return}
+    const nmAr=cNa>=0?String(r[cNa]||'').trim():'',key=impK(nm);if(impHas(known,key,cc)||(nmAr&&impHas(known,impK(nmAr),cc))){dup.push(nm);return}
     if(seen.has(cc+key)){/* same place again in this file = another branch (Ahmed 2026-11-29) */const it=add.find(x=>x.pid==='im_'+cc.toLowerCase()+'_'+key.slice(0,40));if(it){const ar=impNone(r[cA])?'':String(r[cA]).trim(),[ci]=impCity(r[cCi]),ls=String(r[cG]||'').match(/https?:\/\/\S+/g)||[];
       (ls.length?ls:[null]).forEach(l=>impBr(it,ar||ci||'',l||[nm,ar,ci,ccName(cc)].filter(Boolean).join(', ')))}return}
     seen.add(cc+key);
