@@ -1847,9 +1847,12 @@ const locsAll=()=>S.places.filter(p=>plCN(p)===locsCN()&&!pinMulti(p));
 const locsArea=p=>String(p.city||'').split(' · ').pop();
 const locsFixed=p=>{const x=LOCS[p.id],e=EDITS[p.id];return !!(x&&(x.done||(e&&e.ml&&e.ml!==(x.ml0||''))))};
 /* 2026-12-08 Ahmed «عدلت اول 2 ليش ماراحو»: a place whose link he saved in «تعديل» (edit without the pin flag) counts as done even if it was never checked */
-const locsSt=p=>{const x=LOCS[p.id];/* 2026-12-08 Ahmed «هذا المكان ليش طالع بالريفيو»: a place Google already confirmed (two searches agreed, or Ahmed picked it in 📍) is done */{const g=PINS[p.id];if(g&&(g.st==='ok'||g.st==='man'))return 'fixed';if(!x&&g&&(g.st==='pick'||g.st==='none')&&!(EDITS[p.id]&&EDITS[p.id].ml&&!EDITS[p.id].pin))return 'gpick'}if(!x){const e=EDITS[p.id];return e&&e.ml&&!e.pin?'fixed':'wait'}if(locsFixed(p))return 'fixed';return x.s};
+/* 2026-12-08 Ahmed «سوق الذهب انا معدل لوكيشن ليش طلع»: a place whose saved link (EDITS) already opens one exact Google place — his own paste/edit or a confirmed pin —
+   is done; the free OpenStreetMap check never flags it again, and «Check the rest» skips it. */
+const locsMine=p=>{const e=EDITS[p.id];return !!(e&&e.ml&&/^https?:/i.test(e.ml)&&!gmIsS(e.ml))};
+const locsSt=p=>{const x=LOCS[p.id];if(locsMine(p))return 'fixed';/* 2026-12-08 Ahmed «هذا المكان ليش طالع بالريفيو»: a place Google already confirmed (two searches agreed, or Ahmed picked it in 📍) is done */{const g=PINS[p.id];if(g&&(g.st==='ok'||g.st==='man'))return 'fixed';if(!x&&g&&(g.st==='pick'||g.st==='none')&&!(EDITS[p.id]&&EDITS[p.id].ml&&!EDITS[p.id].pin))return 'gpick'}if(!x){const e=EDITS[p.id];return e&&e.ml&&!e.pin?'fixed':'wait'}if(locsFixed(p))return 'fixed';return x.s};
 const LOCST={gpick:['🟡','Google غير متأكد'],ok:['✅','في نفس المنطقة'],far:['⚠️','في منطقة ثانية'],none:['❓','لم يُعثر عليه'],fixed:['✔️','تم التعديل'],wait:['⏳','لم يُفحص']};
-async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!LOCS[p.id]||(!('oa' in LOCS[p.id])&&!locsFixed(p)));if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
+async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!locsMine(p)&&!LOCS[p.id]||(!('oa' in LOCS[p.id])&&!locsFixed(p)));if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
  LOCRUN={n:0,t:todo.length,stop:0};render(true);const cAr=locsCN(),cc=plCC(todo[0])||'',cEn=gmCcEn(cc);
  const osm=async q=>{const P={q,format:'json',limit:'3','accept-language':'en',namedetails:'1'};if(cc)P.countrycodes=cc.toLowerCase();const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams(P);try{const r=await fetch(u);if(!r.ok)return [];return await r.json()}catch(e){return []}finally{await new Promise(z=>setTimeout(z,1100))}};
  const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^al[\s-]|[\s-]al[\s-]/g,' ').replace(/[^a-z0-9]/g,'');
