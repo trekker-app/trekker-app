@@ -4395,6 +4395,14 @@
    "name": "2026-12-08.xlsx",
    "country": "Tanzania",
    "date": "2026-12-08"
+  },
+  {
+   "id": "pf:Recovered/2026-12-08-r1.xlsx",
+   "path": "recovered-2026-12-08-r1.xlsx",
+   "name": "2026-12-08-r1.xlsx",
+   "country": "Recovered",
+   "date": "2026-12-08",
+   "v": "320d71d1"
   }
  ]
 }
