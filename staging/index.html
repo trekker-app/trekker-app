@@ -959,7 +959,7 @@ function map(){
 /* map search: live nearest results + search history (last 3, + shows all) */
 const nrm=t=>(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');
 /* 2026-12-07 (Ahmed «اكتب Tu ماتطلع تركيا»): search knows every country in Arabic + English (+ common other names), accent-insensitive, by word start */
-const fold=t=>nrm(String(t||'').replace(/İ/g,'I').replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,''));
+const fold=t=>nrm(String(t||'').replace(/İ/g,'I').replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f\u0653-\u0655]/g,'').normalize('NFC'));
 const CC_ALIAS={TR:'Turkey Turkiye Türkiye تركيا',GB:'UK England Britain Scotland Wales London',US:'USA America',AE:'UAE Emirates Dubai',SA:'KSA Saudi',KR:'Korea South Korea',CZ:'Czech Republic',NL:'Holland',BA:'Bosnia',CI:'Ivory Coast',MM:'Burma',VA:'Vatican',RU:'Russia',CN:'China',EG:'مصر Egypt',MA:'المغرب Morocco'};
 const _ccS={};const ccSN=cc=>{if(!cc)return '';if(_ccS[cc])return _ccS[cc];let en='';try{en=new Intl.DisplayNames(['en'],{type:'region'}).of(cc)}catch(e){}let ar='';try{ar=new Intl.DisplayNames(['ar'],{type:'region'}).of(cc)}catch(e){}return _ccS[cc]=fold([(typeof C!=='undefined'&&C[cc]||{}).n,ar,en,CC_ALIAS[cc],cc].filter(Boolean).join(' '))};
 const wStart=(hay,q)=>{const h=' '+hay;return h.includes(' '+q)||h.replace(/ ال/g,' ').includes(' '+q.replace(/^ال/,''))};
