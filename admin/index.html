@@ -1251,7 +1251,7 @@ V.review=()=>{setTimeout(gvRun,600);let r=S.review.find(x=>x.id===S.rSel);{if(S.
  const conf=x=>Math.round(Object.values(x.f).reduce((a,v)=>a+v[2],0)/Object.values(x.f).length);
  const tog=`<div class="seg" role="group" aria-label="طريقة التحليل"><button class="${S.auto?'':'on'}" onclick="setAuto(false)">أختار بنفسي</button><button class="${S.auto?'on':''}" onclick="setAuto(true)">تحليل تلقائي</button></div>`;
  return `<div class="top"><div class="row"><h1>بانتظار المراجعة</h1><span class="pill p-info lat">${S.review.length+S.batches.reduce((a,b)=>a+b.items.length,0)}</span></div><div class="row">${tog}</div></div>
- ${uphHTML()}<div class="rvtop"><!--RVB--></div>${batchHTML()}${!r?S.batches.length?'':`<div class="card empty">${ic('check')}<b style="color:var(--fg)">انتهت المراجعة</b><span>لا توجد أماكن بالانتظار. حلّل فيديوهات جديدة من «فيديوهات اليوم».</span><a class="btn sm" href="#videos">اذهب إلى فيديوهات اليوم</a></div>`:(()=>{S.rSel=r.id;const ed=S.editing===r.id;const f=inf(r.inf)||{h:r.src,p:r.pf||'tt'};return `
+ ${uphHTML()}${wdHTML()}<div class="rvtop"><!--RVB--></div>${batchHTML()}${!r?S.batches.length?'':`<div class="card empty">${ic('check')}<b style="color:var(--fg)">انتهت المراجعة</b><span>لا توجد أماكن بالانتظار. حلّل فيديوهات جديدة من «فيديوهات اليوم».</span><a class="btn sm" href="#videos">اذهب إلى فيديوهات اليوم</a></div>`:(()=>{S.rSel=r.id;const ed=S.editing===r.id;const f=inf(r.inf)||{h:r.src,p:r.pf||'tt'};return `
  <div class="rvw">
   ${revList(r,x=>`<button class="qi ${x.id===r.id?'on':''}" onclick="S.rSel='${x.id}';S.editing=null;render()"><img src="${IMG[x.img]}" alt=""><span class="t"><b>${gvBadge(x)}${esc(x.f.name[0])}</b><span class="s">${esc(x.f.type[0].split(' · ')[0])} · ${esc(x.app.city)}</span></span><span class="conf ${conf(x)<85?'lo':''}">${conf(x)}%</span></button>`)}
   <div class="card det" id="${r.id}">
@@ -1762,6 +1762,18 @@ function pinRender(){const cs={};S.places.forEach(p=>{const c=plCN(p);cs[c]=(cs[
  ${R&&R.err?`<p class="small" style="color:var(--bad)">${esc(R.err)}</p>`:''}${mapH}${(()=>{const nd=R?[]:all.filter(pinNameDiff);return nd.length?`<div class="card pad" style="margin-top:12px"><b>أسماء تختلف عن Google (${nd.length})</b><p class="small mute" style="margin:4px 0 8px">اسمنا مقابل اسم المكان في Google بالعربي.</p>${nd.slice(0,40).map(p=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="small">اسمنا: <b>${esc((EDITS[p.id]&&EDITS[p.id].n)||p.name)}</b></div><div class="small">Google: <b>${esc(PINS[p.id].gn)}</b></div><div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ok" onclick="pinUseName('${p.id}')">استخدم اسم Google</button><button class="btn sm ghost" onclick="pinKeepName('${p.id}')">اسمنا صحيح</button></div></div>`).join('')}</div>`:''})()}</div></div>`}
 async function pinYes(id){const x=PINS[id];if(!x||!x.ids||!x.ids.length)return;const gid=x.ids[x.i||0];const inf=await pinInfo(gid);pinSet(id,gid,x.q,inf.ll);PINS[id]={st:'man',gn:inf.gn||''};pinSave();toast('تم تثبيت الموقع ✓');pinRender()}
 function pinNext(id){const x=PINS[id];if(!x)return;x.i=((x.i||0)+1)%x.ids.length;pinSave();pinRender()}
+/* 2026-12-07 night run (Ahmed «خلها تخلص اليوم، بقوم من النوم اراجع المواقع»): the pin check for all countries ran on the server; results arrive in
+   admin/inbox/pins.json [{id,st:'ok'|'pick'|'none',g,ll,q,ids}]. Applied once per place (only where PINS has nothing yet), after the synced state loaded,
+   so a second device finds them done and writes nothing. 🟡 ones show in «📍 ثبّت المواقع» → «🌍 كل الدول». */
+setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
+ if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
+ try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
+  const have=new Set(S.places.map(p=>p.id));let ok=0,pk=0;
+  a.forEach(x=>{const o=x&&PINS[x.id];/* a later server pass may confirm a place that was 🟡 */if(!x||!x.id||!have.has(x.id)||(o&&!(o.srv&&o.st!=='ok'&&x.st==='ok')))return;
+   if(x.st==='ok'&&x.g){const e=EDITS[x.id],ml=gvLink(x.q||'',x.g);if(e&&!e.pin){e.ml=ml;if(x.ll&&!e.ll)e.ll=x.ll}else EDITS[x.id]=Object.assign({},e||{},{pin:1,ml},x.ll?{ll:x.ll}:{});PINS[x.id]={st:'ok',srv:1};ok++}
+   else if(x.st==='pick'&&x.ids&&x.ids.length){PINS[x.id]={st:'pick',ids:x.ids.slice(0,4),i:0,q:x.q||'',srv:1};pk++}
+   else if(x.st==='none'){PINS[x.id]={st:'none',ids:[],q:x.q||'',srv:1};pk++}});
+  if(ok||pk){edSaveStore();pinSave();if(ok)sendEdits();S.pinCC='*';toast(L('تثبيت المواقع: '+ok+' دبوس مؤكد، و'+pk+' 🟡 تنتظر اختيارك في «📍 ثبّت المواقع»','Pin check: '+ok+' pins confirmed, '+pk+' 🟡 waiting for you in “📍 Fix locations”'))}}catch(e){console.warn('pins.json',e)}},6000);
 async function pinRun(){if(PINRUN)return;if(!window.TK_GM_KEY||window.TK_GM_FAIL){toast(L('مفتاح خرائط Google غير متاح في هذه الصفحة','Google Maps key is not available on this page'));return}
  const todo=pinList().filter(p=>{const x=PINS[p.id];return !x||x.st==='err'});PINRUN={n:0,t:todo.length,stop:0,ok:0,pk:0};pinRender();
  let Place;try{({Place}=await gvTO(gmLoadA().then(()=>google.maps.importLibrary('places')),20000))}catch(e){PINRUN=null;pinRender();toast(L('تعذّر تحميل خرائط Google: ','Could not load Google Maps: ')+gErr(e));return}
@@ -2485,6 +2497,24 @@ function uphTopHTML(){const L=uphTop();return `<div class="sec-h sec"><h2 style=
  L.map((q,i)=>{const p=S.places.find(x=>x.id===q.pid)||{},o=S.outreach.find(x=>x.id===q.pid);return `<div class="o-it" style="cursor:default"><span class="rank">${i+1}</span><span class="place"><img src="${q.cover?esc(q.cover):IMG[p.img||'ph_sight']}" alt=""><span class="t"><b>${esc(p.name||q.name)}</b><span>${esc(p.city||'')} · آخر صورة ${uphAgo(q.last)}</span></span></span>
   <span class="row" style="gap:10px;justify-content:flex-end"><span style="text-align:left"><b class="lat num" style="display:block">${q.n}</b><span class="small mute">${EN()?'photos from '+q.u.size+(q.u.size===1?' person':' people'):(q.n<=10?'صور':'صورة')+' من '+q.u.size+' '+(q.u.size>2&&q.u.size<=10?'أشخاص':'شخص')}</span></span>${o&&o.st==='sent'?'<span class="pill p-ok">تم التواصل</span>':`<button class="btn sm pri" onclick="uphReach('${q.pid}')">${ic('send',14)} تواصل معهم</button>`}</span></div>`}).join('')}</div>`}
 /* review grid of user photos: square tiles, keyboard first (Ahmed 2026-11-29): arrows move, Enter accept, Delete reject, Space/I = details */
+/* 2026-12-07 (Ahmed chose «زر وافق على الكل لكل دولة»): official Wikipedia/Wikidata photos matched to our places (exact name + same country +
+   one match only) arrive in admin/inbox/photos-wd.json. Shown as one grid per country; tap a photo to mark it wrong (✕), then «Approve all»
+   approves the rest and rejects the marked ones. Approved photos go into the place rows when publishing (tools/build.py photo fold). */
+let WDC=[];const wdPend=()=>{const have=new Set(UPH.map(x=>x.id));return WDC.filter(c=>!have.has('uns_'+c.id)&&S.places.some(p=>p.id===c.pid))};
+function wdLoad(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host))return;fetch((window.TK_STAGING?'/admin/inbox/':inboxBase())+'photos-wd.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){WDC=a;if(cur()==='review')render(true)}}).catch(()=>{})}
+setTimeout(wdLoad,3500);
+function wdHTML(){if(!WDC.length)return'';const L=wdPend();if(!L.length)return'';const by={};L.forEach(c=>{(by[c.cc]=by[c.cc]||[]).push(c)});const ccs=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+ if(!S.wdCC||!by[S.wdCC])S.wdCC=ccs[0];const G=by[S.wdCC],X=window.WDX||(window.WDX=new Set()),nx=G.filter(c=>X.has(c.id)).length;
+ return `<div class="card" style="margin-bottom:14px;padding:14px 16px"><h2 style="display:flex;align-items:center;gap:8px;margin:0 0 4px">${ic('camera',18)} ${L_('صور ويكيبيديا الرسمية','Official Wikipedia photos')} <span class="pill p-info lat">${L.length}</span></h2>
+ <p class="small mute" style="margin:0 0 10px">${L_('الصورة الرسمية للمكان نفسه في ويكيبيديا (نفس الاسم ونفس الدولة). اضغط على أي صورة غلط لتعليمها ✕، ثم «وافق على الكل» يوافق على الباقي ويرفض المعلَّمة.','The official Wikipedia photo of the same place (same name, same country). Tap any wrong photo to mark it ✕, then “Approve all” approves the rest and rejects the marked ones.')}</p>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${ccs.map(c=>`<button class="btn sm ${c===S.wdCC?'pri':'ghost'}" onclick="S.wdCC='${c}';render(true)">${esc(ccName(c)||c)} <small class="lat">${by[c].length}</small></button>`).join('')}</div>
+ <div class="row" style="gap:8px;margin-bottom:10px"><button class="btn ok" onclick="wdApprove('${S.wdCC}')">${ic('check',14)} ${L_('وافق على الكل','Approve all')} <small class="lat">${G.length-nx}</small></button>${nx?`<span class="small" style="color:var(--bad)">✕ ${nx} ${L_('ستُرفض','will be rejected')}</span>`:''}</div>
+ <div class="uphg">${G.map(c=>`<div class="upht ${X.has(c.id)?'wdx':''}" onclick="wdTog('${c.id}')" style="cursor:pointer;${X.has(c.id)?'opacity:.35;outline:3px solid var(--bad)':''}"><div class="sq"><img src="${esc(wmFix(c.small,500))}" alt="" loading="lazy">${X.has(c.id)?'<span class="n">✕</span>':''}</div><div class="mt"><b>${esc(EN()&&c.en?c.en:c.name)}</b><span class="small mute lat">${esc(c.user)} · ${esc(c.lic)}</span></div><div class="ac"><a class="btn sm ghost" href="${esc(c.html)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${L_('المصدر','Source')}</a></div></div>`).join('')}</div></div>`}
+function L_(a,e){return EN()?e:a}
+function wdTog(id){const X=window.WDX||(window.WDX=new Set());X.has(id)?X.delete(id):X.add(id);render(true)}
+function wdApprove(cc){const G=wdPend().filter(c=>c.cc===cc),X=window.WDX||new Set();let ok=0,no=0;const ts=Date.now();
+ G.forEach(c=>{const bad=X.has(c.id);UPH.push({id:'uns_'+c.id,pid:c.pid,name:c.name,en:c.en,user:c.user,url:bad?'':wmFix(c.regular,960),thumb:wmFix(c.small,500),src:'wikimedia',cr:c.cr,link:c.html,ts,st:bad?'no':'ok'});bad?no++:ok++;X.delete(c.id)});
+ uphSave();sendUph();toast(L_('أُضيفت '+ok+' صورة إلى التطبيق'+(no?' ورُفضت '+no:''),ok+' photos added to the app'+(no?', '+no+' rejected':'')));render(true)}
 const uphPend=()=>UPH.filter(x=>x.st==='new');
 function uphHTML(){const L=uphPend();if(!L.length)return'';const k=Math.min(S.uphK||0,L.length-1);
  return `<div class="card" style="margin-bottom:14px;padding:14px 16px"><h2 style="display:flex;align-items:center;gap:8px;margin:0 0 4px">${ic('camera',18)} صور تنتظر موافقتك <span class="pill p-info lat">${L.length}</span></h2>
@@ -2910,6 +2940,14 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
    Object.keys(E.e).forEach(id=>{const e=E.e[id];if(e&&e.pin&&Object.keys(e).every(k=>PK[k]))fold[id]=e;else rest[id]=e});
    out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps=m.ps.map(p=>{const e=p&&fold[p.id];if(!e)return p;nf++;const q=Object.assign({},p);if(e.ml)q.ml=e.ml;if(e.ll)q.ll=e.ll;if(e.n)q.n=e.n;delete fold[p.id];return q})});
    Object.assign(rest,fold);/* places not in the list keep their edit */E.e=rest;}}catch(e){console.warn('pin fold',e)}
+  /* 2026-12-07 (thousands of Wikipedia photos): approved photos without an Unsplash username are written into the place rows (gal + cr, imgUrl when the
+     place had no photo) instead of the uphs message, so pub/app stays small. Same result as bridge.js «uphs». */
+  try{const U=out.find(m=>m&&m.t==='uphs'&&m.items);if(U){const by={};const keep=[];U.items.forEach(x=>{if(x&&x.pid&&x.url&&!x.un)(by[x.pid]=by[x.pid]||[]).push(x);else keep.push(x)});
+   out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps=m.ps.map(p=>{const L=p&&by[p.id];if(!L)return p;delete by[p.id];const q=Object.assign({},p);const ph=!q.imgUrl&&(!q.img||/^ph_/.test(String(q.img)));
+    let gal=(q.gal&&q.gal.length)?q.gal.slice():(ph?[]:[q.imgUrl||q.img||q.id]);let cr=(q.cr||[]).slice();while(cr.length<gal.length)cr.push('');
+    L.forEach(x=>{if(gal.includes(x.url))return;gal.push(x.url);cr.push(String(x.by&&x.by!=='مستخدم'?x.by:'مستخدم · Trekker').replace(/^©\s*/,''))});
+    q.gal=gal;q.cr=cr;if(ph&&gal.length)q.imgUrl=gal[0];return q})});
+   Object.values(by).forEach(L=>L.forEach(x=>keep.push(x)));U.items=keep;}}catch(e){console.warn('photo fold',e)}
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h;if(js===_lastJs)h=_lastH;else{h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;_lastJs=js;_lastH=h}
   let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
