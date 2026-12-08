@@ -24,10 +24,12 @@ def val(data):
 P = ['st/edits', 'st/locs', 'st/pins']
 cur = {r['path']: r for r in req('docs?select=path,data,updated_at&path=in.(' + ','.join(P) + ')')}
 copies = {p: [] for p in P}   # (time, value)
+HIST = True
 for p in P:
     off = 0
-    while True:
-        rows = req(f"docs_history?select=data,changed_at&path=eq.{p}&order=changed_at&limit=50&offset={off}")
+    while HIST:
+        try: rows = req(f"docs_history?select=data,changed_at&path=eq.{p}&order=changed_at&limit=50&offset={off}")
+        except Exception as e: print('docs_history not readable:', e); HIST = False; break
         for r in rows: copies[p].append((r['changed_at'], val(r['data'])))
         if len(rows) < 50: break
         off += 50
