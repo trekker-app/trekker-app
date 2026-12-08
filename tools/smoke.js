@@ -1,6 +1,10 @@
 // Smoke test: opens the app and the admin like a visitor and fails if they break.
 //   node tools/smoke.js [DIR]     DIR = "staging" (default) or "." for the live files
-// Serves the repo locally, so it tests the files in this checkout (data still comes from live Supabase, read only).
+// Serves the repo locally, so it tests the files in this checkout.
+// 2026-12-08 (Supabase free egress ran out): the test no longer downloads all places from live Supabase on every run
+// (it ran ~50 times a day = ~12 GB a month). The app gets a fixed sample instead (tools/smoke-data/places-sample.json.gz,
+// ~1,400 places from every country + pub/app); live Supabase gets one tiny check. SMOKE_LIVE=1 uses the live data again.
+// Refresh the sample: node tools/smoke.js --refresh-sample
 const {chromium} = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), DIR = process.argv[2] || 'staging';
@@ -11,9 +15,38 @@ const srv = http.createServer((q, r) => {
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end() } r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(b) });
 });
+const SAMPLE = path.join(ROOT, 'tools', 'smoke-data', 'places-sample.json.gz'), LIVE = process.env.SMOKE_LIVE === '1';
+const SB = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'sb-config.json'), 'utf8'));
+const sbGet = p => fetch(SB.url + p, {headers: {apikey: SB.key, Authorization: 'Bearer ' + SB.key}}).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json() });
+async function refreshSample() {
+  let rows = [];
+  for (let off = 0; ; off += 1000) { const a = await sbGet(`/rest/v1/places?select=id,data,o,del,updated_at&del=eq.false&order=id&limit=1000&offset=${off}`); rows = rows.concat(a); if (a.length < 1000) break }
+  const by = {}; rows.forEach(r => (by[r.data.cc] = by[r.data.cc] || []).push(r));
+  const pick = []; Object.values(by).forEach(L => pick.push(...L.slice(0, Math.max(3, Math.floor(L.length * 1300 / rows.length)))));
+  pick.sort((a, b) => a.o - b.o);
+  const pub = (await sbGet('/rest/v1/docs?select=data,updated_at&path=eq.pub%2Fapp'))[0];
+  fs.mkdirSync(path.dirname(SAMPLE), {recursive: true});
+  fs.writeFileSync(SAMPLE, require('zlib').gzipSync(JSON.stringify({pub: pub.data, pubu: pub.updated_at, places: pick}), {level: 9}));
+  console.log(`sample saved: ${pick.length} places from ${Object.keys(by).length} countries`);
+}
+// Answers the app's Supabase calls from the sample, so a test run costs no Supabase bandwidth.
+let FX = null;
+async function mock(page) {
+  if (LIVE) return;
+  FX = FX || JSON.parse(require('zlib').gunzipSync(fs.readFileSync(SAMPLE)).toString('utf8'));
+  await page.route(SB.url + '/**', route => {
+    const u = new URL(route.request().url()), q = u.searchParams, j = b => route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(b)});
+    if (u.pathname.endsWith('/rest/v1/docs') && q.get('path') === 'eq.pub/app') return j([q.get('select') === 'updated_at' ? {updated_at: FX.pubu} : {data: FX.pub}]);
+    if (u.pathname.endsWith('/rest/v1/places')) { const off = +q.get('offset') || 0, lim = +q.get('limit') || 1000; return j(FX.places.slice(off, off + lim)) }
+    if (u.pathname.startsWith('/auth/')) return route.continue();
+    return j([]);
+  });
+}
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg) };
 (async () => {
+  if (process.argv.includes('--refresh-sample')) { await refreshSample(); process.exit(0) }
+  if (!LIVE) { try { const a = await sbGet('/rest/v1/places?select=id&limit=1'); check(a.length === 1, 'supabase: places table answers (1 row)') } catch (e) { check(false, 'supabase: places table answers → ' + e.message) } }
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${srv.address().port}/${DIR === '.' ? '' : DIR + '/'}`;
   const b = await chromium.launch();
@@ -21,6 +54,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     // ---- app ----
     const p = await b.newPage({viewport: {width: 390, height: 844}});
     const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await mock(p);
     await p.goto(base + 'index.html');
     let n = 0;
     for (let i = 0; i < 40 && n < 50; i++) { await p.waitForTimeout(1000); n = await p.evaluate(() => typeof P !== 'undefined' ? P.length : 0).catch(() => 0) }
@@ -38,6 +72,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     // ---- admin ----
     const a = await b.newPage({viewport: {width: 1280, height: 800}});
     const aerr = []; a.on('pageerror', e => aerr.push(e.message));
+    await mock(a);
     await a.goto(base + 'admin/index.html');
     await a.waitForTimeout(6000);
     check(await a.evaluate(() => { const g = document.getElementById('gate'); return !!g && !g.hidden && !!document.querySelector('#gem,#gpw') }), 'admin: login screen shows');
