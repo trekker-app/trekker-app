@@ -61,18 +61,33 @@ APP_LOADER = r"""
 (function(){if(typeof REAL==='undefined'||!REAL)return;const C=window.TK_SB||{};if(!C.url||!C.key)return;
  let last=0;const apply=ms=>(ms||[]).forEach(m=>{try{window.postMessage(Object.assign({},m,{src:'trekker-admin'}),'*')}catch(e){}});
  /* 2026-12-03: places come from their own table (one row each); pub/app holds a {t:'pl'} marker where they go. Only places changed since the last visit are downloaded. */
- const plGet=()=>{try{const c=JSON.parse(localStorage.getItem('tk-pl')||'null');if(c&&c.r)return c}catch(e){}return {s:'',r:{}}};
+ /* 2026-12-08: the places cache lives in IndexedDB. 14k places no longer fit in localStorage (shared ~5 MB with the admin): the save failed silently and the app showed only its built-in places. */
+ const idb=()=>new Promise((ok,no)=>{try{const q=indexedDB.open('tk',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});
+ const idbGet=k=>idb().then(d=>new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>{ok(q.result);d.close()};q.onerror=()=>{no(q.error);d.close()}}));
+ const idbPut=(k,v)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>{ok(true);d.close()};t.onerror=t.onabort=()=>{no(t.error);d.close()}}));
+ const plN=c=>Object.keys(c.r).length;
+ let plP=null;const plGet=()=>plP||(plP=(async()=>{try{const c=await idbGet('pl');if(c&&c.r&&plN(c))return c}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('tk-pl')||'null');if(c&&c.r)return c}catch(e){}return {s:'',r:{}}})());
+ async function plSave(c){try{await idbPut('pl',c);try{localStorage.removeItem('tk-pl')}catch(e){}return true}catch(e){}
+  try{localStorage.setItem('tk-pl',JSON.stringify(c));return true}catch(e){}return false}
  const plExp=(ms,c)=>(ms||[]).map(m=>m&&m.t==='pl'?{t:'addq',ps:Object.values(c.r).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}:m);
- async function plLoad(H){const c=plGet();const since=c.s?new Date(new Date(c.s).getTime()-120000).toISOString():'';
+ let plSaved=true;
+ async function plLoad(H,n){let c=await plGet();if(n&&plN(c)<n*0.8)c={s:'',r:{}}; /* cache far below the published count: download everything again */
+  const since=c.s?new Date(new Date(c.s).getTime()-120000).toISOString():'';
   for(let off=0;;off+=1000){const r=await fetch(C.url+'/rest/v1/places?select=id,data,o,del,updated_at&order=updated_at.asc,id.asc&limit=1000&offset='+off+(since?'&updated_at=gt.'+encodeURIComponent(since):''),H);if(!r.ok)throw new Error('places '+r.status);const a=await r.json();
    a.forEach(x=>{if(x.del)delete c.r[x.id];else c.r[x.id]=[x.o,x.data];if(!c.s||x.updated_at>c.s)c.s=x.updated_at});if(a.length<1000)break}
-  try{localStorage.setItem('tk-pl',JSON.stringify(c))}catch(e){}return c}
- try{const c=JSON.parse(localStorage.getItem('tk-pub')||'null');if(c&&c.msgs){last=c.ts||0;apply(plExp(c.msgs,plGet()))}}catch(e){}
- async function load(){try{const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
+  plP=Promise.resolve(c);plSaved=await plSave(c);return c}
+ let pub0=null;try{pub0=JSON.parse(localStorage.getItem('tk-pub')||'null')}catch(e){}
+ const hasPl=d=>(d&&d.msgs||[]).find(m=>m&&m.t==='pl');
+ const boot=(async()=>{try{if(pub0&&pub0.msgs){last=pub0.ts||0;const pm=hasPl(pub0);const c=await plGet();
+   if(pm&&!plN(c)){last=0;try{localStorage.removeItem('tk-pubu')}catch(e){}return} /* no places cached: let load() fetch them */
+   if(pm&&pm.n&&plN(c)<pm.n*0.8){last=0;try{localStorage.removeItem('tk-pubu')}catch(e){}}
+   apply(plExp(pub0.msgs,c))}}catch(e){}})();
+ async function load(){try{await boot;const H={headers:{apikey:C.key,Authorization:'Bearer '+C.key}};
   /* cheap check first (Disk IO, 2026-12-01): download the big content only when the admin published something new */
-  try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu'))return;if(ua)window._tkPubU=ua}}catch(e){}
+  try{const u=await fetch(C.url+'/rest/v1/docs?select=updated_at&path=eq.pub%2Fapp',H);if(u.ok){const uj=await u.json(),ua=uj&&uj[0]&&uj[0].updated_at;if(ua&&ua===localStorage.getItem('tk-pubu')&&last)return;if(ua)window._tkPubU=ua}}catch(e){}
   const r=await fetch(C.url+'/rest/v1/docs?select=data&path=eq.pub%2Fapp',H);if(!r.ok)return;
-  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}let ms=d.msgs;if((ms||[]).some(m=>m&&m.t==='pl'))ms=plExp(ms,await plLoad(H));last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(ms)}catch(e){}}
+  const j=await r.json();const d=j&&j[0]&&j[0].data;const mark=()=>{try{if(window._tkPubU&&plSaved)localStorage.setItem('tk-pubu',window._tkPubU)}catch(e){}};if(!d)return;if(d.ts===last){mark();return}let ms=d.msgs;const pm=hasPl(d);if(pm)ms=plExp(ms,await plLoad(H,pm.n));last=d.ts;try{localStorage.setItem('tk-pub',JSON.stringify(d));mark()}catch(e){}apply(ms)}catch(e){}}
  load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},300000);
  /* pull down at the top of a screen to refresh */
  const ind=document.createElement('div');ind.style.cssText='position:fixed;left:50%;top:0;z-index:95;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card,#fff);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-50px);transition:transform .2s;pointer-events:none';
