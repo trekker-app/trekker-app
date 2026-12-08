@@ -1,0 +1,24 @@
+name: Recover Location review work
+# 2026-12-08: brings back links/approvals that a phone with full storage did not keep (tools/recover.py). report = read only.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'report or apply', default: report}
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Nightly backups (last 3)
+        env: {PW: '${{ secrets.BACKUP_PASSWORD }}'}
+        run: |
+          mkdir -p /tmp/bk; git fetch -q origin backups
+          for f in $(git ls-tree --name-only FETCH_HEAD db/ | grep '\.enc$' | sort | tail -3); do
+            git show "FETCH_HEAD:$f" > /tmp/x.enc
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in /tmp/x.enc -out "/tmp/bk/$(basename "$f" .enc)" -pass env:PW
+          done; ls /tmp/bk
+      - name: Recover
+        env: {SB_KEY: '${{ secrets.SUPABASE_SECRET_KEY }}'}
+        run: python3 tools/recover.py "${{ github.event.inputs.mode }}"
