@@ -1768,7 +1768,7 @@ let PINS={};try{PINS=JSON.parse(localStorage.getItem('tk-pins')||'{}')||{}}catch
 const pinSave=()=>{try{localStorage.setItem('tk-pins',JSON.stringify(PINS))}catch(e){}};
 const pinRaw=id=>{try{return document.getElementById('appf').contentWindow.tkRaw(id)}catch(e){return null}};
 /* 2026-12-08 Ahmed «اللي له اكثر من فرع ليش حاطه بالمراجعه»: places with several branches keep the name search (it lists the nearest branch), so they are never pinned or reviewed here */
-const pinMulti=p=>{const a=pinRaw(p.id);return !!(a&&a.multi)};
+const pinMulti=p=>{const e=EDITS[p.id];if(e&&(e.chain||(e.br&&e.br.length)))return true;const a=pinRaw(p.id);return !!(a&&a.multi)};
 const pinHasId=u=>/[?&]query_place_id=/.test(u||'');
 let PINRUN=null;
 function pinSet(id,gid,q,ll){const e=EDITS[id];const ml=gvLink(q,gid);if(e&&!e.pin){e.ml=ml;if(ll&&!e.ll)e.ll=ll}else EDITS[id]=Object.assign({},e||{},{pin:1,ml},ll?{ll}:{});edSaveStore();toAppSend({t:'edit',id,e:EDITS[id]})}
@@ -1839,7 +1839,8 @@ let LOCRUN=null;
 /* 2026-12-04: the first run checked places of every country under Kuwait → drop those results (except ones Ahmed already confirmed or fixed) */
 function locsMig(){if(LOCS._v===2)return;Object.keys(LOCS).forEach(id=>{const p=S.places.find(q=>q.id===id);const x=LOCS[id];if(p&&x&&typeof x==='object'&&!x.cn&&!x.done&&!x.nok&&plCN(p)!=='الكويت')delete LOCS[id]});LOCS._v=2;locsSave()}
 const locsCN=()=>{let c=S.locCC||'الكويت';if(/^[A-Z]{2}$/.test(c))c=ccName(c);return c};
-const locsAll=()=>S.places.filter(p=>plCN(p)===locsCN());
+/* 2026-12-08 Ahmed: places with several branches keep the name search, so they are left out of this check too */
+const locsAll=()=>S.places.filter(p=>plCN(p)===locsCN()&&!pinMulti(p));
 const locsArea=p=>String(p.city||'').split(' · ').pop();
 const locsFixed=p=>{const x=LOCS[p.id],e=EDITS[p.id];return !!(x&&(x.done||(e&&e.ml&&e.ml!==(x.ml0||''))))};
 const locsSt=p=>{const x=LOCS[p.id];if(!x)return 'wait';if(locsFixed(p))return 'fixed';return x.s};
