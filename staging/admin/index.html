@@ -1806,6 +1806,17 @@ function pinNext(id){const x=PINS[id];if(!x)return;x.i=((x.i||0)+1)%x.ids.length
 /* 2026-12-07 night run (Ahmed «خلها تخلص اليوم، بقوم من النوم اراجع المواقع»): the pin check for all countries ran on the server; results arrive in
    admin/inbox/pins.json [{id,st:'ok'|'pick'|'none',g,ll,q,ids}]. Applied once per place (only where PINS has nothing yet), after the synced state loaded,
    so a second device finds them done and writes nothing. 🟡 ones show in «📍 ثبّت المواقع» → «🌍 كل الدول». */
+/* 2026-12-08 Ahmed «من الصبح شغال عليهم»: Google links he saved by hand today were dropped when a phone with full storage saved an older copy.
+   tools/recover.py found them in the server's hourly copies → admin/inbox/restore-links.json [{id,ml,ll?}]. Applied once per place (marker rst),
+   only where the current link differs; the place then counts as done in Location review. */
+setTimeout(async function rstImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
+ if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']&&_stReady['tk-locs']))||!(S.places&&S.places.length>500)){setTimeout(rstImp,4000);return}
+ try{const r=await fetch(inboxBase()+'restore-links.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
+  const have=new Set(S.places.map(p=>p.id));let n=0;
+  a.forEach(x=>{if(!x||!x.id||!x.ml||!have.has(x.id))return;const e=EDITS[x.id];if(e&&(e.rst||e.ml===x.ml))return;
+   const pin=/[?&]query_place_id=/.test(x.ml);EDITS[x.id]=Object.assign({},e||{},{ml:x.ml,rst:1},x.ll&&!(e&&e.ll)?{ll:x.ll}:{});if(pin)EDITS[x.id].pin=1;else delete EDITS[x.id].pin;
+   edApplyRow(x.id);PINS[x.id]={st:'man'};if(LOCS[x.id])LOCS[x.id].done=1;n++});
+  if(n){edSaveStore();pinSave();locsSave();sendEdits();if(typeof render==='function')render(true);toast(L_('رجعت '+n+' روابط مواقع حفظتها بنفسك','Restored '+n+' location links you saved by hand'))}}catch(e){console.warn('restore-links.json',e)}},7000);
 setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
  if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
  try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
