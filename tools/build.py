@@ -331,6 +331,14 @@ PUB = r"""
    Object.keys(E.e).forEach(id=>{const e=E.e[id];if(e&&e.pin&&Object.keys(e).every(k=>PK[k]))fold[id]=e;else rest[id]=e});
    out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps=m.ps.map(p=>{const e=p&&fold[p.id];if(!e)return p;nf++;const q=Object.assign({},p);if(e.ml)q.ml=e.ml;if(e.ll)q.ll=e.ll;if(e.n)q.n=e.n;delete fold[p.id];return q})});
    Object.assign(rest,fold);/* places not in the list keep their edit */E.e=rest;}}catch(e){console.warn('pin fold',e)}
+  /* 2026-12-07 (thousands of Wikipedia photos): approved photos without an Unsplash username are written into the place rows (gal + cr, imgUrl when the
+     place had no photo) instead of the uphs message, so pub/app stays small. Same result as bridge.js «uphs». */
+  try{const U=out.find(m=>m&&m.t==='uphs'&&m.items);if(U){const by={};const keep=[];U.items.forEach(x=>{if(x&&x.pid&&x.url&&!x.un)(by[x.pid]=by[x.pid]||[]).push(x);else keep.push(x)});
+   out.forEach(m=>{if(m&&m.t==='addq'&&m.ps)m.ps=m.ps.map(p=>{const L=p&&by[p.id];if(!L)return p;delete by[p.id];const q=Object.assign({},p);const ph=!q.imgUrl&&(!q.img||/^ph_/.test(String(q.img)));
+    let gal=(q.gal&&q.gal.length)?q.gal.slice():(ph?[]:[q.imgUrl||q.img||q.id]);let cr=(q.cr||[]).slice();while(cr.length<gal.length)cr.push('');
+    L.forEach(x=>{if(gal.includes(x.url))return;gal.push(x.url);cr.push(String(x.by&&x.by!=='مستخدم'?x.by:'مستخدم · Trekker').replace(/^©\s*/,''))});
+    q.gal=gal;q.cr=cr;if(ph&&gal.length)q.imgUrl=gal[0];return q})});
+   Object.values(by).forEach(L=>L.forEach(x=>keep.push(x)));U.items=keep;}}catch(e){console.warn('photo fold',e)}
   /* Disk IO budget ran out on 2026-12-01: the multi-MB row was rewritten on every admin load. Write only when the content really changed. */
   const js=JSON.stringify(out);let h;if(js===_lastJs)h=_lastH;else{h=0;for(let i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;h=js.length+':'+h;_lastJs=js;_lastH=h}
   let same=false,plok=false;try{same=localStorage.getItem('tk-pubh')===h;plok=!!localStorage.getItem('tk-plok')}catch(e){}if(same&&plok)return;
