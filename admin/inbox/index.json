@@ -4339,6 +4339,20 @@
    "name": "2026-12-08.xlsx",
    "country": "Jordan",
    "date": "2026-12-08"
+  },
+  {
+   "id": "pf:Lebanon/2026-12-08.xlsx",
+   "path": "lebanon-2026-12-08-f131bc3a.xlsx",
+   "name": "2026-12-08.xlsx",
+   "country": "Lebanon",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-08-gulf.xlsx",
+   "path": "united-arab-emirates-2026-12-08-b1693e7e.xlsx",
+   "name": "2026-12-08-gulf.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-08"
   }
  ]
 }
