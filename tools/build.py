@@ -74,6 +74,13 @@ APP_LOADER = r"""
  let plSaved=true;
  async function plLoad(H,n){let c=await plGet();if(n&&plN(c)<n*0.8)c={s:'',r:{}}; /* cache far below the published count: download everything again */
   const since=c.s?new Date(new Date(c.s).getTime()-120000).toISOString():'';
+  const Q=C.url+'/rest/v1/places?select=id,data,o,del,updated_at&order=updated_at.asc,id.asc&limit=1000&offset=';
+  const take=a=>a.forEach(x=>{if(x.del)delete c.r[x.id];else c.r[x.id]=[x.o,x.data];if(!c.s||x.updated_at>c.s)c.s=x.updated_at});
+  /* full download (first open): 4 pages at a time instead of one by one (~18 s → ~5 s, 2026-12-08) */
+  if(!since&&n>2000){const pages=Math.ceil(n*1.05/1000)+1,res=[];let i=0;const w=async()=>{while(i<pages){const k=i++;const r=await fetch(Q+k*1000+'&del=eq.false',H);if(!r.ok)throw new Error('places '+r.status);res[k]=await r.json()}};
+   await Promise.all([w(),w(),w(),w()]);res.forEach(a=>a&&take(a));
+   if(res[pages-1]&&res[pages-1].length)for(let off=pages*1000;;off+=1000){const r=await fetch(Q+off+'&del=eq.false',H);if(!r.ok)throw new Error('places '+r.status);const a=await r.json();take(a);if(a.length<1000)break}
+   plP=Promise.resolve(c);plSaved=await plSave(c);return c}
   for(let off=0;;off+=1000){const r=await fetch(C.url+'/rest/v1/places?select=id,data,o,del,updated_at&order=updated_at.asc,id.asc&limit=1000&offset='+off+(since?'&updated_at=gt.'+encodeURIComponent(since):''),H);if(!r.ok)throw new Error('places '+r.status);const a=await r.json();
    a.forEach(x=>{if(x.del)delete c.r[x.id];else c.r[x.id]=[x.o,x.data];if(!c.s||x.updated_at>c.s)c.s=x.updated_at});if(a.length<1000)break}
   plP=Promise.resolve(c);plSaved=await plSave(c);return c}
