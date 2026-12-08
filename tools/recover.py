@@ -10,8 +10,9 @@ cfg = json.load(open(os.path.join(ROOT, 'tools', 'sb-config.json')))
 KEY = os.environ['SB_KEY']; MODE = sys.argv[1] if len(sys.argv) > 1 else 'report'
 H = {'apikey': KEY, 'Accept': 'application/json', 'Content-Type': 'application/json'}
 if KEY.startswith('eyJ'): H['Authorization'] = 'Bearer ' + KEY
-def req(path, method='GET', body=None, extra=None):
-    h = dict(H); h.update(extra or {})
+PUB = {'apikey': cfg['key'], 'Authorization': 'Bearer ' + cfg['key'], 'Accept': 'application/json'}
+def req(path, method='GET', body=None, extra=None, pub=False):
+    h = dict(PUB if pub else H); h.update(extra or {})
     r = urllib.request.Request(cfg['url'] + '/rest/v1/' + path, method=method, headers=h, data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(r, timeout=120) as x:
         t = x.read(); return json.loads(t) if t else None
@@ -44,7 +45,7 @@ print('current sizes: edits', len(E), 'locs', len(L), 'pins', len(PN))
 # live places
 live = {}; off = 0
 while True:
-    rows = req(f"places?select=id,data,h,del&order=id&limit=1000&offset={off}")
+    rows = req(f"places?select=id,data,h,del&order=id&limit=1000&offset={off}", pub=True)
     for r in rows:
         if not r['del']: live[r['id']] = r
     if len(rows) < 1000: break
@@ -102,5 +103,6 @@ for i, (u, e, w) in fixE.items():
     if w != 'live': continue
     d = dict(live[i]['data']); d['ml'] = u
     if e.get('ll') and not d.get('ll'): d['ll'] = e['ll']
-    req('places?id=eq.' + urllib.parse.quote(i), 'PATCH', {'data': d}, {'Prefer': 'return=minimal'}); k += 1
+    try: req('places?id=eq.' + urllib.parse.quote(i), 'PATCH', {'data': d}, {'Prefer': 'return=minimal'}); k += 1
+    except Exception as ex: print('places write refused (the admin publishes it on next open):', ex); break
 print('APPLIED: state docs updated, live places updated:', k)
