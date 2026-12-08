@@ -1,7 +1,8 @@
 /* 2026-12-03: browser storage (about 5 MB per site, shared by the app and the admin) filled up on Ahmed's phone:
    the admin showed 0 pending and could not save. The big keys are now stored compressed (lz-string, about 4-6x smaller).
-   Reads and writes stay plain JSON for every other piece of code. */
-(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-uph':1,'tk-pl':1,'tk-rowsh':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
+   Reads and writes stay plain JSON for every other piece of code.
+   2026-12-08: tk-pins (14,000 pin results) and tk-locs added: they are large, and a full phone storage would silently drop Location review approvals. */
+(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-uph':1,'tk-pl':1,'tk-rowsh':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1,'tk-pins':1,'tk-locs':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
  P.getItem=function(k){const v=g.call(this,k);if(this!==window.localStorage||!Z[k]||v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
  const put=(k,c,v)=>{memo[k]=[c,v];try{s.call(localStorage,k,c)}catch(e){try{localStorage.removeItem(k);s.call(localStorage,k,c)}catch(e2){console.warn('lz put',k,e2)}}};
  /* 2026-12-04 (Ahmed: the admin froze between two approvals): compressing the 5 MB approved list took several seconds on the phone and blocked every tap.
