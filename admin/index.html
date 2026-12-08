@@ -1844,7 +1844,7 @@ const locsAll=()=>S.places.filter(p=>plCN(p)===locsCN()&&!pinMulti(p));
 const locsArea=p=>String(p.city||'').split(' · ').pop();
 const locsFixed=p=>{const x=LOCS[p.id],e=EDITS[p.id];return !!(x&&(x.done||(e&&e.ml&&e.ml!==(x.ml0||''))))};
 /* 2026-12-08 Ahmed «عدلت اول 2 ليش ماراحو»: a place whose link he saved in «تعديل» (edit without the pin flag) counts as done even if it was never checked */
-const locsSt=p=>{const x=LOCS[p.id];if(!x){const e=EDITS[p.id];return e&&e.ml&&!e.pin?'fixed':'wait'}if(locsFixed(p))return 'fixed';return x.s};
+const locsSt=p=>{const x=LOCS[p.id];/* 2026-12-08 Ahmed «هذا المكان ليش طالع بالريفيو»: a place Google already confirmed (two searches agreed, or Ahmed picked it in 📍) is done */{const g=PINS[p.id];if(g&&(g.st==='ok'||g.st==='man'))return 'fixed'}if(!x){const e=EDITS[p.id];return e&&e.ml&&!e.pin?'fixed':'wait'}if(locsFixed(p))return 'fixed';return x.s};
 const LOCST={ok:['✅','في نفس المنطقة'],far:['⚠️','في منطقة ثانية'],none:['❓','لم يُعثر عليه'],fixed:['✔️','تم التعديل'],wait:['⏳','لم يُفحص']};
 async function locsRun(){if(LOCRUN)return;const todo=locsAll().filter(p=>!LOCS[p.id]||(!('oa' in LOCS[p.id])&&!locsFixed(p)));if(!todo.length){toast('كل أماكن هذه الدولة مفحوصة');return}
  LOCRUN={n:0,t:todo.length,stop:0};render(true);const cAr=locsCN(),cc=plCC(todo[0])||'',cEn=gmCcEn(cc);
