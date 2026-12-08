@@ -21,4 +21,4 @@ jobs:
           done; ls /tmp/bk
       - name: Recover
         env: {SB_KEY: '${{ secrets.SUPABASE_SECRET_KEY }}'}
-        run: if [ "${{ github.event.inputs.mode }}" = review ]; then python3 tools/recover_review.py; else python3 tools/recover.py "${{ github.event.inputs.mode }}"; fi
+        run: if [ "${{ github.event.inputs.mode }}" = audit ]; then pip install -q openpyxl && python3 tools/audit_inbox.py; elif [ "${{ github.event.inputs.mode }}" = review ]; then python3 tools/recover_review.py; else python3 tools/recover.py "${{ github.event.inputs.mode }}"; fi
