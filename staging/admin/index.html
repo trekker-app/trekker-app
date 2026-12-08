@@ -2503,11 +2503,20 @@ function uphTopHTML(){const L=uphTop();return `<div class="sec-h sec"><h2 style=
 let WDC=[];const wdPend=()=>{const have=new Set(UPH.map(x=>x.id));return WDC.filter(c=>!have.has('uns_'+c.id)&&S.places.some(p=>p.id===c.pid))};
 /* 2026-12-08 (Ahmed: «Storage is full» while approving): approvals that this device could not save are read back from the live place rows,
    so a photo that is already in the app never asks for approval again and is never dropped by the next publish. Memory only, never saved on load. */
-async function wdRecover(){const sb=window.TK_SBC;if(!sb||!WDC.length)return;const have=new Set(UPH.map(x=>x.id));const L=WDC.filter(c=>!have.has('uns_'+c.id));if(!L.length)return;
+async function wdRecover(){try{await wdRecover0()}finally{window._wdRec=1}}
+async function wdRecover0(){const sb=window.TK_SBC;if(!sb||!WDC.length)return;const have=new Set(UPH.map(x=>x.id));const L=WDC.filter(c=>!have.has('uns_'+c.id));if(!L.length)return;
  const by={};L.forEach(c=>{(by[c.pid]=by[c.pid]||[]).push(c)});const ids=Object.keys(by);let n=0;
  for(let i=0;i<ids.length;i+=150){let r;try{r=await sb.from('places').select('id,gal:data->gal').in('id',ids.slice(i,i+150))}catch(e){return}if(!r||r.error)return;
   (r.data||[]).forEach(row=>{const g=Array.isArray(row.gal)?row.gal:[];(by[row.id]||[]).forEach(c=>{const u=wmFix(c.regular,960);if(g.includes(u)&&!UPH.some(x=>x.id==='uns_'+c.id)){UPH.push({id:'uns_'+c.id,pid:c.pid,user:c.user,url:u,src:'wikimedia',cr:c.cr,ts:Date.now(),st:'ok'});n++}})})}
  if(n){console.log('wdRecover',n);if(cur()==='review')render(true)}}
+/* 2026-12-08 Ahmed «وافق على الصور كلهم ونزلهم بالتطبيق»: the live admin approves every Wikipedia candidate in photos-wd.json once,
+   after the synced photo list and the recovery from live rows are loaded (a second device finds them done). */
+setTimeout(function wdAuto(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
+ try{if(localStorage.getItem('tk-wdauto')==='1')return}catch(e){}
+ if(!WDC.length||!window._wdRec||(typeof _stReady!=='undefined'&&!_stReady['tk-uph'])||!(S.places&&S.places.length>500)){setTimeout(wdAuto,4000);return}
+ const L=wdPend();if(L.length){const ts=Date.now();L.forEach(c=>UPH.push({id:'uns_'+c.id,pid:c.pid,user:c.user,url:wmFix(c.regular,960),src:'wikimedia',cr:c.cr,ts,st:'ok'}));uphSave();sendUph();
+  toast(L_('أُضيفت '+L.length+' صورة من ويكيبيديا إلى التطبيق',L.length+' Wikipedia photos added to the app'));if(cur()==='review')render(true)}
+ try{localStorage.setItem('tk-wdauto','1')}catch(e){}},7000);
 function wdLoad(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host))return;fetch((window.TK_STAGING?'/admin/inbox/':inboxBase())+'photos-wd.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){WDC=a;if(cur()==='review')render(true);wdRecover()}}).catch(()=>{})}
 setTimeout(wdLoad,3500);
 function wdHTML(){if(!WDC.length)return'';const L=wdPend();if(!L.length)return'';const by={};L.forEach(c=>{(by[c.cc]=by[c.cc]||[]).push(c)});const ccs=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
