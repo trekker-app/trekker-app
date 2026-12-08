@@ -41,6 +41,6 @@ print('ok rows updated per hour today:', sorted(Counter(d['ok']['updated_at'][:1
 for lab, L in (('OKNOTLIVE', ok_not_live), ('OKDEL', ok_del_today), ('NODEL', no_del_today)):
     for i in L[:400]:
         d = R[i]; k = 'ok' if 'ok' in d else 'no'
-        print(lab, i, '|', nm(d[k]) or nm(d.get('imp', {})), '|', d[k]['updated_at'][:16], '| pending' if 'imp' in d and not d['imp']['del'] else '')
+        print(lab, i, '|', nm(d[k]) or nm(d.get('imp', {})), '|', d[k]['updated_at'][:16], '| rejected-row' if 'no' in d and not d['no']['del'] else '| NO-reject-row', ('| place deleted ' + live[i]['updated_at'][:16]) if i in live and live[i]['del'] else '')
 for i in R:
     if 'jungfern' in i.lower(): print('JUNG', i, {k: (v['del'], v['updated_at'][:16]) for k, v in R[i].items()})
