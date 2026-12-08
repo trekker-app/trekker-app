@@ -7,7 +7,7 @@ window.__LZSRC="var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJ
 /* 2026-12-03: browser storage (about 5 MB per site, shared by the app and the admin) filled up on Ahmed's phone:
    the admin showed 0 pending and could not save. The big keys are now stored compressed (lz-string, about 4-6x smaller).
    Reads and writes stay plain JSON for every other piece of code. */
-(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-pl':1,'tk-rowsh':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
+(function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-uph':1,'tk-pl':1,'tk-rowsh':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
  P.getItem=function(k){const v=g.call(this,k);if(this!==window.localStorage||!Z[k]||v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
  const put=(k,c,v)=>{memo[k]=[c,v];try{s.call(localStorage,k,c)}catch(e){try{localStorage.removeItem(k);s.call(localStorage,k,c)}catch(e2){console.warn('lz put',k,e2)}}};
  /* 2026-12-04 (Ahmed: the admin froze between two approvals): compressing the 5 MB approved list took several seconds on the phone and blocked every tap.
@@ -2501,7 +2501,14 @@ function uphTopHTML(){const L=uphTop();return `<div class="sec-h sec"><h2 style=
    one match only) arrive in admin/inbox/photos-wd.json. Shown as one grid per country; tap a photo to mark it wrong (✕), then «Approve all»
    approves the rest and rejects the marked ones. Approved photos go into the place rows when publishing (tools/build.py photo fold). */
 let WDC=[];const wdPend=()=>{const have=new Set(UPH.map(x=>x.id));return WDC.filter(c=>!have.has('uns_'+c.id)&&S.places.some(p=>p.id===c.pid))};
-function wdLoad(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host))return;fetch((window.TK_STAGING?'/admin/inbox/':inboxBase())+'photos-wd.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){WDC=a;if(cur()==='review')render(true)}}).catch(()=>{})}
+/* 2026-12-08 (Ahmed: «Storage is full» while approving): approvals that this device could not save are read back from the live place rows,
+   so a photo that is already in the app never asks for approval again and is never dropped by the next publish. Memory only, never saved on load. */
+async function wdRecover(){const sb=window.TK_SBC;if(!sb||!WDC.length)return;const have=new Set(UPH.map(x=>x.id));const L=WDC.filter(c=>!have.has('uns_'+c.id));if(!L.length)return;
+ const by={};L.forEach(c=>{(by[c.pid]=by[c.pid]||[]).push(c)});const ids=Object.keys(by);let n=0;
+ for(let i=0;i<ids.length;i+=150){let r;try{r=await sb.from('places').select('id,gal:data->gal').in('id',ids.slice(i,i+150))}catch(e){return}if(!r||r.error)return;
+  (r.data||[]).forEach(row=>{const g=Array.isArray(row.gal)?row.gal:[];(by[row.id]||[]).forEach(c=>{const u=wmFix(c.regular,960);if(g.includes(u)&&!UPH.some(x=>x.id==='uns_'+c.id)){UPH.push({id:'uns_'+c.id,pid:c.pid,user:c.user,url:u,src:'wikimedia',cr:c.cr,ts:Date.now(),st:'ok'});n++}})})}
+ if(n){console.log('wdRecover',n);if(cur()==='review')render(true)}}
+function wdLoad(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host))return;fetch((window.TK_STAGING?'/admin/inbox/':inboxBase())+'photos-wd.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){WDC=a;if(cur()==='review')render(true);wdRecover()}}).catch(()=>{})}
 setTimeout(wdLoad,3500);
 function wdHTML(){if(!WDC.length)return'';const L=wdPend();if(!L.length)return'';const by={};L.forEach(c=>{(by[c.cc]=by[c.cc]||[]).push(c)});const ccs=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
  if(!S.wdCC||!by[S.wdCC])S.wdCC=ccs[0];const G=by[S.wdCC],X=window.WDX||(window.WDX=new Set()),nx=G.filter(c=>X.has(c.id)).length;
@@ -2513,7 +2520,7 @@ function wdHTML(){if(!WDC.length)return'';const L=wdPend();if(!L.length)return''
 function L_(a,e){return EN()?e:a}
 function wdTog(id){const X=window.WDX||(window.WDX=new Set());X.has(id)?X.delete(id):X.add(id);render(true)}
 function wdApprove(cc){const G=wdPend().filter(c=>c.cc===cc),X=window.WDX||new Set();let ok=0,no=0;const ts=Date.now();
- G.forEach(c=>{const bad=X.has(c.id);UPH.push({id:'uns_'+c.id,pid:c.pid,name:c.name,en:c.en,user:c.user,url:bad?'':wmFix(c.regular,960),thumb:wmFix(c.small,500),src:'wikimedia',cr:c.cr,link:c.html,ts,st:bad?'no':'ok'});bad?no++:ok++;X.delete(c.id)});
+ G.forEach(c=>{const bad=X.has(c.id);UPH.push(bad?{id:'uns_'+c.id,pid:c.pid,src:'wikimedia',ts,st:'no'}:{id:'uns_'+c.id,pid:c.pid,user:c.user,url:wmFix(c.regular,960),src:'wikimedia',cr:c.cr,ts,st:'ok'});bad?no++:ok++;X.delete(c.id)});
  uphSave();sendUph();toast(L_('أُضيفت '+ok+' صورة إلى التطبيق'+(no?' ورُفضت '+no:''),ok+' photos added to the app'+(no?', '+no+' rejected':'')));render(true)}
 const uphPend=()=>UPH.filter(x=>x.st==='new');
 function uphHTML(){const L=uphPend();if(!L.length)return'';const k=Math.min(S.uphK||0,L.length-1);
