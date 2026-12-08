@@ -44,3 +44,11 @@ for lab, L in (('OKNOTLIVE', ok_not_live), ('OKDEL', ok_del_today), ('NODEL', no
         print(lab, i, '|', nm(d[k]) or nm(d.get('imp', {})), '|', d[k]['updated_at'][:16], '| rejected-row' if 'no' in d and not d['no']['del'] else '| NO-reject-row', ('| place deleted ' + live[i]['updated_at'][:16]) if i in live and live[i]['del'] else '')
 for i in R:
     if 'jungfern' in i.lower(): print('JUNG', i, {k: (v['del'], v['updated_at'][:16]) for k, v in R[i].items()})
+# approvals of the last 2 hours and whether each is in the app
+import datetime
+since = (datetime.datetime.utcnow() - datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M')
+rec = [(d['ok']['updated_at'], i) for i, d in R.items() if 'ok' in d and not d['ok']['del'] and d['ok']['updated_at'] >= since]
+inapp = [i for t, i in rec if i in live and not live[i]['del']]
+print('RECENT approvals since', since, ':', len(rec), '| in app:', len(inapp))
+for t, i in sorted(rec):
+    if i not in inapp: print('RECENT-NOT-IN-APP', t[:16], i, nm(R[i]['ok']))
