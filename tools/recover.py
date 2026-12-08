@@ -99,6 +99,7 @@ print('approvals to restore:', len(fixL), dict(Counter(cc(i) for i in fixL)))
 print('hand picks to restore:', len(fixP), dict(Counter(cc(i) for i in fixP)))
 for i, (u, e, w) in sorted(held.items()): print('  HELD same link on several places', i, u[:80])
 for i, (u, e, w) in sorted(fixE.items()): print('  link', cc(i), i, (live[i]['data'] or {}).get('en', ''), '|', w, '|', u[:90])
+print('RESTORE_JSON:' + json.dumps([dict({'id': i, 'ml': u}, **({'ll': e['ll']} if isinstance(e, dict) and e.get('ll') else {})) for i, (u, e, w) in sorted(fixE.items())]))
 if MODE != 'apply': sys.exit()
 now = int(time.time() * 1000)
 for i, (u, e, w) in fixE.items():
