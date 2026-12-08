@@ -40,6 +40,14 @@ for f in sorted(glob.glob('/tmp/bk/*.json.gz')):
         if r['path'] in copies: copies[r['path']].append((r['updated_at'], val(r['data'])))
 for p in P: copies[p].sort(key=lambda x: x[0])
 print('copies:', {p: len(copies[p]) for p in P})
+# timeline: how much hand work each copy holds (to see when it dropped)
+for p in P:
+    for t, v in copies[p] + [('NOW', val(cur[p]['data']))]:
+        v = v or {}
+        if p == 'st/edits': n = sum(1 for e in v.values() if isinstance(e, dict) and isinstance(e.get('ml'), str) and e['ml'].startswith('http') and 'query_place_id=' not in e['ml'] and 'maps/search' not in e['ml'])
+        elif p == 'st/locs': n = sum(1 for x in v.values() if isinstance(x, dict) and x.get('done'))
+        else: n = sum(1 for x in v.values() if isinstance(x, dict) and x.get('st') == 'man')
+        print('timeline', p, t[:16], 'entries', len(v), 'hand', n)
 E = val(cur['st/edits']['data']) or {}; L = val(cur['st/locs']['data']) or {}; PN = val(cur['st/pins']['data']) or {}
 print('current sizes: edits', len(E), 'locs', len(L), 'pins', len(PN))
 # live places
@@ -80,11 +88,16 @@ fixP = {}
 for t, v in copies['st/pins']:
     for i, x in (v or {}).items():
         if isinstance(x, dict) and x.get('st') == 'man' and i in live and (PN.get(i) or {}).get('st') not in ('man', 'ok'): fixP[i] = x
+from collections import Counter as _C
+_dup = {u for u, n in _C(x[0] for x in fixE.values()).items() if n > 1}
+held = {i: x for i, x in fixE.items() if x[0] in _dup}
+for i in held: fixE.pop(i)
 cc = lambda i: (live[i]['data'] or {}).get('cc', '?')
 from collections import Counter
 print('links to restore:', len(fixE), dict(Counter(cc(i) for i in fixE)))
 print('approvals to restore:', len(fixL), dict(Counter(cc(i) for i in fixL)))
 print('hand picks to restore:', len(fixP), dict(Counter(cc(i) for i in fixP)))
+for i, (u, e, w) in sorted(held.items()): print('  HELD same link on several places', i, u[:80])
 for i, (u, e, w) in sorted(fixE.items()): print('  link', cc(i), i, (live[i]['data'] or {}).get('en', ''), '|', w, '|', u[:90])
 if MODE != 'apply': sys.exit()
 now = int(time.time() * 1000)
