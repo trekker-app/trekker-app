@@ -52,3 +52,5 @@ inapp = [i for t, i in rec if i in live and not live[i]['del']]
 print('RECENT approvals since', since, ':', len(rec), '| in app:', len(inapp))
 for t, i in sorted(rec):
     if i not in inapp: print('RECENT-NOT-IN-APP', t[:16], i, nm(R[i]['ok']))
+tz = sorted((d.get('imp') or d.get('ok') or d.get('no'))['updated_at'][:16] + ' ' + ','.join(k + ('-del' if v['del'] else '') for k, v in d.items()) + ' ' + i for i, d in R.items() if '_tz_' in i)
+print('TZ', len(tz)); [print('TZ', x) for x in tz[-40:]]
