@@ -1813,10 +1813,12 @@ setTimeout(async function rstImp(){if(!/^https:$/.test(location.protocol)||/clau
  if((typeof _stReady!=='undefined'&&!_stReady['tk-edits'])||!(S.places&&S.places.length>500)){setTimeout(rstImp,4000);return}
  try{const r=await fetch(inboxBase()+'restore-links.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
   const have=new Set(S.places.map(p=>p.id));let n=0;
-  a.forEach(x=>{if(!x||!x.id||!x.ml||!have.has(x.id))return;const e=EDITS[x.id];if(e&&(e.rst||e.ml===x.ml))return;
+  /* 2026-12-08 2nd fix: the first version marked rst but the whole-edits message did not reach the published places; now each place is sent
+     like «Paste link & save», and again whenever the app still shows another link (unless Ahmed changed it himself after the restore) */
+  a.forEach(x=>{if(!x||!x.id||!x.ml||!have.has(x.id))return;const e=EDITS[x.id];if(e&&e.rst&&e.ml!==x.ml)return;const raw=pinRaw(x.id)||{};if(e&&e.ml===x.ml&&raw.ml===x.ml)return;
    const pin=/[?&]query_place_id=/.test(x.ml);EDITS[x.id]=Object.assign({},e||{},{ml:x.ml,rst:1},x.ll&&!(e&&e.ll)?{ll:x.ll}:{});if(pin)EDITS[x.id].pin=1;else delete EDITS[x.id].pin;
-   edApplyRow(x.id);PINS[x.id]={st:'man'};if(LOCS[x.id])LOCS[x.id].done=1;n++});
-  if(n){edSaveStore();pinSave();locsSave();sendEdits();if(typeof render==='function')render(true);toast(L_('رجعت '+n+' روابط مواقع حفظتها بنفسك','Restored '+n+' location links you saved by hand'))}}catch(e){console.warn('restore-links.json',e)}},7000);
+   edApplyRow(x.id);toAppSend({t:'edit',id:x.id,e:EDITS[x.id]});PINS[x.id]={st:'man'};if(LOCS[x.id])LOCS[x.id].done=1;n++});
+  if(n){edSaveStore();pinSave();locsSave();if(typeof render==='function')render(true);toast(L_('رجعت '+n+' روابط مواقع حفظتها بنفسك','Restored '+n+' location links you saved by hand'))}}catch(e){console.warn('restore-links.json',e)}},7000);
 setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
  if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
  try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
