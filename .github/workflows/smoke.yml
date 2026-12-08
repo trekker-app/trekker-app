@@ -1,10 +1,14 @@
 name: Smoke test
 # Opens the app and the admin in a real browser and fails if places don't load, a place page doesn't open,
-# the admin login doesn't show, or any script error happens. Runs on every pull request and push to main.
+# the admin login doesn't show, or any script error happens. Runs on every pull request and push to main,
+# except changes only to admin/inbox/ (hourly place files and photo candidates: no app code changes there).
+# 2026-12-08: places come from a fixed sample (tools/smoke-data), not live Supabase, to save Supabase bandwidth.
 on:
   pull_request:
+    paths-ignore: ['admin/inbox/**']
   push:
     branches: [main]
+    paths-ignore: ['admin/inbox/**']
   workflow_dispatch:
 jobs:
   smoke:
