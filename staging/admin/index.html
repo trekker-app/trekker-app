@@ -9,8 +9,17 @@ window.__LZSRC="var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJ
    Reads and writes stay plain JSON for every other piece of code.
    2026-12-08: tk-pins (14,000 pin results) and tk-locs added: they are large, and a full phone storage would silently drop Location review approvals. */
 (function(){if(!window.LZString||!window.Storage||location.pathname.indexOf('/staging/')>=0)return; /* the staging copy must never rewrite the live pages' storage */const Z={'tk-pub':1,'tk-uph':1,'tk-pl':1,'tk-rowsh':1,'tk-rev':1,'tk-imp':1,'tk-man':1,'tk-edits':1,'tk-wsn':1,'trekker':1,'tk-pins':1,'tk-locs':1},M='\u0001lz:',P=Storage.prototype,g=P.getItem,s=P.setItem,memo={};
- P.getItem=function(k){const v=g.call(this,k);if(this!==window.localStorage||!Z[k]||v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
- const put=(k,c,v)=>{memo[k]=[c,v];try{s.call(localStorage,k,c)}catch(e){try{localStorage.removeItem(k);s.call(localStorage,k,c)}catch(e2){console.warn('lz put',k,e2)}}};
+ /* 2026-12-09 (Ahmed's phone: admin showed 94 places, review lists lost): when the phone's storage is full, a big list is kept in this tab's
+    sessionStorage instead (its own quota) and read back from there after a reload; the review lists also have a copy in IndexedDB (ROWS). */
+ const rr=P.removeItem,SS=()=>{try{return window.sessionStorage}catch(e){return null}},DROP=['tk-pl','tk-pub'];
+ P.getItem=function(k){let v=g.call(this,k);if(this!==window.localStorage||!Z[k])return v;if(v==null){const S=SS();if(S)try{v=g.call(S,k)}catch(e){}}if(v==null||v.slice(0,4)!==M)return v;const m=memo[k];if(m&&m[0]===v)return m[1];let d=null;try{d=LZString.decompressFromUTF16(v.slice(4))}catch(e){}memo[k]=[v,d];return d};
+ const put=(k,c,v)=>{memo[k]=[c,v];const S=SS(),ok=()=>{if(S)try{rr.call(S,k)}catch(e){}};
+  try{s.call(localStorage,k,c);ok();return}catch(e){}
+  /* full: drop caches that are downloaded again anyway, then the old copy of this key, and try again */
+  DROP.forEach(x=>{if(x!==k)try{rr.call(localStorage,x)}catch(e){}});try{s.call(localStorage,k,c);ok();return}catch(e){}
+  try{rr.call(localStorage,k);s.call(localStorage,k,c);ok();return}catch(e){}
+  try{rr.call(localStorage,k)}catch(e){}if(S)try{s.call(S,k,c);window.TK_LSFULL=1;console.warn('lz put: kept in sessionStorage',k);return}catch(e){}
+  console.warn('lz put failed',k)};
  /* 2026-12-04 (Ahmed: the admin froze between two approvals): compressing the 5 MB approved list took several seconds on the phone and blocked every tap.
     Big values are now compressed in a background worker; until it answers, reads return the new value from memory, and a page close finishes the job. */
  const pend={};let W=null,seq=0;
@@ -22,7 +31,7 @@ window.__LZSRC="var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJ
   if(W&&v.length>=200000){const n=++seq;pend[k]={v,n};W.postMessage({k,v,n});return}
   delete pend[k];put(k,M+LZString.compressToUTF16(v),v)};
  const gi=P.getItem;P.getItem=function(k){if(this===window.localStorage&&pend[k])return pend[k].v;return gi.call(this,k)};
- const ri=P.removeItem;P.removeItem=function(k){if(this===window.localStorage)delete pend[k];return ri.call(this,k)};
+ const ri=P.removeItem;P.removeItem=function(k){if(this===window.localStorage){delete pend[k];if(Z[k]){const S=SS();if(S)try{rr.call(S,k)}catch(e){}}}return ri.call(this,k)};
  /* shrink what is already there, biggest first */
  try{Object.keys(Z).map(k=>[k,g.call(localStorage,k)]).filter(x=>x[1]&&x[1].length>=2048&&x[1].slice(0,4)!==M).sort((a,b)=>b[1].length-a[1].length).forEach(x=>{try{localStorage.setItem(x[0],x[1])}catch(e){console.warn('lz',x[0],e)}})}catch(e){}
 })();
@@ -3150,7 +3159,25 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
  const en=()=>window.I18N&&I18N.lang==='en',missing=e=>/PGRST205|42P01|does not exist|schema cache/i.test(String(e&&e.code||'')+' '+String(e&&e.message||''));
  let B={},ts='',busy=false,again=false,mine=false,pt=null;const JC=new Map();
  const ldB=()=>{try{B=JSON.parse(LS.getItem('tk-rowsh')||'{}')||{}}catch(e){B={}}try{ts=LS.getItem('tk-rowsts')||''}catch(e){ts=''}};
- const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}};
+ const svB=()=>{try{LS.setItem('tk-rowsh',JSON.stringify(B));LS.setItem('tk-rowsts',ts||'')}catch(e){console.warn('rows base',e)}mirror()};
+ /* 2026-12-09 (Ahmed's phone showed 94 places and «did not load all review data»): the phone's storage was full, so the review lists
+    were lost on reload while the sync baseline stayed, and only changes were downloaded. Now a full copy (lists + baseline) is kept in
+    IndexedDB, and a page whose lists are missing restores them from that copy, or downloads everything again, before anything else runs. */
+ const idb=(m,v)=>new Promise((ok,no)=>{try{const q=indexedDB.open('tk-admin',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onerror=()=>no(q.error);
+  q.onsuccess=()=>{const d=q.result,t=d.transaction('kv',m==='get'?'readonly':'readwrite'),st=t.objectStore('kv'),r=m==='get'?st.get('rows'):st.put(v,'rows');
+   t.oncomplete=()=>{d.close();ok(r.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}}catch(e){no(e)}});
+ const shrunk=cur=>{let okGone=0,okB=0,nB=0;Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|'){okB++;if(!cur.has(key))okGone++}});
+  return nB>20&&!cur.size||nB>100&&(cur.size<nB*0.5||okGone>50&&okGone>okB*0.3)};
+ let mt=null,msig='';const copy=async()=>{clearTimeout(mt);try{const sig=ts+'|'+Object.keys(B).length;if(!ts||sig===msig||shrunk(rows()))return;msig=sig;
+  await idb('put',{ts,B:JSON.stringify(B),rev:JSON.stringify(REVST),imp:JSON.stringify(IMPS),n:Object.keys(B).length,at:Date.now()})}catch(e){console.warn('rows copy',e)}};
+ function mirror(){clearTimeout(mt);mt=setTimeout(copy,3000)}
+ async function heal(){let n=0;try{n=+(sessionStorage.getItem('tk-heal')||0)}catch(e){}
+  if(n>=2){bar('');window.TK_HEALFAIL=1;stWarn(en()?'This browser\'s storage is full, so the review list cannot be kept on this device. Do not press «Publish anyway». Use the laptop and tell Claude.':'ذاكرة المتصفح في هذا الجهاز ممتلئة، فلا يمكن حفظ المراجعة فيه. لا تضغط «انشر رغم ذلك». استخدم اللابتوب وأخبر Claude.');return true}
+  try{sessionStorage.setItem('tk-heal',String(n+1))}catch(e){}
+  bar(en()?'Restoring the review list on this device…':'جارٍ استرجاع المراجعة على هذا الجهاز…');
+  try{const m=await idb('get');if(m&&m.rev&&m.B&&m.n>=Object.keys(B).length*0.9){REVST=JSON.parse(m.rev);IMPS=JSON.parse(m.imp||'[]');B=JSON.parse(m.B);ts=m.ts;
+    if(!shrunk(rows())){await pull(false);saveLocal();svB();await copy();bar('');stReload();return true}}}catch(e){console.warn('rows restore',e)}
+  return false}
  function bar(t){tkNote('rows',t||'',/ما قدرت|ما نجح|امتلت|تعذّر|لم تنجح|امتلأت|failed|full|Could not/i.test(t||'')?'err':'info',1)}
  /* the local lists as rows: ok|pid, no|pid, rx|setting, imp|id */
  function rows(){const m=new Map(),R=REVST||{};Object.keys(R.ok||{}).forEach(id=>m.set('ok|'+id,{k:'ok',id,v:R.ok[id]}));
@@ -3194,10 +3221,11 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
  /* 2026-12-04 (Ahmed saw «permission denied for table review_rows» on the login screen): sync only while signed in */
  const signed=async()=>{try{const {data}=await sb.auth.getSession();return !!(data&&data.session)}catch(e){return false}};
  async function start(){if(!(await signed())){bar('');setTimeout(start,3000);return}ldB();
-  if(on()){const full=!ts||!Object.keys(B).length;
+  if(on()){let full=!ts||!Object.keys(B).length;
+   if(!full&&shrunk(rows())){if(await heal())return;full=true}else try{sessionStorage.removeItem('tk-heal')}catch(e){}
    /* 2026-12-03: this device's lists were synced before, so the page (and publishing) can work at once; uploading/downloading changes runs behind */
    if(!full)K2.forEach(k=>{_stReady[k]=true});
-   try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});bar('');window.TK_ROWS_OK=1;if(ch){stReload();return}}
+   try{if(!full)await push();const ch=await pull(full);K2.forEach(k=>{_stReady[k]=true});bar('');window.TK_ROWS_OK=1;if(ch){if(full)await copy();stReload();return}}
    catch(e){console.warn('rows start',e);if(missing(e)){try{LS.removeItem('tk-rows')}catch(x){}location.reload();return}
     window.TK_ROWS_OK=1;bar((en()?'Review sync failed, retrying: ':'لم تنجح مزامنة المراجعة، سأحاول مرة ثانية: ')+String(e&&(e.message||e.code)||e).slice(0,90));setTimeout(start,20000);return}
    setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);addEventListener('focus',()=>sync());return}
