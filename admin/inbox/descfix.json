@@ -21039,9 +21039,17 @@
 "cityEn": "Mirqab"
 },
 "im_kw_baitahmed": {
-"city": "مدينة الكويت",
-"oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Kuwait City"
+"ar": "مقهى صغير في سوق المباركية يجمع بين ديكور محل التحف وأجواء المقهى الدافئة، يرافقك فيه الطرب الشعبي مع فنجان قهوة.",
+"old": "مقهى بطابعٍ تراثيٍّ في زقاقٍ جانبيٍّ من المباركية، يدعوك إلى فطورٍ كويتيٍّ هادئ مع كوب شاي في جلسةٍ دافئة تعبق بعبق الماضي.",
+"den": "A small café in Souq Al Mubarakiya that blends antique-shop décor with a warm café mood, with traditional music playing over your coffee.",
+"oldden": "A heritage-style café in a side alley of Mubarakiya, inviting you to a slow Kuwaiti breakfast with a cup of tea in a warm setting full of old-time charm.",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food",
+"city": "القبلة",
+"oldcity": "مدينة الكويت",
+"cityEn": "Qibla"
 },
 "im_kw_habibrestaurant": {
 "city": "القبلة",

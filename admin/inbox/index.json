@@ -4543,6 +4543,22 @@
    "name": "2026-12-09.xlsx",
    "country": "Malaysia",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-09-avenues.xlsx",
+   "path": "kuwait-2026-12-09-869f26ce.xlsx",
+   "name": "2026-12-09-avenues.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-09",
+   "v": "869f26ce"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-09-mubarakiya.xlsx",
+   "path": "kuwait-2026-12-09-0ad365a2.xlsx",
+   "name": "2026-12-09-mubarakiya.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-09",
+   "v": "0ad365a2"
   }
  ]
 }
