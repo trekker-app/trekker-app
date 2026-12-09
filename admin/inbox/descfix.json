@@ -21054,7 +21054,19 @@
 "im_kw_habibrestaurant": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "مطعم ومقهى حبيب 1980",
+"oldn": "مطعم حبيب",
+"en": "Habib Restaurant & Cafe 1980",
+"olden": "Habib Restaurant",
+"ar": "مطعم ومقهى عائلي في سوق المباركية، محطة لوجبة أو استراحة بين جولات السوق.",
+"old": "مطعمٌ في سوق المباركية يشتهر بفطورٍ تقليديٍّ عامر يُقدَّم على صوانٍ كبيرة، فاجمع الأهل والأصحاب حولها.",
+"den": "A family restaurant and café in Souq Al Mubarakiya, a stop for a meal or a break between souq strolls.",
+"oldden": "A restaurant in Souq Al Mubarakiya known for hearty traditional breakfasts served on large trays, so gather family and friends around them.",
+"q": "Habib Restaurant & Cafe 1980, Qibla, Kuwait City, Kuwait",
+"oldq": "Habib Restaurant, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Habib%20Restaurant%20%26%20Cafe%201980%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJCaGMbACFzz8RzO5YUZPjAqw",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Habib%20Restaurant%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJCaGMbACFzz8RzO5YUZPjAqw"
 },
 "im_kw_harouncaferestaurant": {
 "ar": "مقهى قريب من سوق المباركية يقدّم القهوة والشيشة، محطةٌ مريحة تستريح فيها بعد جولةٍ بين ممرّات السوق.",
@@ -21086,12 +21098,34 @@
 "im_kw_naanaacafe": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "نعناع المباركية",
+"oldn": "كافيه نعناع",
+"en": "Naanaa Mubarakiya",
+"olden": "Naanaa Cafe",
+"ar": "مقهى صغير في سوق المباركية، استراحة لطيفة مع كوب شاي خلال جولتك.",
+"old": "مقهى عصريٌّ متخصّصٌ في الشاي، بديكورٍ هادئٍ ولقيماتٍ خفيفةٍ ترافق كوبك في استراحةٍ من جولة السوق.",
+"den": "A small café in Souq Al Mubarakiya, a pleasant tea break during your stroll.",
+"oldden": "A modern café specialising in tea, with a calm interior and light bites to go with your cup during a break from touring the souq.",
+"q": "Naanaa Mubarakiya, Qibla, Kuwait City, Kuwait",
+"oldq": "Naanaa Cafe, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Naanaa%20Mubarakiya%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJdZccaUWFzz8RFHeP7uF4FjA",
+"oldml": null
 },
 "im_kw_hoshbuyaqoub": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "حوش بو يعقوب",
+"oldn": "حوش بويعقوب",
+"ar": "مقهى في سوق المباركية بطابع الحوش الكويتي القديم، استراحة هادئة وسط السوق.",
+"old": "مقهى على طراز الحوش القديم، يقدّم الشاي وأطباقًا كويتيةً أصيلةً كالعصيدة في أجواءٍ تراثيةٍ دافئة تعيدك إلى زمنٍ جميل.",
+"den": "A café in Souq Al Mubarakiya styled like an old Kuwaiti courtyard house, a calm break amid the souq.",
+"oldden": "A café in the style of an old courtyard house, serving tea and authentic Kuwaiti dishes such as aseeda in a warm heritage atmosphere that takes you back in time.",
+"q": "Hosh Bu Yaqoub, Qibla, Kuwait City, Kuwait",
+"oldq": "Hosh Bu Yaqoub, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Hosh%20Bu%20Yaqoub%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJZyX79_KFzz8R394NWk5_FT4",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Hosh%20Bu%20Yaqoub%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJZyX79_KFzz8R394NWk5_FT4"
 },
 "im_kw_hallelcafesafatsquare": {
 "city": "القبلة",
@@ -21101,27 +21135,73 @@
 "im_kw_luqaimatkaifak": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "حلويات كيفك",
+"oldn": "لقيمات كيفك",
+"en": "Kaifak Sweets",
+"olden": "Luqaimat Kaifak",
+"ar": "محل حلويات في سوق المباركية، محطة حلوة خلال جولتك في السوق.",
+"old": "محطةٌ للقيمات الطازجة الذهبية المغموسة بالشيرة، الحلوى التي يعشقها أهل الخليج، فلا تفوّتها في جولتك بالمباركية.",
+"den": "A sweets shop in Souq Al Mubarakiya, a sweet stop on your souq stroll.",
+"oldden": "A stop for fresh, golden luqaimat drizzled with syrup, the sweet the whole Gulf loves, so don't miss it on your Mubarakiya stroll.",
+"q": "Kaifak Sweets, Qibla, Kuwait City, Kuwait",
+"oldq": "Luqaimat Kaifak, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Kaifak%20Sweets%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJd0xxVoKFzz8R_JYAIBsEHFI",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Luqaimat%20Kaifak%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJd0xxVoKFzz8R_JYAIBsEHFI"
 },
 "im_kw_alrumaihsamboosa": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "مطعم الرميح",
+"oldn": "سمبوسة الرميح",
+"en": "Al Rumaih Restaurant",
+"olden": "Al Rumaih Samboosa",
+"q": "Al Rumaih Restaurant, Qibla, Kuwait City, Kuwait",
+"oldq": "Al Rumaih Samboosa, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Al%20Rumaih%20Restaurant%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJXXHsKW-Fzz8RDPSbhbTyakg",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Al%20Rumaih%20Samboosa%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJXXHsKW-Fzz8RDPSbhbTyakg"
 },
 "im_kw_burmarestaurant": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"ar": "مطعم شعبي صغير في سوق المباركية، من المحطات المعروفة لرواد السوق.",
+"old": "مطعمٌ صغيرٌ يُخبَز فيه خبز الرقاق الرقيق على الصاج ويُزيَّن بالجبن أمام عينيك، تجربةٌ بسيطةٌ بطعمٍ لا يُنسى.",
+"den": "A small popular restaurant in Souq Al Mubarakiya, a familiar stop for souq regulars.",
+"oldden": "A small spot where thin regag bread is baked on a hot plate and topped with cheese right before your eyes, a simple experience with an unforgettable taste.",
+"q": "Burma Restaurant, Qibla, Kuwait City, Kuwait",
+"oldq": "Burma Restaurant, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Burma%20Restaurant%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJ_T6ouD6Fzz8RlLtWtq1eYnQ",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Burma%20Restaurant%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJ_T6ouD6Fzz8RlLtWtq1eYnQ"
 },
 "im_kw_mubarakitorestaurant": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"n": "مطعم موباركيتو",
+"oldn": "مطعم مباركيتو",
+"ar": "مطعم صغير في سوق المباركية بتقييمات عالية من رواده.",
+"old": "مطعمٌ مشرقٌ بقائمةٍ متنوّعة وجلساتٍ تطلّ على منطقة السوق القديم، محطةٌ مريحةٌ لاستراحةٍ لذيذة.",
+"den": "A small restaurant in Souq Al Mubarakiya, highly rated by its guests.",
+"oldden": "A bright restaurant with a varied menu and terrace seating overlooking the old market district, a comfortable stop for a tasty break.",
+"q": "Mubarakito Restaurant, Qibla, Kuwait City, Kuwait",
+"oldq": "Mubarakito Restaurant, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Mubarakito%20Restaurant%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJExcCNACFzz8RNV_VPuGmblM",
+"oldml": null
 },
 "im_kw_tafaseel": {
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
-"cityEn": "Qibla"
+"cityEn": "Qibla",
+"ar": "محل في سوق المباركية للملابس والقطع المختارة، يستحق نظرة خلال جولتك.",
+"old": "متجرٌ مفاهيميٌّ في سوق المباركية يجمع العطور والعبايات العصرية والحقائب اليدوية وقطع التصميم المحلية، وجهةٌ لمن يبحث عن لمسةٍ كويتيةٍ مميّزة.",
+"den": "A shop in Souq Al Mubarakiya for clothing and selected pieces, worth a look on your stroll.",
+"oldden": "A concept store in Souq Al Mubarakiya bringing together perfumes, modern abayas, handmade bags and local design pieces, a destination for anyone after a distinctive Kuwaiti touch.",
+"q": "Tafaseel, Qibla, Kuwait City, Kuwait",
+"oldq": "Tafaseel, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"ml": "https://www.google.com/maps/search/?api=1&query=Tafaseel%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJt9EaOemEzz8RjZEC1AzEvQE",
+"oldml": null
 },
 "im_kw_albarrakcomplexabayabasement": {
 "city": "القبلة",
