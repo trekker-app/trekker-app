@@ -422,6 +422,7 @@ PUB = r"""
   const en=window.I18N&&I18N.lang==='en';
   for(let i=0;i<up.length;i+=250){if(up.length>250)plBar((en?'Publishing places ':'جارٍ نشر الأماكن ')+Math.min(i+250,up.length)+' / '+up.length);const r=await sb.from('places').upsert(up.slice(i,i+250));if(r.error)throw r.error}
   for(let i=0;i<gone.length;i+=200){const r=await sb.from('places').update({del:true}).in('id',gone.slice(i,i+200));if(r.error)throw r.error}
+  if((up.length||gone.length)&&window.TK_SAVED)TK_SAVED();
   plBar('');const msgs=[];let put=false;out.forEach(m=>{if(m&&m.t==='addq'){if(!put){msgs.push({t:'pl',n:L.length});put=true}}else msgs.push(m)});if(!put)msgs.unshift({t:'pl',n:L.length});
   return {msgs,n:L.length,up:up.length,gone:gone.length}}
  function pubBlock(n0,n1){if(document.getElementById('tkpubb'))return;const en=I18N.lang==='en',d=document.createElement('div');d.id='tkpubb';
@@ -481,7 +482,7 @@ ROWS = r"""
   for(;;){let q=sb.from(T).select('k,id,v,h,o,del,updated_at');if(!full&&ts)q=q.gt('updated_at',new Date(Date.parse(ts)-120000).toISOString());
    const r=await q.order('k').order('id').range(a,a+999);if(r.error)throw r.error;list=list.concat(r.data);r.data.forEach(x=>{if(!mx||x.updated_at>mx)mx=x.updated_at});
    if(full&&list.length>1000)bar((en()?'Loading the review list ':'جارٍ تحميل المراجعة ')+list.length);if(r.data.length<1000)break;a+=1000}
-  bar('');const ch=apply(list,full);ts=mx||ts;svB();if(ch)saveLocal();return ch}
+  bar('');const ch=apply(list,full);ts=mx||ts;if(ts&&window.TK_SAVED)TK_SAVED(ts);svB();if(ch)saveLocal();return ch}
  async function push(){const cur=rows(),up=[],gone={};let okGone=0,okB=0,nB=0;
   /* 2026-12-04 (Ahmed: rejecting places felt slow): hashing every approved place (~8,000) after each tap froze the phone; now only rows whose JSON changed are re-hashed */cur.forEach((r,key)=>{const j=JSON.stringify(r.v),c=JC.get(key);let h;if(c&&c[0]===j)h=c[1];else{h='2'+H(CJ(r.v));JC.set(key,[j,h])}if(B[key]!==h)up.push({k:r.k,id:r.id,v:r.v,h,o:r.o||0,del:false,key})});
   Object.keys(B).forEach(key=>{nB++;if(key.slice(0,3)==='ok|')okB++;if(!cur.has(key)){const i=key.indexOf('|'),k=key.slice(0,i);(gone[k]=gone[k]||[]).push(key.slice(i+1));if(k==='ok')okGone++}});
@@ -490,7 +491,7 @@ ROWS = r"""
   if(!window.TK_STOK&&(nB>20&&!cur.size||nB>100&&(cur.size<nB*0.5||okGone>50&&okGone>okB*0.3))){stWarn(en()?'This page did not load all review data, so nothing was saved. Reload the page.':'هذه الصفحة لم تحمّل كل بيانات المراجعة، لذلك لم أحفظ شيئاً. حدّث الصفحة.');return}
   try{for(let i=0;i<up.length;i+=250){const b=up.slice(i,i+250);if(up.length>250)bar((en()?'Saving review ':'جارٍ حفظ المراجعة ')+Math.min(i+250,up.length)+' / '+up.length);
     const r=await sb.from(T).upsert(b.map(x=>({k:x.k,id:x.id,v:x.v,h:x.h,o:x.o,del:false})));if(r.error)throw r.error;b.forEach(x=>{B[x.key]=x.h})}
-   for(const k in gone)for(let i=0;i<gone[k].length;i+=200){const ids=gone[k].slice(i,i+200);const r=await sb.from(T).update({del:true}).eq('k',k).in('id',ids);if(r.error)throw r.error;ids.forEach(id=>{delete B[k+'|'+id]})}}
+   for(const k in gone)for(let i=0;i<gone[k].length;i+=200){const ids=gone[k].slice(i,i+200);const r=await sb.from(T).update({del:true}).eq('k',k).in('id',ids);if(r.error)throw r.error;ids.forEach(id=>{delete B[k+'|'+id]})}if(window.TK_SAVED)TK_SAVED()}
   finally{bar('');svB()}}
  async function sync(){if(!on()||!_stReady['tk-rev']||!(await signed()))return;if(busy){again=true;return}busy=true;
   try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
