@@ -96,7 +96,11 @@
      normal loads, realtime and catch-up. No extra request, so no extra server load or egress. */
   const _verSet = ver.set.bind(ver);
   ver.set = (k, v) => { const r = _verSet(k, v); clearTimeout(window._tkLsT); window._tkLsT = setTimeout(lastSaveDraw, 300); return r };
-  window.TK_LASTSAVE = () => { let m = 0; ver.forEach(v => { const t = Date.parse(v); if (t > m) m = t }); return m };
+  /* 2026-12-09 (Ahmed approved a place and the time did not move): approvals/rejections go to table review_rows and
+     published places to table places, not docs, so those saves report here too (TK_SAVED(iso) or TK_SAVED() = now). */
+  let extraSave = 0;
+  window.TK_SAVED = iso => { const t = iso ? Date.parse(iso) : Date.now(); if (t > extraSave) extraSave = t; clearTimeout(window._tkLsT); window._tkLsT = setTimeout(lastSaveDraw, 300) };
+  window.TK_LASTSAVE = () => { let m = extraSave; ver.forEach(v => { const t = Date.parse(v); if (t > m) m = t }); return m };
   function lastSaveDraw() {
     const t = window.TK_LASTSAVE(), sm = document.querySelector('.side .brand small'); if (!t || !sm) return;
     let el = document.getElementById('tkLastSave');
