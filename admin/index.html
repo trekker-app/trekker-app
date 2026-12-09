@@ -1815,10 +1815,14 @@ setTimeout(async function rstImp(){if(!/^https:$/.test(location.protocol)||/clau
   const have=new Set(S.places.map(p=>p.id));let n=0;
   /* 2026-12-08 2nd fix: the first version marked rst but the whole-edits message did not reach the published places; now each place is sent
      like «Paste link & save», and again whenever the app still shows another link (unless Ahmed changed it himself after the restore) */
-  a.forEach(x=>{if(!x||!x.id||!x.ml||!have.has(x.id))return;const e=EDITS[x.id];if(e&&e.rst&&e.ml!==x.ml)return;const raw=pinRaw(x.id)||{};if(e&&e.ml===x.ml&&raw.ml===x.ml)return;
-   const pin=/[?&]query_place_id=/.test(x.ml);EDITS[x.id]=Object.assign({},e||{},{ml:x.ml,rst:1},x.ll&&!(e&&e.ll)?{ll:x.ll}:{});if(pin)EDITS[x.id].pin=1;else delete EDITS[x.id].pin;
+  /* 2026-12-09 (Ahmed «شنو هذا؟»): the check against the app frame re-sent all 123 links (and showed the notice) on every admin open whenever
+     the frame had not answered yet. A restored link that is already in the edits (they are published with pub/app) is now left alone.
+     x.llf = also replace coordinates the place already had (a pin that pointed at another branch). */
+  const llEq=(a,b)=>a&&b&&Math.abs(a[0]-b[0])<1e-5&&Math.abs(a[1]-b[1])<1e-5;
+  a.forEach(x=>{if(!x||!x.id||!x.ml||!have.has(x.id))return;const e=EDITS[x.id];if(e&&e.rst&&e.ml!==x.ml)return;if(e&&e.rst&&e.ml===x.ml&&!(x.llf&&x.ll&&!llEq(e.ll,x.ll)))return;
+   const pin=/[?&]query_place_id=/.test(x.ml);EDITS[x.id]=Object.assign({},e||{},{ml:x.ml,rst:1},x.ll&&(x.llf||!(e&&e.ll))?{ll:x.ll}:{});if(pin)EDITS[x.id].pin=1;else delete EDITS[x.id].pin;
    edApplyRow(x.id);toAppSend({t:'edit',id:x.id,e:EDITS[x.id]});PINS[x.id]={st:'man'};if(LOCS[x.id])LOCS[x.id].done=1;n++});
-  if(n){edSaveStore();pinSave();locsSave();if(typeof render==='function')render(true);toast(L_('رجعت '+n+' روابط مواقع حفظتها بنفسك','Restored '+n+' location links you saved by hand'))}}catch(e){console.warn('restore-links.json',e)}},7000);
+  if(n){edSaveStore();pinSave();locsSave();if(typeof render==='function')render(true);toast(L_(n===1?'تم تصحيح رابط موقع واحد ✓':'تم تصحيح '+n+' روابط مواقع ✓',n===1?'1 location link corrected ✓':n+' location links corrected ✓'))}}catch(e){console.warn('restore-links.json',e)}},7000);
 setTimeout(async function pinImp(){if(!/^https:$/.test(location.protocol)||/claude\.ai|claudeusercontent/.test(location.host)||window.TK_STAGING)return;
  if((typeof _stReady!=='undefined'&&!(_stReady['tk-pins']&&_stReady['tk-edits']))||!(S.places&&S.places.length>500)){setTimeout(pinImp,4000);return}
  try{const r=await fetch(inboxBase()+'pins.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;
@@ -2913,13 +2917,13 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
 (function(){const C={info:['#C9B48A','#111'],ok:['#16a34a','#fff'],warn:['#f59e0b','#111'],err:['#dc2626','#fff']},SHOW=2;let open=false;
  const en=()=>window.I18N&&I18N.lang==='en';
  try{const st=document.createElement('style');st.textContent='#toast{display:none!important}'+
-  '#tknotes{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10050;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100vw - 24px));max-height:60vh;overflow:auto;pointer-events:none;overscroll-behavior:contain}'+
-  '#tknotes .tkn{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;word-break:break-word}'+
+  '#tknotes{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:10050;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:6px 18px 26px;width:min(596px,100vw);max-height:60vh;overflow:auto;pointer-events:none;overscroll-behavior:contain}'+
+  '#tknotes .tkn{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.28);font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;word-break:break-word}'+
   '#tknotes .tkn.hid{display:none}#tknotes .tkt{flex:1;min-width:0}'+
   '#tknotes .tkx{flex:none;background:rgba(0,0,0,.18);color:inherit;border:0;border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer}'+
   '#tknotes .tkbar{pointer-events:auto;align-self:center;display:flex;gap:8px}'+
   '#tknotes .tkbar button{background:#0f172a;color:#fff;border:1px solid #475569;border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}'+
-  '@media(max-width:600px){#tknotes{top:calc(6px + env(safe-area-inset-top));width:calc(100vw - 16px);max-height:45vh;gap:6px}#tknotes .tkn{font-size:14px;padding:10px 12px;border-radius:12px}#tknotes .tkx{width:34px;height:34px}}';
+  '@media(max-width:600px){#tknotes{top:calc(2px + env(safe-area-inset-top));width:100vw;padding:4px 8px 22px;max-height:45vh;gap:6px}#tknotes .tkn{font-size:14px;padding:10px 12px;border-radius:12px}#tknotes .tkx{width:34px;height:34px}}';
   document.head.appendChild(st)}catch(e){}
  function box(){let b=document.getElementById('tknotes');if(!b){b=document.createElement('div');b.id='tknotes';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b)}return b}
  function lay(){const b=box(),ns=[...b.querySelectorAll('.tkn')],n=ns.length;if(n<=SHOW)open=false;
