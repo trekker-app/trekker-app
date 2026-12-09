@@ -4580,6 +4580,13 @@
    "name": "2026-12-09.xlsx",
    "country": "Germany",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Czechia/2026-12-09.xlsx",
+   "path": "czechia-2026-12-09-d82f7098.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-09"
   }
  ]
 }
