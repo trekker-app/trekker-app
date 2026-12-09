@@ -4630,6 +4630,13 @@
    "name": "2026-12-09-gulf.xlsx",
    "country": "Saudi Arabia",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Singapore/2026-12-09.xlsx",
+   "path": "singapore-2026-12-09-cfac70e8.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-09"
   }
  ]
 }
