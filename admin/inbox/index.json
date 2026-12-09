@@ -4573,6 +4573,13 @@
    "name": "2026-12-09.xlsx",
    "country": "Russia",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Germany/2026-12-09.xlsx",
+   "path": "germany-2026-12-09-43d0a94a.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Germany",
+   "date": "2026-12-09"
   }
  ]
 }
