@@ -21049,6 +21049,28 @@
 "cityEn": "Qibla"
 },
 "im_kw_harouncaferestaurant": {
+"ar": "مقهى قريب من سوق المباركية يقدّم القهوة والشيشة، محطةٌ مريحة تستريح فيها بعد جولةٍ بين ممرّات السوق.",
+"old": "مقهى ومطعم بجلساتٍ خارجية وجدارياتٍ تراثيةٍ ملوّنة، مكانٌ مثاليٌّ لجلسةٍ طويلةٍ هادئة في أجواء السوق.",
+"n": "مقهى هاربر",
+"oldn": "كافيه ومطعم هارون",
+"en": "Harbor Café",
+"olden": "Haroun Cafe & Restaurant",
+"q": "Harbor Cafe, Qibla, Kuwait City, Kuwait",
+"oldq": "Haroun Cafe & Restaurant, Souq Al Mubarakiya, Kuwait City, Kuwait",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food",
+"ml": "https://www.google.com/maps/search/?api=1&query=Harbor%20Cafe%2C%20Qibla%2C%20Kuwait%20City%2C%20Kuwait&query_place_id=ChIJDXtkV7yEzz8R3f5F9HYm5Pk",
+"oldml": "https://www.google.com/maps/search/?api=1&query=Haroun%20Cafe%20%26%20Restaurant%2C%20Souq%20Al%20Mubarakiya%2C%20Kuwait%20City%2C%20Kuwait%2C%20Qibla&query_place_id=ChIJDXtkV7yEzz8R3f5F9HYm5Pk",
+"den": "A café near Souq Al Mubarakiya serving coffee and shisha, a relaxed stop after a stroll through the souq's lanes.",
+"oldden": "A café and restaurant with outdoor seating and colourful heritage murals, an ideal spot for a long, relaxed sitting in the souq atmosphere.",
+"dtr": {
+"fr": "Un café près du souk Al Mubarakiya qui sert café et chicha, une pause détente après une balade dans les allées du souk.",
+"es": "Un café cerca del zoco Al Mubarakiya que sirve café y shisha, una parada relajada tras recorrer los pasillos del zoco.",
+"ru": "Кафе рядом с рынком Аль-Мубаракия, где подают кофе и кальян, — спокойная остановка после прогулки по рядам рынка.",
+"zh": "位于穆巴拉基亚老市场附近的咖啡馆，供应咖啡和水烟，逛完市场小巷后歇脚的好去处。"
+},
 "city": "القبلة",
 "oldcity": "Kuwait City (Al Asimah)",
 "cityEn": "Qibla"
