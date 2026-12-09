@@ -92,6 +92,19 @@
     }).subscribe();
   }
   const ver = new Map();               // path -> updated_at we last saw
+  /* «Last saved» in the sidebar header (Ahmed 2026-12-09): the newest updated_at the admin already knows from its
+     normal loads, realtime and catch-up. No extra request, so no extra server load or egress. */
+  const _verSet = ver.set.bind(ver);
+  ver.set = (k, v) => { const r = _verSet(k, v); clearTimeout(window._tkLsT); window._tkLsT = setTimeout(lastSaveDraw, 300); return r };
+  window.TK_LASTSAVE = () => { let m = 0; ver.forEach(v => { const t = Date.parse(v); if (t > m) m = t }); return m };
+  function lastSaveDraw() {
+    const t = window.TK_LASTSAVE(), sm = document.querySelector('.side .brand small'); if (!t || !sm) return;
+    let el = document.getElementById('tkLastSave');
+    if (!el) { el = document.createElement('small'); el.id = 'tkLastSave'; el.className = 'lsv'; el.setAttribute('data-noi18n', ''); sm.after(el) }
+    const en = !!(window.I18N && I18N.lang === 'en');
+    const s = new Date(t).toLocaleString(en ? 'en-GB' : 'ar-KW-u-nu-latn', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
+    el.textContent = (en ? 'Last saved: ' : 'آخر حفظ: ') + s; el.title = new Date(t).toLocaleString(en ? 'en-GB' : 'ar-KW-u-nu-latn');
+  }
   async function loadPrefix(prefix, exact) {
     const q = sb.from('docs').select('path,data,updated_at');
     const {data, error} = exact ? await q.eq('path', prefix) : await q.like('path', prefix + '/%');
