@@ -52,13 +52,13 @@ for i in range(0, len(qids), 50):
             'label': (lab.get('en') or {}).get('value'), 'ar': (lab.get('ar') or {}).get('value'),
             'alias': [a['value'] for a in (e.get('aliases') or {}).get('en', [])][:8],
             'desc': ((e.get('descriptions') or {}).get('en') or {}).get('value'),
-            'p18': val(c, 'P18')[:3], 'p17': [x.get('id') for x in val(c, 'P17')], 'p31': [x.get('id') for x in val(c, 'P31')][:5],
+            'p18': val(c, 'P18')[:3], 'p154': val(c, 'P154')[:2], 'p856': val(c, 'P856')[:1], 'p17': [x.get('id') for x in val(c, 'P17')], 'p31': [x.get('id') for x in val(c, 'P31')][:5],
             'p625': [[x.get('latitude'), x.get('longitude')] for x in val(c, 'P625')][:1],
             'enwiki': ((e.get('sitelinks') or {}).get('enwiki') or {}).get('title')}
     if i % 1000 == 0: print('ent', i, len(qids), flush=True)
     time.sleep(0.5)
 # 4) image author + licence from Commons
-files = sorted({f for e in out['ent'].values() for f in e['p18'][:1]})
+files = sorted({f for e in out['ent'].values() for f in e['p18'][:1] + e.get('p154', [])[:2]})
 def clean(s): return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 for i in range(0, len(files), 50):
     ch = files[i:i + 50]
