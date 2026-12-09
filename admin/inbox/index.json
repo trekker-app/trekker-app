@@ -4559,6 +4559,20 @@
    "country": "Kuwait",
    "date": "2026-12-09",
    "v": "0ad365a2"
+  },
+  {
+   "id": "pf:Oman/2026-12-09-gulf.xlsx",
+   "path": "oman-2026-12-09-4fe5a998.xlsx",
+   "name": "2026-12-09-gulf.xlsx",
+   "country": "Oman",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Russia/2026-12-09.xlsx",
+   "path": "russia-2026-12-09-7d94d83d.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Russia",
+   "date": "2026-12-09"
   }
  ]
 }
