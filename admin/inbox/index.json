@@ -4616,6 +4616,20 @@
    "name": "2026-12-09.xlsx",
    "country": "Lebanon",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Maldives/2026-12-09.xlsx",
+   "path": "maldives-2026-12-09-3a5dcf77.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Maldives",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Saudi Arabia/2026-12-09-gulf.xlsx",
+   "path": "saudi-arabia-2026-12-09-8f23dfa9.xlsx",
+   "name": "2026-12-09-gulf.xlsx",
+   "country": "Saudi Arabia",
+   "date": "2026-12-09"
   }
  ]
 }
