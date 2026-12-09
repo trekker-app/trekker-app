@@ -50402,5 +50402,26 @@
 "im_es_unnamedcaveviewpointoverlookingesvedra": {
 "en": "Cave viewpoint overlooking Es Vedrà",
 "olden": "Unnamed cave viewpoint overlooking Es Vedrà"
+},
+"im_kw_trudontheavenues": {
+"ar": "ترودون، دار فرنسية عريقة للشموع المعطرة، داخل مجمع الأفنيوز في الري. وأقرب موقف له عند ME4.",
+"old": "ترودون، دار فرنسية عريقة للشموع المعطرة، داخل مجمع الأفنيوز في الري.",
+"den": "TRUDON, historic French house of scented candles, inside The Avenues in Al Rai. Closest parking: ME4.",
+"oldden": "TRUDON, historic French house of scented candles, inside The Avenues in Al Rai."
+},
+"im_kw_otherstoriestheavenues": {
+"ar": "في غراند أفنيو بمجمع الأفنيوز تجد فرع آند أوذر ستوريز، علامة أزياء نسائية سويدية بتصاميم أنيقة من أتيليهات باريس وستوكهولم. وأقرب موقف له عند المدخل 21.",
+"old": "في غراند أفنيو بمجمع الأفنيوز تجد فرع آند أوذر ستوريز، علامة أزياء نسائية سويدية بتصاميم أنيقة من أتيليهات باريس وستوكهولم.",
+"den": "Visit & Other Stories in Grand Avenue at The Avenues, Swedish women's fashion label designed in Paris and Stockholm ateliers. Closest parking: Entrance 21.",
+"oldden": "Visit & Other Stories in Grand Avenue at The Avenues, Swedish women's fashion label designed in Paris and Stockholm ateliers."
+},
+"im_kw_abatisakbahtheavenues": {
+"del": 1
+},
+"im_kw_abayatalgattantheavenues": {
+"del": 1
+},
+"im_kw_abreeztheavenues": {
+"del": 1
 }
 }
