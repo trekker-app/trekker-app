@@ -4473,6 +4473,20 @@
    "name": "2026-12-09.xlsx",
    "country": "Turkey",
    "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Georgia/2026-12-09.xlsx",
+   "path": "georgia-2026-12-09-78749f37.xlsx",
+   "name": "2026-12-09.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "pf:Qatar/2026-12-09-gulf.xlsx",
+   "path": "qatar-2026-12-09-ed333217.xlsx",
+   "name": "2026-12-09-gulf.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-09"
   }
  ]
 }
