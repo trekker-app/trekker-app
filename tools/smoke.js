@@ -74,10 +74,12 @@ async function adminSpeed(b, base) {
     return j([]);
   });
   const t0 = Date.now(); await q.goto(new URL(base).origin + '/_x/admin/index.html');
-  let up = 0; for (let i = 0; i < 180 && !crashed; i++) { await q.waitForTimeout(500); if (await q.evaluate(() => { const l = document.getElementById('tkload'); return (!l || l.classList.contains('out')) && typeof DB !== 'undefined' && !!DB && S.places.length > 10000 }).catch(() => false)) { up = Date.now() - t0; break } }
+  /* wall-clock limit: a frozen page can keep page.evaluate waiting, so each look gets 5 s and the whole wait 90 s */
+  const look = () => Promise.race([q.evaluate(() => { const l = document.getElementById('tkload'); return (!l || l.classList.contains('out')) && typeof DB !== 'undefined' && !!DB && S.places.length > 10000 }).catch(() => false), new Promise(r => setTimeout(() => r(false), 5000))]);
+  let up = 0; while (!crashed && Date.now() - t0 < 90000) { await new Promise(r => setTimeout(r, 500)); if (await look()) { up = Date.now() - t0; break } }
   check(!crashed && up > 0, `admin speed: signed-in admin with 14,000 places opens (${crashed ? 'page crashed' : up ? (up / 1000).toFixed(1) + ' s' : 'not open after 90 s'})`);
   check(!crashed && up > 0 && up < 40000, `admin speed: open time under 40 s on the test machine (${(up / 1000).toFixed(1)} s; was a crash after 60 s+ before the 2026-12-10 fix)`);
-  if (!crashed && up) {
+  if (!crashed && up && up < 40000) {
     // «جديد»: a device that has not seen 14,000 new places yet saves the list once, not once per place
     const fr = await q.evaluate(() => { FRESHT = {}; let n = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'tk-fresh') n++; return o.apply(this, arguments) };
       const t = performance.now(); sendNew(); const ms = performance.now() - t; return new Promise(r => setTimeout(() => { Storage.prototype.setItem = o; r({n, ms}) }, 50)) });
@@ -91,7 +93,7 @@ async function adminSpeed(b, base) {
     check(pv.n > 10000 && pv.ms < 4000, `admin speed: app preview takes 14,000 places + pin edits quickly (${pv.ms.toFixed(0)} ms, ${pv.n} places; old code ~10 s+ on a laptop)`);
   }
   check(!e.length, 'admin speed: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
-  await c.close();
+  await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
 }
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg) };
