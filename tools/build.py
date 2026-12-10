@@ -50,6 +50,9 @@ _m = re.search(r'const APP_B64="([A-Za-z0-9+/=]+)"', admin)
 if _m:
     _inner = externalize(base64.b64decode(_m.group(1)).decode('utf8'), '../img/')
     admin = admin[:_m.start(1)] + base64.b64encode(_inner.encode('utf8')).decode('ascii') + admin[_m.end(1):]
+# 2026-12-10 admin speed fixes (embedded app preview + import name keys): tools/admin_speed.py
+sys.path.insert(0, T('tools')); import admin_speed
+admin = admin_speed.patch(admin)
 print('photos', len(os.listdir(IMGDIR)), 'files', sum(os.path.getsize(os.path.join(IMGDIR, f)) for f in os.listdir(IMGDIR)) // 1024, 'KB')
 
 bridge = open(T('tools', 'bridge.js'), encoding='utf8').read().replace('S.introDone=true;\n', '', 1)
