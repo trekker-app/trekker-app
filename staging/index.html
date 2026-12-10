@@ -938,9 +938,19 @@ const kmTxt=k=>{const ar=!(window.I18N&&I18N.lang&&I18N.lang!=='ar');return k<1?
 /* 2026-12-10 (Ahmed in Al-Qurain saw Mubarakiya cafés as «قريب منك»): without a GPS fix the list was silently measured from Kuwait City centre.
    Now NEAR_GPS says if the origin is really the phone; if not, distances are hidden and a note asks to turn location on. */
 let NEAR_GPS=false;
+/* 2026-12-10 (Ahmed «ليش مو تنبيه جذي من بيشوف؟»): when «قريب منك» has no GPS a clear sheet pops up once per opening (and after each failed try),
+   saying why and what to do; the strip under the categories stays as a reminder and opens the same sheet. */
+let LOC_ALERT=0;
+function locAlert(force){if(!REAL||S.tab!=='home'||S.scope!=='near'||NEAR_GPS||S.gll||S.geoBusy||!S.introDone)return;if(!force&&LOC_ALERT)return;if(ov&&ov.querySelector('.scrim'))return;LOC_ALERT=1;
+ const c=(C[S.cur]||C.KW).city,app=/; wv\)/.test(navigator.userAgent),e=S.locOK?S.geoErr:0;
+ const T=!S.locOK?['فعّل موقعك','عشان نطلع لك الأماكن القريبة منك فعلًا. الحين مرتبينها من '+c+'.','فعّل الموقع','A.locAns(true)']
+  :e===1?['الموقع مقفول',app?'افتح إعدادات التلفون ← التطبيقات ← Trekker ← الأذونات ← الموقع ← سماح، وارجع للتطبيق.':'اضغط علامة القفل جنب gotrekker.app فوق ← الأذونات ← الموقع ← سماح، وبعدين ارجع هني.','حاول مرة ثانية','closeTop();getGeo()']
+  :['ما قدرنا نحدد موقعك','تأكد إن الموقع (GPS) شغّال بالتلفون، وبعدين حاول مرة ثانية. الحين مرتبين الأماكن من '+c+'.','حاول مرة ثانية','closeTop();getGeo()'];
+ sheet(`<div class="localert" style="text-align:center"><div style="width:64px;height:64px;border-radius:22px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin:0 auto 12px">${ic('map-pin',30)}</div><h2>${T[0]}</h2><p>${T[1]}</p></div><div class="stack"><button class="btn pri full" style="flex:none" onclick="${T[3]}">${T[2]}</button><button class="btn ghost full" onclick="closeTop()">لاحقًا</button></div>`,true)}
 const nearNote=V=>{if(!REAL||S.scope!=='near'||NEAR_GPS||(S.view&&(V.cc!==S.cur||V.city||V.reg)))return '';const c=(C[V.cc]||C.KW).city;
- const t=S.geoBusy?'نحدد موقعك…':S.geoErr===1?'الموقع مقفول للمتصفح. فعّله من إعدادات الموقع بالمتصفح عشان نطلع لك القريب منك':`ما وصلنا لموقعك، فرتبنا الأماكن من ${c}`;
- return `<div class="pad"><button class="nearnote" onclick="${S.locOK?'getGeo()':'A.askLoc()'}">${ic('map-pin',16)}<span>${t}</span>${S.geoBusy?'':'<b>فعّل الموقع</b>'}</button></div>`};
+ /* 2026-12-10: say WHY there is no GPS (Ahmed «شنو هذا»): never allowed in the app / browser blocked it / phone location off or no fix */
+ const t=S.geoBusy?'نحدد موقعك…':!S.locOK?`الموقع مو مفعّل، فرتبنا الأماكن من ${c}`:S.geoErr===1?'الموقع مقفول للمتصفح. فعّله من إعدادات الموقع بالمتصفح عشان نطلع لك القريب منك':S.geoErr===2?`ما قدرنا نحدد موقعك. تأكد إن الموقع (GPS) شغّال بالتلفون. رتبنا الأماكن من ${c}`:`ما وصلنا لموقعك، فرتبنا الأماكن من ${c}`;
+ return `<div class="pad"><button class="nearnote" onclick="locAlert(1)">${ic('map-pin',16)}<span>${t}</span>${S.geoBusy?'':'<b>فعّل الموقع</b>'}</button></div>`};
 function nearOrg(V,list){NEAR_GPS=false;const gps=REAL&&S.gll;if(gps&&(!S.view||(V.cc===S.cur&&!V.city&&!V.reg))){NEAR_GPS=true;return gps}
  if(V.city||V.reg){const ll=list.filter(p=>p.ll&&isFinite(p.ll[0])).map(p=>p.ll).sort((a,b)=>a[0]-b[0]);if(ll.length){const m=ll[ll.length>>1];return [m[0],ll.map(x=>x[1]).sort((a,b)=>a-b)[ll.length>>1]]}}
  if(V.cc===S.home&&!S.view)return myLL();return CAP[V.cc]||null}
@@ -1274,7 +1284,7 @@ const myLL=()=>REAL&&S.gll?S.gll:(S.home==='KW'?ME:(CAP[S.home]||ME));
 /* 2026-12-10: GPS fix is never saved between visits (an old fix made «قريب منك» measure from where the phone USED to be);
    timeout/unavailable retries once without high accuracy (indoors); denied → S.geoErr=1 so the home note says how to turn it on;
    coming back to the app after 2+ minutes asks again (the user moved). */
-function getGeo(quiet,lo){if(!REAL||!navigator.geolocation)return;S.geoBusy=1;if(!lo)render(1);navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];S.gllT=Date.now();S.geoBusy=0;S.geoErr=0;if(first)S.mv=null;render(1)},e=>{if(e&&e.code!==1&&!lo)return getGeo(quiet,1);S.geoBusy=0;S.geoErr=e&&e.code===1?1:2;render(1);if(!quiet)toast(S.geoErr===1?'الموقع مقفول. فعّله من إعدادات المتصفح للموقع':'ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز','map-pin')},{enableHighAccuracy:!lo,timeout:lo?20000:12000,maximumAge:lo?300000:60000})}
+function getGeo(quiet,lo){if(!REAL||!navigator.geolocation)return;S.geoBusy=1;if(!lo)render(1);navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];S.gllT=Date.now();S.geoBusy=0;S.geoErr=0;if(first)S.mv=null;render(1)},e=>{if(e&&e.code!==1&&!lo)return getGeo(quiet,1);S.geoBusy=0;S.geoErr=e&&e.code===1?1:2;render(1);setTimeout(()=>locAlert(!quiet),300)},{enableHighAccuracy:!lo,timeout:lo?20000:12000,maximumAge:lo?300000:60000})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&REAL&&S.locOK&&!S.geoBusy&&(!S.gllT||Date.now()-S.gllT>120000))getGeo(true)});
 const mapPins=()=>P.filter(p=>p.ll&&(S.mcat==null||S.mcat==='all'||p.cat===S.mcat));
 const mapZoom=d=>LM&&LM.setZoom(LM.getZoom()+d);
@@ -2142,7 +2152,8 @@ window.A=A;window.closeTop=closeTop;window.$=$;window.toast=toast;
 ['بطلعتي',{en:'In outing',fr:'Dans la sortie',es:'En la salida',ru:'В плане',zh:'已加入'}]].forEach(x=>I18N.word(x[0],x[1]));
 I18N.start();
 if(REAL&&S.locOK){S.geoBusy=1;setTimeout(()=>getGeo(true),800)}
-else if(REAL&&S.locOK==null&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&S.locOK==null){S.locOK=true;save();getGeo(true)}}).catch(()=>{});
+else if(REAL&&S.introDone)setTimeout(()=>locAlert(),2600);
+if(REAL&&S.locOK==null&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&S.locOK==null){S.locOK=true;save();getGeo(true)}}).catch(()=>{});
 S.rot=(S.rot||0)+1;try{save()}catch(e){}
 try{bizSync()}catch(e){console.warn(e)}
 function intro(){

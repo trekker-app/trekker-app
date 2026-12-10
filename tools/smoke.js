@@ -74,7 +74,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
       const QURAIN = [29.198, 48.073], KWC = [29.3605, 47.982];
       const seed = gll => JSON.stringify({introDone: true, locSet: 1, locOK: true, home: 'KW', cur: 'KW', dialect: 'KW', gll});
       const nearPage = async (geo, stale) => {
-        const c = await b.newContext({viewport: {width: 390, height: 844}, ...(geo ? {geolocation: {latitude: geo[0], longitude: geo[1]}, permissions: ['geolocation']} : {})});
+        const c = await b.newContext({viewport: {width: 390, height: 844}, locale: 'ar-KW', ...(geo ? {geolocation: {latitude: geo[0], longitude: geo[1]}, permissions: ['geolocation']} : {})});
         const q = await c.newPage(); const e = []; q.on('pageerror', x => e.push(x.message));
         await q.addInitScript(v => { try { localStorage.setItem('trekker', v) } catch (_) {} }, seed(stale || null));
         await mock(q); await q.goto(base + 'index.html');
@@ -92,11 +92,25 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(!r.note, 'near me: no «location off» note when GPS works');
         check(!e.length, 'near me: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
+      // C: location was refused in the app earlier («مو الحين»), browser allows it → tapping the note's «فعّل الموقع» then «اسمح بالموقع» gets the GPS
+      { const {c, q, e} = await nearPage(QURAIN);
+        await q.evaluate(() => { S.locOK = false; S.gll = null; S.geoBusy = 0; S.tab = 'home'; S.scope = 'near'; S.view = null; render(1) });
+        const shown = await q.evaluate(() => (document.querySelector('.nearnote') || {}).textContent || '');
+        await q.click('.nearnote'); await q.waitForTimeout(500);
+        const pop = await q.evaluate(() => !!document.querySelector('.localert'));
+        check(pop, 'near me: tapping the note opens the location alert');
+        await q.evaluate(() => { const b = document.querySelector('.scrim .stack .btn.pri'); b && b.click() });
+        let ok = false; for (let i = 0; i < 10 && !ok; i++) { await q.waitForTimeout(500); ok = await q.evaluate(() => !!S.gll && NEAR_GPS && !document.querySelector('.nearnote')) }
+        check(/مو مفعّل/.test(shown), 'near me: note says location is not turned on when it was refused in the app');
+        check(ok, 'near me: «فعّل الموقع» on the note gets the GPS and the note goes away');
+        check(!e.length, 'near me (turn on): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
       // B: no location permission + an OLD saved fix from Kuwait City → old fix ignored, no fake distances, note asks to turn location on
       { const {c, q, e} = await nearPage(null, KWC);
         const r = await q.evaluate(() => { S.tab = 'home'; S.scope = 'near'; S.cat = 'all'; S.q = ''; S.view = null; render(1);
-          return {gll: S.gll, ngps: NEAR_GPS, note: !!document.querySelector('.nearnote'), km: [...document.querySelectorAll('.rows .row .m,.hero .card small')].some(x => /\d\s*(كم|km|م)\b|\d\s*كم/.test(x.textContent))} });
+          return {pop: !!document.querySelector('.localert'), gll: S.gll, ngps: NEAR_GPS, note: !!document.querySelector('.nearnote'), km: [...document.querySelectorAll('.rows .row .m,.hero .card small')].some(x => /\d\s*(كم|km|م)\b|\d\s*كم/.test(x.textContent))} });
         check(!r.gll && !r.ngps, 'near me: an old saved GPS fix is not reused');
+        check(r.pop, 'near me: without GPS a clear location alert pops up');
         check(r.note, 'near me: without GPS the home shows the «turn location on» note');
         check(!r.km, 'near me: without GPS no distances are shown as if from the user');
         check(!e.length, 'near me (no GPS): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
