@@ -116,6 +116,76 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(!e.length, 'near me (no GPS): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
     }
+    // ---- real sign-in + «حذف الحساب» (2026-12-10, Google Play launch): code-only, Supabase Auth answered by fakes, never live ----
+    {
+      const UID = '00000000-0000-4000-8000-0000000000aa', QURAIN = [29.198, 48.073];
+      const sess = meta => ({access_token: 'FAKE_AT', refresh_token: 'FAKE_RT', expires_in: 3600, token_type: 'bearer', user: {id: UID, email: 't@example.com', created_at: '2026-12-10T00:00:00Z', user_metadata: meta}});
+      const authPage = async (state, extra) => {
+        const c = await b.newContext({viewport: {width: 390, height: 844}, locale: 'ar-KW', geolocation: {latitude: QURAIN[0], longitude: QURAIN[1]}, permissions: ['geolocation']});
+        const q = await c.newPage(); const e = []; q.on('pageerror', x => e.push(x.message));
+        await q.addInitScript(([v, x]) => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trekker', v); if (x) localStorage.setItem('tk-auth', x) } } catch (_) {} }, [JSON.stringify(state), extra ? JSON.stringify(extra) : '']);
+        await mock(q);
+        const calls = [];
+        await q.route(SB.url + '/auth/v1/**', route => {
+          const r = route.request(), u = new URL(r.url()), body = r.postDataJSON ? (() => { try { return r.postDataJSON() } catch (_) { return null } })() : null;
+          calls.push({path: u.pathname, grant: u.searchParams.get('grant_type'), q: Object.fromEntries(u.searchParams), body, auth: r.headers()['authorization'] || '', method: r.method()});
+          if (u.pathname.endsWith('/authorize')) return route.fulfill({status: 302, headers: {location: u.searchParams.get('redirect_to') + '?code=TESTCODE'}});
+          if (u.pathname.endsWith('/token') && u.searchParams.get('grant_type') === 'pkce') return route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(sess({full_name: 'Test User'}))});
+          if (u.pathname.endsWith('/token') && u.searchParams.get('grant_type') === 'password') return route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(sess({tk_name: 'Reviewer', tk_cc: 'SA'}))});
+          return route.fulfill({status: 200, contentType: 'application/json', body: '{}'});
+        });
+        await q.goto(base + 'index.html');
+        for (let i = 0; i < 40; i++) { if (await q.evaluate(() => typeof P !== 'undefined' && P.length > 50 && typeof A !== 'undefined').catch(() => false)) break; await q.waitForTimeout(1000) }
+        await q.waitForTimeout(800); await q.evaluate(() => { try { while (document.querySelector('.scrim')) closeTop() } catch (_) {} });
+        return {c, q, e, calls};
+      };
+      const base0 = {introDone: true, locSet: 1, locOK: true, home: 'KW', cur: 'KW', dialect: 'KW'};
+      // A: an old fake sign-in is signed out; the sign-in sheet has real Google + test-account email, no fake WhatsApp/Apple; Google round trip works
+      { const {c, q, e, calls} = await authPage({...base0, signed: true, user: {name: 'Old', via: 'Google'}});
+        check(await q.evaluate(() => !S.signed), 'sign-in: an old fake sign-in (no real session) is signed out');
+        const sh = await q.evaluate(() => { S.uTerms = {v: uVer(), ts: Date.now()}; save(); A.signin('x'); const d = document.querySelector('.scrim:last-of-type') || document;
+          return {wa: !!document.querySelector('.scrim .btn.wa'), ap: !!document.querySelector('.scrim .btn.ap'), gg: !!document.querySelector('.scrim .btn.gg'), mail: !!document.querySelector('.scrim .tkmail')} });
+        check(sh.gg && sh.mail && !sh.wa && !sh.ap, `sign-in: sheet shows Google + email login only (google ${sh.gg}, email ${sh.mail}, whatsapp ${sh.wa}, apple ${sh.ap})`);
+        await q.evaluate(s => document.querySelector(s).click(), '.scrim .btn.gg');
+        let ok = false; for (let i = 0; i < 20 && !ok; i++) { await q.waitForTimeout(500); ok = await q.evaluate(() => !!document.querySelector('#nm')).catch(() => false) }
+        const az = calls.find(x => x.path.endsWith('/authorize')), tk = calls.find(x => x.grant === 'pkce');
+        check(!!az && az.q.provider === 'google' && az.q.code_challenge_method === 's256' && (az.q.code_challenge || '').length >= 43, 'sign-in: Google button goes to Supabase Google sign-in with PKCE');
+        check(!!tk && tk.body && tk.body.auth_code === 'TESTCODE' && (tk.body.code_verifier || '').length >= 43, 'sign-in: the returned code is swapped for a session with the kept secret');
+        check(ok && await q.evaluate(() => document.querySelector('#nm').value === 'Test User' && !/code=/.test(location.search)), 'sign-in: new Google user gets the name/country step with the Google name, code removed from the address');
+        await q.evaluate(() => { A.pickC('QA', document.querySelector('#cl button')); A.finish() }); await q.waitForTimeout(800);
+        const st = await q.evaluate(UID => ({s: S.signed, uid: S.uid === UID, au: !!JSON.parse(localStorage.getItem('tk-auth') || 'null'), home: S.home}), UID);
+        const up = calls.find(x => x.path.endsWith('/auth/v1/user') && x.method === 'PUT');
+        check(st.s && st.uid && st.au, 'sign-in: after the last step the user is signed in with the real account id');
+        check(!!up && up.auth === 'Bearer FAKE_AT' && up.body && up.body.data && up.body.data.tk_cc === 'QA' && up.body.data.tk_name === 'Test User', 'sign-in: name and country are saved on the account');
+        // «حذف الحساب»: server call with the user's own token, then nothing of the user is left on the phone
+        await q.evaluate(() => { S.saved.add(P[0].id); S.trip = [P[1].id]; S.rated = {[P[0].id]: {s: 5, t: 'x'}}; save(); A.tab('me') });
+        const hasDel = await q.evaluate(() => !!document.querySelector('.tkdel'));
+        check(hasDel, 'delete account: «حذف الحساب» shows in «حسابي» when signed in');
+        let rpc = null; await q.route(SB.url + '/rest/v1/rpc/tk_delete_me', route => { rpc = route.request().headers()['authorization']; route.fulfill({status: 200, contentType: 'application/json', body: '"deleted"'}) });
+        await q.evaluate(s => document.querySelector(s).click(), '.tkdel'); await q.waitForTimeout(300); await q.evaluate(s => document.querySelector(s).click(), '#tkdy');
+        let gone = null; for (let i = 0; i < 20 && !gone; i++) { await q.waitForTimeout(500); gone = await q.evaluate(() => typeof S !== 'undefined' && document.querySelector('.modal') && /تم حذف حسابك/.test(document.querySelector('.modal').textContent) ? {s: S.signed, saved: S.saved.size, trip: (S.trip || []).length, rated: Object.keys(S.rated || {}).length, au: localStorage.getItem('tk-auth'), uid: S.uid || null} : null).catch(() => null) }
+        check(rpc === 'Bearer FAKE_AT', 'delete account: the server delete runs with the user\'s own token');
+        check(!!gone && !gone.s && !gone.saved && !gone.trip && !gone.rated && !gone.au && !gone.uid, 'delete account: signed out, saved/outings/ratings/session wiped, «تم حذف حسابك» shown' + (gone ? '' : ' (no modal)'));
+        check(!e.length, 'sign-in/delete: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+      // B: the server refuses the delete → nothing is wiped and the user is told
+      { const {c, q, e} = await authPage({...base0, signed: true, uid: UID, user: {name: 'T', via: 'Google'}, saved: ['x1']}, {at: 'FAKE_AT', rt: 'FAKE_RT', exp: Date.now() + 3e6, uid: UID});
+        await q.route(SB.url + '/rest/v1/rpc/tk_delete_me', route => route.fulfill({status: 500, contentType: 'application/json', body: '{"message":"boom"}'}));
+        await q.evaluate(() => { A.tab('me') }); await q.evaluate(s => document.querySelector(s).click(), '.tkdel'); await q.waitForTimeout(300); await q.evaluate(s => document.querySelector(s).click(), '#tkdy'); await q.waitForTimeout(1500);
+        const r = await q.evaluate(() => ({s: S.signed, au: !!localStorage.getItem('tk-auth'), saved: S.saved.size}));
+        check(r.s && r.au && r.saved === 1, 'delete account: when the server fails nothing is wiped');
+        check(!e.length, 'delete (server fails): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+      // C: Google Play reviewer test account (email + password) signs straight in with its saved country
+      { const {c, q, e, calls} = await authPage(base0);
+        await q.evaluate(() => { S.uTerms = {v: uVer(), ts: Date.now()}; A.signin('x') }); await q.evaluate(s => document.querySelector(s).click(), '.scrim .tkmail'); await q.waitForTimeout(300);
+        await q.evaluate(() => { document.querySelector('#tkem').value = 'review@gotrekker.app'; document.querySelector('#tkpw').value = 'pw' }); await q.evaluate(s => document.querySelector(s).click(), '#tkgo'); await q.waitForTimeout(1200);
+        const r = await q.evaluate(() => ({s: S.signed, n: S.user && S.user.name, h: S.home}));
+        const pw = calls.find(x => x.grant === 'password');
+        check(!!pw && pw.body && pw.body.email === 'review@gotrekker.app' && r.s && r.n === 'Reviewer' && r.h === 'SA', 'sign-in: reviewer email login signs in with the saved name and country');
+        check(!e.length, 'reviewer login: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+    }
     // ---- admin ----
     const a = await b.newPage({viewport: {width: 1280, height: 800}});
     const aerr = []; a.on('pageerror', e => aerr.push(e.message));
