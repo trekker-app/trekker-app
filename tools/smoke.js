@@ -69,6 +69,39 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     const opened = await p.evaluate(() => { try { if (typeof place === 'function' && P[0]) { place(P[0].id); return true } } catch (e) { return 'err ' + e.message } return 'no place()' });
     await p.waitForTimeout(1500);
     check(opened === true && !errs.length, 'app: a place page opens' + (opened !== true ? ' (' + opened + ')' : '') + (errs.length ? ' → ' + errs.slice(0, 3).join(' | ') : ''));
+    // ---- «قريب منك» (2026-12-10, Ahmed in Al-Qurain saw Mubarakiya cafés as near): code-only, same fixed sample, no live Supabase ----
+    {
+      const QURAIN = [29.198, 48.073], KWC = [29.3605, 47.982];
+      const seed = gll => JSON.stringify({introDone: true, locSet: 1, locOK: true, home: 'KW', cur: 'KW', dialect: 'KW', gll});
+      const nearPage = async (geo, stale) => {
+        const c = await b.newContext({viewport: {width: 390, height: 844}, ...(geo ? {geolocation: {latitude: geo[0], longitude: geo[1]}, permissions: ['geolocation']} : {})});
+        const q = await c.newPage(); const e = []; q.on('pageerror', x => e.push(x.message));
+        await q.addInitScript(v => { try { localStorage.setItem('trekker', v) } catch (_) {} }, seed(stale || null));
+        await mock(q); await q.goto(base + 'index.html');
+        for (let i = 0; i < 40; i++) { if (await q.evaluate(() => typeof P !== 'undefined' && P.length > 1000 && !S.geoBusy).catch(() => false)) break; await q.waitForTimeout(1000) }
+        await q.waitForTimeout(800); return {c, q, e};
+      };
+      // A: phone in Al-Qurain with location allowed → list measured from the phone, nearest first
+      { const {c, q, e} = await nearPage(QURAIN);
+        const r = await q.evaluate(([me]) => { S.tab = 'home'; S.scope = 'near'; S.cat = 'all'; S.q = ''; S.view = null; render(1);
+          const ids = [...document.querySelectorAll('.hero .card,.rows .row')].map(x => ((x.getAttribute('onclick') || '').match(/A\.open\('([^']+)'/) || [])[1]).filter(Boolean);
+          const kw = P.filter(p => p.cc === 'KW' && p.ll && isFinite(p.ll[0])).map(p => gmKm(me, p.ll)).sort((x, y) => x - y);
+          return {gps: !!S.gll && gmKm(S.gll, me) < 0.2, ngps: NEAR_GPS, first: ids[0] && DK[ids[0]], min: kw[0], note: !!document.querySelector('.nearnote')} }, [QURAIN]);
+        check(r.gps && r.ngps, 'near me: phone GPS is used as the origin');
+        check(r.first != null && r.min != null && r.first <= Math.max(15, r.min) + 0.01, `near me: first place is near the phone (${r.first && r.first.toFixed(1)} km, nearest in sample ${r.min && r.min.toFixed(1)} km)`);
+        check(!r.note, 'near me: no «location off» note when GPS works');
+        check(!e.length, 'near me: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+      // B: no location permission + an OLD saved fix from Kuwait City → old fix ignored, no fake distances, note asks to turn location on
+      { const {c, q, e} = await nearPage(null, KWC);
+        const r = await q.evaluate(() => { S.tab = 'home'; S.scope = 'near'; S.cat = 'all'; S.q = ''; S.view = null; render(1);
+          return {gll: S.gll, ngps: NEAR_GPS, note: !!document.querySelector('.nearnote'), km: [...document.querySelectorAll('.rows .row .m,.hero .card small')].some(x => /\d\s*(كم|km|م)\b|\d\s*كم/.test(x.textContent))} });
+        check(!r.gll && !r.ngps, 'near me: an old saved GPS fix is not reused');
+        check(r.note, 'near me: without GPS the home shows the «turn location on» note');
+        check(!r.km, 'near me: without GPS no distances are shown as if from the user');
+        check(!e.length, 'near me (no GPS): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+    }
     // ---- admin ----
     const a = await b.newPage({viewport: {width: 1280, height: 800}});
     const aerr = []; a.on('pageerror', e => aerr.push(e.message));
