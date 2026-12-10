@@ -4679,6 +4679,20 @@
    "name": "2026-12-10.xlsx",
    "country": "Seychelles",
    "date": "2026-12-10"
+  },
+  {
+   "id": "pf:Armenia/2026-12-10.xlsx",
+   "path": "armenia-2026-12-10-ceab931a.xlsx",
+   "name": "2026-12-10.xlsx",
+   "country": "Armenia",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "pf:Kuwait/2026-12-10-gulf.xlsx",
+   "path": "kuwait-2026-12-10-2da967a7.xlsx",
+   "name": "2026-12-10-gulf.xlsx",
+   "country": "Kuwait",
+   "date": "2026-12-10"
   }
  ]
 }
