@@ -14,7 +14,9 @@
       clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size }};
     try { Object.defineProperty(window, 'localStorage', {value: mem, configurable: true}) } catch (e) { console.warn('staging storage', e) }
   }
-  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true, storage: realLS}});
+  /* 2026-12-10 (Ahmed: sign-in showed «No response. Close the page and open it again»): supabase-js waits for a lock shared by every tab of the
+     browser, with no time limit, so one stuck admin tab (or a frozen phone tab) blocked signing in everywhere. Each tab now locks only itself. */
+  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true, storage: realLS, lock: (n, t, fn) => fn()}});
   window.TK_SBC = sb;
   let authed; const authReady = new Promise(r => authed = r);
   /* data is opened only once the session has every check it needs (password, and the authenticator code when set up) */

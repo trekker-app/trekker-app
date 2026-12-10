@@ -152,7 +152,7 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
    er.style.color=error?'':'#16a34a';er.textContent=gT(error?'تعذّر إرسال الرابط، حاول بعد قليل':'أرسلنا رابط تغيير كلمة المرور إلى بريدك')};
   const pw=c.querySelector('#gpw');c.querySelector('#gsh').onclick=e=>{const sh=pw.type==='password';pw.type=sh?'text':'password';e.target.textContent=gT(sh?'إخفاء':'إظهار')};
   c.querySelector('#gf1').onsubmit=async e=>{e.preventDefault();const em=c.querySelector('#gem').value.trim(),er=c.querySelector('#ger'),b=c.querySelector('.gbtn');GATE.email=em;b.disabled=true;
-   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('لم يصل رد، أغلق الصفحة وافتحها من جديد');return}b.disabled=false;
+   let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:em,password:pw.value}),new Promise((_,j)=>setTimeout(()=>j('timeout'),15000))]))}catch(x){b.disabled=false;er.textContent=gT('لم يصل رد، أغلق الصفحة وافتحها من جديد');/* 2026-12-10: an old saved login on this device can keep the sign-in waiting; drop it and reload once */try{if(!sessionStorage.getItem('tk-lgfix')){sessionStorage.setItem('tk-lgfix','1');Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k));setTimeout(()=>location.reload(),1200)}}catch(e){}return}b.disabled=false;
    if(error){er.textContent=gT('البريد أو كلمة المرور غير صحيحة');return}
    if(!(await TK_AAL_OK())){mfaDraw();return}
    document.getElementById('gate').hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))};
