@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'app.gotrekker.trekker'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'app.gotrekker.trekker'
         minSdk 23
-        targetSdk 34
+        targetSdk 36  // Google Play: new apps must target API 36 (Android 16) since 31 Aug 2026
         def bn = System.getenv('BUILD_NUMBER') ?: '1'
         versionCode Integer.parseInt(bn)
         versionName "0.1.${bn}"
@@ -25,6 +25,14 @@ android {
             keyAlias 'trekker'
             keyPassword 'trekker-test'
         }
+    }
+    buildFeatures { buildConfig true }
+    // direct = the APK people install from GitHub (has the forced-update screen, contacts multi-pick);
+    // play   = the AAB uploaded to Google Play (no self-update, no READ_CONTACTS: friends are picked one by one with the system picker).
+    flavorDimensions 'store'
+    productFlavors {
+        direct { dimension 'store'; buildConfigField 'boolean', 'PLAY', 'false' }
+        play   { dimension 'store'; buildConfigField 'boolean', 'PLAY', 'true' }
     }
     buildTypes {
         release { minifyEnabled false; signingConfig System.getenv('TK_KS') ? signingConfigs.release : signingConfigs.test }

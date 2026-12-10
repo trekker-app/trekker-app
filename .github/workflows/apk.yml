@@ -17,7 +17,7 @@ jobs:
       - name: Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.9' }
+        with: { gradle-version: '8.11.1' }
       - name: Bundle the app inside the APK
         run: |
           mkdir -p android/app/src/main/assets
@@ -41,13 +41,13 @@ jobs:
       - name: Build
         working-directory: android
         env: { BUILD_NUMBER: '${{ github.run_number }}' }
-        run: gradle --no-daemon assembleRelease $([ -n "$TK_KS" ] && echo bundleRelease)
+        run: gradle --no-daemon assembleDirectRelease $([ -n "$TK_KS" ] && echo bundlePlayRelease)
       - name: Publish to the "apk-latest" release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk Trekker.apk
+          cp android/app/build/outputs/apk/direct/release/app-direct-release.apk Trekker.apk
           # forced update: every new build becomes the minimum version (see UpdateGate.java)
           echo '{"latest": ${{ github.run_number }}, "min": ${{ github.run_number }}, "apk": "https://github.com/trekker-app/trekker-app/releases/download/apk-latest/Trekker.apk"}' > version.json
-          F="Trekker.apk version.json"; if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab Trekker.aab; F="Trekker.apk version.json Trekker.aab"; fi
+          F="Trekker.apk version.json"; if [ -f android/app/build/outputs/bundle/playRelease/app-play-release.aab ]; then cp android/app/build/outputs/bundle/playRelease/app-play-release.aab Trekker.aab; F="Trekker.apk version.json Trekker.aab"; fi
           gh release delete apk-latest --yes --cleanup-tag || true
           gh release create apk-latest $F --title "Trekker APK (build ${{ github.run_number }})" --notes "Test build for installing directly on Android (including Huawei). Download Trekker.apk below (Trekker.aab is for Google Play)." --latest

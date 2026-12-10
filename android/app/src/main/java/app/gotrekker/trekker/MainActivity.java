@@ -23,6 +23,10 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -43,7 +47,21 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        setContentView(web);
+        // Android 15+ (target 35/36) always draws edge-to-edge: keep the page clear of the status bar,
+        // navigation bar and keyboard by padding a holder view with the system insets.
+        final FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#0F172A"));
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false); // same edge-to-edge behaviour on Android 11-16
+            root.setOnApplyWindowInsetsListener((v, in) -> {
+                Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                Insets k = in.getInsets(WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setContentView(root);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -53,7 +71,8 @@ public class MainActivity extends Activity {
             /* system contact picker: the user picks one number; no READ_CONTACTS permission needed */
             /* whole contacts list so the user can pick several in the app (READ_CONTACTS, asked once) */
             @JavascriptInterface public void contacts() { runOnUiThread(() -> {
-                if (hasContacts()) sendContacts();
+                if (BuildConfig.PLAY) web.evaluateJavascript("window.tkContactsNo&&window.tkContactsNo()", null);
+                else if (hasContacts()) sendContacts();
                 else if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, REQ_CONTACTS_PERM);
             }); }
             @JavascriptInterface public void pickContact() { runOnUiThread(() -> {
