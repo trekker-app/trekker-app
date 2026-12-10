@@ -42,6 +42,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCb;
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
+    private boolean pageReady;
+    private String pendingAuth;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -96,6 +98,12 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
+            }
+
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                pageReady = true;
+                if (pendingAuth != null) { final String js = pendingAuth; pendingAuth = null; v.postDelayed(() -> web.evaluateJavascript(js, null), 400); }
             }
 
             @Override
@@ -155,6 +163,25 @@ public class MainActivity extends Activity {
         if (state != null) web.restoreState(state);
         else web.loadUrl(START);
         gate = new UpdateGate(this);   // checked in onResume
+        deliverAuth(getIntent());
+    }
+
+    /* Google sign-in: the browser comes back with trekker://auth?code=… (see gotrekker.app/auth/); the page swaps the code for a session. */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        deliverAuth(i);
+    }
+
+    private void deliverAuth(Intent i) {
+        Uri d = i == null ? null : i.getData();
+        if (d == null || !"trekker".equals(d.getScheme()) || !"auth".equals(d.getHost())) return;
+        String code = d.getQueryParameter("code"), err = d.getQueryParameter("error_description");
+        String js = "window.tkAuthBack&&window.tkAuthBack(" + JSONObject.quote(code == null ? "" : code) + "," + JSONObject.quote(err == null ? "" : err) + ")";
+        i.setData(null);
+        if (pageReady) web.evaluateJavascript(js, null);
+        else pendingAuth = js;
     }
 
     @Override
