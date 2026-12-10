@@ -50423,5 +50423,1504 @@
 },
 "im_kw_abreeztheavenues": {
 "del": 1
+},
+"im_kw_aafaqbookstoretheavenues": {
+"ar": "في منطقة سوكو بمجمع الأفنيوز يقع مكتبة، محطة تستحق نظرة قريبة.",
+"old": "محطة في سوكو بمجمع الأفنيوز: مكتبة وقرطاسية قد تجد فيه ما تبحث عنه.",
+"den": "A bookstore in Soku at The Avenues where you may find what you are after.",
+"oldden": "A stop in Soku at The Avenues: a bookstore and stationery shop where you may find just what you need."
+},
+"im_kw_abdulrashidtheavenues": {
+"del": 1
+},
+"im_kw_acotheavenues": {
+"ar": "متجر أحذية في منطقة المول بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة.",
+"den": "A shoe store in The Mall at The Avenues, worth a stop on your visit.",
+"oldden": "Tucked into The Mall at The Avenues, this fashion store deserves a closer look."
+},
+"im_kw_adatreasurestheavenues": {
+"del": 1
+},
+"im_kw_afghantheavenues": {
+"del": 1
+},
+"im_kw_aizonetheavenues": {
+"del": 1
+},
+"im_kw_albdulmuhsinperfumestheavenues": {
+"del": 1
+},
+"im_kw_aldamatheavenues": {
+"del": 1
+},
+"im_kw_aldhahiajuicetheavenues": {
+"ar": "محل عصائر في منطقة السوق بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محل عصائر في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A juice bar in The Souk at The Avenues, a short stop worth your time.",
+"oldden": "Juice bar in The Souk at The Avenues, worth a stop on your visit."
+},
+"im_kw_aldoralmanthortheavenues": {
+"del": 1
+},
+"im_kw_alhelwatheavenues": {
+"del": 1
+},
+"im_kw_alkhuloojgoldentheavenues": {
+"del": 1
+},
+"im_kw_almaqtaatheavenues": {
+"del": 1
+},
+"im_kw_alquraishiperfumetheavenues": {
+"del": 1
+},
+"im_kw_alsaeedtheavenues": {
+"del": 1
+},
+"im_kw_alsharqiaatheavenues": {
+"del": 1
+},
+"im_kw_alshouyoukhtheavenues": {
+"del": 1
+},
+"im_kw_alsoutcafetheavenues": {
+"del": 1
+},
+"im_kw_aludelhouseofperfumetheavenues": {
+"del": 1
+},
+"im_kw_amaicafetheavenues": {
+"ar": "مطعم آسيوي في منطقة غراند بلازا بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "في قلب غراند بلازا بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "An Asian restaurant in Grand Plaza at The Avenues, a tasty stop between shops.",
+"oldden": "Tucked into Grand Plaza at The Avenues, this café and sweets spot deserves a closer look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_amberoudtheavenues": {
+"del": 1
+},
+"im_kw_annabelletheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues where you may find what you are after.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_annaicecreamtheavenues": {
+"ar": "في منطقة غراند بلازا بمجمع الأفنيوز يقع محل آيس كريم، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "محل آيس كريم في منطقة غراند بلازا بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "An ice-cream shop in Grand Plaza at The Avenues, right for a quiet moment between shops.",
+"oldden": "Ice-cream shop in Grand Plaza at The Avenues, worth a stop on your visit."
+},
+"im_kw_anwartheavenues": {
+"del": 1
+},
+"im_kw_aseertimetheavenues": {
+"ar": "محل عصائر داخل مجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: محل عصائر يضيف لجولة تسوقك محطة جديدة.",
+"den": "A juice bar inside The Avenues, a pleasant break to recharge.",
+"oldden": "Find this juice bar in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_asprotheavenues": {
+"ar": "مطعم في منطقة الفوروم بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مقهى وحلويات يستقبلك في الفوروم بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A restaurant in The Forum at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A café and sweets spot in The Forum at The Avenues, well worth a look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_ateejtheavenues": {
+"del": 1
+},
+"im_kw_atyabalsaeedtheavenues": {
+"del": 1
+},
+"im_kw_atyafperfumetheavenues": {
+"del": 1
+},
+"im_kw_ayaamperfumestheavenues": {
+"del": 1
+},
+"im_kw_baitalnokhadatheavenues": {
+"del": 1
+},
+"im_kw_bascotitheavenues": {
+"del": 1
+},
+"im_kw_bedoonessmtheavenues": {
+"del": 1
+},
+"im_kw_billslemonadetheavenues": {
+"del": 1
+},
+"im_kw_blackwhitetheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "محطة في السوق بمجمع الأفنيوز: متجر أزياء قد تجد فيه ما تبحث عنه.",
+"den": "A women's fashion store in The Souk at The Avenues where you may find what you are after.",
+"oldden": "A stop in The Souk at The Avenues: a fashion store where you may find just what you need."
+},
+"im_kw_bobashoptheavenues": {
+"ar": "مقهى شاي في منطقة غراند بلازا بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "مقهى وحلويات في منطقة غراند بلازا بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A tea house in Grand Plaza at The Avenues, a short stop worth your time.",
+"oldden": "Café and sweets spot in Grand Plaza at The Avenues, worth a stop on your visit."
+},
+"im_kw_bonitotheavenues": {
+"del": 1
+},
+"im_kw_byalahcafetheavenues": {
+"del": 1
+},
+"im_kw_cabanatheavenues": {
+"del": 1
+},
+"im_kw_caraclantheavenues": {
+"del": 1
+},
+"im_kw_chicaskidstheavenues": {
+"del": 1
+},
+"im_kw_chictheavenues": {
+"ar": "متجر أحذية في منطقة السوق بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر أزياء يستقبلك في السوق بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A shoe store in The Souk at The Avenues, worth a closer look.",
+"oldden": "A fashion store in The Souk at The Avenues, well worth a look."
+},
+"im_kw_chmaghaljazzeratheavenues": {
+"del": 1
+},
+"im_kw_dardaliatheavenues": {
+"del": 1
+},
+"im_kw_darnouryahtheavenues": {
+"del": 1
+},
+"im_kw_darushatheavenues": {
+"del": 1
+},
+"im_kw_elngmelmalkytheavenues": {
+"del": 1
+},
+"im_kw_escarelletheavenues": {
+"del": 1
+},
+"im_kw_etaratalhekmatheavenues": {
+"del": 1
+},
+"im_kw_etertheavenues": {
+"ar": "متجر مستحضرات تجميل في منطقة المول بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر عطور ومستحضرات تجميل في منطقة المول بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A cosmetics store in The Mall at The Avenues, worth a closer look.",
+"oldden": "Perfume and beauty store in The Mall at The Avenues, worth a stop on your visit."
+},
+"im_kw_fabricscentertheavenues": {
+"del": 1
+},
+"im_kw_francescoferritheavenues": {
+"del": 1
+},
+"im_kw_ginatheavenues": {
+"ar": "متجر أحذية في منطقة برستيج بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب برستيج بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة.",
+"den": "A shoe store in Prestige at The Avenues, worth a closer look.",
+"oldden": "Tucked into Prestige at The Avenues, this fashion store deserves a closer look."
+},
+"im_kw_giziatheavenues": {
+"ar": "متجر أزياء نسائية داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues, worth a closer look.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_indianheritagetheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مطعم هندي، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "تجده في فرست أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "An Indian restaurant inside The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Find this fashion store in 1st Avenue at The Avenues: a fresh stop on your shopping trip.",
+"cat": "food",
+"oldcat": "souq",
+"img": "ph_food",
+"oldimg": "ph_souq"
+},
+"im_kw_ivorytheavenues": {
+"ar": "في منطقة فرست أفنيو بمجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "متجر أزياء في منطقة فرست أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A women's fashion store in 1st Avenue at The Avenues where you may find what you are after.",
+"oldden": "Fashion store in 1st Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_jakhtheavenues": {
+"del": 1
+},
+"im_kw_julalinetheavenues": {
+"del": 1
+},
+"im_kw_justladytheavenues": {
+"del": 1
+},
+"im_kw_kakoulitheavenues": {
+"ar": "متجر مستلزمات منزلية في منطقة السوق بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر أزياء في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A homeware store in The Souk at The Avenues, worth a stop on your visit.",
+"oldden": "Fashion store in The Souk at The Avenues, worth a stop on your visit."
+},
+"im_kw_kashkhatheavenues": {
+"del": 1
+},
+"im_kw_kayantheavenues": {
+"del": 1
+},
+"im_kw_kayatagalegalgafiatheavenues": {
+"del": 1
+},
+"im_kw_khaleettheavenues": {
+"del": 1
+},
+"im_kw_khinnahperfumetheavenues": {
+"del": 1
+},
+"im_kw_klynntheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: متجر أزياء قد تجد فيه ما تبحث عنه.",
+"den": "A women's fashion store in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a fashion store where you may find just what you need."
+},
+"im_kw_konduratheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع متجر أحذية، محطة تستحق نظرة قريبة.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة.",
+"den": "A shoe store in The Souk at The Avenues where you may find what you are after.",
+"oldden": "Tucked into The Souk at The Avenues, this fashion store deserves a closer look."
+},
+"im_kw_koreatowntheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع متجر مستحضرات تجميل، محطة تستحق نظرة قريبة.",
+"old": "تجده في المول داخل مجمع الأفنيوز: متجر عطور ومستحضرات تجميل يضيف لجولة تسوقك محطة جديدة.",
+"den": "A cosmetics store inside The Avenues where you may find what you are after.",
+"oldden": "Find this perfume and beauty store in The Mall at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_lamsatharayertheavenues": {
+"ar": "في منطقة سكند أفنيو والسوق بمجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "في قلب سكند أفنيو والسوق بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة. وله أكثر من فرع داخل المجمع.",
+"den": "A women's fashion store in 2nd Avenue and The Souk at The Avenues where you may find what you are after.",
+"oldden": "Tucked into 2nd Avenue and The Souk at The Avenues, this fashion store deserves a closer look. It has more than one unit inside the mall."
+},
+"im_kw_leantheavenues": {
+"del": 1
+},
+"im_kw_limiteeperfumestheavenues": {
+"del": 1
+},
+"im_kw_maalialhmaidiboutiquetheavenues": {
+"del": 1
+},
+"im_kw_machkatheavenues": {
+"ar": "متجر أزياء نسائية في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة.",
+"den": "A women's fashion store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this fashion store deserves a closer look."
+},
+"im_kw_maisondeparfumtheavenues": {
+"ar": "متجر مستحضرات تجميل في منطقة الأركيدز بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في الأركيدز بمجمع الأفنيوز: متجر عطور قد تجد فيه ما تبحث عنه.",
+"den": "A cosmetics store in The Arcades at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in The Arcades at The Avenues: a perfume store where you may find just what you need."
+},
+"im_kw_mariefrancetheavenues": {
+"del": 1
+},
+"im_kw_marlinewyorktheavenues": {
+"del": 1
+},
+"im_kw_masquetheavenues": {
+"del": 1
+},
+"im_kw_meillureperfumestheavenues": {
+"del": 1
+},
+"im_kw_minttheavenues": {
+"del": 1
+},
+"im_kw_modishtheavenues": {
+"del": 1
+},
+"im_kw_mohammedabdulredakakoulitheavenues": {
+"del": 1
+},
+"im_kw_montaniatheavenues": {
+"ar": "متجر أزياء نسائية في منطقة فرست أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر أزياء يستقبلك في فرست أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A women's fashion store in 1st Avenue at The Avenues, worth a closer look.",
+"oldden": "A fashion store in 1st Avenue at The Avenues, well worth a look."
+},
+"im_kw_muchmoretheavenues": {
+"del": 1
+},
+"im_kw_mycolorstheavenues": {
+"ar": "في منطقة الأركيدز بمجمع الأفنيوز يقع متجر مستحضرات تجميل، محطة تستحق نظرة قريبة.",
+"old": "محطة في الأركيدز بمجمع الأفنيوز: متجر عطور ومستحضرات تجميل قد تجد فيه ما تبحث عنه.",
+"den": "A cosmetics store in The Arcades at The Avenues where you may find what you are after.",
+"oldden": "A stop in The Arcades at The Avenues: a perfume and beauty store where you may find just what you need."
+},
+"im_kw_neantheavenues": {
+"del": 1
+},
+"im_kw_nilatheavenues": {
+"del": 1
+},
+"im_kw_nobeltheavenues": {
+"del": 1
+},
+"im_kw_nobletheavenues": {
+"del": 1
+},
+"im_kw_nostalgiatheavenues": {
+"del": 1
+},
+"im_kw_notestheavenues": {
+"del": 1
+},
+"im_kw_nueutheavenues": {
+"del": 1
+},
+"im_kw_odeclatheavenues": {
+"del": 1
+},
+"im_kw_ooshatheavenues": {
+"del": 1
+},
+"im_kw_pearlhangertheavenues": {
+"del": 1
+},
+"im_kw_petittheavenues": {
+"ar": "متجر أزياء نسائية في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر أزياء في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A women's fashion store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "Fashion store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_puretheavenues": {
+"del": 1
+},
+"im_kw_qadeemperfumetheavenues": {
+"del": 1
+},
+"im_kw_raisantheavenues": {
+"del": 1
+},
+"im_kw_rbtheavenues": {
+"ar": "متجر متعدد الأقسام داخل مجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A department store inside The Avenues, worth a stop on your visit.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_rivakidstheavenues": {
+"ar": "متجر أزياء نسائية في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر أزياء في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A women's fashion store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "Fashion store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_rthaththeavenues": {
+"del": 1
+},
+"im_kw_rullarttheavenues": {
+"del": 1
+},
+"im_kw_rumoozperfumestheavenues": {
+"del": 1
+},
+"im_kw_s3sstheavenues": {
+"del": 1
+},
+"im_kw_scarpetheavenues": {
+"ar": "متجر أحذية في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر أزياء في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A shoe store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "Fashion store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_setretheavenues": {
+"ar": "متجر أزياء نسائية داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues, worth a closer look.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_shadowtheavenues": {
+"del": 1
+},
+"im_kw_shedtheavenues": {
+"del": 1
+},
+"im_kw_sheikhadaraattheavenues": {
+"del": 1
+},
+"im_kw_snkrtheavenues": {
+"ar": "متجر مستلزمات رياضية في منطقة إليكترا بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر أزياء في منطقة إليكترا بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A sports store in Electra at The Avenues, worth a closer look.",
+"oldden": "Fashion store in Electra at The Avenues, worth a stop on your visit."
+},
+"im_kw_snufftheavenues": {
+"del": 1
+},
+"im_kw_sstyletheavenues": {
+"del": 1
+},
+"im_kw_tfmtheavenues": {
+"del": 1
+},
+"im_kw_theartholictheavenues": {
+"del": 1
+},
+"im_kw_theeditshoptheavenues": {
+"del": 1
+},
+"im_kw_thelittleboutiquetheavenues": {
+"del": 1
+},
+"im_kw_thoubitheavenues": {
+"ar": "متجر أزياء نسائية في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: متجر أزياء قد تجد فيه ما تبحث عنه.",
+"den": "A women's fashion store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a fashion store where you may find just what you need."
+},
+"im_kw_trzetheavenues": {
+"del": 1
+},
+"im_kw_twisttheavenues": {
+"ar": "في منطقة المول بمجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "متجر أزياء يستقبلك في المول بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A women's fashion store in The Mall at The Avenues where you may find what you are after.",
+"oldden": "A fashion store in The Mall at The Avenues, well worth a look."
+},
+"im_kw_varsityheadweartheavenues": {
+"del": 1
+},
+"im_kw_viatheavenues": {
+"del": 1
+},
+"im_kw_vizzanotheavenues": {
+"del": 1
+},
+"im_kw_vocabstheavenues": {
+"del": 1
+},
+"im_kw_whitescarftheavenues": {
+"del": 1
+},
+"im_kw_whiteuniformtheavenues": {
+"del": 1
+},
+"im_kw_wynwoodtheavenues": {
+"del": 1
+},
+"im_kw_zohourtheavenues": {
+"del": 1
+},
+"im_kw_almohrastyletheavenues": {
+"ar": "متجر أزياء نسائية في منطقة السوق بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في السوق بمجمع الأفنيوز: متجر أزياء قد تجد فيه ما تبحث عنه.",
+"den": "A women's fashion store in The Souk at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in The Souk at The Avenues: a fashion store where you may find just what you need."
+},
+"im_kw_comfortzonetheavenues": {
+"ar": "متجر أحذية في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: متجر أزياء قد تجد فيه ما تبحث عنه.",
+"den": "A shoe store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a fashion store where you may find just what you need."
+},
+"im_kw_designersloungetheavenues": {
+"del": 1
+},
+"im_kw_dilekloungetheavenues": {
+"ar": "متجر أزياء نسائية داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues, worth a closer look.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_duozoulutheavenues": {
+"ar": "متجر أحذية في منطقة إليكترا بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "في قلب إليكترا بمجمع الأفنيوز ينتظرك متجر أزياء يستحق نظرة قريبة.",
+"den": "A shoe store in Electra at The Avenues, worth a stop on your visit.",
+"oldden": "Tucked into Electra at The Avenues, this fashion store deserves a closer look."
+},
+"im_kw_laylacollectiontheavenues": {
+"ar": "متجر أزياء نسائية داخل مجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues, worth a stop on your visit.",
+"oldden": "Find this fashion store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_nassboutiquetheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع متجر أزياء نسائية، محطة تستحق نظرة قريبة.",
+"old": "تجده في المول داخل مجمع الأفنيوز: متجر أزياء يضيف لجولة تسوقك محطة جديدة.",
+"den": "A women's fashion store inside The Avenues where you may find what you are after.",
+"oldden": "Find this fashion store in The Mall at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_asateertheavenues": {
+"del": 1
+},
+"im_kw_asteritheavenues": {
+"ar": "في منطقة المول بمجمع الأفنيوز يقع متجر مستحضرات تجميل، محطة تستحق نظرة قريبة.",
+"old": "متجر عطور ومستحضرات تجميل في منطقة المول بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A cosmetics store in The Mall at The Avenues where you may find what you are after.",
+"oldden": "Perfume and beauty store in The Mall at The Avenues, worth a stop on your visit."
+},
+"im_kw_azharalsabountheavenues": {
+"ar": "متجر مستحضرات تجميل في منطقة السوق بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك متجر عطور ومستحضرات تجميل يستحق نظرة قريبة.",
+"den": "A cosmetics store in The Souk at The Avenues, worth a stop on your visit.",
+"oldden": "Tucked into The Souk at The Avenues, this perfume and beauty store deserves a closer look."
+},
+"im_kw_jothencosmeticstheavenues": {
+"ar": "متجر مستحضرات تجميل في منطقة الأركيدز بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محطة في الأركيدز بمجمع الأفنيوز: متجر عطور ومستحضرات تجميل قد تجد فيه ما تبحث عنه.",
+"den": "A cosmetics store in The Arcades at The Avenues, worth a closer look.",
+"oldden": "A stop in The Arcades at The Avenues: a perfume and beauty store where you may find just what you need."
+},
+"im_kw_junaidperfumestheavenues": {
+"del": 1
+},
+"im_kw_organiquetheavenues": {
+"ar": "متجر مستحضرات تجميل في منطقة الأركيدز بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "في قلب الأركيدز بمجمع الأفنيوز ينتظرك متجر عطور ومستحضرات تجميل يستحق نظرة قريبة.",
+"den": "A cosmetics store in The Arcades at The Avenues, worth a stop on your visit.",
+"oldden": "Tucked into The Arcades at The Avenues, this perfume and beauty store deserves a closer look."
+},
+"im_kw_safwaoudtheavenues": {
+"del": 1
+},
+"im_kw_thatalsalasiltheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع مكتبة، محطة تستحق نظرة قريبة.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك مكتبة وقرطاسية يستحق نظرة قريبة.",
+"den": "A bookstore in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this bookstore and stationery shop deserves a closer look."
+},
+"im_kw_canfullofchocolatestheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع محل حلويات، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "مقهى وحلويات يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A dessert shop in 2nd Avenue at The Avenues, right for a quiet moment between shops.",
+"oldden": "A café and sweets spot in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_chiquitafruitbartheavenues": {
+"ar": "محل عصائر في منطقة السوق بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محطة في السوق بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A juice bar in The Souk at The Avenues, a short stop worth your time.",
+"oldden": "A stop in The Souk at The Avenues: a café and sweets spot where you may find just what you need."
+},
+"im_kw_chocovilletheavenues": {
+"ar": "مطعم داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "تجده في المول داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Find this café and sweets spot in The Mall at The Avenues: a fresh stop on your shopping trip.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_crotheavenues": {
+"ar": "مقهى في منطقة سوكو بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "مقهى وحلويات يستقبلك في سوكو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A café in Soku at The Avenues, a pleasant break to recharge.",
+"oldden": "A café and sweets spot in Soku at The Avenues, well worth a look."
+},
+"im_kw_damloojloungetheavenues": {
+"ar": "محل حلويات في منطقة المول بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "A sweets shop in The Mall at The Avenues, a pleasant break to recharge.",
+"oldden": "Tucked into The Mall at The Avenues, this café and sweets spot deserves a closer look."
+},
+"im_kw_denataparistheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع مخبز، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A bakery in 2nd Avenue at The Avenues, right for a quiet moment between shops.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a café and sweets spot where you may find just what you need."
+},
+"im_kw_dolcinitheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مقهى، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "تجده في الجاردنز داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A café inside The Avenues, right for a quiet moment between shops.",
+"oldden": "Find this café and sweets spot in The Gardens at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_edward1882theavenues": {
+"ar": "في منطقة غراند بلازا بمجمع الأفنيوز يقع مطعم بأطباق غربية، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مقهى وحلويات يستقبلك في غراند بلازا بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A Western restaurant in Grand Plaza at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A café and sweets spot in Grand Plaza at The Avenues, well worth a look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_flowerlattetheavenues": {
+"ar": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مقهى وحلويات في منطقة غراند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A restaurant in Grand Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Café and sweets spot in Grand Avenue at The Avenues, worth a stop on your visit.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_freshmoneshtheavenues": {
+"del": 1
+},
+"im_kw_frostgelatotheavenues": {
+"ar": "في منطقة المول بمجمع الأفنيوز يقع محل آيس كريم، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "محل آيس كريم يستقبلك في المول بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "An ice-cream shop in The Mall at The Avenues, right for a quiet moment between shops.",
+"oldden": "A ice-cream shop in The Mall at The Avenues, well worth a look."
+},
+"im_kw_haleeboheiltheavenues": {
+"ar": "مطعم فطور في منطقة السوق بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في السوق بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A breakfast restaurant in The Souk at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in The Souk at The Avenues: a café and sweets spot where you may find just what you need.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_halwayatomantheavenues": {
+"del": 1
+},
+"im_kw_healthysnackglutenfreetheavenues": {
+"ar": "مطعم داخل مجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "تجده في السوق داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A restaurant inside The Avenues, a tasty stop between shops.",
+"oldden": "Find this café and sweets spot in The Souk at The Avenues: a fresh stop on your shopping trip.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_joycafetheavenues": {
+"ar": "مقهى شاي في منطقة المول بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة. وله أكثر من فرع داخل المجمع.",
+"den": "A tea house in The Mall at The Avenues, a pleasant break to recharge.",
+"oldden": "Tucked into The Mall at The Avenues, this café and sweets spot deserves a closer look. It has more than one unit inside the mall."
+},
+"im_kw_joyteatheavenues": {
+"ar": "مقهى شاي في منطقة المول بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محطة في المول بمجمع الأفنيوز: محل شاي قد تجد فيه ما تبحث عنه.",
+"den": "A tea house in The Mall at The Avenues, a short stop worth your time.",
+"oldden": "A stop in The Mall at The Avenues: a tea shop where you may find just what you need."
+},
+"im_kw_kddcafetheavenues": {
+"ar": "مقهى داخل مجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "مقهى وحلويات داخل مجمع الأفنيوز في الري، يستحق أن تمر به خلال جولتك.",
+"den": "A café inside The Avenues, a pleasant break to recharge.",
+"oldden": "A café and sweets spot inside The Avenues in Al Rai, worth a stop on your visit."
+},
+"im_kw_khobzeddartheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع مطعم بنكهات شرقية، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "A Middle Eastern restaurant in The Souk at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Tucked into The Souk at The Avenues, this café and sweets spot deserves a closer look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_khokhwemeshmeshtheavenues": {
+"ar": "في منطقة سكند أفنيو وغراند بلازا بمجمع الأفنيوز يقع محل عصائر، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "محطة في سكند أفنيو وغراند بلازا بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه. وله أكثر من فرع داخل المجمع.",
+"den": "A juice bar in 2nd Avenue and Grand Plaza at The Avenues, right for a quiet moment between shops.",
+"oldden": "A stop in 2nd Avenue and Grand Plaza at The Avenues: a café and sweets spot where you may find just what you need. It has more than one unit inside the mall."
+},
+"im_kw_kilntheavenues": {
+"del": 1
+},
+"im_kw_konafahabibatheavenues": {
+"ar": "محل حلويات داخل مجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "تجده في السوق داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A dessert spot inside The Avenues, a short stop worth your time.",
+"oldden": "Find this café and sweets spot in The Souk at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_letocafetheavenues": {
+"ar": "مطعم في منطقة الفوروم بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مقهى وحلويات يستقبلك في الفوروم بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A restaurant in The Forum at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A café and sweets spot in The Forum at The Avenues, well worth a look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_latartetropeziennetheavenues": {
+"ar": "في منطقة المول بمجمع الأفنيوز يقع مخبز، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "A bakery in The Mall at The Avenues, right for a quiet moment between shops.",
+"oldden": "Tucked into The Mall at The Avenues, this café and sweets spot deserves a closer look."
+},
+"im_kw_lehcafetheavenues": {
+"del": 1
+},
+"im_kw_omkalthumkawkabalsharqtheavenues": {
+"del": 1
+},
+"im_kw_overjartheavenues": {
+"ar": "في منطقة الفوروم بمجمع الأفنيوز يقع مقهى، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "مقهى وحلويات في منطقة الفوروم بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A café in The Forum at The Avenues, right for a quiet moment between shops.",
+"oldden": "Café and sweets spot in The Forum at The Avenues, worth a stop on your visit."
+},
+"im_kw_pickdailypickstheavenues": {
+"ar": "مقهى في منطقة فرست أفنيو وغراند بلازا بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "مقهى وحلويات يستقبلك في فرست أفنيو وغراند بلازا بمجمع الأفنيوز، فلا تفوّت زيارته. وله أكثر من فرع داخل المجمع.",
+"den": "A café in 1st Avenue and Grand Plaza at The Avenues, a short stop worth your time.",
+"oldden": "A café and sweets spot in 1st Avenue and Grand Plaza at The Avenues, well worth a look. It has more than one unit inside the mall."
+},
+"im_kw_popcornplacetheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع مطعم، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A restaurant in 2nd Avenue at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a café and sweets spot where you may find just what you need.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_qeshanicafetheavenues": {
+"ar": "مطعم عائلي في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مقهى وحلويات في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A family restaurant in 2nd Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Café and sweets spot in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_qinwantheavenues": {
+"ar": "مقهى قهوة مختصة داخل مجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "تجده في الفوروم داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A coffee shop inside The Avenues, a pleasant break to recharge.",
+"oldden": "Find this café and sweets spot in The Forum at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_saroujatwentytheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع مطعم شاورما، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "A shawarma restaurant in The Souk at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Tucked into The Souk at The Avenues, this café and sweets spot deserves a closer look.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_shotlondontheavenues": {
+"ar": "مقهى قهوة مختصة في منطقة غراند بلازا بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محطة في غراند بلازا بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A coffee shop in Grand Plaza at The Avenues, a short stop worth your time.",
+"oldden": "A stop in Grand Plaza at The Avenues: a café and sweets spot where you may find just what you need."
+},
+"im_kw_sweetfactorytheavenues": {
+"del": 1
+},
+"im_kw_tlafelicetheavenues": {
+"ar": "في منطقة الفوروم بمجمع الأفنيوز يقع مقهى، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "في قلب الفوروم بمجمع الأفنيوز ينتظرك مقهى وحلويات يستحق نظرة قريبة.",
+"den": "A café in The Forum at The Avenues, right for a quiet moment between shops.",
+"oldden": "Tucked into The Forum at The Avenues, this café and sweets spot deserves a closer look."
+},
+"im_kw_thechocolatebartheavenues": {
+"ar": "في منطقة غراند أفنيو بمجمع الأفنيوز يقع مطعم، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مقهى وحلويات في منطقة غراند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A restaurant in Grand Avenue at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Café and sweets spot in Grand Avenue at The Avenues, worth a stop on your visit.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_tmreyatheavenues": {
+"ar": "مقهى داخل مجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "تجده في السوق داخل مجمع الأفنيوز: مقهى وحلويات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A café inside The Avenues, a pleasant break to recharge.",
+"oldden": "Find this café and sweets spot in The Souk at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_urcookiestheavenues": {
+"ar": "مقهى قهوة مختصة في منطقة غراند بلازا بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "في قلب غراند بلازا بمجمع الأفنيوز ينتظرك محل كوكيز يستحق نظرة قريبة.",
+"den": "A coffee shop in Grand Plaza at The Avenues, a pleasant break to recharge.",
+"oldden": "Tucked into Grand Plaza at The Avenues, this cookie shop deserves a closer look."
+},
+"im_kw_vinetheavenues": {
+"ar": "في منطقة غراند بلازا بمجمع الأفنيوز يقع مطعم، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "محطة في غراند بلازا بمجمع الأفنيوز: مقهى وحلويات قد تجد فيه ما تبحث عنه.",
+"den": "A restaurant in Grand Plaza at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A stop in Grand Plaza at The Avenues: a café and sweets spot where you may find just what you need.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_adoretheavenues": {
+"ar": "مقهى قهوة مختصة داخل مجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "محل حلويات وشوكولاتة داخل مجمع الأفنيوز في الري، يستحق أن تمر به خلال جولتك.",
+"den": "A coffee shop inside The Avenues, a pleasant break to recharge.",
+"oldden": "A sweets and chocolate shop inside The Avenues in Al Rai, worth a stop on your visit."
+},
+"im_kw_alnasrsweettheavenues": {
+"del": 1
+},
+"im_kw_alshamalitheavenues": {
+"ar": "محل حلوى في منطقة السوق بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محطة في السوق بمجمع الأفنيوز: محل حلويات وشوكولاتة قد تجد فيه ما تبحث عنه.",
+"den": "A candy store in The Souk at The Avenues, a short stop worth your time.",
+"oldden": "A stop in The Souk at The Avenues: a sweets and chocolate shop where you may find just what you need."
+},
+"im_kw_alwatansweetstheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع مخبز، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "محل حلويات وشوكولاتة في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A bakery in The Souk at The Avenues, right for a quiet moment between shops.",
+"oldden": "Sweets and chocolate shop in The Souk at The Avenues, worth a stop on your visit."
+},
+"im_kw_barakatheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مطعم، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "تجده في السوق داخل مجمع الأفنيوز: محل حلويات وشوكولاتة يضيف لجولة تسوقك محطة جديدة.",
+"den": "A restaurant inside The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Find this sweets and chocolate shop in The Souk at The Avenues: a fresh stop on your shopping trip.",
+"cat": "food",
+"oldcat": "cafe",
+"img": "ph_food",
+"oldimg": "ph_cafe"
+},
+"im_kw_candypiratestheavenues": {
+"del": 1
+},
+"im_kw_minimanytheavenues": {
+"ar": "مقهى قهوة مختصة في منطقة فرست أفنيو بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محل حلويات وشوكولاتة في منطقة فرست أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A coffee shop in 1st Avenue at The Avenues, a short stop worth your time.",
+"oldden": "Sweets and chocolate shop in 1st Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_monkeycookiestheavenues": {
+"del": 1
+},
+"im_kw_nagwatheavenues": {
+"ar": "محل حلويات في منطقة السوق بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "محل حلويات وشوكولاتة يستقبلك في السوق بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A dessert shop in The Souk at The Avenues, a short stop worth your time.",
+"oldden": "A sweets and chocolate shop in The Souk at The Avenues, well worth a look."
+},
+"im_kw_premierstheavenues": {
+"ar": "مقهى في منطقة المول بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "محطة في المول بمجمع الأفنيوز: محل حلويات وشوكولاتة قد تجد فيه ما تبحث عنه.",
+"den": "A café in The Mall at The Avenues, a pleasant break to recharge.",
+"oldden": "A stop in The Mall at The Avenues: a sweets and chocolate shop where you may find just what you need."
+},
+"im_kw_chipsstoretheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع متجر إلكترونيات، محطة تستحق نظرة قريبة.",
+"old": "تجده في إليكترا داخل مجمع الأفنيوز: متجر إلكترونيات يضيف لجولة تسوقك محطة جديدة.",
+"den": "An electronics store inside The Avenues where you may find what you are after.",
+"oldden": "Find this electronics store in Electra at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_comteltheavenues": {
+"del": 1
+},
+"im_kw_futurecommunicationtheavenues": {
+"ar": "متجر هواتف في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك متجر إلكترونيات يستحق نظرة قريبة.",
+"den": "A phone store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this electronics store deserves a closer look."
+},
+"im_kw_gaittheavenues": {
+"ar": "متجر إلكترونيات في منطقة غراند بلازا بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في غراند بلازا بمجمع الأفنيوز: متجر إلكترونيات قد تجد فيه ما تبحث عنه.",
+"den": "An electronics store in Grand Plaza at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in Grand Plaza at The Avenues: a electronics store where you may find just what you need."
+},
+"im_kw_hstheavenues": {
+"del": 1
+},
+"im_kw_mobile2000theavenues": {
+"ar": "في منطقة سكند أفنيو والسوق بمجمع الأفنيوز يقع متجر هواتف، محطة تستحق نظرة قريبة.",
+"old": "في قلب سكند أفنيو والسوق بمجمع الأفنيوز ينتظرك متجر إلكترونيات يستحق نظرة قريبة. وله أكثر من فرع داخل المجمع.",
+"den": "A phone store in 2nd Avenue and The Souk at The Avenues where you may find what you are after.",
+"oldden": "Tucked into 2nd Avenue and The Souk at The Avenues, this electronics store deserves a closer look. It has more than one unit inside the mall."
+},
+"im_kw_thescreenagetheavenues": {
+"del": 1
+},
+"im_kw_bazookatheavenues": {
+"ar": "مطعم دجاج في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: مطعم وجبات سريعة قد تجد فيه ما تبحث عنه.",
+"den": "A chicken restaurant in 2nd Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a fast-food restaurant where you may find just what you need."
+},
+"im_kw_chackachackatheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مطعم برغر، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "تجده في غراند بلازا داخل مجمع الأفنيوز: مطعم وجبات سريعة يضيف لجولة تسوقك محطة جديدة.",
+"den": "A burger restaurant inside The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Find this fast-food restaurant in Grand Plaza at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_chicstertheavenues": {
+"ar": "مطعم دجاج في منطقة سكند أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم وجبات سريعة يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A chicken restaurant in 2nd Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "A fast-food restaurant in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_elotestheavenues": {
+"ar": "مطعم مكسيكي في منطقة غراند بلازا بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم وجبات سريعة يستقبلك في غراند بلازا بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A Mexican restaurant in Grand Plaza at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A fast-food restaurant in Grand Plaza at The Avenues, well worth a look."
+},
+"im_kw_fourbrostheavenues": {
+"ar": "مطعم في منطقة فرست أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "محطة في فرست أفنيو بمجمع الأفنيوز: مطعم وجبات سريعة قد تجد فيه ما تبحث عنه.",
+"den": "A restaurant in 1st Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "A stop in 1st Avenue at The Avenues: a fast-food restaurant where you may find just what you need."
+},
+"im_kw_mutabtabtheavenues": {
+"del": 1
+},
+"im_kw_shrimphousetheavenues": {
+"ar": "مطعم مأكولات بحرية داخل مجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: مطعم وجبات سريعة يضيف لجولة تسوقك محطة جديدة.",
+"den": "A seafood restaurant inside The Avenues, a tasty stop between shops.",
+"oldden": "Find this fast-food restaurant in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_shrimpytheavenues": {
+"ar": "مطعم مأكولات بحرية في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم وجبات سريعة يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A seafood restaurant in 2nd Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A fast-food restaurant in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_thecornclubtheavenues": {
+"ar": "ركن وجبات خفيفة في منطقة غراند بلازا بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم وجبات سريعة في منطقة غراند بلازا بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A snack bar in Grand Plaza at The Avenues, a tasty stop between shops.",
+"oldden": "Fast-food restaurant in Grand Plaza at The Avenues, worth a stop on your visit."
+},
+"im_kw_dukhanalturaththeavenues": {
+"ar": "متجر مستلزمات منزلية في منطقة السوق بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محطة في السوق بمجمع الأفنيوز: متجر هدايا وتحف قد تجد فيه ما تبحث عنه.",
+"den": "A homeware store in The Souk at The Avenues, worth a closer look.",
+"oldden": "A stop in The Souk at The Avenues: a gifts and antiques shop where you may find just what you need."
+},
+"im_kw_fardesignstheavenues": {
+"del": 1
+},
+"im_kw_gulfamateurstheavenues": {
+"del": 1
+},
+"im_kw_lulugiftstheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع متجر هدايا، محطة تستحق نظرة قريبة.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك متجر هدايا وتحف يستحق نظرة قريبة.",
+"den": "A gift shop in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this gifts and antiques shop deserves a closer look."
+},
+"im_kw_themiditheavenues": {
+"del": 1
+},
+"im_kw_chakratheavenues": {
+"del": 1
+},
+"im_kw_farahhometheavenues": {
+"ar": "متجر أثاث في منطقة فرست أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب فرست أفنيو بمجمع الأفنيوز ينتظرك متجر أثاث ومستلزمات منزلية يستحق نظرة قريبة.",
+"den": "A furniture store in 1st Avenue at The Avenues, worth a closer look.",
+"oldden": "Tucked into 1st Avenue at The Avenues, this home and furniture store deserves a closer look."
+},
+"im_kw_hoftheavenues": {
+"del": 1
+},
+"im_kw_khatgallerytheavenues": {
+"ar": "متجر أثاث في منطقة فرست أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في فرست أفنيو بمجمع الأفنيوز: متجر أثاث ومستلزمات منزلية قد تجد فيه ما تبحث عنه.",
+"den": "A furniture store in 1st Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in 1st Avenue at The Avenues: a home and furniture store where you may find just what you need."
+},
+"im_kw_steptwotheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع متجر أثاث، محطة تستحق نظرة قريبة.",
+"old": "تجده في فرست أفنيو داخل مجمع الأفنيوز: متجر أثاث ومستلزمات منزلية يضيف لجولة تسوقك محطة جديدة.",
+"den": "A furniture store inside The Avenues where you may find what you are after.",
+"oldden": "Find this home and furniture store in 1st Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_alawadhitheavenues": {
+"del": 1
+},
+"im_kw_alduaijjewelrytheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A jewellery store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "Jewellery store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_alzaintheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر مجوهرات وإكسسوارات يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A jewellery store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "A jewellery and accessories store in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_alviratheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو والمول بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محطة في سكند أفنيو والمول بمجمع الأفنيوز: متجر مجوهرات وإكسسوارات قد تجد فيه ما تبحث عنه. وله أكثر من فرع داخل المجمع.",
+"den": "A jewellery store in 2nd Avenue and The Mall at The Avenues, worth a closer look.",
+"oldden": "A stop in 2nd Avenue and The Mall at The Avenues: a jewellery and accessories store where you may find just what you need. It has more than one unit inside the mall."
+},
+"im_kw_augustparktheavenues": {
+"del": 1
+},
+"im_kw_awjattheavenues": {
+"del": 1
+},
+"im_kw_banoothatheavenues": {
+"del": 1
+},
+"im_kw_behbehaniprestigetheavenues": {
+"ar": "متجر مجوهرات داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في برستيج داخل مجمع الأفنيوز: متجر مجوهرات وإكسسوارات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A jewellery store inside The Avenues, worth a closer look.",
+"oldden": "Find this jewellery and accessories store in Prestige at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_catchytheavenues": {
+"ar": "متجر مجوهرات داخل مجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "تجده في المول داخل مجمع الأفنيوز: متجر مجوهرات وإكسسوارات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A jewellery store inside The Avenues, worth a stop on your visit.",
+"oldden": "Find this jewellery and accessories store in The Mall at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_crystaltouchtheavenues": {
+"del": 1
+},
+"im_kw_daralsabaektheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "متجر مجوهرات وإكسسوارات في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A jewellery store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "Jewellery and accessories store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_fuchsiatheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع متجر هواتف، محطة تستحق نظرة قريبة.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك متجر مجوهرات وإكسسوارات يستحق نظرة قريبة.",
+"den": "A phone store in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this jewellery and accessories store deserves a closer look."
+},
+"im_kw_genevewatchestheavenues": {
+"del": 1
+},
+"im_kw_masatheavenues": {
+"del": 1
+},
+"im_kw_silveramatheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: متجر مجوهرات وإكسسوارات قد تجد فيه ما تبحث عنه.",
+"den": "A jewellery store in 2nd Avenue at The Avenues, worth a closer look.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a jewellery and accessories store where you may find just what you need."
+},
+"im_kw_velvetdeserttheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع متجر مجوهرات، محطة تستحق نظرة قريبة.",
+"old": "متجر مجوهرات وإكسسوارات يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A jewellery store in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "A jewellery and accessories store in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_yessayantheavenues": {
+"ar": "متجر مجوهرات في منطقة المول بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك متجر مجوهرات وإكسسوارات يستحق نظرة قريبة.",
+"den": "A jewellery store in The Mall at The Avenues, worth a stop on your visit.",
+"oldden": "Tucked into The Mall at The Avenues, this jewellery and accessories store deserves a closer look."
+},
+"im_kw_zahabtheavenues": {
+"del": 1
+},
+"im_kw_zendiamondtheavenues": {
+"ar": "متجر مجوهرات في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر مجوهرات وإكسسوارات في منطقة سكند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A jewellery store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "Jewellery and accessories store in 2nd Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_zoughaibjewelrytheavenues": {
+"ar": "متجر مجوهرات داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر مجوهرات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A jewellery store inside The Avenues, worth a closer look.",
+"oldden": "Find this jewellery store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_plazaopticstheavenues": {
+"del": 1
+},
+"im_kw_3azaiimtheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع مطعم بنكهات شرقية، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مطعم في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك. وله أكثر من فرع داخل المجمع.",
+"den": "A Middle Eastern restaurant in The Souk at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Restaurant in The Souk at The Avenues, worth a stop on your visit. It has more than one unit inside the mall."
+},
+"im_kw_abshartheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مطعم فارسي، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "A Persian restaurant inside The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Find this restaurant in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_akelnamahyouftheavenues": {
+"ar": "مطعم راقٍ في منطقة السوق بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A fine-dining restaurant in The Souk at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Tucked into The Souk at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_alsiteenattheavenues": {
+"ar": "مطعم بنكهات شرقية في منطقة السوق بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "محطة في السوق بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A Middle Eastern restaurant in The Souk at The Avenues, a tasty stop between shops.",
+"oldden": "A stop in The Souk at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_appetitetheavenues": {
+"ar": "مطعم إيطالي داخل مجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "تجده في غراند أفنيو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "An Italian restaurant inside The Avenues, a tasty stop between shops.",
+"oldden": "Find this restaurant in Grand Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_bftheavenues": {
+"ar": "مطعم داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم داخل مجمع الأفنيوز في الري، يستحق أن تمر به خلال جولتك.",
+"den": "A restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A restaurant inside The Avenues in Al Rai, worth a stop on your visit."
+},
+"im_kw_baitjafrarestauranttheavenues": {
+"ar": "مطعم بنكهات شرقية في منطقة السوق بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A Middle Eastern restaurant in The Souk at The Avenues, a tasty stop between shops.",
+"oldden": "Restaurant in The Souk at The Avenues, worth a stop on your visit."
+},
+"im_kw_bakehausetheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مطعم، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "تجده في الجاردنز داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "A restaurant inside The Avenues that adds a meal worth trying to your visit.",
+"oldden": "Find this restaurant in The Gardens at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_barakarestauranttheavenues": {
+"ar": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم يستقبلك في غراند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A restaurant in Grand Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "A restaurant in Grand Avenue at The Avenues, well worth a look."
+},
+"im_kw_basictheavenues": {
+"ar": "مطعم في منطقة الفوروم بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "في قلب الفوروم بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A restaurant in The Forum at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Tucked into The Forum at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_beastrotheavenues": {
+"ar": "مطعم فرنسي في منطقة الفوروم بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "محطة في الفوروم بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A French restaurant in The Forum at The Avenues, a tasty stop between shops.",
+"oldden": "A stop in The Forum at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_cardamomclubtheavenues": {
+"ar": "مطعم هندي في منطقة غراند أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "محطة في غراند أفنيو بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "An Indian restaurant in Grand Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "A stop in Grand Avenue at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_chutneycotheavenues": {
+"ar": "في منطقة الجاردنز بمجمع الأفنيوز يقع مطعم هندي، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مطعم يستقبلك في الجاردنز بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "An Indian restaurant in The Gardens at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A restaurant in The Gardens at The Avenues, well worth a look."
+},
+"im_kw_concretetheavenues": {
+"ar": "مطعم راقٍ في منطقة الجاردنز بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "في قلب الجاردنز بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A fine-dining restaurant in The Gardens at The Avenues, a tasty stop between shops.",
+"oldden": "Tucked into The Gardens at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_ddcafetheavenues": {
+"ar": "مقهى في منطقة غراند أفنيو بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A café in Grand Avenue at The Avenues, a pleasant break to recharge.",
+"oldden": "Restaurant in Grand Avenue at The Avenues, worth a stop on your visit.",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food"
+},
+"im_kw_francotheavenues": {
+"ar": "مطعم إيطالي في منطقة سوكو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم في منطقة سوكو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "An Italian restaurant in Soku at The Avenues, a tasty stop between shops.",
+"oldden": "Restaurant in Soku at The Avenues, worth a stop on your visit."
+},
+"im_kw_giatheavenues": {
+"ar": "في منطقة غراند أفنيو بمجمع الأفنيوز يقع مطعم متوسطي، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مطعم يستقبلك في غراند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A Mediterranean restaurant in Grand Avenue at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A restaurant in Grand Avenue at The Avenues, well worth a look."
+},
+"im_kw_healthysnackcotheavenues": {
+"ar": "مخبز في منطقة السوق بمجمع الأفنيوز، استراحة لطيفة تعيد إليك نشاطك وسط الجولة.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A bakery in The Souk at The Avenues, a pleasant break to recharge.",
+"oldden": "Tucked into The Souk at The Avenues, this restaurant deserves a closer look.",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food"
+},
+"im_kw_junotheavenues": {
+"ar": "مطعم إيطالي في منطقة الجاردنز بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم يستقبلك في الجاردنز بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "An Italian restaurant in The Gardens at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A restaurant in The Gardens at The Avenues, well worth a look."
+},
+"im_kw_keiftheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع محل حلويات، محطة تناسب لحظة هدوء بين محل وآخر.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "A dessert spot inside The Avenues, right for a quiet moment between shops.",
+"oldden": "Find this restaurant in 2nd Avenue at The Avenues: a fresh stop on your shopping trip.",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food"
+},
+"im_kw_kouttheavenues": {
+"del": 1
+},
+"im_kw_kumartheavenues": {
+"ar": "مطعم هندي في منطقة الفوروم بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في الفوروم بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "An Indian restaurant in The Forum at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in The Forum at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_kumoritheavenues": {
+"ar": "مخبز في منطقة الفوروم بمجمع الأفنيوز، توقّف قصير يستحق أن تمنحه وقتك.",
+"old": "مطعم في منطقة الفوروم بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A bakery in The Forum at The Avenues, a short stop worth your time.",
+"oldden": "Restaurant in The Forum at The Avenues, worth a stop on your visit.",
+"cat": "cafe",
+"oldcat": "food",
+"img": "ph_cafe",
+"oldimg": "ph_food"
+},
+"im_kw_leilarestauranttheavenues": {
+"ar": "مطعم لبناني في منطقة السوق بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم يستقبلك في السوق بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A Lebanese restaurant in The Souk at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A restaurant in The Souk at The Avenues, well worth a look."
+},
+"im_kw_lifewithcacaotheavenues": {
+"ar": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "في قلب غراند أفنيو بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A restaurant in Grand Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Tucked into Grand Avenue at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_linosrestauranttheavenues": {
+"ar": "مطعم إيطالي في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "An Italian restaurant in 2nd Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_makitheavenues": {
+"ar": "مطعم ياباني داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "تجده في سوكو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "A Japanese restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Find this restaurant in Soku at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_manatheavenues": {
+"ar": "في منطقة الفوروم بمجمع الأفنيوز يقع مطعم مكسيكي، خيار مناسب حين يناديك الجوع وسط المول.",
+"old": "مطعم يستقبلك في الفوروم بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A Mexican restaurant in The Forum at The Avenues that adds a meal worth trying to your visit.",
+"oldden": "A restaurant in The Forum at The Avenues, well worth a look."
+},
+"im_kw_matbakhitheavenues": {
+"ar": "مطعم بنكهات شرقية في منطقة المول بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في المول بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A Middle Eastern restaurant in The Mall at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in The Mall at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_melenzanetheavenues": {
+"ar": "مطعم إيطالي داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "تجده في سوكو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "An Italian restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Find this restaurant in Soku at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_midartheavenues": {
+"ar": "مطعم مأكولات بحرية في منطقة الجاردنز بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "في قلب الجاردنز بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A seafood restaurant in The Gardens at The Avenues, a tasty stop between shops.",
+"oldden": "Tucked into The Gardens at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_queezeentheavenues": {
+"ar": "مطعم في منطقة الجاردنز بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم في منطقة الجاردنز بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A restaurant in The Gardens at The Avenues, a tasty stop between shops.",
+"oldden": "Restaurant in The Gardens at The Avenues, worth a stop on your visit."
+},
+"im_kw_seccotheavenues": {
+"ar": "مطعم إيطالي في منطقة الجاردنز بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في الجاردنز بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "An Italian restaurant in The Gardens at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in The Gardens at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_streetbyalmakantheavenues": {
+"ar": "مطعم آسيوي مبتكر في منطقة سكند أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "في قلب سكند أفنيو بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "An Asian fusion restaurant in 2nd Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "Tucked into 2nd Avenue at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_tatamitheavenues": {
+"ar": "مطعم في منطقة الجاردنز بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في الجاردنز بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A restaurant in The Gardens at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in The Gardens at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_thegrovetheavenues": {
+"ar": "مطعم بأطباق غربية في منطقة سكند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "محطة في سكند أفنيو بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A Western restaurant in 2nd Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A stop in 2nd Avenue at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_titletheavenues": {
+"ar": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم في منطقة غراند أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A restaurant in Grand Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Restaurant in Grand Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_utopiatheavenues": {
+"ar": "مطعم إيطالي داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "مطعم داخل مجمع الأفنيوز في الري، يستحق أن تمر به خلال جولتك.",
+"den": "An Italian restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "A restaurant inside The Avenues in Al Rai, worth a stop on your visit."
+},
+"im_kw_wokrolltheavenues": {
+"ar": "مطعم آسيوي داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "An Asian restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Find this restaurant in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_yipintheavenues": {
+"ar": "مطعم صيني في منطقة فرست أفنيو بمجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "في قلب فرست أفنيو بمجمع الأفنيوز ينتظرك مطعم يستحق نظرة قريبة.",
+"den": "A Chinese restaurant in 1st Avenue at The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Tucked into 1st Avenue at The Avenues, this restaurant deserves a closer look."
+},
+"im_kw_zakitheavenues": {
+"ar": "مطعم فلافل في منطقة السوق بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "محطة في السوق بمجمع الأفنيوز: مطعم قد تجد فيه ما تبحث عنه.",
+"den": "A falafel restaurant in The Souk at The Avenues, a tasty stop between shops.",
+"oldden": "A stop in The Souk at The Avenues: a restaurant where you may find just what you need."
+},
+"im_kw_zoeaterytheavenues": {
+"ar": "مطعم متوسطي في منطقة فرست أفنيو بمجمع الأفنيوز، محطة شهية تستحق أن تتوقف عندها بين جولات التسوق.",
+"old": "مطعم في منطقة فرست أفنيو بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A Mediterranean restaurant in 1st Avenue at The Avenues, a tasty stop between shops.",
+"oldden": "Restaurant in 1st Avenue at The Avenues, worth a stop on your visit."
+},
+"im_kw_zufatheavenues": {
+"ar": "مطعم لبناني داخل مجمع الأفنيوز، وجهة تضيف إلى زيارتك وجبة تستحق التجربة.",
+"old": "تجده في فرست أفنيو داخل مجمع الأفنيوز: مطعم يضيف لجولة تسوقك محطة جديدة.",
+"den": "A Lebanese restaurant inside The Avenues, a good pick when hunger strikes mid-mall.",
+"oldden": "Find this restaurant in 1st Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_alsirhantheavenues": {
+"ar": "متجر أحذية في منطقة سكند أفنيو والمول بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر أحذية وحقائب يستقبلك في سكند أفنيو والمول بمجمع الأفنيوز، فلا تفوّت زيارته. وله أكثر من فرع داخل المجمع.",
+"den": "A shoe store in 2nd Avenue and The Mall at The Avenues, worth a stop on your visit.",
+"oldden": "A shoes and bags store in 2nd Avenue and The Mall at The Avenues, well worth a look. It has more than one unit inside the mall."
+},
+"im_kw_altenburgtheavenues": {
+"ar": "في منطقة المول بمجمع الأفنيوز يقع مركز للعناية بالقدم، محطة تستحق نظرة قريبة.",
+"old": "متجر أحذية وحقائب في منطقة المول بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A foot-care centre in The Mall at The Avenues where you may find what you are after.",
+"oldden": "Shoes and bags store in The Mall at The Avenues, worth a stop on your visit."
+},
+"im_kw_carettitheavenues": {
+"ar": "متجر أحذية في منطقة المول بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب المول بمجمع الأفنيوز ينتظرك متجر أحذية وحقائب يستحق نظرة قريبة.",
+"den": "A shoe store in The Mall at The Avenues, worth a closer look.",
+"oldden": "Tucked into The Mall at The Avenues, this shoes and bags store deserves a closer look."
+},
+"im_kw_comfortshoetheavenues": {
+"ar": "في منطقة سكند أفنيو بمجمع الأفنيوز يقع متجر أحذية، محطة تستحق نظرة قريبة.",
+"old": "متجر أحذية وحقائب يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A shoe store in 2nd Avenue at The Avenues where you may find what you are after.",
+"oldden": "A shoes and bags store in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_flatmodatheavenues": {
+"del": 1
+},
+"im_kw_sbnytheavenues": {
+"del": 1
+},
+"im_kw_shoeboxnewyorktheavenues": {
+"ar": "في منطقة فرست أفنيو بمجمع الأفنيوز يقع متجر أحذية، محطة تستحق نظرة قريبة.",
+"old": "متجر أحذية وحقائب يستقبلك في فرست أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A shoe store in 1st Avenue at The Avenues where you may find what you are after.",
+"oldden": "A shoes and bags store in 1st Avenue at The Avenues, well worth a look."
+},
+"im_kw_thunatheavenues": {
+"ar": "متجر أحذية في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر أحذية وحقائب يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A shoe store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "A shoes and bags store in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_anubatheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع صالون تجميل، محطة تستحق نظرة قريبة.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: صالون وسبا يضيف لجولة تسوقك محطة جديدة.",
+"den": "A beauty salon inside The Avenues where you may find what you are after.",
+"oldden": "Find this spa and salon in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_herbalspatheavenues": {
+"ar": "مركز سبا في منطقة غراند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "محطة في غراند أفنيو بمجمع الأفنيوز: سبا قد تجد فيه ما تبحث عنه.",
+"den": "A spa in Grand Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "A stop in Grand Avenue at The Avenues: a spa where you may find just what you need."
+},
+"im_kw_jouryspatheavenues": {
+"del": 1
+},
+"im_kw_mentimetheavenues": {
+"ar": "داخل مجمع الأفنيوز يقع مركز سبا، محطة تستحق نظرة قريبة.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: صالون وسبا يضيف لجولة تسوقك محطة جديدة.",
+"den": "A spa inside The Avenues where you may find what you are after.",
+"oldden": "Find this spa and salon in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_shftnailandhairsalontheavenues": {
+"ar": "في منطقة غراند أفنيو بمجمع الأفنيوز يقع صالون تجميل، محطة تستحق نظرة قريبة.",
+"old": "صالون وسبا يستقبلك في غراند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A beauty salon in Grand Avenue at The Avenues where you may find what you are after.",
+"oldden": "A spa and salon in Grand Avenue at The Avenues, well worth a look."
+},
+"im_kw_tahsonatheavenues": {
+"del": 1
+},
+"im_kw_babytummytheavenues": {
+"del": 1
+},
+"im_kw_beorganictheavenues": {
+"ar": "متجر بقالة داخل مجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "تجده في السوق داخل مجمع الأفنيوز: متجر متخصص يضيف لجولة تسوقك محطة جديدة.",
+"den": "A grocery store inside The Avenues, worth a closer look.",
+"oldden": "Find this specialist shop in The Souk at The Avenues: a fresh stop on your shopping trip."
+},
+"im_kw_gizeletheavenues": {
+"del": 1
+},
+"im_kw_mujezaalshifatheavenues": {
+"ar": "في منطقة السوق بمجمع الأفنيوز يقع متجر أغذية صحية، محطة تستحق نظرة قريبة.",
+"old": "متجر متخصص في منطقة السوق بمجمع الأفنيوز، يستحق أن تمر به خلال جولتك.",
+"den": "A health-food store in The Souk at The Avenues where you may find what you are after.",
+"oldden": "Specialist shop in The Souk at The Avenues, worth a stop on your visit."
+},
+"im_kw_picassotheavenues": {
+"ar": "مرسم ومتجر فني في منطقة السوق بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "في قلب السوق بمجمع الأفنيوز ينتظرك متجر متخصص يستحق نظرة قريبة. وله أكثر من فرع داخل المجمع.",
+"den": "An art studio in The Souk at The Avenues, worth a closer look.",
+"oldden": "Tucked into The Souk at The Avenues, this specialist shop deserves a closer look. It has more than one unit inside the mall."
+},
+"im_kw_stemracingtheavenues": {
+"del": 1
+},
+"im_kw_viptailortheavenues": {
+"ar": "محل خياطة في منطقة غراند أفنيو بمجمع الأفنيوز، وجهة قد تجد فيها ما تبحث عنه.",
+"old": "محل خياطة يستقبلك في غراند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A tailor in Grand Avenue at The Avenues, worth a closer look.",
+"oldden": "A tailoring shop in Grand Avenue at The Avenues, well worth a look."
+},
+"im_kw_fantasyworldtheavenues": {
+"ar": "متجر ألعاب في منطقة سكند أفنيو بمجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "متجر ألعاب وهوايات يستقبلك في سكند أفنيو بمجمع الأفنيوز، فلا تفوّت زيارته.",
+"den": "A toy store in 2nd Avenue at The Avenues, worth a stop on your visit.",
+"oldden": "A toys and hobbies store in 2nd Avenue at The Avenues, well worth a look."
+},
+"im_kw_mievictheavenues": {
+"ar": "متجر هدايا داخل مجمع الأفنيوز، محطة تستحق أن تمر بها خلال جولتك.",
+"old": "تجده في سكند أفنيو داخل مجمع الأفنيوز: متجر ألعاب وهوايات يضيف لجولة تسوقك محطة جديدة.",
+"den": "A gift shop inside The Avenues, worth a stop on your visit.",
+"oldden": "Find this toys and hobbies store in 2nd Avenue at The Avenues: a fresh stop on your shopping trip."
 }
 }
