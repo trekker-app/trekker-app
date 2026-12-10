@@ -58,7 +58,8 @@ final class UpdateGate {
     /** Call from onCreate and onResume. Never throws, never blocks the UI thread. */
     void check() {
         try {
-            if (fromPlay()) return;
+            // Google Play build: updates come only from Play (Play policy: no self-updates from outside the store)
+            if (BuildConfig.PLAY || fromPlay()) return;
             final long mine = myCode();
             if (prefs().getLong("min", 0) > mine) { show(prefs().getString("apk", APK_URL)); }
             new Thread(() -> {
