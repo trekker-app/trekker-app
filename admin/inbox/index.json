@@ -4812,6 +4812,20 @@
    "name": "2026-12-10.xlsx",
    "country": "Russia",
    "date": "2026-12-10"
+  },
+  {
+   "id": "pf:Bahrain/2026-12-10-gulf.xlsx",
+   "path": "bahrain-2026-12-10-d6ba553d.xlsx",
+   "name": "2026-12-10-gulf.xlsx",
+   "country": "Bahrain",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "pf:Germany/2026-12-10.xlsx",
+   "path": "germany-2026-12-10-f0fc68ee.xlsx",
+   "name": "2026-12-10.xlsx",
+   "country": "Germany",
+   "date": "2026-12-10"
   }
  ]
 }
