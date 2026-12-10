@@ -456,6 +456,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 }
 
 /* location reminder on map */
+.nearnote{width:100%;display:flex;align-items:center;gap:8px;background:var(--acc-soft);color:inherit;border-radius:14px;padding:10px 12px;margin:4px 0 6px;font-size:13px;text-align:start}.nearnote span{flex:1}.nearnote b{color:var(--acc);white-space:nowrap}
 .locnote{position:absolute;z-index:5;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(124px + env(safe-area-inset-top,0px));max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:8px;background:var(--sheet);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 4px 14px rgba(15,23,42,.14);text-align:start}
 .locnote svg{color:var(--acc)}.locnote span{flex:1}.locnote b{color:var(--acc);font-size:13px}
 /* report a comment */
@@ -836,7 +837,8 @@ function applyPromo(){applyCats();{const h=new Set(ALLP.map(x=>x.id)),add=[];P.f
 
 const S={tab:'home',scope:'near',cat:'all',q:'',signed:false,user:null,home:'KW',cur:'KW',dialect:'KW',view:null,saved:new Set(),trip:[],when:'الجمعة',invited:[],sel:null,theme:null,pending:null,rated:{}};
 try{const s=JSON.parse(localStorage.getItem('trekker')||'null');if(s){Object.assign(S,s,{saved:new Set(s.saved||[]),tab:'home',sel:null,pending:null,scope:'near',view:null});}if(S.view&&S.view.cc==='KW'&&S.view.city){const r=REG.KW.find(x=>x[1].includes(S.view.city));S.view=r?{cc:'KW',reg:r[0]}:{cc:'KW'}}}catch(e){}
-const save=()=>{try{localStorage.setItem('trekker',JSON.stringify({...S,saved:[...S.saved]}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('trekker',JSON.stringify({...S,saved:[...S.saved],gll:undefined,gllT:undefined,geoBusy:undefined,geoErr:undefined}))}catch(e){}};/* GPS is not kept between visits (2026-12-10) */
+S.gll=null;S.gllT=0;S.geoBusy=0;S.geoErr=0;
 /* country before any permission: device region / language, then time zone, else Kuwait */
 const TZC={'Asia/Kuwait':'KW','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Dubai':'AE','Asia/Muscat':'OM'};
 function devCC(){try{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language])){const r=(String(l).split('-')[1]||'').toUpperCase();if(C[r]&&C[r].gulf)return r}}catch(e){}
@@ -921,9 +923,9 @@ function home(){
   ${S.q?'':`<div class="seg"><button class="${S.scope==='near'?'on':''}" onclick="A.scope('near')">${ic('map-pin',16)} قريب منك</button><button class="${S.scope==='world'?'on':''}" onclick="A.scope('world')">${ic('globe',16)} حول العالم</button></div>
   <div class="cats">${[CATS[0],['trend','ترند هالشهر','flame'],...CATS.slice(1)].map(c=>`<button class="cat ${c[0]==='trend'?'tr':''} ${S.cat===c[0]?'on':''}" onclick="A.cat('${c[0]}')"><i>${ic(c[2],24)}</i>${c[1]}</button>`).join('')}</div>`}
   </div>
-  ${S.q?'':sadCard()}
+  ${S.q?'':nearNote(V)}${S.q?'':sadCard()}
   ${!S.q&&hero.length?`<div class="pad"><div class="sec"><b>${S.cat==='trend'?'ترند هالشهر 🔥':S.scope==='near'?'رايج هالأسبوع':'وجهات يتكلم عنها الكل'}</b><span>${nPl(hero.length)}</span></div></div>
-  <div class="hero pad">${hero.map(p=>`<button class="card" style="background-image:url(${IMG[p.img||p.id]})" onclick="A.open('${p.id}')"><span class="glass chipw">${ic(p.feat?'sparkles':CATS.find(c=>c[0]===p.cat)[2],13)} ${p.feat?'مميز':CN[p.cat]}</span><span class="glass heart ${S.saved.has(p.id)?'on':''}" onclick="event.stopPropagation();A.save('${p.id}')">${ic('heart',18)}</span><div class="ct"><b>${p.n}</b><small>${rt(p)}<span class="dot" style="background:#fff"></span>${loc(p)}${org&&DK[p.id]!=null?' · '+kmTxt(DK[p.id]):''}</small></div></button>`).join('')}</div>`:''}
+  <div class="hero pad">${hero.map(p=>`<button class="card" style="background-image:url(${IMG[p.img||p.id]})" onclick="A.open('${p.id}')"><span class="glass chipw">${ic(p.feat?'sparkles':CATS.find(c=>c[0]===p.cat)[2],13)} ${p.feat?'مميز':CN[p.cat]}</span><span class="glass heart ${S.saved.has(p.id)?'on':''}" onclick="event.stopPropagation();A.save('${p.id}')">${ic('heart',18)}</span><div class="ct"><b>${p.n}</b><small>${rt(p)}<span class="dot" style="background:#fff"></span>${loc(p)}${org&&NEAR_GPS&&DK[p.id]!=null?' · '+kmTxt(DK[p.id]):''}</small></div></button>`).join('')}</div>`:''}
   <div class="pad"><div class="sec"><b>${S.q?'نتائج البحث':S.scope==='near'?'قريب منك':'من كل العالم'}</b>${rest.length>30?`<span>${nPl(rest.length)}</span>`:''}</div>
   ${ccs.length>1?(()=>{const sel=KWG?V.reg:V.city,all=`A.setView({cc:'${V.cc}'${!KWG&&V.reg?`,reg:'${V.reg}'`:''}},1)`,pick=c=>KWG?`A.setView({cc:'KW',reg:'${c}'},1)`:`A.setView({cc:'${V.cc}'${V.reg?`,reg:'${V.reg}'`:''},city:'${c.replace(/'/g,"\\'")}'},1)`;
    return `<div class="cchips"><button class="${sel?'':'on'}" onclick="${all}">${KWG?'كل المحافظات':'كل المدن'}</button>${ccs.map(([c,n,l])=>c===sel?`<button class="on" onclick="${all}" aria-label="شيل الفلتر"><span data-noi18n>${esc(I18N.lang!=='ar'?I18N.tr(l):l)}</span> <small>${n}</small> ${ic('x',14)}</button>`:`<button onclick="${pick(c)}"><span data-noi18n>${esc(I18N.lang!=='ar'?I18N.tr(l):l)}</span> <small>${n}</small></button>`).join('')}</div>`})():''}
@@ -933,10 +935,16 @@ function home(){
 let DK={};const NEAR_KM=15;
 const kmTxt=k=>{const ar=!(window.I18N&&I18N.lang&&I18N.lang!=='ar');return k<1?Math.max(50,Math.round(k*20)*50)+(ar?' م':' m'):(k<10?k.toFixed(1):Math.round(k))+(ar?' كم':' km')};
 /* where «قريب منك» measures from: the phone's GPS (own country, not browsing another city); else the chosen city's middle; else the user's city / the capital */
-function nearOrg(V,list){const gps=REAL&&S.gll;if(gps&&(!S.view||(V.cc===S.cur&&!V.city&&!V.reg)))return gps;
+/* 2026-12-10 (Ahmed in Al-Qurain saw Mubarakiya cafés as «قريب منك»): without a GPS fix the list was silently measured from Kuwait City centre.
+   Now NEAR_GPS says if the origin is really the phone; if not, distances are hidden and a note asks to turn location on. */
+let NEAR_GPS=false;
+const nearNote=V=>{if(!REAL||S.scope!=='near'||NEAR_GPS||(S.view&&(V.cc!==S.cur||V.city||V.reg)))return '';const c=(C[V.cc]||C.KW).city;
+ const t=S.geoBusy?'نحدد موقعك…':S.geoErr===1?'الموقع مقفول للمتصفح. فعّله من إعدادات الموقع بالمتصفح عشان نطلع لك القريب منك':`ما وصلنا لموقعك، فرتبنا الأماكن من ${c}`;
+ return `<div class="pad"><button class="nearnote" onclick="${S.locOK?'getGeo()':'A.askLoc()'}">${ic('map-pin',16)}<span>${t}</span>${S.geoBusy?'':'<b>فعّل الموقع</b>'}</button></div>`};
+function nearOrg(V,list){NEAR_GPS=false;const gps=REAL&&S.gll;if(gps&&(!S.view||(V.cc===S.cur&&!V.city&&!V.reg))){NEAR_GPS=true;return gps}
  if(V.city||V.reg){const ll=list.filter(p=>p.ll&&isFinite(p.ll[0])).map(p=>p.ll).sort((a,b)=>a[0]-b[0]);if(ll.length){const m=ll[ll.length>>1];return [m[0],ll.map(x=>x[1]).sort((a,b)=>a-b)[ll.length>>1]]}}
  if(V.cc===S.home&&!S.view)return myLL();return CAP[V.cc]||null}
-const rowH=p=>`<button class="row" onclick="A.open('${p.id}')"><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${lgB(p,18)}${p.n}</b><span class="m">${rt(p)}<span class="dot"></span>${CN[p.cat]}${DK[p.id]!=null&&S.tab==='home'&&S.scope==='near'&&!S.q?`<span class="dot"></span>${kmTxt(DK[p.id])}`:p.d?`<span class="dot"></span>${p.d}`:`<span class="dot"></span>${loc(p)}`}</span>${p.cat==='home'?`<span class="hb" style="margin-top:6px">${ic('house',12)} منزلي</span>`:''}</span><span class="addt${S.trip.includes(p.id)?' on':''}" role="button" tabindex="0" aria-label="${S.trip.includes(p.id)?'بطلعتك':'أضف للطلعة'}" onclick="event.stopPropagation();A.qTrip('${p.id}')">${ic(S.trip.includes(p.id)?'calendar-check':'calendar-plus',19)}</span></button>`;
+const rowH=p=>`<button class="row" onclick="A.open('${p.id}')"><span class="th" style="background-image:url(${IMG[p.img||p.id]})"></span><span class="t"><b>${lgB(p,18)}${p.n}</b><span class="m">${rt(p)}<span class="dot"></span>${CN[p.cat]}${NEAR_GPS&&DK[p.id]!=null&&S.tab==='home'&&S.scope==='near'&&!S.q?`<span class="dot"></span>${kmTxt(DK[p.id])}`:p.d?`<span class="dot"></span>${p.d}`:`<span class="dot"></span>${loc(p)}`}</span>${p.cat==='home'?`<span class="hb" style="margin-top:6px">${ic('house',12)} منزلي</span>`:''}</span><span class="addt${S.trip.includes(p.id)?' on':''}" role="button" tabindex="0" aria-label="${S.trip.includes(p.id)?'بطلعتك':'أضف للطلعة'}" onclick="event.stopPropagation();A.qTrip('${p.id}')">${ic(S.trip.includes(p.id)?'calendar-check':'calendar-plus',19)}</span></button>`;
 
 function map(){
   if(window.L){const sel=S.sel&&pl(S.sel);
@@ -1263,7 +1271,11 @@ function initGMap(el,here){const v=S.mv||(S.locOK&&S.gll?{c:S.gll,z:13}:{c:here,
  }).catch(()=>{window.TK_GM_FAIL=1;if(me.alive&&S.tab==='map')render(1)})}
 const ME=[29.3605,47.982];
 const myLL=()=>REAL&&S.gll?S.gll:(S.home==='KW'?ME:(CAP[S.home]||ME));
-function getGeo(quiet){if(!REAL||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];if(first)S.mv=null;render(1)},()=>{if(!quiet)toast('ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز','map-pin')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+/* 2026-12-10: GPS fix is never saved between visits (an old fix made «قريب منك» measure from where the phone USED to be);
+   timeout/unavailable retries once without high accuracy (indoors); denied → S.geoErr=1 so the home note says how to turn it on;
+   coming back to the app after 2+ minutes asks again (the user moved). */
+function getGeo(quiet,lo){if(!REAL||!navigator.geolocation)return;S.geoBusy=1;if(!lo)render(1);navigator.geolocation.getCurrentPosition(p=>{const first=!S.gll;S.gll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];S.gllT=Date.now();S.geoBusy=0;S.geoErr=0;if(first)S.mv=null;render(1)},e=>{if(e&&e.code!==1&&!lo)return getGeo(quiet,1);S.geoBusy=0;S.geoErr=e&&e.code===1?1:2;render(1);if(!quiet)toast(S.geoErr===1?'الموقع مقفول. فعّله من إعدادات المتصفح للموقع':'ما قدرنا نوصل لموقعك. تأكد إن الموقع شغّال بالجهاز','map-pin')},{enableHighAccuracy:!lo,timeout:lo?20000:12000,maximumAge:lo?300000:60000})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&REAL&&S.locOK&&!S.geoBusy&&(!S.gllT||Date.now()-S.gllT>120000))getGeo(true)});
 const mapPins=()=>P.filter(p=>p.ll&&(S.mcat==null||S.mcat==='all'||p.cat===S.mcat));
 const mapZoom=d=>LM&&LM.setZoom(LM.getZoom()+d);
 const mapMe=()=>{if(!S.locOK)return A.askLoc();LM&&LM.flyTo(myLL(),14,{duration:.6})};
@@ -2129,7 +2141,8 @@ window.A=A;window.closeTop=closeTop;window.$=$;window.toast=toast;
 ['لطلعتي',{en:'Outing',fr:'Sortie',es:'Salida',ru:'В план',zh:'加入出行'}],
 ['بطلعتي',{en:'In outing',fr:'Dans la sortie',es:'En la salida',ru:'В плане',zh:'已加入'}]].forEach(x=>I18N.word(x[0],x[1]));
 I18N.start();
-if(REAL&&S.locOK)setTimeout(()=>getGeo(true),800);
+if(REAL&&S.locOK){S.geoBusy=1;setTimeout(()=>getGeo(true),800)}
+else if(REAL&&S.locOK==null&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&S.locOK==null){S.locOK=true;save();getGeo(true)}}).catch(()=>{});
 S.rot=(S.rot||0)+1;try{save()}catch(e){}
 try{bizSync()}catch(e){console.warn(e)}
 function intro(){
