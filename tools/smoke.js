@@ -10,7 +10,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), DIR = process.argv[2] || 'staging';
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json'};
 const srv = http.createServer((q, r) => {
-  let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
+  let u0 = decodeURIComponent(q.url.split('?')[0]);
+  /* /_x/… = the files under test (DIR) at a path without /staging/, so the admin runs as the live admin (adminSpeed; Supabase is faked there) */
+  if (u0.startsWith('/_x/')) u0 = '/' + (DIR === '.' ? '' : DIR + '/') + u0.slice(4);
+  let f = path.join(ROOT, u0);
   if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end() }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end() } r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(b) });
@@ -41,6 +44,56 @@ async function mock(page) {
     if (u.pathname.startsWith('/auth/')) return route.continue();
     return j([]);
   });
+}
+// ---- admin speed (2026-12-10, Ahmed «صفحة الادمن حنطور», worst when moving between laptop and phone) ----
+// Signed-in admin with a fake session; Supabase answered from the fixed sample blown up to 14,000 places + 14,000 approved review rows
+// (never live). Fails if the start-up gets slow again: the app preview inside the admin searching the whole list per place, or the
+// «جديد» list saved once per new place (froze then crashed a device that had not seen the new places yet).
+async function adminSpeed(b, base) {
+  FX = FX || JSON.parse(require('zlib').gunzipSync(fs.readFileSync(SAMPLE)).toString('utf8'));
+  const N = 14000, places = [];
+  for (let k = 0; places.length < N; k++) FX.places.forEach(r => { if (places.length >= N) return; const d = Object.assign({}, r.data, {fresh: 1}); if (k) d.id = r.data.id + '_x' + k; places.push({id: d.id, data: d, o: places.length, del: false, updated_at: '2026-12-10T00:00:00Z'}) });
+  const H = s => { let a = 0, c = 0; for (let i = 0; i < s.length; i++) { const x = s.charCodeAt(i); a = (a * 31 + x) | 0; c = (c * 131 + x) | 0 } return s.length.toString(36) + '.' + (a >>> 0).toString(36) + (c >>> 0).toString(36) };
+  const CJ = v => v === null || typeof v !== 'object' ? (v === undefined || typeof v === 'function' ? 'null' : JSON.stringify(v)) : Array.isArray(v) ? '[' + v.map(CJ).join(',') + ']' : '{' + Object.keys(v).sort().filter(k => v[k] !== undefined && typeof v[k] !== 'function').map(k => JSON.stringify(k) + ':' + CJ(v[k])).join(',') + '}';
+  places.forEach(p => p.h = '2' + H(CJ(p.data)));
+  const rr = places.map(p => ({k: 'ok', id: p.id, v: {n: p.data.n, p: p.data}, o: 0, del: false, updated_at: '2026-12-10T00:00:00Z'})).sort((a, c) => a.id < c.id ? -1 : 1);
+  rr.forEach(r => r.h = '2' + H(CJ(r.v)));
+  const ref = new URL(SB.url).host.split('.')[0], now = Math.floor(Date.now() / 1000), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const sess = {access_token: b64({alg: 'HS256'}) + '.' + b64({sub: 'u1', aal: 'aal1', exp: now + 86400, role: 'authenticated', session_id: 's1'}) + '.x', refresh_token: 'r', expires_in: 86400, expires_at: now + 86400, token_type: 'bearer', user: {id: 'u1', email: 'a@x', aud: 'authenticated', factors: []}};
+  const c = await b.newContext({viewport: {width: 1280, height: 800}}), q = await c.newPage(), e = []; q.on('pageerror', x => e.push(x.message));
+  let crashed = false; q.on('crash', () => { crashed = true });
+  await q.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem('seed')) { sessionStorage.setItem('seed', '1'); localStorage.setItem(k, v); localStorage.setItem('tk-rows', '1') } } catch (_) {} }, ['sb-' + ref + '-auth-token', JSON.stringify(sess)]);
+  await q.route(SB.url + '/**', route => {
+    const r = route.request(), u = new URL(r.url()), s = u.searchParams, j = x => route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(x)});
+    if (u.pathname.startsWith('/auth/')) return j(u.pathname.endsWith('/user') ? sess.user : {});
+    if (r.method() !== 'GET' && r.method() !== 'HEAD') return route.fulfill({status: 201, contentType: 'application/json', body: '[]'});
+    const rg = (r.headers()['range'] || '').split('-').map(Number), off = rg.length === 2 ? rg[0] : +s.get('offset') || 0, lim = rg.length === 2 ? rg[1] - rg[0] + 1 : +s.get('limit') || 1000;
+    if (u.pathname.endsWith('/places')) return j(places.slice(off, off + lim));
+    if (u.pathname.endsWith('/review_rows')) return j(s.get('updated_at') ? [] : rr.slice(off, off + lim));
+    if (u.pathname.endsWith('/docs') && s.get('path') === 'eq.pub/app') return j([{path: 'pub/app', data: FX.pub, updated_at: FX.pubu}]);
+    return j([]);
+  });
+  const t0 = Date.now(); await q.goto(new URL(base).origin + '/_x/admin/index.html');
+  /* wall-clock limit: a frozen page can keep page.evaluate waiting, so each look gets 5 s and the whole wait 90 s */
+  const look = () => Promise.race([q.evaluate(() => { const l = document.getElementById('tkload'); return (!l || l.classList.contains('out')) && typeof DB !== 'undefined' && !!DB && S.places.length > 10000 }).catch(() => false), new Promise(r => setTimeout(() => r(false), 5000))]);
+  let up = 0; while (!crashed && Date.now() - t0 < 90000) { await new Promise(r => setTimeout(r, 500)); if (await look()) { up = Date.now() - t0; break } }
+  check(!crashed && up > 0, `admin speed: signed-in admin with 14,000 places opens (${crashed ? 'page crashed' : up ? (up / 1000).toFixed(1) + ' s' : 'not open after 90 s'})`);
+  check(!crashed && up > 0 && up < 40000, `admin speed: open time under 40 s on the test machine (${(up / 1000).toFixed(1)} s; was a crash after 60 s+ before the 2026-12-10 fix)`);
+  if (!crashed && up && up < 40000) {
+    // «جديد»: a device that has not seen 14,000 new places yet saves the list once, not once per place
+    const fr = await q.evaluate(() => { FRESHT = {}; let n = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'tk-fresh') n++; return o.apply(this, arguments) };
+      const t = performance.now(); sendNew(); const ms = performance.now() - t; return new Promise(r => setTimeout(() => { Storage.prototype.setItem = o; r({n, ms}) }, 50)) });
+    check(fr.n <= 2 && fr.ms < 3000, `admin speed: «جديد» for 14,000 unseen places saves once (${fr.n} saves, ${fr.ms.toFixed(0)} ms)`);
+    // app preview inside the admin: all places + one pin edit per place must not be a search per place
+    const pv = await q.evaluate(async () => { const w = document.getElementById('appf').contentWindow, ps = S.places.map(p => ({id: p.id, n: p.name, cc: p.cc, cat: 'food'})), ed = {};
+      ps.forEach(p => ed[p.id] = {pin: 1, ml: 'https://maps.google.com/?q=' + p.id});
+      const send = m => w.dispatchEvent(new w.MessageEvent('message', {data: Object.assign({src: 'trekker-admin'}, m)}));
+      const t = performance.now(); send({t: 'addq', ps}); send({t: 'edits', e: ed}); const ms = performance.now() - t;
+      let n = -1; try { n = w.eval('P.length') } catch (_) {} return {ms, n} });
+    check(pv.n > 10000 && pv.ms < 4000, `admin speed: app preview takes 14,000 places + pin edits quickly (${pv.ms.toFixed(0)} ms, ${pv.n} places; old code ~10 s+ on a laptop)`);
+  }
+  check(!e.length, 'admin speed: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+  await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
 }
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg) };
@@ -194,6 +247,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     await a.waitForTimeout(6000);
     check(await a.evaluate(() => { const g = document.getElementById('gate'); return !!g && !g.hidden && !!document.querySelector('#gem,#gpw') }), 'admin: login screen shows');
     check(!aerr.length, 'admin: no script errors' + (aerr.length ? ' → ' + aerr.slice(0, 3).join(' | ') : ''));
+    await adminSpeed(b, base);
   } finally { await b.close(); srv.close() }
   console.log(fails.length ? `\n${fails.length} check(s) failed` : '\nall checks passed');
   process.exit(fails.length ? 1 : 0);
