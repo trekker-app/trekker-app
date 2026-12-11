@@ -5100,6 +5100,13 @@
    "name": "2026-12-12.xlsx",
    "country": "Germany",
    "date": "2026-12-12"
+  },
+  {
+   "id": "pf:Czechia/2026-12-12.xlsx",
+   "path": "czechia-2026-12-12-4240fcdd.xlsx",
+   "name": "2026-12-12.xlsx",
+   "country": "Czechia",
+   "date": "2026-12-12"
   }
  ]
 }
