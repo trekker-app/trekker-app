@@ -1,0 +1,15 @@
+name: Google photos check
+# Shows the last Google-photos self-reports from phones (events rows with pid "gd|…", sent by the app) and the latest events per device.
+# Temporary (2026-12-11): Google photos did not show in Ahmed's APK. Read the job log.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env: {SB_KEY: '${{ secrets.SUPABASE_SECRET_KEY }}'}
+        run: |
+          U=$(python3 -c "import json;print(json.load(open('tools/sb-config.json'))['url'])")
+          echo "== google photo reports"; curl -s "$U/rest/v1/events?select=at,pid,dev&pid=like.gd%7C*&order=at.desc&limit=40" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" | python3 -c "import json,sys;[print(r['at'][:19],r['dev'][:14],r['pid']) for r in json.load(sys.stdin)]"
+          echo "== last events"; curl -s "$U/rest/v1/events?select=at,ev,pid,dev,lang&order=at.desc&limit=25" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" | python3 -c "import json,sys;[print(r['at'][:19],r['ev'],r['dev'][:14],r['lang'],r['pid'][:60]) for r in json.load(sys.stdin)]"

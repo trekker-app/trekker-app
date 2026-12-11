@@ -22,6 +22,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets
           cp index.html manifest.webmanifest android/app/src/main/assets/
+          sed -i 's/window.TK_APKV=window.TK_APKV||0;/window.TK_APKV=${{ github.run_number }};/' android/app/src/main/assets/index.html
           cp -r icons img android/app/src/main/assets/
           mkdir -p android/app/src/main/assets/vendor && cp vendor/leaflet-1.9.4.js android/app/src/main/assets/vendor/
       - name: Release signing key (private, from the ANDROID_KEYSTORE_PASS secret)
