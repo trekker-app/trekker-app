@@ -1975,7 +1975,7 @@ const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};ret
    for this session (never stored); only Google place ids are cached on the phone (allowed). Daily cap per phone (GCAP).
    No admin pick → search Google by name + city and accept only when Google's name matches ours (gNmOk), else nothing. */
 /* 2026-12-11 on-device check (Google photos missing in the APK only): first error shows once as a toast; 5 quick taps on the list title («قريب منك») show the full state */
-window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.err.push(m);if(GD.err.length===1){setTimeout(()=>gRep('err'),500)}if(GD.err.length===1)try{toast('Google photos: '+m.replace(/[<>&]/g,''),'alert-triangle')}catch(e){}}
+window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.err.push(m);if(GD.err.length===1){setTimeout(()=>gRep('err'),500)}}
 /* self-report (Ahmed's APK showed no photos and no tap box): 40 s after start and on the first error, one row per 30 min into
    Supabase "events" (ev open, pid "gd|…", no personal data); read with workflow «Google photos check» (gdiag.yml). Remove after the fix. */
 window.TK_APKV=window.TK_APKV||0;
@@ -1992,9 +1992,17 @@ const GCAP=150,GDAY=()=>new Date().toISOString().slice(0,10);
 function gphOn(){const c=S.promoCfg||{};return !!(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&(c.gphoto!==false||window.TK_STAGING))} /* 2026-12-11 Ahmed «شغل صور قوقل»: on by default; admin switch off (gphoto:false) still stops it */
 function gphNeed(p){const oi=p._gb?p._gi:p.img;return !(oi&&!/^ph_/.test(oi)&&IMG[oi])&&!p.imgUrl}
 function gBudget(){if(GD.err.length>=5)return false;let q;try{q=JSON.parse(localStorage.getItem('tk-gq2')||'{}')}catch(e){q={}}if(q.d!==GDAY())q={d:GDAY(),n:0};if(q.n>=GCAP)return false;q.n++;try{localStorage.setItem('tk-gq2',JSON.stringify(q))}catch(e){}return true}
-function gIdC(id,v){let o;try{o=JSON.parse(localStorage.getItem('tk-gid')||'{}')}catch(e){o={}}if(v===undefined)return o[id];o[id]=v;try{localStorage.setItem('tk-gid',JSON.stringify(o))}catch(e){}}
+function gIdC(id,v){let o;try{o=JSON.parse(localStorage.getItem('tk-gid2')||'{}')}catch(e){o={}}if(v===undefined)return o[id];o[id]=v;try{localStorage.setItem('tk-gid2',JSON.stringify(o))}catch(e){}}
 const GSTOP=new Set(['the','of','and','a','al','el','de','la','le','du','des','di','da','cafe','coffee','restaurant','restaurants','market','souq','souk','bazaar','museum','park','beach','mosque','the','at','in','و','ال']);
 const gTok=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’`]/g,'').replace(/^ال|\sال/g,' ').replace(/[^a-z0-9؀-ۿ]+/g,' ').trim().split(' ').filter(w=>w&&!GSTOP.has(w));
+/* 2026-12-11 (Ahmed: «العالم الصغير» had no photo; English search only found its parking): pick exact name first, never a parking/gate/
+   station-type spot unless our name says so, and when we know the place's pin it must be within 3 km. Second try with the Arabic name. */
+const GBAD=/\b(parking|car ?park|entrance|exit|gate|atm|toilets?|restroom|bus stop|station|taxi|office|warehouse|showroom)\b|موقف|مواقف|بوابة|مدخل|صراف/i;
+function gPick(p,L){const ours=[p.en,p.n,p.nl].filter(Boolean).join(' '),ll=p.ll&&isFinite(p.ll[0])?p.ll:null;
+ const near=x=>{if(!ll||!x.location)return true;try{const la=x.location.lat(),lo=x.location.lng(),r=Math.PI/180,d=12742*Math.asin(Math.sqrt(Math.sin((la-ll[0])*r/2)**2+Math.cos(ll[0]*r)*Math.cos(la*r)*Math.sin((lo-ll[1])*r/2)**2));return d<=3}catch(e){return true}};
+ const ok=L.filter(x=>near(x)&&!(GBAD.test(x.displayName||'')&&!GBAD.test(ours)));
+ const eq=x=>{const B=gTok(x.displayName).sort().join(' ');return [p.en,p.n,p.nl].filter(Boolean).some(nm=>gTok(nm).sort().join(' ')===B)};
+ return ok.find(eq)||ok.find(x=>gNmOk(p,x.displayName))||null}
 function gNmOk(p,dn){const B=gTok(dn);if(!B.length)return false;const bs=new Set(B);return [p.en,p.n,p.nl].filter(Boolean).some(nm=>{const A=gTok(nm);if(!A.length)return false;const as=new Set(A),hit=A.filter(w=>bs.has(w)).length;return hit===A.length||B.every(w=>as.has(w))||hit/Math.max(A.length,B.length)>=.6})}
 /* list cards + thumbs carry the Google photo author credit too (Places photo attribution rule) */
 function gphPatch(id){const u=IMG['gg_'+id+'_0'];if(!u)return;const by=((GPC[id]||[])[0]||{}).by||'';document.querySelectorAll(`[data-gp="${id}"]`).forEach(el=>{const cd=el.classList.contains('card'),t=cd?el:el.querySelector('.th');if(!t)return;t.style.backgroundImage=`url(${u})`;if(t.querySelector('.gcr'))return;const g=document.createElement('span');g.className='gcr'+(cd?' gcrc':'');g.dir='ltr';g.title=(by?by+' · ':'')+'Google';g.textContent=cd?(by?by+' · Google':'Google'):(by||'Google');if(!cd)t.style.position='relative';t.appendChild(g)})}
@@ -2003,8 +2011,9 @@ async function gphFetch(id,mode){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{}
  if(!gBudget())return;GPC[id]='busy';
  try{await gmLoad();const {Place}=await google.maps.importLibrary('places');let photos=[];
   if(gid){const g=new Place({id:gid});await g.fetchFields({fields:['photos']});photos=g.photos||[]}
-  else{const q=[p.en||p.n,p.cityEn||p.city,(()=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(p.cc)}catch(e){return ''}})()].filter(Boolean).join(', ');
-   const r=await Place.searchByText({textQuery:q,fields:['id','displayName','photos'],maxResultCount:3});const hit=(r.places||[]).find(x=>gNmOk(p,x.displayName));
+  else{const cn=l=>{try{return new Intl.DisplayNames([l],{type:'region'}).of(p.cc)}catch(e){return ''}},cty=c=>c&&!/غير محدد|أخرى|^other$/i.test(c)?c:'';
+   const qs=[[p.en||p.n,cty(p.cityEn||p.city),cn('en')],[p.n,cty(p.city),cn('ar')]].map(a=>a.filter(Boolean).join(', ')).filter((q,i,a)=>q&&a.indexOf(q)===i);
+   let hit=null;for(const q of qs){if(hit)break;if(q!==qs[0]&&!gBudget())break;const r=await Place.searchByText({textQuery:q,fields:['id','displayName','photos','location'],maxResultCount:5});hit=gPick(p,r.places||[])}
    gIdC(id,hit?hit.id:'-');if(!hit){GPC[id]=[];return}photos=hit.photos||[]}
   let L=photos.map(x=>({fp:gfp(x),u:x.getURI({maxWidth:1000}),by:(((x.authorAttributions||[])[0]||{}).displayName||'')}));
   if(m.pick&&m.pick.length)L=m.pick.map(fp=>L.find(x=>x.fp===fp)).filter(Boolean);

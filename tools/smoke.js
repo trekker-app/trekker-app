@@ -131,6 +131,15 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         gphPatch(id); const cc = box.querySelector('.card .gcr'), tc = box.querySelector('.th .gcr'); const out = {on, offR, card: cc && cc.textContent, th: tc && tc.textContent}; box.remove(); delete IMG['gg_' + id + '_0']; delete GPC[id]; return out });
       check(r.on === true, 'google photos: on by default in the real app');
       if (r.offR !== null) check(r.offR === false, 'google photos: admin switch off (gphoto:false) turns them off');
+      /* 2026-12-11: «العالم الصغير» matched its parking lot; Ahmed's phone used the whole daily allowance on calls that never finished */
+      const m = await p.evaluate(() => { const P0 = {en: 'Little World', n: 'العالم الصغير', ll: [29.34, 48.0]}, L = (dn, la, lo) => ({displayName: dn, location: {lat: () => la, lng: () => lo}});
+        const a = gPick(P0, [L('Little World Kuwait International Fairground Parking', 29.34, 48.0)]), b = gPick(P0, [L('Little World Kuwait International Fairground Parking', 29.34, 48.0), L('العالم الصغير', 29.341, 48.001)]),
+          c = gPick(P0, [L('Little World', 29.9, 47.5)]), d = gPick({en: 'Aventura Mall', n: 'مجمع أفنتورا'}, [L('Aventura Mall', 29.1, 48.1)]);
+        const k0 = localStorage.getItem('tk-gq2'), e0 = GD.err.length; localStorage.removeItem('tk-gq2'); GD.err.length = 5; const stop = gBudget(); GD.err.length = e0; const go = gBudget(); if (k0) localStorage.setItem('tk-gq2', k0); else localStorage.removeItem('tk-gq2');
+        return {park: a, exact: b && b.displayName, far: c, nopin: d && d.displayName, stop, go} });
+      check(m.park === null && m.exact === 'العالم الصغير', 'google photos: a parking/gate spot is never taken for the place, the exact name wins');
+      check(m.far === null && m.nopin === 'Aventura Mall', 'google photos: a match more than 3 km from our pin is refused (places without a pin still match by name)');
+      check(m.stop === false && m.go === true, 'google photos: after 5 Google errors the phone stops calling (daily allowance not burnt)');
       check(r.card === 'Test Author · Google' && r.th === 'Test Author', `google photos: list card + thumb show the photo author credit (${r.card} / ${r.th})`) }
     // ---- «قريب منك» (2026-12-10, Ahmed in Al-Qurain saw Mubarakiya cafés as near): code-only, same fixed sample, no live Supabase ----
     {
