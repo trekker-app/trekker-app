@@ -126,6 +126,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 .sadsl{display:flex;gap:10px;align-items:center}.sadsl .tm{flex:none;width:46px;font-size:12px;font-weight:700;color:var(--mute)}
 .sadsl .c{flex:1;display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--glb,rgba(0,0,0,.08));background:var(--glh,rgba(255,255,255,.9));text-align:start;color:var(--fg);cursor:pointer;min-width:0}
 .sadsl .th{flex:none;width:60px;height:60px;border-radius:12px;background:center/cover}
+.gcr{position:absolute;inset-inline:0;bottom:0;z-index:2;font:500 7px/1.6 var(--f-latin,sans-serif);color:#fff;background:rgba(0,0,0,.5);padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 12px 12px;text-align:center;pointer-events:none}.gcr.gcrc{inset:8px auto auto 10px;max-width:calc(100% - 20px);font-size:9px;border-radius:6px;padding:1px 6px;background:rgba(0,0,0,.4)}
 .sadsl .t{min-width:0}.sadsl b{display:block;font-size:14.5px}.sadsl small{display:block;color:var(--mute);font-size:12px;line-height:1.5}
 .sadmv{margin:3px 0 3px 0;padding-inline-start:56px;font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 .sadmv:before{content:'';width:2px;height:16px;background:repeating-linear-gradient(rgba(148,163,184,.6) 0 3px,transparent 3px 6px)}
@@ -1971,14 +1972,15 @@ const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};ret
    for this session (never stored); only Google place ids are cached on the phone (allowed). Daily cap per phone (GCAP).
    No admin pick → search Google by name + city and accept only when Google's name matches ours (gNmOk), else nothing. */
 const GCAP=150,GDAY=()=>new Date().toISOString().slice(0,10);
-function gphOn(){const c=S.promoCfg||{};return !!(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&(c.gphoto||window.TK_STAGING))}
+function gphOn(){const c=S.promoCfg||{};return !!(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&(c.gphoto!==false||window.TK_STAGING))} /* 2026-12-11 Ahmed «شغل صور قوقل»: on by default; admin switch off (gphoto:false) still stops it */
 function gphNeed(p){const oi=p._gb?p._gi:p.img;return !(oi&&!/^ph_/.test(oi)&&IMG[oi])&&!p.imgUrl}
 function gBudget(){let q;try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){q={}}if(q.d!==GDAY())q={d:GDAY(),n:0};if(q.n>=GCAP)return false;q.n++;try{localStorage.setItem('tk-gq',JSON.stringify(q))}catch(e){}return true}
 function gIdC(id,v){let o;try{o=JSON.parse(localStorage.getItem('tk-gid')||'{}')}catch(e){o={}}if(v===undefined)return o[id];o[id]=v;try{localStorage.setItem('tk-gid',JSON.stringify(o))}catch(e){}}
 const GSTOP=new Set(['the','of','and','a','al','el','de','la','le','du','des','di','da','cafe','coffee','restaurant','restaurants','market','souq','souk','bazaar','museum','park','beach','mosque','the','at','in','و','ال']);
 const gTok=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’`]/g,'').replace(/^ال|\sال/g,' ').replace(/[^a-z0-9؀-ۿ]+/g,' ').trim().split(' ').filter(w=>w&&!GSTOP.has(w));
 function gNmOk(p,dn){const B=gTok(dn);if(!B.length)return false;const bs=new Set(B);return [p.en,p.n,p.nl].filter(Boolean).some(nm=>{const A=gTok(nm);if(!A.length)return false;const as=new Set(A),hit=A.filter(w=>bs.has(w)).length;return hit===A.length||B.every(w=>as.has(w))||hit/Math.max(A.length,B.length)>=.6})}
-function gphPatch(id){const u=IMG['gg_'+id+'_0'];if(!u)return;document.querySelectorAll(`[data-gp="${id}"]`).forEach(el=>{const t=el.classList.contains('card')?el:el.querySelector('.th');if(t)t.style.backgroundImage=`url(${u})`})}
+/* list cards + thumbs carry the Google photo author credit too (Places photo attribution rule) */
+function gphPatch(id){const u=IMG['gg_'+id+'_0'];if(!u)return;const by=((GPC[id]||[])[0]||{}).by||'';document.querySelectorAll(`[data-gp="${id}"]`).forEach(el=>{const cd=el.classList.contains('card'),t=cd?el:el.querySelector('.th');if(!t)return;t.style.backgroundImage=`url(${u})`;if(t.querySelector('.gcr'))return;const g=document.createElement('span');g.className='gcr'+(cd?' gcrc':'');g.dir='ltr';g.title=(by?by+' · ':'')+'Google';g.textContent=cd?(by?by+' · Google':'Google'):(by||'Google');if(!cd)t.style.position='relative';t.appendChild(g)})}
 async function gphFetch(id,mode){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{})[id]||{};if(!p||!gphOn()||GPC[id])return;if(!gphNeed(p))return;
  let gid=m.g||(/[?&]query_place_id=([^&#]+)/.exec(p.ml||'')||[])[1]||gIdC(id);if(gid==='-')return;if(gid)gid=decodeURIComponent(gid);
  if(!gBudget())return;GPC[id]='busy';
