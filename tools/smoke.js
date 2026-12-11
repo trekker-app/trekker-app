@@ -35,6 +35,8 @@ async function refreshSample() {
 // Answers the app's Supabase calls from the sample, so a test run costs no Supabase bandwidth.
 let FX = null;
 async function mock(page) {
+  /* 2026-12-11 Google photos are on by default in the real app: tests must never call paid Google Places/Maps */
+  await page.route(/^https:\/\/(maps|places)\.googleapis\.com\//, r => r.abort());
   if (LIVE) return;
   FX = FX || JSON.parse(require('zlib').gunzipSync(fs.readFileSync(SAMPLE)).toString('utf8'));
   await page.route(SB.url + '/**', route => {
@@ -122,6 +124,14 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     const opened = await p.evaluate(() => { try { if (typeof place === 'function' && P[0]) { place(P[0].id); return true } } catch (e) { return 'err ' + e.message } return 'no place()' });
     await p.waitForTimeout(1500);
     check(opened === true && !errs.length, 'app: a place page opens' + (opened !== true ? ' (' + opened + ')' : '') + (errs.length ? ' → ' + errs.slice(0, 3).join(' | ') : ''));
+    // ---- Google photos (2026-12-11, Ahmed «شغل صور قوقل»): on by default, admin «gphoto:false» still turns them off; list photos carry the author credit ----
+    { const r = await p.evaluate(() => { const c0 = S.promoCfg; const on = gphOn(); S.promoCfg = Object.assign({}, c0 || {}, {gphoto: false}); const offR = window.TK_STAGING ? null : gphOn(); S.promoCfg = c0;
+        const id = 'zz_gcr_test'; IMG['gg_' + id + '_0'] = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; GPC[id] = [{by: 'Test Author'}];
+        const box = document.createElement('div'); box.innerHTML = `<button class="card" data-gp="${id}"></button><button class="row" data-gp="${id}"><span class="th"></span></button>`; document.body.appendChild(box);
+        gphPatch(id); const cc = box.querySelector('.card .gcr'), tc = box.querySelector('.th .gcr'); const out = {on, offR, card: cc && cc.textContent, th: tc && tc.textContent}; box.remove(); delete IMG['gg_' + id + '_0']; delete GPC[id]; return out });
+      check(r.on === true, 'google photos: on by default in the real app');
+      if (r.offR !== null) check(r.offR === false, 'google photos: admin switch off (gphoto:false) turns them off');
+      check(r.card === 'Test Author · Google' && r.th === 'Test Author', `google photos: list card + thumb show the photo author credit (${r.card} / ${r.th})`) }
     // ---- «قريب منك» (2026-12-10, Ahmed in Al-Qurain saw Mubarakiya cafés as near): code-only, same fixed sample, no live Supabase ----
     {
       const QURAIN = [29.198, 48.073], KWC = [29.3605, 47.982];
