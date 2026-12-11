@@ -93,6 +93,20 @@ async function adminSpeed(b, base) {
       const t = performance.now(); send({t: 'addq', ps}); send({t: 'edits', e: ed}); const ms = performance.now() - t;
       let n = -1; try { n = w.eval('P.length') } catch (_) {} return {ms, n} });
     check(pv.n > 10000 && pv.ms < 4000, `admin speed: app preview takes 14,000 places + pin edits quickly (${pv.ms.toFixed(0)} ms, ${pv.n} places; old code ~10 s+ on a laptop)`);
+    // World inbox (2026-12-11, Ahmed «هذا وينه؟ ماطلع لي»: today's Bali file never reached «Pending review»): a file that could not be read must be
+    // tried again next time, and a recent file whose version changed is re-read by the automatic pass too
+    { const ok = fs.readdirSync(path.join(ROOT, 'admin', 'inbox')).find(f => /^indonesia-2026-12-11-.*\.xlsx$/.test(f)) || fs.readdirSync(path.join(ROOT, 'admin', 'inbox')).find(f => f.endsWith('.xlsx'));
+      const today = new Date().toISOString().slice(0, 10);
+      let idx = {files: [{id: 'smk:missing', path: 'smk-missing.xlsx', name: 'm.xlsx', country: 'Testland', date: today}, {id: 'smk:ok', path: ok, name: 'ok.xlsx', country: 'Indonesia', date: today, v: 'v1'}]};
+      await q.route(/\/inbox\/index\.json/, r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(idx)}));
+      await q.route(/\/inbox\/smk-missing\.xlsx/, r => r.fulfill({status: 404, body: ''}));
+      await q.route(u => u.pathname.endsWith('/inbox/' + ok), r => r.fulfill({status: 200, contentType: 'application/octet-stream', body: fs.readFileSync(path.join(ROOT, 'admin', 'inbox', ok))}));
+      const run = () => q.evaluate(async () => { document.getElementById('modal').innerHTML = ''; await inboxSync(); return INBOX.slice() });
+      let I = await run();
+      check(!I.includes('smk:missing') && I.includes('smk:ok'), `admin inbox: a file that failed to load is not marked as done; a good one is (${I.filter(x => /^smk/.test(x)).join(', ')})`);
+      idx.files[1].v = 'v2'; I = await run();
+      check(I.includes('smk:ok@v2'), 'admin inbox: the automatic sync re-reads a recent file whose version changed');
+      await q.unroute(/\/inbox\/index\.json/); }
   }
   check(!e.length, 'admin speed: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
   await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
