@@ -4973,6 +4973,20 @@
    "name": "2026-12-11.xlsx",
    "country": "Turkey",
    "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Georgia/2026-12-11.xlsx",
+   "path": "georgia-2026-12-11-a089ee9e.xlsx",
+   "name": "2026-12-11.xlsx",
+   "country": "Georgia",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-11-trends.xlsx",
+   "path": "united-arab-emirates-2026-12-11-f9095c39.xlsx",
+   "name": "2026-12-11-trends.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-11"
   }
  ]
 }
