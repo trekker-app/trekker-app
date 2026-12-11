@@ -1,1 +1,4 @@
 node_modules/
+ios/Trekker/www/
+ios/Trekker.xcodeproj/
+ios/Trekker/Info.plist

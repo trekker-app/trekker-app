@@ -1,0 +1,52 @@
+# Trekker for iPhone. The Xcode project is generated from this file by XcodeGen on the
+# GitHub macOS runner (.github/workflows/ios.yml), so nobody needs a Mac.
+name: Trekker
+options:
+  bundleIdPrefix: app.gotrekker
+  deploymentTarget: { iOS: "16.0" }
+  developmentLanguage: ar
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  Trekker:
+    type: application
+    platform: iOS
+    sources:
+      - path: Trekker
+        excludes: [www, Info.plist]
+      - path: Trekker/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.gotrekker.trekker
+        PRODUCT_NAME: Trekker
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Trekker/Info.plist
+    info:
+      path: Trekker/Info.plist
+      properties:
+        CFBundleDisplayName: Trekker
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: ar
+        CFBundleLocalizations: [ar, en]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: { UIColorName: LaunchBg }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        CFBundleURLTypes:
+          - CFBundleURLName: app.gotrekker.trekker.auth
+            CFBundleURLSchemes: [trekker]
+        LSApplicationQueriesSchemes: [comgooglemaps, whatsapp]
+        NSLocationWhenInUseUsageDescription: "Trekker uses your location to show the places near you and how far they are. يستخدم Trekker موقعك ليعرض لك الأماكن القريبة منك وكم تبعد."
+        NSCameraUsageDescription: "Trekker uses the camera when you choose to take a photo of a place. يستخدم Trekker الكاميرا حين تختار تصوير مكان."
+        NSPhotoLibraryUsageDescription: "Trekker opens your photos when you choose to add a photo of a place. يفتح Trekker صورك حين تختار إضافة صورة لمكان."
