@@ -126,7 +126,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 .sadsl{display:flex;gap:10px;align-items:center}.sadsl .tm{flex:none;width:46px;font-size:12px;font-weight:700;color:var(--mute)}
 .sadsl .c{flex:1;display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--glb,rgba(0,0,0,.08));background:var(--glh,rgba(255,255,255,.9));text-align:start;color:var(--fg);cursor:pointer;min-width:0}
 .sadsl .th{flex:none;width:60px;height:60px;border-radius:12px;background:center/cover}
-.gcr{position:absolute;inset-inline:0;bottom:0;z-index:2;font:500 7px/1.6 var(--f-latin,sans-serif);color:#fff;background:rgba(0,0,0,.5);padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 12px 12px;text-align:center;pointer-events:none}.gcr.gcrc{inset:8px auto auto 10px;max-width:calc(100% - 20px);font-size:9px;border-radius:6px;padding:1px 6px;background:rgba(0,0,0,.4)}
+.gcr{position:absolute;inset-inline:0;bottom:0;z-index:2;font:500 7px/1.6 var(--f-latin,sans-serif);color:#fff;background:rgba(0,0,0,.5);padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 12px 12px;text-align:center;pointer-events:none}/* 2026-12-11 (Ahmed «وقوقل ليش جذي طالع»): on cards the credit sat on top of the heart and category pills → under them */.gcr.gcrc{inset:58px auto auto 10px;max-width:calc(100% - 20px);font-size:9px;border-radius:6px;padding:1px 6px;background:rgba(0,0,0,.4)}
 .sadsl .t{min-width:0}.sadsl b{display:block;font-size:14.5px}.sadsl small{display:block;color:var(--mute);font-size:12px;line-height:1.5}
 .sadmv{margin:3px 0 3px 0;padding-inline-start:56px;font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 .sadmv:before{content:'';width:2px;height:16px;background:repeating-linear-gradient(rgba(148,163,184,.6) 0 3px,transparent 3px 6px)}
@@ -924,7 +924,7 @@ function home(){
   <div class="top"><button style="text-align:start" onclick="A.pickLoc()"><div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:4px">${cur.f} ${cur.n} · ${vt}${ic('chevron-down',16)}</div><div class="loc" style="margin-top:2px"><span class="pin">${ic('map-pin',16)}</span><span>${S.view?'تتصفح':'موقعك'}</span></div></button>
   <div style="display:flex;gap:8px"><button class="rbtn" onclick="A.notif()" aria-label="الإشعارات">${ic('bell',20)}${nNew()?'<span class="badge"></span>':''}</button>${S.signed?`<button class="av" onclick="A.tab('me')">${S.user.name[0]}</button>`:''}</div></div>
   <h1 class="ttl"><small>${S.signed?D().hi+' '+S.user.name:D().hi}</small>${D().g}</h1>
-  <label class="srch">${ic('search',20)}<input id="q" placeholder="دور مكان، مدينة أو دولة" value="${esc(S.q)}" oninput="A.search(this.value)">${S.q?`<button class="sx" onclick="A.clearQ()" aria-label="امسح البحث">${ic('x',18)}</button>`:''}</label>
+  <label class="srch">${ic('search',20)}<input id="q" placeholder="دور مكان، مدينة أو دولة" value="${esc(S.qv!=null&&S.qv.trim()===S.q?S.qv:S.q)}" oninput="A.search(this.value)">${S.q?`<button class="sx" onclick="A.clearQ()" aria-label="امسح البحث">${ic('x',18)}</button>`:''}</label>
   ${S.q?'':`<div class="seg"><button class="${S.scope==='near'?'on':''}" onclick="A.scope('near')">${ic('map-pin',16)} قريب منك</button><button class="${S.scope==='world'?'on':''}" onclick="A.scope('world')">${ic('globe',16)} حول العالم</button></div>
   <div class="cats">${[CATS[0],['trend','ترند هالشهر','flame'],...CATS.slice(1)].map(c=>`<button class="cat ${c[0]==='trend'?'tr':''} ${S.cat===c[0]?'on':''}" onclick="A.cat('${c[0]}')"><i>${ic(c[2],24)}</i>${c[1]}</button>`).join('')}</div>`}
   </div>
@@ -2056,7 +2056,7 @@ const A={
  tab(t){if(t==='home'){if(S.tab==='home')S.view=null;S.q=''}/* Home always goes back to the main home (Ahmed 2026-12-01) */S.tab=t;S.sel=null;this.closePage();render();$('#scr').scrollTop=0},
  scope(s){S.scope=s;S.cat='all';S.more=0;render(1)},
  cat(c){S.cat=c;S.more=0;render(1)},
- search(v){S.q=v.trim();const pos=$('#q').selectionStart;render(1);const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},
+ search(v){/* 2026-12-11 (Ahmed «مو قادر احط مسافه»): keep what was typed (spaces too) in the box; trim only for matching */S.qv=v;S.q=v.trim();const pos=$('#q').selectionStart;render(1);const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},
  mcat(c){S.mcat=c;S.sel=null;render()},
  pin(id){S.sel=id;render()},
  onMap(id){const p=pl(id);if(!p||!p.ll)return;this.closePage();S.tab='map';S.mcat=null;S.sel=id;S.mv={c:[p.ll[0],p.ll[1]],z:15};render()},
