@@ -931,7 +931,7 @@ function home(){
   ${S.q?'':nearNote(V)}${S.q?'':sadCard()}
   ${!S.q&&hero.length?`<div class="pad"><div class="sec"><b>${S.cat==='trend'?'ترند هالشهر 🔥':S.scope==='near'?'رايج هالأسبوع':'وجهات يتكلم عنها الكل'}</b><span>${nPl(hero.length)}</span></div></div>
   <div class="hero pad">${hero.map(p=>`<button class="card" style="background-image:url(${IMG[p.img||p.id]})" onclick="A.open('${p.id}')"><span class="glass chipw">${ic(p.feat?'sparkles':CATS.find(c=>c[0]===p.cat)[2],13)} ${p.feat?'مميز':CN[p.cat]}</span><span class="glass heart ${S.saved.has(p.id)?'on':''}" onclick="event.stopPropagation();A.save('${p.id}')">${ic('heart',18)}</span><div class="ct"><b>${p.n}</b><small>${rt(p)}<span class="dot" style="background:#fff"></span>${loc(p)}${org&&NEAR_GPS&&DK[p.id]!=null?' · '+kmTxt(DK[p.id]):''}</small></div></button>`).join('')}</div>`:''}
-  <div class="pad"><div class="sec"><b>${S.q?'نتائج البحث':S.scope==='near'?'قريب منك':'من كل العالم'}</b>${rest.length>30?`<span>${nPl(rest.length)}</span>`:''}</div>
+  <div class="pad"><div class="sec"><b onclick="gDiag()">${S.q?'نتائج البحث':S.scope==='near'?'قريب منك':'من كل العالم'}</b>${rest.length>30?`<span>${nPl(rest.length)}</span>`:''}</div>
   ${ccs.length>1?(()=>{const sel=KWG?V.reg:V.city,all=`A.setView({cc:'${V.cc}'${!KWG&&V.reg?`,reg:'${V.reg}'`:''}},1)`,pick=c=>KWG?`A.setView({cc:'KW',reg:'${c}'},1)`:`A.setView({cc:'${V.cc}'${V.reg?`,reg:'${V.reg}'`:''},city:'${c.replace(/'/g,"\\'")}'},1)`;
    return `<div class="cchips"><button class="${sel?'':'on'}" onclick="${all}">${KWG?'كل المحافظات':'كل المدن'}</button>${ccs.map(([c,n,l])=>c===sel?`<button class="on" onclick="${all}" aria-label="شيل الفلتر"><span data-noi18n>${esc(I18N.lang!=='ar'?I18N.tr(l):l)}</span> <small>${n}</small> ${ic('x',14)}</button>`:`<button onclick="${pick(c)}"><span data-noi18n>${esc(I18N.lang!=='ar'?I18N.tr(l):l)}</span> <small>${n}</small></button>`).join('')}</div>`})():''}
   ${rest.length?`<div class="rows">${restV.map(rowH).join('')}</div>${rest.length>lim?`<button class="btn ghost full" style="margin:14px 0 0;height:48px;background:var(--card)" onclick="S.more=${lim+30};render()">${ic('plus',18)} شوف أكثر (${rest.length-lim})</button>`:''}`:`<div class="empty"><i>${ic('search',28)}</i>${S.q?'ما لقينا شي بهالاسم.<br>جرب اسم مدينة مثل "لندن" أو "دبي".':S.cat==='trend'?'ما في أماكن بالترند هني للحين.<br>قريب نختار لك أكثر الأماكن اللي الناس تتكلم عنها هالشهر.':'ما عندنا أماكن هني للحين.<br>أول ما نضيف أماكن هني بتطلع لك.'}${!S.q&&S.scope==='near'?`<br><button class="btn ghost" style="margin:14px auto 0;height:44px;background:var(--card)" onclick="A.scope('world')">${ic('globe',18)} شوف أماكن حول العالم</button>`:''}</div>`}</div>`;
@@ -1256,11 +1256,11 @@ let GM=null,GMdiv=null,GMov=[],GMload=null;
 const GM_DARK=[{elementType:'geometry',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.stroke',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.fill',stylers:[{color:'#a59a8c'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#38414e'}]},{featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#212a37'}]},{featureType:'road.highway',elementType:'geometry',stylers:[{color:'#746855'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#17263c'}]},{featureType:'poi.park',elementType:'geometry',stylers:[{color:'#263c3f'}]},{featureType:'transit',elementType:'geometry',stylers:[{color:'#2f3948'}]}];
 /* billing not active yet (or any key problem): Google only logs it, so watch the console and fall back to the free map */
 (function(){const ce=console.error;console.error=function(...a){try{if(!window.TK_GM_FAIL&&/Google Maps JavaScript API error: (Billing|ApiNotActivated|RefererNotAllowed|InvalidKey|ApiTargetBlocked)/.test(String(a[0])))setTimeout(window.gm_authFailure,0)}catch(e){}return ce.apply(this,a)}})();
-window.gm_authFailure=function(){window.TK_GM_FAIL=1;try{if(GMdiv)GMdiv.remove()}catch(e){}GM=null;if(S.tab==='map')render(1)};
+window.gm_authFailure=function(){gErr('auth/key refused');window.TK_GM_FAIL=1;try{if(GMdiv)GMdiv.remove()}catch(e){}GM=null;if(S.tab==='map')render(1)};
 function gmLoad(){if(window.google&&google.maps&&google.maps.Map)return Promise.resolve();if(GMload)return GMload;
  GMload=new Promise((res,rej)=>{window.__tkgm=()=>res();const sc=document.createElement('script');
   sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(TK_GM_KEY)+'&callback=__tkgm&loading=async&v=weekly&language='+((window.I18N&&I18N.lang)||'ar');
-  sc.async=true;sc.onerror=()=>{GMload=null;rej()};document.head.appendChild(sc)});return GMload}
+  sc.async=true;sc.onerror=()=>{GMload=null;gErr('maps script failed to load');rej()};document.head.appendChild(sc)});return GMload}
 function gmMark(ll,html,z,onclick){const O=class extends google.maps.OverlayView{
   onAdd(){const d=this.d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;z-index:'+z;d.innerHTML=html;
    if(onclick){d.style.cursor='pointer';d.addEventListener('click',e=>{e.stopPropagation();onclick()});google.maps.OverlayView.preventMapHitsAndGesturesFrom(d)}
@@ -1974,6 +1974,11 @@ const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};ret
    Place page + list cards the user pauses on (~1 s, 60% visible), never while scrolling fast. Photo URLs live only in memory
    for this session (never stored); only Google place ids are cached on the phone (allowed). Daily cap per phone (GCAP).
    No admin pick → search Google by name + city and accept only when Google's name matches ours (gNmOk), else nothing. */
+/* 2026-12-11 on-device check (Google photos missing in the APK only): first error shows once as a toast; 5 quick taps on the list title («قريب منك») show the full state */
+window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.err.push(m);if(GD.err.length===1)try{toast('Google photos: '+m.replace(/[<>&]/g,''),'alert-triangle')}catch(e){}}
+let _gdT=[];function gDiag(){const t=Date.now();_gdT=_gdT.filter(x=>t-x<3000);_gdT.push(t);if(_gdT.length<5)return;_gdT=[];let q={};try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){}const c=S.promoCfg||{};
+ const L=['on '+gphOn(),'REAL '+REAL,'key '+!!window.TK_GM_KEY,'fail '+!!window.TK_GM_FAIL,'cfg '+String(c.gphoto),'maps '+!!(window.google&&google.maps),'today '+(q.d===GDAY()?q.n:0)+'/'+GCAP,'ok '+GD.ok+' · busy/none '+Object.values(GPC).filter(v=>!Array.isArray(v)||!v.length).length,'url '+location.origin,'ua '+navigator.userAgent.replace(/[^ -~]/g,'').slice(-60),'err '+(GD.err.slice(-3).join(' | ')||'none')];
+ try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 12px 90px 12px;z-index:99999;background:#111;color:#fff;font:12px/1.5 monospace;padding:12px;border-radius:12px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all';d.textContent=L.join('\n');d.onclick=()=>d.remove();document.body.appendChild(d)}catch(e){}}
 const GCAP=150,GDAY=()=>new Date().toISOString().slice(0,10);
 function gphOn(){const c=S.promoCfg||{};return !!(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&(c.gphoto!==false||window.TK_STAGING))} /* 2026-12-11 Ahmed «شغل صور قوقل»: on by default; admin switch off (gphoto:false) still stops it */
 function gphNeed(p){const oi=p._gb?p._gi:p.img;return !(oi&&!/^ph_/.test(oi)&&IMG[oi])&&!p.imgUrl}
@@ -1995,12 +2000,12 @@ async function gphFetch(id,mode){const p=pl(id),c=S.promoCfg||{},m=p&&(c.gph||{}
   let L=photos.map(x=>({fp:gfp(x),u:x.getURI({maxWidth:1000}),by:(((x.authorAttributions||[])[0]||{}).displayName||'')}));
   if(m.pick&&m.pick.length)L=m.pick.map(fp=>L.find(x=>x.fp===fp)).filter(Boolean);
   {const c0=m.cover?L.find(x=>x.fp===m.cover):L[0];L=c0?[c0]:[]} /* cover only */
-  GPC[id]=L;if(!L.length)return;
+  GPC[id]=L;if(!L.length)return;GD.ok++;
   if(!p._gb){p._gb=(p.gal&&p.gal.length?p.gal:[p.img||p.id]).slice();p._gc=(p.cr||[]).slice();p._gi=p.img}
   const ph=!p._gi||/^ph_/.test(p._gi);const base=ph?[]:p._gb,bc=ph?[]:p._gc;
   L.forEach((x,k)=>{IMG['gg_'+id+'_'+k]=x.u});const bb=base.slice(),cc=bb.map((_,i)=>bc[i]||'');p.gal=[...L.map((x,k)=>'gg_'+id+'_'+k),...bb];p.cr=[...L.map(x=>(x.by||'Google')+' · Google'),...cc];
   p.img='gg_'+id+'_0';
-  if(S.page===id){const s=$('#pg')?.scrollTop||0;A.open(id);const pg=$('#pg');if(pg)pg.scrollTop=s}gphPatch(id)}catch(e){GPC[id]=[]}}
+  if(S.page===id){const s=$('#pg')?.scrollTop||0;A.open(id);const pg=$('#pg');if(pg)pg.scrollTop=s}gphPatch(id)}catch(e){GPC[id]=[];gErr((e&&(e.message||e.code||e.name))||String(e))}}
 /* list cards: fetch only for cards that stay ≥60% on screen for 1 s */
 const GIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{const el=e.target,id=el.dataset.gp;if(e.isIntersecting&&e.intersectionRatio>=.6){if(!el._gt)el._gt=setTimeout(()=>{el._gt=0;if(document.contains(el)){GIO.unobserve(el);gphFetch(id,'list')}},1000)}else if(el._gt){clearTimeout(el._gt);el._gt=0}}),{threshold:[0,.6]}):null;
 function gpScan(){if(!GIO||!gphOn())return;document.querySelectorAll('button.row,button.card').forEach(el=>{if(el.dataset.gp)return;const mm=/A\.open\('([^']+)'\)/.exec(el.getAttribute('onclick')||'');if(!mm)return;const id=mm[1],p=pl(id);el.dataset.gp=id;if(!p)return;if(IMG['gg_'+id+'_0']){gphPatch(id);return}if(gphNeed(p)&&!GPC[id]&&gIdC(id)!=='-')GIO.observe(el)})}
