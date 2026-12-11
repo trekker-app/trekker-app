@@ -26,6 +26,7 @@ import android.webkit.WebViewClient;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.view.WindowInsets;
+import android.window.OnBackInvokedDispatcher;
 import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
@@ -64,6 +65,11 @@ public class MainActivity extends Activity {
             });
         }
         setContentView(root);
+        // 2026-12-11 (Ahmed «وين اختفت»): since target SDK 36 (PR #84) Android 13+ no longer calls onBackPressed():
+        // back closed the app straight away. The back key now comes through OnBackInvokedCallback (manifest
+        // enableOnBackInvokedCallback="true"); onBackPressed below is only for Android 12 and older.
+        if (Build.VERSION.SDK_INT >= 33)
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -303,7 +309,10 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    public void onBackPressed() {
+    public void onBackPressed() { handleBack(); }
+
+    // Back key: previous screen inside the app; on the home screen the app asks «تبي تطلع من Trekker؟» (TK_BACK in index.html).
+    private void handleBack() {
         if (gate != null && gate.blocking()) { finish(); return; }
         // Let the app close its sheet / place page / tab first; leave the app only when it has nothing left to close.
         web.evaluateJavascript("(window.TK_BACK&&window.TK_BACK())?'1':'0'", v -> {

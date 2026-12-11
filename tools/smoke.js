@@ -284,6 +284,32 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(!e.length, `languages (${L}): no script errors` + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
     }
+    // ---- Android back button (2026-12-11, Ahmed «وين اختفت»): target SDK 36 made Android 13+ skip onBackPressed, so back left the app at once ----
+    // Must stay: back = previous screen in the app, and on the home screen «تبي تطلع من Trekker؟». Code-only (APK source + page, no device).
+    {
+      const J = fs.readFileSync(path.join(ROOT, 'android/app/src/main/java/app/gotrekker/trekker/MainActivity.java'), 'utf8');
+      const M = fs.readFileSync(path.join(ROOT, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+      check(/registerOnBackInvokedCallback\([^)]*handleBack/.test(J) && /enableOnBackInvokedCallback="true"/.test(M) && /onBackPressed\(\)\s*\{\s*handleBack\(\)/.test(J) && /TK_BACK/.test(J.slice(J.indexOf('void handleBack'))),
+        'android back: APK sends the back key to TK_BACK on Android 13-16 (OnBackInvokedCallback) and older (onBackPressed)');
+      const c = await b.newContext({viewport: {width: 390, height: 844}}), q = await c.newPage(), e = []; q.on('pageerror', x => e.push(x.message));
+      await q.addInitScript(v => { window.TkAndroid = {exit() { window.__exited = 1 }}; try { if (!sessionStorage.getItem('bk')) { sessionStorage.setItem('bk', '1'); localStorage.setItem('trekker', v) } } catch (_) {} }, JSON.stringify({introDone: true, locSet: 1, locOK: true, home: 'KW', cur: 'KW', dialect: 'KW'}));
+      await mock(q); await q.goto(base + 'index.html');
+      for (let i = 0; i < 40; i++) { if (await q.evaluate(() => typeof P !== 'undefined' && P.length > 1000).catch(() => false)) break; await q.waitForTimeout(1000) }
+      await q.waitForTimeout(800);
+      const r = await q.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), o = {};
+        try { let i = 0; while (document.querySelector('.scrim') && i++ < 10) closeTop() } catch (_) {}
+        A.tab('me'); await w(300); o.tab = TK_BACK() && S.tab === 'home' && !document.querySelector('.scrim');
+        A.open(P.find(p => p.cc === 'KW').id); await w(400); o.page = TK_BACK() && !S.page && !document.querySelector('#pg');
+        o.ask = TK_BACK() && /Trekker/.test((document.querySelector('.scrim .modal') || {}).textContent || '') && !window.__exited;
+        o.cancel = TK_BACK() && !document.querySelector('.scrim') && !window.__exited;
+        return o });
+      check(r.tab, 'android back: from another tab goes back to home');
+      check(r.page, 'android back: closes the place page');
+      check(r.ask, 'android back: on the home screen asks «تبي تطلع من Trekker؟» (does not close the app)');
+      check(r.cancel, 'android back: pressing back again on that question just closes it');
+      check(!e.length, 'android back: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+      await c.close()
+    }
     // ---- admin ----
     const a = await b.newPage({viewport: {width: 1280, height: 800}});
     const aerr = []; a.on('pageerror', e => aerr.push(e.message));
