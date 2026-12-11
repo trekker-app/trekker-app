@@ -249,6 +249,36 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(!e.length, 'reviewer login: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
     }
+    // ---- no mixed languages (2026-12-11, Ahmed «تبي تفشلني»): English app showed «عشان نطلع لك Places القريبة منك فعلًا. Now…» and «لاحقًا» ----
+    // Strings added without an English entry are translated word by word. Code-only, fixed sample: English mode must show no Arabic on the
+    // main screens, the location sheet (all 3 cases), the «قريب منك» note, tabs, a place page and sign-in; Arabic mode must not show half-English text.
+    {
+      const seen = async (q, ar) => q.evaluate(ar => { const out = new Set(), AR = /[؀-ۿ]/, OKEN = /^(Trekker|GPS|Google|Maps|gotrekker\.app|STAGING|km|Wi-Fi|WhatsApp|KWD)$/;
+        const vis = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+        const bad = t => ar ? AR.test(t) && (t.match(/[A-Za-z][A-Za-z.\-]+/g) || []).some(w => !OKEN.test(w)) : AR.test(t);
+        const scope = ar ? document.querySelectorAll('.localert,.nearnote,.scrim .stack,nav,.tabbar') : [document.body];
+        scope.forEach(r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const p = n.parentElement, t = n.nodeValue.trim();
+          if (t && p && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) && !p.closest('[data-noi18n]') && vis(p) && bad(t)) out.add(t.slice(0, 90)) } });
+        if (!ar) document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(a => { const v = e.getAttribute(a); if (v && AR.test(v) && vis(e)) out.add('@' + a + ' ' + v.slice(0, 60)) }));
+        return [...out] }, ar);
+      for (const L of ['en', 'ar']) {
+        const c = await b.newContext({viewport: {width: 390, height: 844}, locale: L === 'en' ? 'en-GB' : 'ar-KW'}), q = await c.newPage(), e = []; q.on('pageerror', x => e.push(x.message));
+        await q.addInitScript(([l, v]) => { try { if (!sessionStorage.getItem('sd')) { sessionStorage.setItem('sd', '1'); localStorage.setItem('tk-lang', l); localStorage.setItem('trekker', v) } } catch (_) {} }, [L, JSON.stringify({introDone: true, locSet: 1, locOK: true, home: 'KW', cur: 'KW', dialect: 'KW'})]);
+        await mock(q); await q.goto(base + 'index.html');
+        for (let i = 0; i < 40; i++) { if (await q.evaluate(() => typeof P !== 'undefined' && P.length > 1000).catch(() => false)) break; await q.waitForTimeout(1000) }
+        await q.waitForTimeout(800);
+        const steps = [['location sheet (off)', "S.locOK=false;S.gll=null;S.geoBusy=0;S.tab='home';S.scope='near';S.view=null;render(1);LOC_ALERT=0;locAlert(1)"],
+          ['location sheet (blocked)', "S.locOK=true;S.geoErr=1;S.gll=null;render(1);LOC_ALERT=0;locAlert(1)"], ['location sheet (no fix)', "S.geoErr=2;render(1);LOC_ALERT=0;locAlert(1)"],
+          ['near note (finding)', 'S.geoBusy=1;render(1)'], ['map', "S.geoBusy=0;A.tab('map')"], ['outing', "A.tab('trip')"], ['account', "A.tab('me')"], ['home', "A.tab('home')"],
+          ['place page', 'A.open(P.find(p=>p.cc==="KW").id)'], ['sign-in', "A.signin('x')"]];
+        const found = {};
+        for (const [k, js] of steps) { await q.evaluate(() => { try { let i = 0; while (document.querySelector('.scrim') && i++ < 10) closeTop() } catch (_) {} }); await q.evaluate(js).catch(() => {}); await q.waitForTimeout(400);
+          for (const t of await seen(q, L === 'ar')) (found[t] = found[t] || k) }
+        const list = Object.entries(found).map(([t, k]) => `«${t}» (${k})`);
+        check(!list.length, L === 'en' ? `languages: English app shows no Arabic${list.length ? ' → ' + list.slice(0, 6).join(' | ') : ''}` : `languages: Arabic location sheet/note/tabs show no half-English text${list.length ? ' → ' + list.slice(0, 6).join(' | ') : ''}`);
+        check(!e.length, `languages (${L}): no script errors` + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
+    }
     // ---- admin ----
     const a = await b.newPage({viewport: {width: 1280, height: 800}});
     const aerr = []; a.on('pageerror', e => aerr.push(e.message));
