@@ -177,7 +177,7 @@ GATE_NEW = r"""(function(){const sb=window.TK_SBC;if(!sb){if(!gateOk())gateShow(
     g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، سجّل الدخول بالبريد الإلكتروني وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز خاطئ، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
- gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
+ gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut({scope:'local'}).finally(()=>location.reload())};
  try{const om=sessionStorage.getItem('tk-outmsg');if(om){sessionStorage.removeItem('tk-outmsg');let _k=0;const _w=setInterval(()=>{const c=document.getElementById('gcard');if(++_k>50)clearInterval(_w);if(c&&c.querySelector('form')&&!c.querySelector('.goutm')){clearInterval(_w);const d=document.createElement('p');d.className='goutm';d.textContent=om;d.style.cssText='text-align:center;font-size:13.5px;background:#fff3cd;color:#7a5b00;border-radius:10px;padding:8px 10px;margin:0 0 10px';c.prepend(d)}},100)}}catch(e){}
  sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();"""

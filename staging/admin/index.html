@@ -76,27 +76,33 @@ window.__LZSRC="var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJ
   /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
   window.TK_LOGOUT = async (msg) => {
     if (_out) return; _out = true;
-    try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
-    /* the local sign-out can wait forever on a stuck auth call (Ahmed's phone, 2026-12-01), so it gets a time limit too; the keys below are removed anyway */
-    try { await Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(r => setTimeout(r, 1500))]) } catch (e) {}
-    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid').forEach(k => localStorage.removeItem(k)) } catch (e) {}
+    /* 2026-12-11 (Ahmed «ادش من جهازي الثالث يفتح و يطردني»): this used signOut() = scope "global", which ends the login on EVERY device,
+       so the device that was signing out (kicked, idle 20 min, «خروج») also threw out the device that had just signed in.
+       Sign out ONLY this device; the server ends just this login. The keys below are removed anyway (a stuck auth call can hang). */
+    try { await Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
+    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === IK || k === 'tk-sid' || k === 'tk-sids').forEach(k => localStorage.removeItem(k)) } catch (e) {}
     if (msg) try { sessionStorage.setItem('tk-outmsg', msg) } catch (e) {}
     location.reload();
   };
   const idleOut = () => TK_LOGOUT('سُجّل خروجك تلقائياً بعد 20 دقيقة دون استخدام');
   /* one admin at a time (Ahmed 2026-12-01): a new login signs every other device out */
   const SID = 'tk-sid', mySid = () => { try { return localStorage.getItem(SID) || '' } catch (e) { return '' } };
-  window.TK_CLAIM = async () => {
+  /* the login (Supabase session id) the device's claim belongs to: a claim left over from an older login on this device
+     (ended from another device while this one was closed) must not kick the fresh login out right after it opens (2026-12-11) */
+  const sessOf = s => { try { return JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).session_id || '' } catch (e) { return '' } };
+  const claimSess = () => { try { return localStorage.getItem('tk-sids') || '' } catch (e) { return '' } };
+  window.TK_CLAIM = async (sess) => {
     if (window.TK_STAGING) return;   /* the read-only staging admin never takes over the live admin's login */
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    try { localStorage.setItem(SID, id) } catch (e) {}
+    try { localStorage.setItem(SID, id); localStorage.setItem('tk-sids', sess || '') } catch (e) {}
     try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
     try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
   };
   const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحدهم إلى الأدمن من جهاز آخر، فسُجّل خروجك من هنا') };
   const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
-  if (!window.TK_STAGING) authReady.then(() => {
-    if (!mySid()) TK_CLAIM(); else loginCheck();
+  if (!window.TK_STAGING) authReady.then(s => {
+    const ss = sessOf(s);
+    if (!mySid() || !ss || claimSess() !== ss) TK_CLAIM(ss); else loginCheck();
     sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
     setInterval(loginCheck, 60000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loginCheck() });
@@ -2942,7 +2948,7 @@ function gateOut(){try{localStorage.removeItem('tk-auth');sessionStorage.removeI
     g.hidden=true;toast(gT('أهلاً أحمد، تم تسجيل الدخول'))}catch(x){if(x==='expired'||x==='timeout'){er.textContent=gT('انتهت جلسة الدخول، سجّل الدخول بالبريد الإلكتروني وكلمة المرور من جديد');setTimeout(gateOut,1800);return}er.textContent=gT('الرمز خاطئ، حاول مرة ثانية');i.value='';i.focus()}finally{b.disabled=false}};
   setTimeout(()=>i.focus(),50)}
  window.TK_MFA_GATE=mfaDraw;
- gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut().finally(()=>location.reload())};
+ gateOut=function(){if(window.TK_LOGOUT)TK_LOGOUT();else sb.auth.signOut({scope:'local'}).finally(()=>location.reload())};
  try{const om=sessionStorage.getItem('tk-outmsg');if(om){sessionStorage.removeItem('tk-outmsg');let _k=0;const _w=setInterval(()=>{const c=document.getElementById('gcard');if(++_k>50)clearInterval(_w);if(c&&c.querySelector('form')&&!c.querySelector('.goutm')){clearInterval(_w);const d=document.createElement('p');d.className='goutm';d.textContent=om;d.style.cssText='text-align:center;font-size:13.5px;background:#fff3cd;color:#7a5b00;border-radius:10px;padding:8px 10px;margin:0 0 10px';c.prepend(d)}},100)}}catch(e){}
  sb.auth.getSession().then(async({data})=>{if(!data||!data.session)gateShow();else if(window.TK_RECOVERY)setTimeout(()=>window.TK_CHPW&&TK_CHPW(true),300);else if(!(await TK_AAL_OK()))mfaDraw()});
 })();

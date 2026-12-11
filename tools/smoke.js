@@ -97,6 +97,38 @@ async function adminSpeed(b, base) {
   check(!e.length, 'admin speed: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
   await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
 }
+// ---- one admin login at a time (2026-12-11, Ahmed «ادش من جهازي الثالث يفتح و يطردني») ----
+// Old bugs: (1) signing a device out used Supabase signOut() = scope "global", which also ended the login that had just been made on
+// another device; (2) a claim left on a device from an older login kicked the fresh login out right after it opened.
+async function adminOneLogin(b, base) {
+  FX = FX || JSON.parse(require('zlib').gunzipSync(fs.readFileSync(SAMPLE)).toString('utf8'));
+  const ref = new URL(SB.url).host.split('.')[0], now = Math.floor(Date.now() / 1000), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const sess = {access_token: b64({alg: 'HS256'}) + '.' + b64({sub: 'u1', aal: 'aal1', exp: now + 86400, role: 'authenticated', session_id: 'new-login'}) + '.x', refresh_token: 'r', expires_in: 86400, expires_at: now + 86400, token_type: 'bearer', user: {id: 'u1', email: 'a@x', aud: 'authenticated', factors: []}};
+  let cur = {sid: 'other-device', ts: Date.now() - 3600e3};   /* the server's st/login row */
+  const c = await b.newContext({viewport: {width: 1280, height: 800}}), q = await c.newPage(), e = [], outs = [], claims = []; q.on('pageerror', x => e.push(x.message));
+  /* this device still holds the claim of an OLDER login (old-login); another device claimed since (sid "other-device") */
+  await q.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem('seed')) { sessionStorage.setItem('seed', '1'); localStorage.setItem(k, v); localStorage.setItem('tk-sid', 'old-claim'); localStorage.setItem('tk-sids', 'old-login') } } catch (_) {} }, ['sb-' + ref + '-auth-token', JSON.stringify(sess)]);
+  await q.route(SB.url + '/**', route => {
+    const r = route.request(), u = new URL(r.url()), s = u.searchParams, j = x => route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(x)});
+    if (u.pathname.endsWith('/logout')) { outs.push(s.get('scope') || 'global'); return route.fulfill({status: 204, body: ''}) }
+    if (u.pathname.startsWith('/auth/')) return j(u.pathname.endsWith('/user') ? sess.user : {});
+    if (r.method() !== 'GET' && r.method() !== 'HEAD') { if (u.pathname.endsWith('/docs') && /st\/login/.test(r.postData() || '')) { claims.push(1); try { const d = JSON.parse(r.postData()); cur = (Array.isArray(d) ? d[0] : d).data } catch (_) {} } return route.fulfill({status: 201, contentType: 'application/json', body: '[]'}) }
+    if (u.pathname.endsWith('/docs') && s.get('path') === 'eq.st/login') return j([{data: cur}]);
+    if (u.pathname.endsWith('/places')) { const off = +s.get('offset') || 0, lim = +s.get('limit') || 1000; return j(s.get('updated_at') ? [] : FX.places.slice(off, off + lim)) }
+    if (u.pathname.endsWith('/docs') && s.get('path') === 'eq.pub/app') return j([{path: 'pub/app', data: FX.pub, updated_at: FX.pubu}]);
+    return j([]);
+  });
+  await q.goto(new URL(base).origin + '/_x/admin/index.html');
+  let r = {};
+  for (let i = 0; i < 40; i++) { await q.waitForTimeout(1000); r = await q.evaluate(() => ({sid: localStorage.getItem('tk-sid'), sids: localStorage.getItem('tk-sids'), gate: !!(document.getElementById('gate') && !document.getElementById('gate').hidden), out: sessionStorage.getItem('tk-outmsg')})).catch(() => ({})); if (claims.length && i >= 4) break }
+  check(claims.length > 0 && r.sids === 'new-login' && r.sid && r.sid !== 'old-claim', 'admin one login: a fresh sign-in claims the admin even if this device kept an old claim (was: opened then kicked out)');
+  check(!r.gate && !outs.includes('local'), 'admin one login: the fresh sign-in is not signed out right after it opens');
+  /* signing this device out (kicked / idle / «خروج») must never end the login on the other devices */
+  outs.length = 0; await q.evaluate(() => { TK_LOGOUT() }).catch(() => {}); await q.waitForTimeout(3000);
+  check(outs.length > 0 && outs.every(x => x === 'local'), `admin one login: signing out ends only this device's login (scopes: ${outs.join(',') || 'none'}; "global" threw out the other devices)`);
+  check(!e.length, 'admin one login: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+  await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
+}
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg) };
 (async () => {
@@ -328,6 +360,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     check(await a.evaluate(() => { const g = document.getElementById('gate'); return !!g && !g.hidden && !!document.querySelector('#gem,#gpw') }), 'admin: login screen shows');
     check(!aerr.length, 'admin: no script errors' + (aerr.length ? ' → ' + aerr.slice(0, 3).join(' | ') : ''));
     await adminSpeed(b, base);
+    await adminOneLogin(b, base);
   } finally { await b.close(); srv.close() }
   console.log(fails.length ? `\n${fails.length} check(s) failed` : '\nall checks passed');
   process.exit(fails.length ? 1 : 0);
