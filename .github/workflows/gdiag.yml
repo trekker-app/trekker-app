@@ -11,5 +11,5 @@ jobs:
       - env: {SB_KEY: '${{ secrets.SUPABASE_SECRET_KEY }}'}
         run: |
           U=$(python3 -c "import json;print(json.load(open('tools/sb-config.json'))['url'])")
-          echo "== google photo reports"; curl -s "$U/rest/v1/events?select=at,pid,dev&pid=like.gd%7C*&order=at.desc&limit=40" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" | python3 -c "import json,sys;[print(r['at'][:19],r['dev'][:14],r['pid']) for r in json.load(sys.stdin)]"
-          echo "== last events"; curl -s "$U/rest/v1/events?select=at,ev,pid,dev,lang&order=at.desc&limit=25" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" | python3 -c "import json,sys;[print(r['at'][:19],r['ev'],r['dev'][:14],r['lang'],r['pid'][:60]) for r in json.load(sys.stdin)]"
+          echo "== google photo reports"; curl -s "$U/rest/v1/events?select=at,pid,dev&pid=like.gd%7C*&order=at.desc&limit=40" -H "apikey: $SB_KEY" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(r['at'][:19],r['dev'][:14],r['pid']) for r in d] if isinstance(d,list) else print(d)"
+          echo "== last events"; curl -s "$U/rest/v1/events?select=at,ev,pid,dev,lang&order=at.desc&limit=25" -H "apikey: $SB_KEY" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(r['at'][:19],r['ev'],r['dev'][:14],r['lang'],r['pid'][:60]) for r in d] if isinstance(d,list) else print(d)"
