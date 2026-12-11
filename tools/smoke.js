@@ -219,6 +219,24 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(!r.km, 'near me: without GPS no distances are shown as if from the user');
         check(!e.length, 'near me (no GPS): no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
+      // search box keeps spaces (2026-12-11, Ahmed «بالبحث مو قادر احط مسافه»: the box was redrawn with the trimmed text)
+      { const {c, q, e} = await nearPage(QURAIN);
+        await q.evaluate(() => { S.tab = 'home'; S.q = ''; S.view = null; render(1) });
+        const inp = await q.$('#q');
+        if (!inp) check(false, 'search: home search box found');
+        else { await inp.click(); await q.keyboard.type('souq '); await q.waitForTimeout(300); await q.keyboard.type('al'); await q.waitForTimeout(300);
+          const v = await q.evaluate(() => (document.querySelector('#q') || {}).value);
+          check(v === 'souq al', `search: a space can be typed in the search box (got «${v}»)`) }
+        // Google photo credit on the big cards must not cover the heart / category pills (2026-12-11 «وقوقل ليش جذي طالع»)
+        const ov = await q.evaluate(() => { let cd = document.querySelector('.hero button.card');
+          if (!cd) { const h = document.createElement('div'); h.className = 'hero pad'; h.innerHTML = '<button class="card"><span class="glass chipw">معالم</span><span class="glass heart"></span><div class="ct"><b>فيلا شمس</b><small>جديد</small></div></button>'; (document.querySelector('.pad') || document.body).after(h); cd = h.querySelector('button.card'); cd.scrollIntoView() }
+          const g = document.createElement('span'); g.className = 'gcr gcrc'; g.dir = 'ltr'; g.textContent = 'anwar almotairi · Google'; cd.appendChild(g);
+          const r = g.getBoundingClientRect(), hit = [...cd.querySelectorAll('.chipw,.heart,.ct b')].filter(x => x !== g && !x.contains(g)).some(x => { const o = x.getBoundingClientRect(); return o.width && r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top });
+          return hit ? 'overlap' : 'ok' });
+        await q.screenshot({path: '/tmp/smoke-gcr.png'}).catch(() => {});
+        check(ov !== 'overlap', `cards: Google photo credit does not cover the heart/category pills (${ov})`);
+        check(!e.length, 'search: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
+        await c.close() }
     }
     // ---- real sign-in + «حذف الحساب» (2026-12-10, Google Play launch): code-only, Supabase Auth answered by fakes, never live ----
     {
