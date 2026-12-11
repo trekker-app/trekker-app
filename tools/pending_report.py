@@ -17,6 +17,9 @@ rows = get('review_rows?select=k,id,v,del&k=in.(imp,ok,no)&order=k,id')
 done = set()
 for r in rows:
     if r['k'] in ('ok', 'no') and not r.get('del'): done.add(r['id'].replace('rv_', '', 1))
+from collections import Counter
+print('KINDS', Counter((r['k'], bool(r.get('del'))) for r in rows))
+print('IMPFILES', Counter((r.get('v') or {}).get('imp') for r in rows if r['k']=='imp' and not r.get('del')).most_common(40))
 out = []
 for r in rows:
     if r['k'] != 'imp' or r.get('del'): continue
