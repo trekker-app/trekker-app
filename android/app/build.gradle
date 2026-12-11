@@ -4,7 +4,7 @@ android {
     compileSdk 36
     defaultConfig {
         applicationId 'app.gotrekker.trekker'
-        minSdk 23
+        minSdk 24
         targetSdk 36  // Google Play: new apps must target API 36 (Android 16) since 31 Aug 2026
         def bn = System.getenv('BUILD_NUMBER') ?: '1'
         versionCode Integer.parseInt(bn)
