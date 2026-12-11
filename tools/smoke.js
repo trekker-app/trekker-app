@@ -271,6 +271,11 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
           ['location sheet (blocked)', "S.locOK=true;S.geoErr=1;S.gll=null;render(1);LOC_ALERT=0;locAlert(1)"], ['location sheet (no fix)', "S.geoErr=2;render(1);LOC_ALERT=0;locAlert(1)"],
           ['near note (finding)', 'S.geoBusy=1;render(1)'], ['map', "S.geoBusy=0;A.tab('map')"], ['outing', "A.tab('trip')"], ['account', "A.tab('me')"], ['home', "A.tab('home')"],
           ['place page', 'A.open(P.find(p=>p.cc==="KW").id)'], ['sign-in', "A.signin('x')"]];
+        /* 2026-12-11 Ahmed «ليش كأن في مربع عند الحواف»: the country/city picker list is see-through, so it must not carry the glass blur (it drew a square box) */
+        if (L === 'en') { await q.evaluate(() => { try { A.locStep() } catch (_) {} }); await q.waitForTimeout(500);
+          const bf = await q.evaluate(() => { const l = document.querySelector('.list.lpl'); if (!l) return 'no list'; const c = getComputedStyle(l); return (c.backdropFilter || c.webkitBackdropFilter || 'none') });
+          check(bf === 'none', `country picker: list has no square glass box behind it (backdrop-filter ${bf})`);
+          await q.evaluate(() => { try { let i = 0; while (document.querySelector('.scrim') && i++ < 10) closeTop() } catch (_) {} }) }
         const found = {};
         for (const [k, js] of steps) { await q.evaluate(() => { try { let i = 0; while (document.querySelector('.scrim') && i++ < 10) closeTop() } catch (_) {} }); await q.evaluate(js).catch(() => {}); await q.waitForTimeout(400);
           for (const t of await seen(q, L === 'ar')) (found[t] = found[t] || k) }
