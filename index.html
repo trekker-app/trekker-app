@@ -1258,9 +1258,9 @@ const GM_DARK=[{elementType:'geometry',stylers:[{color:'#242f3e'}]},{elementType
 (function(){const ce=console.error;console.error=function(...a){try{if(!window.TK_GM_FAIL&&/Google Maps JavaScript API error: (Billing|ApiNotActivated|RefererNotAllowed|InvalidKey|ApiTargetBlocked)/.test(String(a[0])))setTimeout(window.gm_authFailure,0)}catch(e){}return ce.apply(this,a)}})();
 window.gm_authFailure=function(){gErr('auth/key refused');window.TK_GM_FAIL=1;try{if(GMdiv)GMdiv.remove()}catch(e){}GM=null;if(S.tab==='map')render(1)};
 function gmLoad(){if(window.google&&google.maps&&google.maps.Map)return Promise.resolve();if(GMload)return GMload;
- GMload=new Promise((res,rej)=>{window.__tkgm=()=>res();const sc=document.createElement('script');
+ GMload=new Promise((res,rej)=>{window.__tkgm=()=>{GD.cb=1;res()};const _to=setTimeout(()=>{if(!GD.cb){GMload=null;gErr('maps load timeout'+(GD.sl?' (script ran, no callback)':' (script not loaded)'));rej(new Error('maps timeout'))}},20000);const sc=document.createElement('script');sc.onload=()=>{GD.sl=1};
   sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(TK_GM_KEY)+'&callback=__tkgm&loading=async&v=weekly&language='+((window.I18N&&I18N.lang)||'ar');
-  sc.async=true;sc.onerror=()=>{GMload=null;gErr('maps script failed to load');rej()};document.head.appendChild(sc)});return GMload}
+  sc.async=true;sc.onerror=()=>{GMload=null;GD.sl=-1;gErr('maps script failed to load');rej()};document.head.appendChild(sc)});return GMload}
 function gmMark(ll,html,z,onclick){const O=class extends google.maps.OverlayView{
   onAdd(){const d=this.d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;z-index:'+z;d.innerHTML=html;
    if(onclick){d.style.cursor='pointer';d.addEventListener('click',e=>{e.stopPropagation();onclick()});google.maps.OverlayView.preventMapHitsAndGesturesFrom(d)}
@@ -1980,18 +1980,18 @@ window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.er
    Supabase "events" (ev open, pid "gd|…", no personal data); read with workflow «Google photos check» (gdiag.yml). Remove after the fix. */
 window.TK_APKV=window.TK_APKV||0;
 function gRep(why){try{const sb=window.TK_SB;if(!sb||!REAL||window.TK_STAGING||/^(127\.|localhost)/.test(location.hostname))return;const t=Date.now(),k='tk-gdr-'+why;if(t-(+localStorage.getItem(k)||0)<18e5)return;localStorage.setItem(k,t);
- let q={};try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){}const c=S.promoCfg||{};
- const pid=('gd|'+why+'|v'+window.TK_APKV+'|'+(location.host||'-').slice(0,12)+'|on'+(+gphOn())+'|f'+(+!!window.TK_GM_FAIL)+'|c'+String(c.gphoto)[0]+'|m'+(+!!(window.google&&google.maps))+'|ok'+GD.ok+'|g'+Object.keys(GPC).length+'|n'+(q.d===GDAY()?q.n:0)+'|'+(GD.err[0]||'')).slice(0,80);
+ let q={};try{q=JSON.parse(localStorage.getItem('tk-gq2')||'{}')}catch(e){}const c=S.promoCfg||{};
+ const pid=('gd|'+why+'|v'+window.TK_APKV+'|'+(location.host||'-').slice(0,12)+'|on'+(+gphOn())+'|f'+(+!!window.TK_GM_FAIL)+'|c'+String(c.gphoto)[0]+'|m'+(+!!(window.google&&google.maps))+'s'+(GD.sl||0)+'b'+(GD.cb||0)+'|ok'+GD.ok+'|g'+Object.keys(GPC).length+'|n'+(q.d===GDAY()?q.n:0)+'|'+(GD.err[0]||'')).slice(0,80);
  let dev='';try{dev=localStorage.getItem('tk-dev')||''}catch(e){}
  fetch(sb.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:sb.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify([{ev:'open',pid,dev:('gd'+dev).slice(0,40),lang:'gd'}])}).catch(()=>{})}catch(e){}}
-setTimeout(()=>gRep('t40'),40000);
-let _gdT=[];function gDiag(){const t=Date.now();_gdT=_gdT.filter(x=>t-x<3000);_gdT.push(t);if(_gdT.length<5)return;_gdT=[];let q={};try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){}const c=S.promoCfg||{};
+setTimeout(()=>gRep('t40'),40000);setTimeout(()=>gRep('t120'),120000);
+let _gdT=[];function gDiag(){const t=Date.now();_gdT=_gdT.filter(x=>t-x<3000);_gdT.push(t);if(_gdT.length<5)return;_gdT=[];let q={};try{q=JSON.parse(localStorage.getItem('tk-gq2')||'{}')}catch(e){}const c=S.promoCfg||{};
  const L=['on '+gphOn(),'REAL '+REAL,'key '+!!window.TK_GM_KEY,'fail '+!!window.TK_GM_FAIL,'cfg '+String(c.gphoto),'maps '+!!(window.google&&google.maps),'today '+(q.d===GDAY()?q.n:0)+'/'+GCAP,'ok '+GD.ok+' · busy/none '+Object.values(GPC).filter(v=>!Array.isArray(v)||!v.length).length,'url '+location.origin,'ua '+navigator.userAgent.replace(/[^ -~]/g,'').slice(-60),'err '+(GD.err.slice(-3).join(' | ')||'none')];
  try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 12px 90px 12px;z-index:99999;background:#111;color:#fff;font:12px/1.5 monospace;padding:12px;border-radius:12px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all';d.textContent=L.join('\n');d.onclick=()=>d.remove();document.body.appendChild(d)}catch(e){}}
 const GCAP=150,GDAY=()=>new Date().toISOString().slice(0,10);
 function gphOn(){const c=S.promoCfg||{};return !!(REAL&&window.TK_GM_KEY&&!window.TK_GM_FAIL&&(c.gphoto!==false||window.TK_STAGING))} /* 2026-12-11 Ahmed «شغل صور قوقل»: on by default; admin switch off (gphoto:false) still stops it */
 function gphNeed(p){const oi=p._gb?p._gi:p.img;return !(oi&&!/^ph_/.test(oi)&&IMG[oi])&&!p.imgUrl}
-function gBudget(){let q;try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){q={}}if(q.d!==GDAY())q={d:GDAY(),n:0};if(q.n>=GCAP)return false;q.n++;try{localStorage.setItem('tk-gq',JSON.stringify(q))}catch(e){}return true}
+function gBudget(){if(GD.err.length>=5)return false;let q;try{q=JSON.parse(localStorage.getItem('tk-gq2')||'{}')}catch(e){q={}}if(q.d!==GDAY())q={d:GDAY(),n:0};if(q.n>=GCAP)return false;q.n++;try{localStorage.setItem('tk-gq2',JSON.stringify(q))}catch(e){}return true}
 function gIdC(id,v){let o;try{o=JSON.parse(localStorage.getItem('tk-gid')||'{}')}catch(e){o={}}if(v===undefined)return o[id];o[id]=v;try{localStorage.setItem('tk-gid',JSON.stringify(o))}catch(e){}}
 const GSTOP=new Set(['the','of','and','a','al','el','de','la','le','du','des','di','da','cafe','coffee','restaurant','restaurants','market','souq','souk','bazaar','museum','park','beach','mosque','the','at','in','و','ال']);
 const gTok=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’`]/g,'').replace(/^ال|\sال/g,' ').replace(/[^a-z0-9؀-ۿ]+/g,' ').trim().split(' ').filter(w=>w&&!GSTOP.has(w));
