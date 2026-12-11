@@ -126,7 +126,7 @@ h1,h2,.h{font-family:var(--f-head);margin:0}
 .sadsl{display:flex;gap:10px;align-items:center}.sadsl .tm{flex:none;width:46px;font-size:12px;font-weight:700;color:var(--mute)}
 .sadsl .c{flex:1;display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--glb,rgba(0,0,0,.08));background:var(--glh,rgba(255,255,255,.9));text-align:start;color:var(--fg);cursor:pointer;min-width:0}
 .sadsl .th{flex:none;width:60px;height:60px;border-radius:12px;background:center/cover}
-.gcr{position:absolute;inset-inline:0;bottom:0;z-index:2;font:500 7px/1.6 var(--f-latin,sans-serif);color:#fff;background:rgba(0,0,0,.5);padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 12px 12px;text-align:center;pointer-events:none}/* 2026-12-11 (Ahmed «وقوقل ليش جذي طالع»): on cards the credit sat on top of the heart and category pills → under them */.gcr.gcrc{inset:58px auto auto 10px;max-width:calc(100% - 20px);font-size:9px;border-radius:6px;padding:1px 6px;background:rgba(0,0,0,.4)}
+.gcr{position:absolute;inset-inline:0;bottom:0;z-index:2;font:500 7px/1.6 var(--f-latin,sans-serif);color:#fff;background:rgba(0,0,0,.5);padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 12px 12px;text-align:center;pointer-events:none}/* 2026-12-11 (Ahmed «وقوقل ليش جذي طالع»): on cards the credit sat on top of the heart and category pills → under them */.gcr.gcrc{inset:auto 0 0 0;max-width:none;font-size:6px;line-height:1.5;border-radius:0;padding:0 8px;background:rgba(0,0,0,.35);opacity:.85}/* 2026-12-11 (Ahmed «ليش نزلت اسم المصور بنص الصورة» + «صغره اصغر شي»): a tiny strip on the bottom edge of the card */
 .sadsl .t{min-width:0}.sadsl b{display:block;font-size:14.5px}.sadsl small{display:block;color:var(--mute);font-size:12px;line-height:1.5}
 .sadmv{margin:3px 0 3px 0;padding-inline-start:56px;font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 .sadmv:before{content:'';width:2px;height:16px;background:repeating-linear-gradient(rgba(148,163,184,.6) 0 3px,transparent 3px 6px)}
@@ -909,7 +909,7 @@ function home(){
   const V=S.view||{cc:S.cur};
   let list=P.filter(p=>S.scope==='near'?(p.cc===V.cc&&(!V.reg||regOf(p)===V.reg)&&(!V.city||p.city===V.city||p.cityEn===V.city)):p.cc!==V.cc);
   if(S.cat==='trend')list=list.filter(isTr);else if(S.cat!=='all')list=list.filter(p=>p.cat===S.cat);
-  if(S.q){const qq=S.q.toLowerCase();list=P.filter(p=>[p.n,p.en,p.city,p.cityEn,(C[p.cc]||{}).n,p.cc,CN[p.cat]].join(' ').toLowerCase().includes(qq))} /* unknown country codes broke search (Ahmed 2026-12-01); English names too */
+  if(S.q){const qq=S.q.toLowerCase();/* search text built once per place, not on every search (2026-12-11 speed) */const sk=p=>{const k=p.n+'|'+p.en+'|'+p.city+'|'+p.cat;if(p._skk!==k){p._skk=k;p._sk=[p.n,p.en,p.city,p.cityEn,(C[p.cc]||{}).n,p.cc,CN[p.cat]].join(' ').toLowerCase()}return p._sk};list=P.filter(p=>sk(p).includes(qq))} /* unknown country codes broke search (Ahmed 2026-12-01); English names too */
   /* 2026-12-09 (Ahmed «شلون قريب مني أفنتورا وانا بالعاصمة؟ … على الدول كلهم»): «قريب منك» was only "same country" in list order.
      Now, in every country, places are sorted by real distance from the phone's GPS (or the chosen city / the capital when there is no GPS),
      the distance shows on each row, and «رايج هالأسبوع» picks trending places within NEAR_KM first, then the nearest ones. */
@@ -2056,7 +2056,10 @@ const A={
  tab(t){if(t==='home'){if(S.tab==='home')S.view=null;S.q=''}/* Home always goes back to the main home (Ahmed 2026-12-01) */S.tab=t;S.sel=null;this.closePage();render();$('#scr').scrollTop=0},
  scope(s){S.scope=s;S.cat='all';S.more=0;render(1)},
  cat(c){S.cat=c;S.more=0;render(1)},
- search(v){/* 2026-12-11 (Ahmed «مو قادر احط مسافه»): keep what was typed (spaces too) in the box; trim only for matching */S.qv=v;S.q=v.trim();const pos=$('#q').selectionStart;render(1);const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},
+ search(v){/* 2026-12-11 (Ahmed «مو قادر احط مسافه»): keep what was typed (spaces too) in the box; trim only for matching.
+   2026-12-11 later (Ahmed «البحث ثقيل والموقع يعلق» + «اثبت المسح ما يمسح»): the whole page was redrawn on every key, which froze the phone and
+   replaced the box under the finger (holding ⌫ stopped after one letter). Now the page is redrawn once, 300 ms after the last key. */
+ S.qv=v;S.q=v.trim();clearTimeout(this._sT);this._sT=setTimeout(()=>{const o=$('#q');if(o&&o.value!==S.qv)return;const pos=o?o.selectionStart:null;render(1);const q=$('#q');if(q&&o&&document.activeElement!==q){q.focus();if(pos!=null)q.setSelectionRange(pos,pos)}},300)},
  mcat(c){S.mcat=c;S.sel=null;render()},
  pin(id){S.sel=id;render()},
  onMap(id){const p=pl(id);if(!p||!p.ll)return;this.closePage();S.tab='map';S.mcat=null;S.sel=id;S.mv={c:[p.ll[0],p.ll[1]],z:15};render()},

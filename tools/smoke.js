@@ -224,17 +224,28 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         await q.evaluate(() => { S.tab = 'home'; S.q = ''; S.view = null; render(1) });
         const inp = await q.$('#q');
         if (!inp) check(false, 'search: home search box found');
-        else { await inp.click(); await q.keyboard.type('souq '); await q.waitForTimeout(300); await q.keyboard.type('al'); await q.waitForTimeout(300);
+        else { await q.evaluate(() => { window.__rn = 0; const r0 = render; render = function () { window.__rn++; return r0.apply(this, arguments) } });
+          await inp.click(); await q.keyboard.type('souq '); await q.waitForTimeout(400); await q.keyboard.type('al'); await q.waitForTimeout(400);
+          const rn = await q.evaluate(() => window.__rn);
+          check(rn <= 3, `search: typing does not redraw the page on every key (redraws for 7 keys: ${rn}; was 7 → phone froze)`);
           const v = await q.evaluate(() => (document.querySelector('#q') || {}).value);
-          check(v === 'souq al', `search: a space can be typed in the search box (got «${v}»)`) }
+          check(v === 'souq al', `search: a space can be typed in the search box (got «${v}»)`);
+          // holding ⌫ (key repeat every ~35 ms): the box must stay the same element and lose a letter per repeat (2026-12-11 «اثبت المسح ما يمسح»)
+          await q.waitForTimeout(500); await q.evaluate(() => { document.querySelector('#q').__keep = 1 });
+          for (let i = 0; i < 4; i++) { await q.keyboard.press('Backspace'); await q.waitForTimeout(35) }
+          const hb = await q.evaluate(() => { const e = document.querySelector('#q'); return {same: !!e.__keep, v: e.value} });
+          check(hb.same && hb.v === 'sou', `search: holding delete keeps deleting in the same box (got «${hb.v}», same box: ${hb.same})`);
+          await q.waitForTimeout(500);
+          const af = await q.evaluate(() => ({f: document.activeElement && document.activeElement.id, v: document.querySelector('#q').value, q: S.q}));
+          check(af.f === 'q' && af.v === 'sou' && af.q === 'sou', 'search: after a pause the results update and the box keeps focus and text') }
         // Google photo credit on the big cards must not cover the heart / category pills (2026-12-11 «وقوقل ليش جذي طالع»)
         const ov = await q.evaluate(() => { let cd = document.querySelector('.hero button.card');
           if (!cd) { const h = document.createElement('div'); h.className = 'hero pad'; h.innerHTML = '<button class="card"><span class="glass chipw">معالم</span><span class="glass heart"></span><div class="ct"><b>فيلا شمس</b><small>جديد</small></div></button>'; (document.querySelector('.pad') || document.body).after(h); cd = h.querySelector('button.card'); cd.scrollIntoView() }
           const g = document.createElement('span'); g.className = 'gcr gcrc'; g.dir = 'ltr'; g.textContent = 'anwar almotairi · Google'; cd.appendChild(g);
-          const r = g.getBoundingClientRect(), hit = [...cd.querySelectorAll('.chipw,.heart,.ct b')].filter(x => x !== g && !x.contains(g)).some(x => { const o = x.getBoundingClientRect(); return o.width && r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top });
+          const r = g.getBoundingClientRect(), R = cd.getBoundingClientRect(); if (R.bottom - r.bottom > 2 || r.height > 12) return 'not a thin strip on the bottom edge'; const hit = [...cd.querySelectorAll('.chipw,.heart,.ct')].filter(x => x !== g && !x.contains(g)).some(x => { const o = x.getBoundingClientRect(); return o.width && r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top });
           return hit ? 'overlap' : 'ok' });
         await q.screenshot({path: '/tmp/smoke-gcr.png'}).catch(() => {});
-        check(ov !== 'overlap', `cards: Google photo credit does not cover the heart/category pills (${ov})`);
+        check(ov === 'ok', `cards: Google photo credit is a thin strip on the bottom edge, not over the photo, pills or name (${ov})`);
         check(!e.length, 'search: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
         await c.close() }
     }
