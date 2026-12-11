@@ -1975,7 +1975,16 @@ const gfp=ph=>{const x=(ph.authorAttributions&&ph.authorAttributions[0])||{};ret
    for this session (never stored); only Google place ids are cached on the phone (allowed). Daily cap per phone (GCAP).
    No admin pick → search Google by name + city and accept only when Google's name matches ours (gNmOk), else nothing. */
 /* 2026-12-11 on-device check (Google photos missing in the APK only): first error shows once as a toast; 5 quick taps on the list title («قريب منك») show the full state */
-window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.err.push(m);if(GD.err.length===1)try{toast('Google photos: '+m.replace(/[<>&]/g,''),'alert-triangle')}catch(e){}}
+window.GD={err:[],n:0,ok:0};function gErr(m){m=String(m||'?').slice(0,160);GD.err.push(m);if(GD.err.length===1){setTimeout(()=>gRep('err'),500)}if(GD.err.length===1)try{toast('Google photos: '+m.replace(/[<>&]/g,''),'alert-triangle')}catch(e){}}
+/* self-report (Ahmed's APK showed no photos and no tap box): 40 s after start and on the first error, one row per 30 min into
+   Supabase "events" (ev open, pid "gd|…", no personal data); read with workflow «Google photos check» (gdiag.yml). Remove after the fix. */
+window.TK_APKV=window.TK_APKV||0;
+function gRep(why){try{const sb=window.TK_SB;if(!sb||!REAL||window.TK_STAGING||/^(127\.|localhost)/.test(location.hostname))return;const t=Date.now(),k='tk-gdr-'+why;if(t-(+localStorage.getItem(k)||0)<18e5)return;localStorage.setItem(k,t);
+ let q={};try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){}const c=S.promoCfg||{};
+ const pid=('gd|'+why+'|v'+window.TK_APKV+'|'+(location.host||'-').slice(0,12)+'|on'+(+gphOn())+'|f'+(+!!window.TK_GM_FAIL)+'|c'+String(c.gphoto)[0]+'|m'+(+!!(window.google&&google.maps))+'|ok'+GD.ok+'|g'+Object.keys(GPC).length+'|n'+(q.d===GDAY()?q.n:0)+'|'+(GD.err[0]||'')).slice(0,80);
+ let dev='';try{dev=localStorage.getItem('tk-dev')||''}catch(e){}
+ fetch(sb.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:sb.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify([{ev:'open',pid,dev:('gd'+dev).slice(0,40),lang:'gd'}])}).catch(()=>{})}catch(e){}}
+setTimeout(()=>gRep('t40'),40000);
 let _gdT=[];function gDiag(){const t=Date.now();_gdT=_gdT.filter(x=>t-x<3000);_gdT.push(t);if(_gdT.length<5)return;_gdT=[];let q={};try{q=JSON.parse(localStorage.getItem('tk-gq')||'{}')}catch(e){}const c=S.promoCfg||{};
  const L=['on '+gphOn(),'REAL '+REAL,'key '+!!window.TK_GM_KEY,'fail '+!!window.TK_GM_FAIL,'cfg '+String(c.gphoto),'maps '+!!(window.google&&google.maps),'today '+(q.d===GDAY()?q.n:0)+'/'+GCAP,'ok '+GD.ok+' · busy/none '+Object.values(GPC).filter(v=>!Array.isArray(v)||!v.length).length,'url '+location.origin,'ua '+navigator.userAgent.replace(/[^ -~]/g,'').slice(-60),'err '+(GD.err.slice(-3).join(' | ')||'none')];
  try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 12px 90px 12px;z-index:99999;background:#111;color:#fff;font:12px/1.5 monospace;padding:12px;border-radius:12px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all';d.textContent=L.join('\n');d.onclick=()=>d.remove();document.body.appendChild(d)}catch(e){}}
