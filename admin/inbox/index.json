@@ -4875,6 +4875,20 @@
    "name": "2026-12-11.xlsx",
    "country": "Singapore",
    "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Qatar/2026-12-11-gulf.xlsx",
+   "path": "qatar-2026-12-11-fe2828f0.xlsx",
+   "name": "2026-12-11-gulf.xlsx",
+   "country": "Qatar",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "pf:South Korea/2026-12-11.xlsx",
+   "path": "south-korea-2026-12-11-5baea532.xlsx",
+   "name": "2026-12-11.xlsx",
+   "country": "South Korea",
+   "date": "2026-12-11"
   }
  ]
 }
