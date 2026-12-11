@@ -5067,6 +5067,20 @@
    "name": "2026-12-11.xlsx",
    "country": "Indonesia",
    "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Japan/2026-12-11-trends.xlsx",
+   "path": "japan-2026-12-11-a8aaccee.xlsx",
+   "name": "2026-12-11-trends.xlsx",
+   "country": "Japan",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Malaysia/2026-12-11.xlsx",
+   "path": "malaysia-2026-12-11-4e7ad960.xlsx",
+   "name": "2026-12-11.xlsx",
+   "country": "Malaysia",
+   "date": "2026-12-11"
   }
  ]
 }
