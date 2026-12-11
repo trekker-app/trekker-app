@@ -20,6 +20,9 @@ for r in rows:
 from collections import Counter
 print('KINDS', Counter((r['k'], bool(r.get('del'))) for r in rows))
 print('IMPFILES', Counter((r.get('v') or {}).get('imp') for r in rows if r['k']=='imp' and not r.get('del')).most_common(40))
+T=[r for r in rows if r['k']=='imp' and '2026-12-1' in str((r.get('v') or {}).get('imp'))]
+print('RECENT', Counter(((r.get('v') or {}).get('imp'), bool(r.get('del')), ((r.get('v') or {}).get('pid') in done)) for r in T))
+okids=[r['id'] for r in rows if r['k']=='ok'][:5]; print('OKIDS', okids, 'IMPIDS', [(r['id'],(r.get('v') or {}).get('pid')) for r in T[:5]])
 out = []
 for r in rows:
     if r['k'] != 'imp' or r.get('del'): continue
