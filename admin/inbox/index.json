@@ -4945,6 +4945,20 @@
    "name": "2026-12-11.xlsx",
    "country": "Montenegro",
    "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Oman/2026-12-11-gulf.xlsx",
+   "path": "oman-2026-12-11-50dcac0f.xlsx",
+   "name": "2026-12-11-gulf.xlsx",
+   "country": "Oman",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "pf:Portugal/2026-12-11.xlsx",
+   "path": "portugal-2026-12-11-b6ca427c.xlsx",
+   "name": "2026-12-11.xlsx",
+   "country": "Portugal",
+   "date": "2026-12-11"
   }
  ]
 }
