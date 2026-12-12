@@ -4,6 +4,21 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -25,6 +40,8 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.webkit.JavaScriptReplyProxy;
+import androidx.webkit.ScriptHandler;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
@@ -51,6 +68,19 @@ public class MainActivity extends Activity {
     private WebView web;
     private UpdateGate gate;
     private ValueCallback<Uri[]> fileCb;
+    private FrameLayout root;
+    private View lockView;
+    private boolean authing, pauseLock;
+    private long pausedAt, lastTouch = SystemClock.elapsedRealtime();
+    private ScriptHandler stateScript;
+    private Set<String> origins;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+
+    /* «Trust this device» (Ahmed 2026-12-12): after one full login (password + 2-step code) the admin opens with
+       fingerprint / face (or the phone's PIN) instead of signing out after 20 minutes of no use.
+       Locks: every start, after 1 minute away, after 20 minutes without a touch. Trust ends by itself after 30 days
+       (then the normal full login comes back), or from the admin menu. The login itself stays the Supabase one (aal2). */
+    static final long AWAY_LOCK = 60_000, IDLE_LOCK = 20 * 60_000, TRUST_DAYS_MS = 30L * 24 * 3600_000;
 
     static boolean isAppUrl(Uri u) {
         return u != null && "https".equals(u.getScheme()) && APP_HOSTS.contains(u.getHost());
@@ -63,7 +93,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         web = new WebView(this);
         // Android 15+ draws edge-to-edge: keep the page clear of the status bar, navigation bar and keyboard.
-        final FrameLayout root = new FrameLayout(this);
+        root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#0D172A"));
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         if (Build.VERSION.SDK_INT >= 30) {
@@ -90,7 +120,7 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " TrekkerAdminAndroid/" + BuildConfig.VERSION_CODE);
         CookieManager.getInstance().setAcceptCookie(true);
 
-        setupDownloads();
+        setupBridge();
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -137,49 +167,180 @@ public class MainActivity extends Activity {
         if (state != null) web.restoreState(state);
         else web.loadUrl(ADMIN_URL);
         gate = new UpdateGate(this);   // checked in onResume
+        if (trusted()) lock();
+        ui.postDelayed(idleTick, 30_000);
+    }
+
+    private SharedPreferences tp() { return getSharedPreferences("tk_trust", MODE_PRIVATE); }
+
+    private boolean bioReady() {
+        if (Build.VERSION.SDK_INT < 30) return false;
+        try {
+            BiometricManager m = getSystemService(BiometricManager.class);
+            return m != null && m.canAuthenticate(AUTH) == BiometricManager.BIOMETRIC_SUCCESS;
+        } catch (Throwable t) { return false; }
+    }
+    private static final int AUTH = Build.VERSION.SDK_INT >= 30
+            ? BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL : 0;
+
+    /** Trusted = turned on, not older than 30 days, and the phone still has a fingerprint / face / PIN. */
+    private boolean trusted() {
+        long at = tp().getLong("at", 0);
+        if (at == 0) return false;
+        if (System.currentTimeMillis() - at > TRUST_DAYS_MS || !bioReady()) { setTrust(false); return false; }
+        return true;
+    }
+
+    private void setTrust(boolean on) {
+        tp().edit().putLong("at", on ? System.currentTimeMillis() : 0).apply();
+        publishState();
+    }
+
+    /** The page reads window.TK_APK before its own scripts run (used for the 20-minute rule and the menu button). */
+    private void publishState() {
+        if (origins == null || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return;
+        long at = tp().getLong("at", 0);
+        boolean t = at != 0 && System.currentTimeMillis() - at <= TRUST_DAYS_MS && bioReady();
+        String js = "window.TK_APK={v:" + BuildConfig.VERSION_CODE + ",bio:" + bioReady() + ",trusted:" + t + "};";
+        try { if (stateScript != null) stateScript.remove(); } catch (Throwable ignored) { }
+        stateScript = WebViewCompat.addDocumentStartJavaScript(web, js, origins);
+    }
+
+    private interface Done { void run(boolean ok); }
+
+    private void askBio(String title, Done done) {
+        if (Build.VERSION.SDK_INT < 30 || !bioReady()) { done.run(false); return; }
+        authing = true;
+        BiometricPrompt p = new BiometricPrompt.Builder(this)
+                .setTitle(title)
+                .setSubtitle(ar() ? "بصمة الإصبع أو الوجه أو رمز الهاتف" : "Fingerprint, face or phone PIN")
+                .setAllowedAuthenticators(AUTH)
+                .build();
+        p.authenticate(new CancellationSignal(), getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
+            @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) { authing = false; done.run(true); }
+            @Override public void onAuthenticationError(int code, CharSequence msg) { authing = false; done.run(false); }
+        });
+    }
+
+    private void lock() {
+        pauseLock = false;
+        if (lockView != null) return;
+        int gold = Color.parseColor("#D4AF37");
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.parseColor("#0D172A"));
+        box.setClickable(true);   // nothing behind the lock can be touched
+        TextView logo = new TextView(this);
+        logo.setText("Trekker Admin"); logo.setTextColor(gold); logo.setTextSize(28);
+        logo.setTypeface(Typeface.DEFAULT_BOLD); logo.setGravity(Gravity.CENTER);
+        box.addView(logo);
+        TextView t = new TextView(this);
+        t.setText(ar() ? "اللوحة مقفلة" : "Admin is locked");
+        t.setTextColor(Color.parseColor("#B8B8C0")); t.setTextSize(16); t.setGravity(Gravity.CENTER);
+        t.setPadding(0, dp(12), 0, 0);
+        box.addView(t);
+        TextView b = new TextView(this);
+        b.setText(ar() ? "افتح بالبصمة" : "Unlock");
+        b.setTextColor(Color.parseColor("#0D172A")); b.setTextSize(17); b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER); b.setPadding(dp(40), dp(15), dp(40), dp(15));
+        GradientDrawable bg = new GradientDrawable(); bg.setColor(gold); bg.setCornerRadius(dp(28)); b.setBackground(bg);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(36); b.setLayoutParams(lp);
+        b.setOnClickListener(v -> unlock());
+        box.addView(b);
+        lockView = box;
+        root.addView(box, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+    }
+
+    private void unlock() {
+        if (authing) return;
+        if (!trusted()) { removeLock(); return; }   // trust ended: the page's own login rules take over
+        askBio(ar() ? "افتح لوحة Trekker" : "Unlock Trekker Admin", ok -> { if (ok) removeLock(); });
+    }
+
+    private void removeLock() {
+        if (lockView != null) { root.removeView(lockView); lockView = null; }
+        lastTouch = SystemClock.elapsedRealtime();
+    }
+
+    private int dp(float v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
+
+    private final Runnable idleTick = new Runnable() {
+        @Override public void run() {
+            if (lockView == null && !authing && trusted() && SystemClock.elapsedRealtime() - lastTouch > IDLE_LOCK) lock();
+            ui.postDelayed(this, 30_000);
+        }
+    };
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        lastTouch = SystemClock.elapsedRealtime();
+        return super.dispatchTouchEvent(e);
     }
 
     /**
-     * The admin saves Excel/CSV/JSON files through <a download href="blob:…">. A WebView cannot download blob: links,
-     * so a small script (only on our own https origins) reads the file and hands it to the app, which saves it to Downloads.
+     * Bridge to the page, only on our own https origins:
+     *  - the admin saves Excel/CSV/JSON through <a download href="blob:…">, which a WebView cannot download,
+     *    so a small script reads the file and hands it here, and it is saved to Downloads;
+     *  - «trust this device» on / off from the admin menu.
      */
-    private void setupDownloads() {
+    private void setupBridge() {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)
                 || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return;
-        Set<String> origins = new HashSet<>();
+        origins = new HashSet<>();
         for (String h : APP_HOSTS) origins.add("https://" + h);
-        WebViewCompat.addWebMessageListener(web, "TkAdminDL", origins, (view, msg, origin, main, reply) -> {
+        WebViewCompat.addWebMessageListener(web, "TkAdmin", origins, (view, msg, origin, main, reply) -> {
             if (!main) return;
             try {
                 JSONObject j = new JSONObject(msg.getData());
-                String name = j.optString("name", "trekker-admin-file");
-                String data = j.optString("data", "");
-                String mime = "application/octet-stream";
-                int comma = data.indexOf(',');
-                if (data.startsWith("data:") && comma > 0) {
-                    String head = data.substring(5, comma);
-                    int semi = head.indexOf(';');
-                    if (semi > 0) mime = head.substring(0, semi); else if (head.length() > 0) mime = head;
-                    data = data.substring(comma + 1);
-                }
-                final byte[] bytes = Base64.decode(data, Base64.DEFAULT);
-                final String fname = name.replaceAll("[\\\\/:*?\"<>|]", "_");
-                final String fmime = mime;
-                new Thread(() -> {
-                    boolean ok = save(fname, fmime, bytes);
-                    runOnUiThread(() -> Toast.makeText(this, ok
-                            ? (ar() ? "تم الحفظ في التنزيلات: " : "Saved to Downloads: ") + fname
-                            : (ar() ? "تعذّر حفظ الملف" : "Could not save the file"), Toast.LENGTH_LONG).show());
-                }).start();
+                String type = j.optString("t");
+                if ("file".equals(type)) saveFromPage(j);
+                else if ("trust".equals(type)) askBio(ar() ? "ثق بهذا الجهاز" : "Trust this device", ok -> {
+                    if (ok) setTrust(true);
+                    answer(reply, "trust", ok);
+                });
+                else if ("untrust".equals(type)) { setTrust(false); answer(reply, "untrust", true); }
             } catch (Exception ignored) { }
         });
         String js = "(function(){if(window.__tkDL)return;window.__tkDL=1;var oc=HTMLAnchorElement.prototype.click;"
                 + "HTMLAnchorElement.prototype.click=function(){var h=this.href||'';"
-                + "if(this.hasAttribute('download')&&h.indexOf('blob:')===0&&window.TkAdminDL){var n=this.getAttribute('download')||'file';"
+                + "if(this.hasAttribute('download')&&h.indexOf('blob:')===0&&window.TkAdmin){var n=this.getAttribute('download')||'file';"
                 + "fetch(h).then(function(r){return r.blob()}).then(function(b){var f=new FileReader();"
-                + "f.onload=function(){TkAdminDL.postMessage(JSON.stringify({name:n,data:f.result}))};f.readAsDataURL(b)});return}"
+                + "f.onload=function(){TkAdmin.postMessage(JSON.stringify({t:'file',name:n,data:f.result}))};f.readAsDataURL(b)});return}"
                 + "return oc.apply(this,arguments)}})();";
         WebViewCompat.addDocumentStartJavaScript(web, js, origins);
+        publishState();
+    }
+
+    private void answer(JavaScriptReplyProxy reply, String t, boolean ok) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("t", t); o.put("ok", ok); o.put("trusted", trusted()); o.put("bio", bioReady());
+            reply.postMessage(o.toString());
+        } catch (Exception ignored) { }
+    }
+
+    private void saveFromPage(JSONObject j) {
+        String name = j.optString("name", "trekker-admin-file");
+        String data = j.optString("data", "");
+        String mime = "application/octet-stream";
+        int comma = data.indexOf(',');
+        if (data.startsWith("data:") && comma > 0) {
+            String head = data.substring(5, comma);
+            int semi = head.indexOf(';');
+            if (semi > 0) mime = head.substring(0, semi); else if (head.length() > 0) mime = head;
+            data = data.substring(comma + 1);
+        }
+        final byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+        final String fname = name.replaceAll("[\\\\/:*?\"<>|]", "_");
+        final String fmime = mime;
+        new Thread(() -> {
+            boolean ok = save(fname, fmime, bytes);
+            runOnUiThread(() -> Toast.makeText(this, ok
+                    ? (ar() ? "تم الحفظ في التنزيلات: " : "Saved to Downloads: ") + fname
+                    : (ar() ? "تعذّر حفظ الملف" : "Could not save the file"), Toast.LENGTH_LONG).show());
+        }).start();
     }
 
     private boolean save(String name, String mime, byte[] bytes) {
@@ -230,12 +391,22 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (!gate.blocking()) gate.check();
+        if (authing) return;
+        boolean away = pausedAt > 0 && SystemClock.elapsedRealtime() - pausedAt > AWAY_LOCK;
+        pausedAt = 0;
+        if (!trusted()) { removeLock(); return; }
+        if (lockView == null) return;
+        if (pauseLock && !away) removeLock(); else ui.post(this::unlock);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         CookieManager.getInstance().flush();
+        if (authing) return;
+        pausedAt = SystemClock.elapsedRealtime();
+        // cover the admin so the recent-apps preview shows the lock, not the data
+        if (trusted() && lockView == null) { lock(); pauseLock = true; }
     }
 
     @Override
@@ -259,6 +430,7 @@ public class MainActivity extends Activity {
     // Back key: close an open window in the admin first, then the previous page, then put the app in the background.
     private void handleBack() {
         if (gate != null && gate.blocking()) { finish(); return; }
+        if (lockView != null) { moveTaskToBack(true); return; }
         web.evaluateJavascript("(function(){var m=document.getElementById('modal');if(m&&m.innerHTML.trim()&&window.closeM){closeM();return '1'}"
                 + "return '0'})()", v -> {
             if ("\"1\"".equals(v)) return;
