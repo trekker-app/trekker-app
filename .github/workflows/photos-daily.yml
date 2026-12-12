@@ -1,0 +1,33 @@
+name: Daily place photos
+# Every night (4:40 AM Kuwait) finds official Wikipedia/Wikimedia photos for live places that have no photo yet and adds sure
+# matches to admin/inbox/photos-wd.json → admin «بانتظار المراجعة» → «صور ويكيبيديا الرسمية» (Ahmed approves per country).
+# 2026-12-12: moved here from a Claude cloud session, where Wikipedia (429) and the Unsplash key (401) had silently stopped it
+# for a week. Turns red (GitHub emails) if Wikimedia fails, instead of stopping silently. Changes nothing in the app by itself.
+on:
+  schedule: [{cron: '40 1 * * *'}]
+  workflow_dispatch:
+    inputs:
+      max: {description: 'Most places to search', default: '4000'}
+permissions:
+  contents: write
+  pages: write
+concurrency: {group: photos-daily, cancel-in-progress: false}
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Find photos
+        id: find
+        run: python3 tools/photos/daily_wd.py --max "${{ github.event.inputs.max || '4000' }}"
+      - name: Save them for the admin
+        if: always() && steps.find.outcome != 'cancelled'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name "Trekker"; git config user.email "trekker-app@users.noreply.github.com"
+          git add admin/inbox/photos-wd.json tools/photos/wd-searched.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "Daily place photos: new Wikipedia photos for review"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*10)); done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "pages build request skipped"
