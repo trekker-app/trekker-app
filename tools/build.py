@@ -647,6 +647,11 @@ admin = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="ut
 INB = "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'')+'/inbox/';"
 assert admin.count(INB) == 1, 'inboxBase changed'
 admin = admin.replace(INB, "const inboxBase=()=>location.pathname.replace(/\\/(index\\.html)?$/,'').replace('/staging/admin','/admin')+'/inbox/';")
+# 2026-12-12 security (Ahmed: security first): the admin page is public before login, so the old built-in review rows
+# must not name the social accounts a place came from (the real review list loads from the server after login)
+_m = re.search(r'\n review:\[\{.*', admin)
+if _m:
+    admin = admin[:_m.start()] + re.sub(r'"src": "[^"]*"', '"src": ""', _m.group(0)) + admin[_m.end():]
 admin = admin.replace('</body>\n</html>\n', stage_bar('نسخة تجريبية · للمشاهدة فقط، لا يُحفظ شيء') + '</body>\n</html>\n')
 if not LIVE:
     # static files the pages need, copied next to them
