@@ -518,6 +518,8 @@ ROWS = r"""
   try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
   finally{busy=false;if(again){again=false;setTimeout(sync,500)}}}
  window.TK_ROWSYNC=sync;
+ /* 2026-12-12: before this device is signed out, send the waiting review changes now (see TK_FLUSH_ALL) */
+ window.TK_ROWS_FLUSH=async()=>{clearTimeout(pt);for(let i=0;i<40&&busy;i++)await new Promise(r=>setTimeout(r,200));await sync()};
  const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,2500)}}catch(e){}}; /* 2026-12-04: wait for a pause in tapping, so 10 quick rejects save once */
  /* 2026-12-04 (Ahmed saw «permission denied for table review_rows» on the login screen): sync only while signed in */
  const signed=async()=>{try{const {data}=await sb.auth.getSession();return !!(data&&data.session)}catch(e){return false}};

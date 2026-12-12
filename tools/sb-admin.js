@@ -34,6 +34,8 @@
   /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
   window.TK_LOGOUT = async (msg) => {
     if (_out) return; _out = true;
+    /* 2026-12-12: first send what is still waiting to be saved (approvals etc.), at most 8 s, while this login still works */
+    try { if (window.TK_FLUSH_ALL) await Promise.race([TK_FLUSH_ALL(), new Promise(r => setTimeout(r, 8000))]) } catch (e) {}
     /* 2026-12-11 (Ahmed «ادش من جهازي الثالث يفتح و يطردني»): this used signOut() = scope "global", which ends the login on EVERY device,
        so the device that was signing out (kicked, idle 20 min, «خروج») also threw out the device that had just signed in.
        Sign out ONLY this device; the server ends just this login. The keys below are removed anyway (a stuck auth call can hang). */
