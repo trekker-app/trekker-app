@@ -1,5 +1,8 @@
 name: Nightly backup
-# Every night at 3:00 AM Kuwait (00:00 UTC) the Supabase "docs" table is saved to the "backups" branch.
+# Every night at 3:00 AM Kuwait (00:00 UTC) the Supabase database is saved to the "backups" branch:
+# docs, places, review_rows, waitlist, trend_links, events (list in tools/backup.py TABLES).
+# Each night the saved file is decrypted again and checked (restore test). If a table can't be read, comes back
+# short, or the restore test fails, the run goes RED (GitHub e-mails) after still storing what it could save.
 # Secrets (Settings → Secrets and variables → Actions):
 #   SUPABASE_SECRET_KEY  Supabase → Project Settings → API Keys → secret key (lets the backup read private rows)
 #   BACKUP_PASSWORD      any long password; the file is encrypted with it (keep it somewhere safe)
@@ -22,14 +25,26 @@ jobs:
         run: |
           set -e
           D=$(TZ=Asia/Kuwait date +%Y-%m-%d-%H%M)
+          rc=0
           if [ -n "$SB_KEY" ] && [ -n "$PW" ]; then
-            python3 tools/backup.py /tmp/b.json.gz
+            python3 tools/backup.py /tmp/b.json.gz || rc=$?
             openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in /tmp/b.json.gz -out "/tmp/trekker-$D.json.gz.enc" -pass env:PW
             echo "FILE=trekker-$D.json.gz.enc" >> "$GITHUB_ENV"
           else
-            SB_KEY= python3 tools/backup.py "/tmp/trekker-$D-public.json.gz"
-            echo "FILE=trekker-$D-public.json.gz" >> "$GITHUB_ENV"
+            echo "::error::SUPABASE_SECRET_KEY or BACKUP_PASSWORD secret is missing: only public rows saved, unencrypted"
+            SB_KEY= python3 tools/backup.py "/tmp/trekker-$D-public.json.gz" || true
+            echo "FILE=trekker-$D-public.json.gz" >> "$GITHUB_ENV"; rc=3
           fi
+          echo "RC=$rc" >> "$GITHUB_ENV"
+      - name: Restore test (decrypt the saved file and count rows)
+        env: {PW: '${{ secrets.BACKUP_PASSWORD }}'}
+        run: |
+          set -e
+          case "$FILE" in
+            *.enc) openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "/tmp/$FILE" -out /tmp/check.json.gz -pass env:PW ;;
+            *) cp "/tmp/$FILE" /tmp/check.json.gz ;;
+          esac
+          python3 tools/backup.py --check /tmp/check.json.gz || echo "RC=4" >> "$GITHUB_ENV"
       - name: Store it on the "backups" branch (last 60 kept)
         run: |
           set -e
@@ -37,6 +52,11 @@ jobs:
           if git fetch origin backups 2>/dev/null; then git checkout -B backups FETCH_HEAD; else git checkout --orphan backups; git rm -rqf .; fi
           mkdir -p db; cp "/tmp/$FILE" db/
           ls -1 db | sort | head -n -60 | while read f; do git rm -q "db/$f"; done
-          printf '# Trekker backups\n\nOne file per night in db/. Encrypted files (.enc) need BACKUP_PASSWORD:\n\n    openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in FILE.json.gz.enc -out FILE.json.gz\n    python3 tools/backup.py --show FILE.json.gz\n' > README.md
+          printf '# Trekker backups\n\nOne file per night in db/ (all tables). Encrypted files (.enc) need BACKUP_PASSWORD:\n\n    openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in FILE.json.gz.enc -out FILE.json.gz\n    python3 tools/backup.py --show FILE.json.gz\n    python3 tools/backup.py --export FILE.json.gz out/   # one JSON file per table\n' > README.md
           git add -A db README.md
           git commit -qm "Backup $FILE" && git push -q origin backups
+      - name: Fail loudly if anything is missing
+        if: env.RC != '0'
+        run: |
+          echo "::error::Backup stored but INCOMPLETE (code $RC). Open the 'Save the database' / 'Restore test' steps above to see which table."
+          exit 1

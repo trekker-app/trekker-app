@@ -3,6 +3,8 @@
 
 -- 0) The nightly backup reads with the Supabase secret key (role service_role), which needs read access too.
 grant select on public.docs to service_role;
+-- 2026-12-12: the backup also saves these tables (tools/backup.py TABLES)
+grant select on public.places, public.review_rows, public.waitlist, public.trend_links, public.events to service_role;
 
 -- 1) History of every admin document: before a row in "docs" is changed or deleted, its old copy is kept.
 --    At most one copy per document per hour, kept for 3 days (so the free 500 MB database never fills up).
