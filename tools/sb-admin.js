@@ -24,6 +24,10 @@
   window.TK_AAL_OK = async () => { try { const {data} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return !(data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') } catch (e) { return true } };
   /* auto sign-out after 20 minutes with no use (Ahmed 2026-12-01), so an old open tab never works on stale data */
   const IDLE = 20 * 60 * 1000, IK = 'tk-idle';
+  /* 2026-12-12 (Ahmed «trust device … بس بال apk»): on a phone trusted in the Android admin app (window.TK_APK, set by the app),
+     the app itself locks with fingerprint / face (on every start, after 1 min away, after 20 min without use), so the
+     20-minute sign-out is skipped there. Trust ends after 30 days in the app; then this rule applies again. */
+  const TRUSTED = () => !!(window.TK_APK && window.TK_APK.trusted);
   const lastUse = () => { try { return +localStorage.getItem(IK) || 0 } catch (e) { return 0 } };
   let _iw = 0; const markUse = () => { const n = Date.now(); if (n - _iw < 15000) return; _iw = n; try { localStorage.setItem(IK, String(n)) } catch (e) {} };
   let _out = false;
@@ -45,31 +49,46 @@
      (ended from another device while this one was closed) must not kick the fresh login out right after it opens (2026-12-11) */
   const sessOf = s => { try { return JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).session_id || '' } catch (e) { return '' } };
   const claimSess = () => { try { return localStorage.getItem('tk-sids') || '' } catch (e) { return '' } };
+  /* which kind of device holds the admin (shown in the «signed out» notice, so it is clear where the other login came from) */
+  const devName = () => { const u = navigator.userAgent || '';
+    return /TrekkerAdminAndroid/.test(u) ? 'تطبيق الأدمن للأندرويد' : /Electron/.test(u) ? 'برنامج الأدمن للابتوب' : /Android/.test(u) ? 'متصفح أندرويد'
+      : /iPhone|iPad/.test(u) ? 'متصفح آيفون' : /Windows/.test(u) ? 'متصفح ويندوز' : /Mac OS/.test(u) ? 'متصفح ماك' : 'متصفح' };
   window.TK_CLAIM = async (sess) => {
     if (window.TK_STAGING) return;   /* the read-only staging admin never takes over the live admin's login */
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     try { localStorage.setItem(SID, id); localStorage.setItem('tk-sids', sess || '') } catch (e) {}
-    try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now()}, updated_at: new Date().toISOString()}) } catch (e) {}
+    try { await sb.from('docs').upsert({path: 'st/login', coll: 'st', data: {sid: id, ts: Date.now(), dev: devName()}, updated_at: new Date().toISOString()}) } catch (e) {}
     try { await sb.auth.signOut({scope: 'others'}) } catch (e) {}
   };
-  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT('دخل أحدهم إلى الأدمن من جهاز آخر، فسُجّل خروجك من هنا') };
+  const kickMsg = d => 'دخل أحدهم إلى الأدمن من جهاز آخر، فسُجّل خروجك من هنا' + (d && d.dev ? ' (' + d.dev + ')' : '');
+  const kickIf = d => { const sid = d && d.sid; if (sid && mySid() && sid !== mySid()) TK_LOGOUT(kickMsg(d)) };
   const loginCheck = async () => { try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); if (data) kickIf(data.data) } catch (e) {} };
-  if (!window.TK_STAGING) authReady.then(s => {
+  /* when this login was made (newest sign-in step: password or 2-step code), from the session itself */
+  const authAt = s => { try { const p = JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return Math.max(0, ...(p.amr || []).map(a => +a.timestamp || 0)) * 1000 } catch (e) { return 0 } };
+  if (!window.TK_STAGING) authReady.then(async s => {
     const ss = sessOf(s);
-    if (!mySid() || !ss || claimSess() !== ss) TK_CLAIM(ss); else loginCheck();
+    /* 2026-12-12 (Ahmed, Android admin app: «يدش ويطلعني … دخل أحدهم»): a device that only REOPENED with an OLDER login
+       (its claim lost or from before) claimed the admin again and threw out the login just made elsewhere.
+       Now a login older than the current claim is the one signed out; only a newer sign-in takes the admin. */
+    if (!mySid() || !ss || claimSess() !== ss) {
+      let cur = null; try { const {data} = await sb.from('docs').select('data').eq('path', 'st/login').maybeSingle(); cur = data && data.data } catch (e) {}
+      const at = authAt(s);
+      if (cur && cur.sid && cur.ts && at && at < cur.ts - 120000) { TK_LOGOUT(kickMsg(cur)); return }
+      await TK_CLAIM(ss);
+    } else loginCheck();
     sb.channel('tk-login').on('postgres_changes', {event: '*', schema: 'public', table: 'docs', filter: 'path=eq.st/login'}, pl => kickIf(pl.new && pl.new.data)).subscribe();
     setInterval(loginCheck, 60000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loginCheck() });
   });
-  const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
+  const idleCheck = () => sb.auth.getSession().then(({data}) => { if (data && data.session && !TRUSTED() && lastUse() && Date.now() - lastUse() > IDLE) idleOut() });
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, markUse, {passive: true, capture: true}));
   /* use inside the embedded app pane counts too */
   const hookFrames = () => { document.querySelectorAll('iframe').forEach(f => { try { const w = f.contentWindow; if (!w || w.__tkIdle) return; w.__tkIdle = 1; ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => w.addEventListener(e, markUse, {passive: true, capture: true})) } catch (e) {} }) };
   setInterval(() => { hookFrames(); idleCheck() }, 30000); setTimeout(hookFrames, 5000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') idleCheck() });
   addEventListener('focus', idleCheck);
-  sb.auth.getSession().then(({data}) => { if (!(data && data.session)) return; if (lastUse() && Date.now() - lastUse() > IDLE) { idleOut(); return } markUse(); full(data.session) });
-  sb.auth.onAuthStateChange((ev, s) => { if (s && !_out) { if (lastUse() && Date.now() - lastUse() > IDLE) return; setTimeout(() => full(s), 0) } });
+  sb.auth.getSession().then(({data}) => { if (!(data && data.session)) return; if (!TRUSTED() && lastUse() && Date.now() - lastUse() > IDLE) { idleOut(); return } markUse(); full(data.session) });
+  sb.auth.onAuthStateChange((ev, s) => { if (s && !_out) { if (!TRUSTED() && lastUse() && Date.now() - lastUse() > IDLE) return; setTimeout(() => full(s), 0) } });
   window.TK_AUTH = authReady;
 
   const parent = p => p.split('/').slice(0, -1).join('/');
