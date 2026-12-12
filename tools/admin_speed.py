@@ -27,17 +27,24 @@ EMB_SPEED = [
 # places approved before this fix have no time = not new. A hand-switched «جديد» (togNew) or a non-approved place first seen after
 # NEWCUT still uses FRESHT. The app clears «جديد» from every place not in the «on» list (newst all:1), so the off list stays small.
 NEWCUT = 1797058800000  # 2026-12-12 07:00 UTC
+# 2026-12-12 v2: a stale admin tab (old code) still stamps FRESHT=now for every approved place it sees, so for an APPROVED place
+# FRESHT only counts when it was switched on by hand: togNew stores now+0.5 (old code never writes a fraction).
+FRSTAMP1 = ("const NEWCUT=%d;function frStamp(p){const t=FRESHT[p.id];if(t>=NEWCUT)return t;const m=/^m_([0-9a-z]{6,})$/.exec(p.id);if(m){const c=parseInt(m[1],36);if(c>15e11)return c}"
+            "const o=REVST.ok&&REVST.ok[p.id];if(o)return o.t||0;if(!p.fresh||t)return 0;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0);return FRESHT[p.id]}") % NEWCUT
+FRSTAMP2 = ("const NEWCUT=%d;function frStamp(p){const t=FRESHT[p.id],o=REVST.ok&&REVST.ok[p.id],hand=t>=NEWCUT&&t%%1!==0;if(hand)return t;const m=/^m_([0-9a-z]{6,})$/.exec(p.id);if(m){const c=parseInt(m[1],36);if(c>15e11)return c}"
+            "if(o)return o.t||0;if(t>=NEWCUT)return t;if(!p.fresh||t)return 0;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0);return FRESHT[p.id]}") % NEWCUT
 NEW_BADGE = [
     ("function isFresh(p){if(NEWOFF[p.id])return false;if(!FRESHT[p.id]){if(!p.fresh)return false;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0)}return Date.now()-FRESHT[p.id]<14*864e5}",
-     "const NEWCUT=%d;function frStamp(p){const t=FRESHT[p.id];if(t>=NEWCUT)return t;const m=/^m_([0-9a-z]{6,})$/.exec(p.id);if(m){const c=parseInt(m[1],36);if(c>15e11)return c}"
-     "const o=REVST.ok&&REVST.ok[p.id];if(o)return o.t||0;if(!p.fresh||t)return 0;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0);return FRESHT[p.id]}"
-     "function isFresh(p){if(NEWOFF[p.id])return false;const t=frStamp(p);return t>0&&Date.now()-t<14*864e5}" % NEWCUT),
+     FRSTAMP2 +
+     "function isFresh(p){if(NEWOFF[p.id])return false;const t=frStamp(p);return t>0&&Date.now()-t<14*864e5}"),
     ("function newLeft(p){return Math.max(1,Math.ceil((14*864e5-(Date.now()-FRESHT[p.id]))/864e5))}",
      "function newLeft(p){return Math.max(1,Math.ceil((14*864e5-(Date.now()-frStamp(p)))/864e5))}"),
     ("if(isFresh(p))on.push(p.id);else if(NEWOFF[p.id]||FRESHT[p.id])off.push(p.id)});toAppSend({t:'newst',on,off})}",
      "if(isFresh(p))on.push(p.id);else if(NEWOFF[p.id])off.push(p.id)});toAppSend({t:'newst',on,off,all:1})}"),
     ("REVST.ok[q.id]={n:q.n,p:q};", "REVST.ok[q.id]={n:q.n,p:q,t:Date.now()};"),
     ("REVST.ok[r.pid]={n:p.n,p};", "REVST.ok[r.pid]={n:p.n,p,t:Date.now()};"),
+    (FRSTAMP1, FRSTAMP2),
+    ("delete NEWOFF[id];FRESHT[id]=Date.now();toast(", "delete NEWOFF[id];FRESHT[id]=Date.now()+.5;toast("),
 ]
 # app side (tools/bridge.js and the app preview inside the admin): with all:1 every place not in «on» loses «جديد»
 APP_NEWST = ("if(m.t==='newst'){const on=new Set(m.on||[]),off=new Set(m.off||[]);[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(off.has(p.id)&&p.r==='جديد')",
