@@ -5135,6 +5135,13 @@
    "name": "2026-12-12.xlsx",
    "country": "Jordan",
    "date": "2026-12-12"
+  },
+  {
+   "id": "pf:Lebanon/2026-12-12.xlsx",
+   "path": "lebanon-2026-12-12-e4909202.xlsx",
+   "name": "2026-12-12.xlsx",
+   "country": "Lebanon",
+   "date": "2026-12-12"
   }
  ]
 }
