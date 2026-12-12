@@ -80,6 +80,8 @@ window.__LZSRC="var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJ
   /* sign out that always works: ask the server, then always drop the local session too (a failed server call used to leave you logged in) */
   window.TK_LOGOUT = async (msg) => {
     if (_out) return; _out = true;
+    /* 2026-12-12: first send what is still waiting to be saved (approvals etc.), at most 8 s, while this login still works */
+    try { if (window.TK_FLUSH_ALL) await Promise.race([TK_FLUSH_ALL(), new Promise(r => setTimeout(r, 8000))]) } catch (e) {}
     /* 2026-12-11 (Ahmed «ادش من جهازي الثالث يفتح و يطردني»): this used signOut() = scope "global", which ends the login on EVERY device,
        so the device that was signing out (kicked, idle 20 min, «خروج») also threw out the device that had just signed in.
        Sign out ONLY this device; the server ends just this login. The keys below are removed anyway (a stuck auth call can hang). */
@@ -2434,7 +2436,7 @@ const stRowsK=k=>(k==='tk-rev'||k==='tk-imp')&&(()=>{try{return localStorage.get
 let _stApplying=false,_stT={},_stRl=null,_stPend=false,_stReady={};
 const stSts=()=>{try{return JSON.parse(localStorage.getItem('tk-sts')||'{}')||{}}catch(e){return {}}};
 const stStsSet=(k,ts)=>{const o=stSts();o[k]=ts;try{Storage.prototype.setItem.call(localStorage,'tk-sts',JSON.stringify(o))}catch(e){}};
-(function(){const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.call(this,k,v);try{if(this===window.localStorage&&SYNCK.includes(k)&&!_stApplying&&_stReady[k]){stStsSet(k,Date.now());clearTimeout(_stT[k]);_stT[k]=setTimeout(()=>stPush(k),1200)}}catch(e){}}})();
+(function(){const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.call(this,k,v);try{if(this===window.localStorage&&SYNCK.includes(k)&&!_stApplying&&_stReady[k]){stStsSet(k,Date.now());clearTimeout(_stT[k]);_stT[k]=setTimeout(()=>{delete _stT[k];stPush(k)},1200)}}catch(e){}}})();window.TK_FLUSH_ALL=async()=>{try{if(typeof svFlush==='function')svFlush()}catch(e){}const ks=Object.keys(_stT);ks.forEach(k=>{clearTimeout(_stT[k]);delete _stT[k]});await Promise.all([...ks.map(k=>stPush(k).catch(()=>{})),window.TK_ROWS_FLUSH?TK_ROWS_FLUSH().catch(()=>{}):0])};
 async function stPush(k){if(!DB||stRowsK(k))return;let v=localStorage.getItem(k);if(v==null)return;
  /* 2026-12-03: a tab whose browser storage could not hold the data showed 0 pending and could have saved that over the server. Never push a big shrink of the core lists. */
  if(window._stBroken&&STCORE.includes(k))return;
@@ -3256,6 +3258,8 @@ html:has(#modal .modal),html:has(#modal .modal) body{overflow:hidden!important;o
   try{await push();if(await pull(false))stReload()}catch(e){console.warn('rows',e);clearTimeout(pt);pt=setTimeout(sync,30000)}
   finally{busy=false;if(again){again=false;setTimeout(sync,500)}}}
  window.TK_ROWSYNC=sync;
+ /* 2026-12-12: before this device is signed out, send the waiting review changes now (see TK_FLUSH_ALL) */
+ window.TK_ROWS_FLUSH=async()=>{clearTimeout(pt);for(let i=0;i<40&&busy;i++)await new Promise(r=>setTimeout(r,200));await sync()};
  const so=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){so.call(this,k,v);try{if(this===LS&&K2.includes(k)&&!mine&&!_stApplying&&on()&&_stReady[k]){clearTimeout(pt);pt=setTimeout(sync,2500)}}catch(e){}}; /* 2026-12-04: wait for a pause in tapping, so 10 quick rejects save once */
  /* 2026-12-04 (Ahmed saw «permission denied for table review_rows» on the login screen): sync only while signed in */
  const signed=async()=>{try{const {data}=await sb.auth.getSession();return !!(data&&data.session)}catch(e){return false}};
