@@ -4,12 +4,14 @@ const { app, BrowserWindow, Menu, shell, session, dialog } = require('electron')
 const path = require('path');
 const fs = require('fs');
 
-const ADMIN_URL = 'https://trekker-app.github.io/trekker-app/admin/';
+const ADMIN_URL = 'https://gotrekker.app/admin/';
 // Pages the window may show. Everything else opens in the normal browser.
 const APP_HOSTS = new Set(['trekker-app.github.io', 'gotrekker.app', 'www.gotrekker.app']);
 const isAppUrl = (u) => {
   try { const x = new URL(u); return x.protocol === 'https:' && APP_HOSTS.has(x.hostname); } catch { return false; }
 };
+// An http:// link to our own site is upgraded to https:// (never loaded unencrypted).
+const httpsOf = (u) => { try { const x = new URL(u); if (x.protocol === 'http:' && APP_HOSTS.has(x.hostname)) { x.protocol = 'https:'; return x.href; } } catch {} return null; };
 const isOffline = (u) => typeof u === 'string' && u.startsWith('file:') && u.includes('offline.html');
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
@@ -37,9 +39,14 @@ function hardenContents(wc) {
   wc.on('will-navigate', (e, url) => {
     if (isAppUrl(url) || isOffline(url)) return;
     e.preventDefault();
+    const up = httpsOf(url); if (up) { wc.loadURL(up); return; }
     if (/^(https?|mailto|tel):/i.test(url)) shell.openExternal(url);
   });
-  wc.on('will-redirect', (e, url) => { if (!isAppUrl(url)) { e.preventDefault(); } });
+  wc.on('will-redirect', (e, url) => {
+    if (isAppUrl(url)) return;
+    e.preventDefault();
+    const up = httpsOf(url); if (up) setImmediate(() => wc.loadURL(up));
+  });
   // New windows: our own pages open in a new app window, the rest in the browser.
   wc.setWindowOpenHandler(({ url }) => {
     if (isAppUrl(url)) return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, icon: iconPath(), webPreferences: secureWebPrefs() } };
