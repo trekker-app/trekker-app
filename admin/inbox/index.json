@@ -5149,6 +5149,13 @@
    "name": "2026-12-12.xlsx",
    "country": "Maldives",
    "date": "2026-12-12"
+  },
+  {
+   "id": "pf:Singapore/2026-12-12.xlsx",
+   "path": "singapore-2026-12-12-8097e7e0.xlsx",
+   "name": "2026-12-12.xlsx",
+   "country": "Singapore",
+   "date": "2026-12-12"
   }
  ]
 }
