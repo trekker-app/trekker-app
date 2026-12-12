@@ -4,15 +4,28 @@ const { app, BrowserWindow, Menu, shell, session, dialog } = require('electron')
 const path = require('path');
 const fs = require('fs');
 
-const ADMIN_URL = 'https://trekker-app.github.io/trekker-app/admin/';
+const ADMIN_URL = 'https://gotrekker.app/admin/';
 // Pages the window may show. Everything else opens in the normal browser.
 const APP_HOSTS = new Set(['trekker-app.github.io', 'gotrekker.app', 'www.gotrekker.app']);
 const isAppUrl = (u) => {
   try { const x = new URL(u); return x.protocol === 'https:' && APP_HOSTS.has(x.hostname); } catch { return false; }
 };
+// An http:// link to our own site is upgraded to https:// (never loaded unencrypted).
+const httpsOf = (u) => { try { const x = new URL(u); if (x.protocol === 'http:' && APP_HOSTS.has(x.hostname)) { x.protocol = 'https:'; return x.href; } } catch {} return null; };
 const isOffline = (u) => typeof u === 'string' && u.startsWith('file:') && u.includes('offline.html');
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
+
+// Any startup error is written to a log file and shown, never a silent exit.
+const logFile = () => { try { return path.join(app.getPath('userData'), 'trekker-admin.log'); } catch { return null; } };
+const log = (m) => { try { const f = logFile(); if (f) fs.appendFileSync(f, new Date().toISOString() + ' ' + m + '\n'); } catch {} };
+const fail = (e) => {
+  const msg = String(e && e.stack || e);
+  log('ERROR ' + msg);
+  try { dialog.showErrorBox('Trekker Admin', msg + '\n\nLog: ' + logFile()); } catch {}
+};
+process.on('uncaughtException', fail);
+process.on('unhandledRejection', fail);
 app.setAppUserModelId('app.gotrekker.admin');
 
 const stateFile = () => path.join(app.getPath('userData'), 'window.json');
@@ -26,9 +39,14 @@ function hardenContents(wc) {
   wc.on('will-navigate', (e, url) => {
     if (isAppUrl(url) || isOffline(url)) return;
     e.preventDefault();
+    const up = httpsOf(url); if (up) { wc.loadURL(up); return; }
     if (/^(https?|mailto|tel):/i.test(url)) shell.openExternal(url);
   });
-  wc.on('will-redirect', (e, url) => { if (!isAppUrl(url)) { e.preventDefault(); } });
+  wc.on('will-redirect', (e, url) => {
+    if (isAppUrl(url)) return;
+    e.preventDefault();
+    const up = httpsOf(url); if (up) setImmediate(() => wc.loadURL(up));
+  });
   // New windows: our own pages open in a new app window, the rest in the browser.
   wc.setWindowOpenHandler(({ url }) => {
     if (isAppUrl(url)) return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, icon: iconPath(), webPreferences: secureWebPrefs() } };
@@ -54,18 +72,20 @@ function createWindow() {
   win = new BrowserWindow({
     width: st.width || 1400, height: st.height || 900, x: st.x, y: st.y,
     minWidth: 900, minHeight: 600,
-    title: 'Trekker Admin', icon: iconPath(), backgroundColor: '#0d172a', show: false,
+    title: 'Trekker Admin', icon: iconPath(), backgroundColor: '#0d172a', show: true,
     webPreferences: secureWebPrefs()
   });
   if (st.max) win.maximize();
-  win.once('ready-to-show', () => win.show());
   win.on('page-title-updated', (e) => { e.preventDefault(); win.setTitle('Trekker Admin'); });
 
   const wc = win.webContents;
   wc.on('did-finish-load', () => { if (st.zoom) wc.setZoomLevel(st.zoom); });
   wc.on('did-fail-load', (_e, code, _desc, url, isMain) => {
+    if (isMain) log('load failed ' + code + ' ' + url);
     if (isMain && code !== -3 && isAppUrl(url)) win.loadFile(path.join(__dirname, 'offline.html'));
   });
+
+  wc.on('render-process-gone', (_e, d) => { log('renderer gone ' + JSON.stringify(d)); if (!win.isDestroyed()) win.loadFile(path.join(__dirname, 'offline.html')); });
 
   const remember = () => {
     if (win.isDestroyed()) return;
@@ -122,9 +142,10 @@ function checkUpdates(manual) {
 }
 
 app.on('web-contents-created', (_e, wc) => hardenContents(wc));
-app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+app.on('second-instance', () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } else createWindow(); });
 
 app.whenReady().then(() => {
+  log('start ' + app.getVersion() + ' ' + process.platform + ' ' + process.arch);
   // Only the permissions an admin page can use; no camera, mic, location etc.
   const ok = new Set(['clipboard-read', 'clipboard-sanitized-write', 'notifications', 'fullscreen']);
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(ok.has(perm) && isAppUrl(wc.getURL())));
@@ -132,5 +153,5 @@ app.whenReady().then(() => {
   createWindow();
   setTimeout(() => checkUpdates(false), 5000);
   setInterval(() => checkUpdates(false), 6 * 3600 * 1000);
-});
+}).catch(fail);
 app.on('window-all-closed', () => app.quit());
