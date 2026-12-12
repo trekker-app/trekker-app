@@ -86,6 +86,21 @@ async function adminSpeed(b, base) {
     const fr = await q.evaluate(() => { FRESHT = {}; let n = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'tk-fresh') n++; return o.apply(this, arguments) };
       const t = performance.now(); sendNew(); const ms = performance.now() - t; return new Promise(r => setTimeout(() => { Storage.prototype.setItem = o; r({n, ms}) }, 50)) });
     check(fr.n <= 2 && fr.ms < 3000, `admin speed: «جديد» for 14,000 unseen places saves once (${fr.n} saves, ${fr.ms.toFixed(0)} ms)`);
+    // «جديد» (2026-12-12, Ahmed «شيل الجديد عن الاماكن الموافق عليها من قبل»): a place approved long ago is not new even if this device
+    // only saw it today; a place approved today is new; the app drops «جديد» from every place not in the «on» list
+    // (the live copy only gets the fix when staging is published, so a live page from before 2026-12-12 is skipped)
+    const nbOn = DIR !== '.' || await q.evaluate(() => typeof frStamp === 'function');
+    if (nbOn) {
+    const nb = await q.evaluate(() => { const ids = S.places.slice(0, 3).map(p => p.id), [a, b2, c] = ids, now = Date.now();
+      REVST.ok[a] = Object.assign({}, REVST.ok[a]); delete REVST.ok[a].t; FRESHT[a] = now; delete NEWOFF[a];
+      REVST.ok[b2] = Object.assign({}, REVST.ok[b2], {t: now - 864e5}); delete FRESHT[b2]; delete NEWOFF[b2];
+      REVST.ok[c] = Object.assign({}, REVST.ok[c], {t: now - 20 * 864e5}); delete FRESHT[c]; delete NEWOFF[c];
+      const P0 = S.places.find(p => p.id === a), P1 = S.places.find(p => p.id === b2), P2 = S.places.find(p => p.id === c);
+      let sent = null; const o = window.toAppSend; window.toAppSend = m => { if (m && m.t === 'newst') sent = m }; try { sendNew() } finally { window.toAppSend = o }
+      return {old: isFresh(P0), today: isFresh(P1), expired: isFresh(P2), on: sent && sent.on.length, all: sent && sent.all, hasB: sent && sent.on.includes(b2), offN: sent && sent.off.length} });
+    check(!nb.old && nb.today && !nb.expired, `«جديد»: only places approved in the last 14 days are new, not old approved places this device saw today (old ${nb.old}, today ${nb.today}, 20 days ${nb.expired})`);
+    check(nb.all === 1 && nb.hasB && nb.on < 100 && nb.offN < 100, `«جديد»: the app gets a short «on» list and drops «جديد» from the rest (on ${nb.on}, off ${nb.offN})`);
+    } else console.log('SKIP «جديد» checks: live page is older than the 2026-12-12 fix (staging is checked)');
     // app preview inside the admin: all places + one pin edit per place must not be a search per place
     const pv = await q.evaluate(async () => { const w = document.getElementById('appf').contentWindow, ps = S.places.map(p => ({id: p.id, n: p.name, cc: p.cc, cat: 'food'})), ed = {};
       ps.forEach(p => ed[p.id] = {pin: 1, ml: 'https://maps.google.com/?q=' + p.id});

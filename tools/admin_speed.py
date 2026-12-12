@@ -21,8 +21,33 @@ EMB_SPEED = [
     ("if(m.t==='uphs'){(m.items||[]).forEach(x=>{[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(p.id!==x.pid)return;",
      "if(m.t==='uphs'){const _by=new Map();[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(!_by.has(p.id))_by.set(p.id,[]);_by.get(p.id).push(p)}));(m.items||[]).forEach(x=>{[_by.get(x.pid)||[]].forEach(L=>L.forEach(p=>{if(p.id!==x.pid)return;"),
 ]
+# 2026-12-12 (Ahmed «شيل الجديد عن الاماكن الموافق عليها من قبل»): «جديد» counted 14 days from the first time EACH DEVICE saw a place,
+# and every approved place carries fresh:true, so places approved weeks ago (seen first by a new device / after a sync) showed «جديد» again.
+# Now: an approved place is new for 14 days from its APPROVAL time (REVST.ok[id].t, saved with the approval and synced in review_rows);
+# places approved before this fix have no time = not new. A hand-switched «جديد» (togNew) or a non-approved place first seen after
+# NEWCUT still uses FRESHT. The app clears «جديد» from every place not in the «on» list (newst all:1), so the off list stays small.
+NEWCUT = 1797058800000  # 2026-12-12 07:00 UTC
+NEW_BADGE = [
+    ("function isFresh(p){if(NEWOFF[p.id])return false;if(!FRESHT[p.id]){if(!p.fresh)return false;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0)}return Date.now()-FRESHT[p.id]<14*864e5}",
+     "const NEWCUT=%d;function frStamp(p){const t=FRESHT[p.id];if(t>=NEWCUT)return t;const m=/^m_([0-9a-z]{6,})$/.exec(p.id);if(m){const c=parseInt(m[1],36);if(c>15e11)return c}"
+     "const o=REVST.ok&&REVST.ok[p.id];if(o)return o.t||0;if(!p.fresh||t)return 0;FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0);return FRESHT[p.id]}"
+     "function isFresh(p){if(NEWOFF[p.id])return false;const t=frStamp(p);return t>0&&Date.now()-t<14*864e5}" % NEWCUT),
+    ("function newLeft(p){return Math.max(1,Math.ceil((14*864e5-(Date.now()-FRESHT[p.id]))/864e5))}",
+     "function newLeft(p){return Math.max(1,Math.ceil((14*864e5-(Date.now()-frStamp(p)))/864e5))}"),
+    ("if(isFresh(p))on.push(p.id);else if(NEWOFF[p.id]||FRESHT[p.id])off.push(p.id)});toAppSend({t:'newst',on,off})}",
+     "if(isFresh(p))on.push(p.id);else if(NEWOFF[p.id])off.push(p.id)});toAppSend({t:'newst',on,off,all:1})}"),
+    ("REVST.ok[q.id]={n:q.n,p:q};", "REVST.ok[q.id]={n:q.n,p:q,t:Date.now()};"),
+    ("REVST.ok[r.pid]={n:p.n,p};", "REVST.ok[r.pid]={n:p.n,p,t:Date.now()};"),
+]
+# app side (tools/bridge.js and the app preview inside the admin): with all:1 every place not in «on» loses «جديد»
+APP_NEWST = ("if(m.t==='newst'){const on=new Set(m.on||[]),off=new Set(m.off||[]);[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if(off.has(p.id)&&p.r==='جديد')",
+             "if(m.t==='newst'){const on=new Set(m.on||[]),off=new Set(m.off||[]);[P,typeof ALLP!=='undefined'?ALLP:[]].forEach(L=>L.forEach(p=>{if((off.has(p.id)||m.all&&!on.has(p.id))&&p.r==='جديد')")
+def new_badge(admin):
+    for a, b in NEW_BADGE:
+        admin = admin.replace(a, b)
+    return admin
 def speed_embedded(h):
-    for a, b in EMB_SPEED:
+    for a, b in EMB_SPEED + [APP_NEWST]:
         if a in h: h = h.replace(a, b)
     return h
 def patch(admin):
@@ -45,7 +70,7 @@ def patch(admin):
     _FR = "FRESHT[p.id]=Date.now();frSave()}return Date.now()-FRESHT[p.id]<14*864e5}"
     if _FR in admin:
         admin = admin.replace(_FR, "FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0)}return Date.now()-FRESHT[p.id]<14*864e5}", 1)
-    return admin
+    return new_badge(admin)
 if __name__ == '__main__':
     for f in sys.argv[1:]:
         h = open(f, encoding='utf8').read(); n = patch(h)
