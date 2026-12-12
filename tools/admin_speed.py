@@ -77,6 +77,13 @@ def patch(admin):
     _FR = "FRESHT[p.id]=Date.now();frSave()}return Date.now()-FRESHT[p.id]<14*864e5}"
     if _FR in admin:
         admin = admin.replace(_FR, "FRESHT[p.id]=Date.now();clearTimeout(window._frT);window._frT=setTimeout(frSave,0)}return Date.now()-FRESHT[p.id]<14*864e5}", 1)
+    # 2026-12-12 (Ahmed «والموافقات ماتضيع اذا كنت مواقف باللابتوب وبطلت التلفون؟»): a device that is signed out (another device signed in,
+    # 20 minutes idle, «خروج») first sends every change still waiting in its save timers (1.2–4 s), so nothing approved on it is held back.
+    _ST = "_stT[k]=setTimeout(()=>stPush(k),1200)}}catch(e){}}})();"
+    if _ST in admin and "window.TK_FLUSH_ALL=" not in admin:
+        admin = admin.replace(_ST, "_stT[k]=setTimeout(()=>{delete _stT[k];stPush(k)},1200)}}catch(e){}}})();"
+            "window.TK_FLUSH_ALL=async()=>{try{if(typeof svFlush==='function')svFlush()}catch(e){}const ks=Object.keys(_stT);ks.forEach(k=>{clearTimeout(_stT[k]);delete _stT[k]});"
+            "await Promise.all([...ks.map(k=>stPush(k).catch(()=>{})),window.TK_ROWS_FLUSH?TK_ROWS_FLUSH().catch(()=>{}):0])};", 1)
     return new_badge(admin)
 if __name__ == '__main__':
     for f in sys.argv[1:]:
