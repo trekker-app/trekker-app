@@ -595,6 +595,24 @@ CHPW = r"""
   d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;overflow:auto';
   d.innerHTML='<form style="background:#fff;color:#0f172a;border-radius:18px;padding:20px 20px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.3);font:15px/1.7 system-ui,sans-serif">'+html+'</form>';document.body.appendChild(d);return d};
  const btns=(ok)=>'<div class="er" style="color:#dc2626;min-height:22px;font-size:13.5px;margin-top:8px"></div><div style="display:flex;gap:8px">'+(ok?'<button type="submit" style="flex:1;background:#1E3A5F;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">'+T(ok)+'</button>':'')+'<button type="button" class="cx" style="'+(ok?'':'flex:1;')+'background:none;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;cursor:pointer">'+T(ok?'إلغاء':'إغلاق')+'</button></div>';
+ /* 2026-12-12 (Ahmed «trust device وياخذ بصمتي او الفيس ايدي ويفتح على طول بس بال apk»): only in the Android admin app.
+    After a full login (password + 2-step code) the phone can be trusted; the app then opens with fingerprint / face. */
+ [['ثق بهذا الجهاز (البصمة)','Trust this device (fingerprint)'],['إيقاف الفتح بالبصمة','Turn off fingerprint unlock'],['ثق بهذا الجهاز؟','Trust this device?'],
+  ['افتح الأدمن من هذا الهاتف ببصمتك أو وجهك بدل تسجيل الدخول كل مرة. يُقفل التطبيق عند الخروج منه، وتنتهي الثقة بعد 30 يوماً.','Open the admin on this phone with your fingerprint or face instead of signing in every time. The app locks when you leave it, and trust ends after 30 days.'],
+  ['نعم، ثق به','Yes, trust it'],['ليس الآن','Not now'],['هذا الجهاز موثوق: يفتح بالبصمة','This device is trusted: it opens with your fingerprint'],['تم إيقاف الفتح بالبصمة','Fingerprint unlock turned off'],['لم يكتمل التحقق','Verification not completed']
+ ].forEach(w=>{try{I18N.word(w[0],w[1])}catch(e){}});
+ (function(){const APK=window.TK_APK,M=window.TkAdmin;if(!APK||!APK.bio||!M)return;
+  const lbl=()=>T(APK.trusted?'إيقاف الفتح بالبصمة':'ثق بهذا الجهاز (البصمة)');let btn=null;
+  M.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}APK.trusted=!!d.trusted;APK.bio=!!d.bio;if(btn)btn.textContent=lbl();
+   try{toast(T(d.t==='trust'?(d.ok?'هذا الجهاز موثوق: يفتح بالبصمة':'لم يكتمل التحقق'):'تم إيقاف الفتح بالبصمة'))}catch(x){}};
+  const ask=()=>{const d=box('<b style="font-size:18px">'+T('ثق بهذا الجهاز؟')+'</b><p style="margin:8px 0 0">'+T('افتح الأدمن من هذا الهاتف ببصمتك أو وجهك بدل تسجيل الدخول كل مرة. يُقفل التطبيق عند الخروج منه، وتنتهي الثقة بعد 30 يوماً.')+'</p>'+btns('نعم، ثق به'));
+   const cx=d.querySelector('.cx');cx.textContent=T('ليس الآن');cx.onclick=()=>{try{localStorage.setItem('tk-trust-no','1')}catch(x){}d.remove()};
+   d.querySelector('form').onsubmit=e=>{e.preventDefault();d.remove();M.postMessage(JSON.stringify({t:'trust'}))}};
+  window.TK_TRUST=()=>{if(APK.trusted)M.postMessage(JSON.stringify({t:'untrust'}));else ask()};
+  const b2=document.querySelector('button[onclick="TK_2FA()"]');if(b2){btn=document.createElement('button');btn.type='button';btn.className='logout';btn.onclick=()=>TK_TRUST();btn.textContent=lbl();b2.after(btn)}
+  /* offered once after a full login; «not now» is remembered, and it can still be turned on from the menu */
+  (window.TK_AUTH||new Promise(()=>{})).then(async()=>{if(APK.trusted)return;try{if(localStorage.getItem('tk-trust-no'))return}catch(x){}
+   try{if(window.TK_AAL_OK&&!(await TK_AAL_OK()))return}catch(x){}setTimeout(ask,1500)})})();
  window.TK_2FA=async function(){const {data}=await sb.auth.mfa.listFactors();const all=(data&&data.all)||[],on=(data&&data.totp)||[];
   if(on.length){const d=box('<b style="font-size:18px">'+T('التحقق بخطوتين مفعّل')+' ✅</b><p style="color:#475569;margin:8px 0 0">'+T('من الآن، كل دخول إلى الأدمن يطلب كلمة المرور والرمز من التطبيق.')+'</p>'+btns('إيقاف التحقق بخطوتين'));
    d.querySelector('.cx').onclick=()=>d.remove();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.mfa.unenroll({factorId:on[0].id});

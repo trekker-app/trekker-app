@@ -158,6 +158,28 @@ async function adminOneLogin(b, base) {
   check(outs.length > 0 && outs.every(x => x === 'local'), `admin one login: signing out ends only this device's login (scopes: ${outs.join(',') || 'none'}; "global" threw out the other devices)`);
   check(!e.length, 'admin one login: no script errors' + (e.length ? ' → ' + e.slice(0, 3).join(' | ') : ''));
   await Promise.race([c.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]);
+  /* 2026-12-12 (Ahmed, Android admin app «يدش ويطلعني … دخل أحدهم»): a device that only REOPENS with an OLDER login (signed in 2 h ago,
+     no claim of its own) must not take the admin from the login made 1 minute ago on another device; it is the one signed out */
+  { const old = {access_token: b64({alg: 'HS256'}) + '.' + b64({sub: 'u1', aal: 'aal1', exp: now + 86400, role: 'authenticated', session_id: 'stale-login', amr: [{method: 'password', timestamp: now - 7200}]}) + '.x', refresh_token: 'r', expires_in: 86400, expires_at: now + 86400, token_type: 'bearer', user: sess.user};
+    let cur2 = {sid: 'fresh-elsewhere', ts: Date.now() - 60e3, dev: 'تطبيق الأدمن للأندرويد'}; const cl2 = [], out2 = [], e2 = [];
+    const c2 = await b.newContext({viewport: {width: 1280, height: 800}}), q2 = await c2.newPage(); q2.on('pageerror', x => e2.push(x.message));
+    await q2.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem('seed')) { sessionStorage.setItem('seed', '1'); localStorage.setItem(k, v) } } catch (_) {} }, ['sb-' + ref + '-auth-token', JSON.stringify(old)]);
+    await q2.route(SB.url + '/**', route => {
+      const r = route.request(), u = new URL(r.url()), s = u.searchParams, j = x => route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(x)});
+      if (u.pathname.endsWith('/logout')) { out2.push(s.get('scope') || 'global'); return route.fulfill({status: 204, body: ''}) }
+      if (u.pathname.startsWith('/auth/')) return j(u.pathname.endsWith('/user') ? old.user : {});
+      if (r.method() !== 'GET' && r.method() !== 'HEAD') { if (u.pathname.endsWith('/docs') && /st\/login/.test(r.postData() || '')) cl2.push(1); return route.fulfill({status: 201, contentType: 'application/json', body: '[]'}) }
+      if (u.pathname.endsWith('/docs') && s.get('path') === 'eq.st/login') return j([{data: cur2}]);
+      if (u.pathname.endsWith('/places')) { const off = +s.get('offset') || 0, lim = +s.get('limit') || 1000; return j(s.get('updated_at') ? [] : FX.places.slice(off, off + lim)) }
+      if (u.pathname.endsWith('/docs') && s.get('path') === 'eq.pub/app') return j([{path: 'pub/app', data: FX.pub, updated_at: FX.pubu}]);
+      return j([]);
+    });
+    await q2.goto(new URL(base).origin + '/_x/admin/index.html');
+    let msg = null; for (let i = 0; i < 30 && !msg; i++) { await q2.waitForTimeout(1000); msg = await q2.evaluate(() => sessionStorage.getItem('tk-outmsg') || (document.querySelector('.goutm') || {}).textContent || null).catch(() => null) }
+    check(!cl2.length && out2.includes('local'), 'admin one login: a device reopening with an older login does not take the admin from a newer sign-in elsewhere (it is signed out)');
+    check(!!msg && /أندرويد/.test(msg), 'admin one login: the «signed out» notice names the other device (' + (msg || 'none') + ')');
+    check(!e2.length, 'admin one login (older login): no script errors' + (e2.length ? ' → ' + e2.slice(0, 3).join(' | ') : ''));
+    await Promise.race([c2.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]); }
 }
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg) };
