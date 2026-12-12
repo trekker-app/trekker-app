@@ -1,0 +1,54 @@
+name: Build Admin Android APK
+# Trekker Admin for Android (admin-android/): a thin window around the live admin page.
+# Admin page changes need NO rebuild; this only runs when the Android shell itself changes.
+on:
+  push:
+    branches: [main]
+    paths: ['admin-android/**', '.github/workflows/admin-apk.yml']
+  pull_request:
+    paths: ['admin-android/**', '.github/workflows/admin-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: admin-apk-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - name: Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Release signing key (private, from the ANDROID_KEYSTORE_PASS secret)
+        env: { KS_PASS: '${{ secrets.ANDROID_KEYSTORE_PASS }}' }
+        run: |
+          if [ -n "$KS_PASS" ]; then
+            printf '%s' "$KS_PASS" > "$RUNNER_TEMP/ks.pass"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/release.jks.enc -out "$RUNNER_TEMP/release.jks" -pass file:"$RUNNER_TEMP/ks.pass"
+            rm -f "$RUNNER_TEMP/ks.pass"
+            echo "TK_KS=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "::add-mask::$KS_PASS"
+            echo "TK_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_PASS secret not set: signing with the public test key."
+          fi
+      - name: Build
+        working-directory: admin-android
+        env: { BUILD_NUMBER: '${{ github.run_number }}' }
+        run: gradle --no-daemon assembleRelease
+      - name: Keep the APK with this run (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with: { name: Trekker-Admin-apk, path: admin-android/app/build/outputs/apk/release/app-release.apk }
+      - name: Publish to the "admin-apk" release
+        if: github.event_name != 'pull_request'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp admin-android/app/build/outputs/apk/release/app-release.apk Trekker-Admin.apk
+          # forced update (see admin-android UpdateGate.java): every new build becomes the minimum version
+          echo '{"latest": ${{ github.run_number }}, "min": ${{ github.run_number }}, "apk": "https://github.com/trekker-app/trekker-app/releases/download/admin-apk/Trekker-Admin.apk"}' > version.json
+          gh release delete admin-apk --yes --cleanup-tag || true
+          gh release create admin-apk Trekker-Admin.apk version.json --title "Trekker Admin for Android (build ${{ github.run_number }})" --notes "Trekker Admin for Android phones: download Trekker-Admin.apk below and install it. It opens the live admin, so admin changes appear without a new APK." --latest=false

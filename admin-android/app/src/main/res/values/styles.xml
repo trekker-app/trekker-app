@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+    <color name="bg">#0D172A</color>
+    <!-- admin icon: same gold arrow-T on black, so it is easy to tell apart from the user app (navy) -->
+    <color name="ic_bg">#000000</color>
+</resources>
