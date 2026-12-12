@@ -1,0 +1,42 @@
+{
+  "name": "trekker-admin",
+  "productName": "Trekker Admin",
+  "version": "1.0.0",
+  "description": "Trekker Admin for Windows",
+  "author": "Trekker",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.gotrekker.admin",
+    "productName": "Trekker Admin",
+    "copyright": "Trekker",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "offline.html", "build/icon.png"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "Trekker-Admin-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trekker Admin",
+      "runAfterFinish": true
+    },
+    "publish": [{ "provider": "generic", "url": "https://github.com/trekker-app/trekker-app/releases/download/admin-desktop/" }]
+  }
+}
