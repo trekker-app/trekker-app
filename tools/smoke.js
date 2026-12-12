@@ -186,6 +186,8 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 (async () => {
   if (process.argv.includes('--refresh-sample')) { await refreshSample(); process.exit(0) }
   if (!LIVE) { try { const a = await sbGet('/rest/v1/places?select=id&limit=1'); check(a.length === 1, 'supabase: places table answers (1 row)') } catch (e) { check(false, 'supabase: places table answers → ' + e.message) } }
+  /* 2026-12-12 (Ahmed «مافي صور جديدة صارلك اسبوع»): the nightly photo run must stay scheduled and its matcher must keep sure matches only */
+  try { require('child_process').execFileSync('python3', [path.join(ROOT, 'tools', 'photos', 'daily_wd.py'), '--selftest'], {stdio: 'pipe'}); check(true, 'daily photos: schedule + matcher') } catch (e) { check(false, 'daily photos: schedule + matcher → ' + String(e.stderr || e.message).slice(-300)) }
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${srv.address().port}/${DIR === '.' ? '' : DIR + '/'}`;
   const b = await chromium.launch();
