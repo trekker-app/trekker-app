@@ -5177,6 +5177,20 @@
    "name": "2026-12-12.xlsx",
    "country": "Kazakhstan",
    "date": "2026-12-12"
+  },
+  {
+   "id": "pf:Tanzania/2026-12-12.xlsx",
+   "path": "tanzania-2026-12-12-8c06f4aa.xlsx",
+   "name": "2026-12-12.xlsx",
+   "country": "Tanzania",
+   "date": "2026-12-12"
+  },
+  {
+   "id": "pf:United Arab Emirates/2026-12-12-gulf.xlsx",
+   "path": "united-arab-emirates-2026-12-12-2c53b94f.xlsx",
+   "name": "2026-12-12-gulf.xlsx",
+   "country": "United Arab Emirates",
+   "date": "2026-12-12"
   }
  ]
 }
