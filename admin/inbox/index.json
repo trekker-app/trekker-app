@@ -5191,6 +5191,13 @@
    "name": "2026-12-12-gulf.xlsx",
    "country": "United Arab Emirates",
    "date": "2026-12-12"
+  },
+  {
+   "id": "pf:Mauritius/2026-12-12.xlsx",
+   "path": "mauritius-2026-12-12-30e934cb.xlsx",
+   "name": "2026-12-12.xlsx",
+   "country": "Mauritius",
+   "date": "2026-12-12"
   }
  ]
 }
